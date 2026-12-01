@@ -63,6 +63,11 @@ export const PROVAS = [
     nota: 'Espelhadas 68 questões: Língua Portuguesa (26, Q1 a Q26, com textos de apoio próprios), Tecnologia da Informação (25, Q55 a Q79) e Matemática e Raciocínio Lógico (17, Q81 a Q100). A prova cobra ITIL v3 e COBIT 5; os espelhos ensinam pelas versões da matriz da Bahia (ITIL 4 e COBIT 2019). Ficam fora a Q80 (auditoria, ISO 19011), a Q95 (depende de figura), a Q97 (dedução extensa com tabela) e a Q99 (gabarito controverso). Civil e Penal ficam fora da matriz. O Bloco II (Contabilidade, Administrativo, Constitucional e Tributário) está planejado.',
   },
   {
+    id: 'sefaz-rs-2019-afre-b2', estado: 'RS', orgao: 'SEFAZ-RS', banca: 'Cebraspe', ano: 2019, rotulo: 'SEFAZ-RS 2019 · Bloco II',
+    cargo: 'Auditor-Fiscal da Receita Estadual — Bloco II', formato: 'Bloco II de 3, com 80 questões de múltipla escolha (Contabilidade, Direito Administrativo e Constitucional, Direito Tributário)', espelho: 'disponivel', parcial: true, prioridade: 2,
+    nota: 'Espelhadas 55 questões: Contabilidade Geral (11), Direito Administrativo (10), Constitucional (8) e Tributário (26). Ficam fora análise de balanços, custos, consolidação, goodwill e ativo biológico (fora da matriz), a Constituição do RS, o CPC e as Q16, Q47 e Q70, cujo gabarito preliminar é discutível. Licitações pela Lei nº 14.133/2021. O Bloco III (legislação do RS e auditoria) fica fora da matriz.',
+  },
+  {
     id: 'sefaz-al-2020-afre', estado: 'AL', orgao: 'SEFAZ-AL', banca: 'Cebraspe', ano: 2020,
     cargo: 'Auditor Fiscal da Receita Estadual', formato: 'Itens de certo ou errado', espelho: 'planejado', prioridade: 4,
   },

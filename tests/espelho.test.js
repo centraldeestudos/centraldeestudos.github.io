@@ -289,3 +289,28 @@ test('lote SEFAZ-RS 2019 Bloco I — Português: 26 questões sobre textos próp
     assert.ok(!/Pixis|Liszt|guerra fiscal|Hobbes/.test(q.enunciado), `${q.id}: texto de apoio próprio`);
   }
 });
+
+test('lote SEFAZ-RS 2019 Bloco II: 55 questões, prova registrada à parte, cálculos conferidos', () => {
+  const l = LOTES_EXTRA.filter((q) => q.origem.prova === 'sefaz-rs-2019-afre-b2');
+  assert.equal(l.length, 55);
+  const cont = (d) => l.filter((q) => q.disciplina === d).length;
+  assert.deepEqual([cont('CONT'), cont('ADM'), cont('CONST'), cont('TRIB')], [11, 10, 8, 26]);
+  assert.equal(new Set(l.map((q) => q.origem.questao)).size, 55, 'cada questão do Bloco II espelhada uma vez');
+  assert.ok(l.every((q) => ![16, 47, 70].includes(q.origem.questao)), 'questões de gabarito discutível ficam fora');
+  assert.ok(PROVAS.find((p) => p.id === 'sefaz-rs-2019-afre-b2' && p.rotulo), 'Bloco II no catálogo');
+  for (const q of l) {
+    assert.equal(topico(q.topico).disciplina.id, q.disciplina, q.id);
+    assert.equal(q.alternativas.length, 5, q.id);
+    assert.equal(q.alternativas.filter((a) => a.correta).length, 1, q.id);
+    q.alternativas.forEach((a, i) => assert.ok(a.correta ? a.comentario.startsWith('Correta') : a.comentario.startsWith('Incorreta'), `${q.id}/${i}`));
+    assert.ok(q.simples.length > 40, q.id);
+    assert.ok(!/tomada de preço|Lei nº 8\.666/i.test(q.alternativas.find((a) => a.correta).texto), `${q.id}: licitação pela lei nova`);
+  }
+  const corr = (id) => l.find((q) => q.id === id).alternativas.find((a) => a.correta).texto;
+  const brl = (n) => `R$ ${n.toLocaleString('pt-BR')}.`;
+  assert.equal(corr('rs19b2-cont-02'), brl((1000 - 100) + 200 + 500));
+  assert.equal(corr('rs19b2-cont-05'), brl(40000 + 120000 - (200000 - 90000)));
+  assert.equal(corr('rs19b2-cont-08'), brl(200000 - 2 * ((200000 - 20000) / 10) * 1.5));
+  assert.ok(corr('rs19b2-cont-09').includes(`R$ ${(80000 - Math.max(70000, 75000)).toLocaleString('pt-BR')}`));
+  assert.ok(corr('rs19b2-cont-11').includes(`${(212000 - 200000).toLocaleString('pt-BR')}`));
+});
