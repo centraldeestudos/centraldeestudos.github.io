@@ -1057,11 +1057,13 @@ let rascunhoOpiniao = {};
 function textoOpiniao(o) {
   return [
     'Opinião sobre a Central de Estudos SEFAZ-BA TI',
-    `Nota geral: ${o.nota}/5`,
+    o.tipo ? `Tipo: ${o.tipo}` : null,
+    o.tela ? `Tela: ${o.tela}` : null,
+    o.nota ? `Nota geral: ${o.nota}/5` : null,
     o.visual ? `Visual profissional: ${o.visual}` : null,
     o.licao ? `A lição ajudou a entender: ${o.licao}` : null,
     o.gostou ? `O que mais gostei: ${o.gostou}` : null,
-    o.melhorar ? `O que precisa melhorar: ${o.melhorar}` : null,
+    o.melhorar ? `Problema, sugestão ou recurso: ${o.melhorar}` : null,
     o.nome ? `— ${o.nome}` : null,
   ].filter(Boolean).join('\n');
 }
@@ -1070,7 +1072,12 @@ function viewOpiniao() {
   const chips = (name, valores) => `<div class="chips">${valores.map((v) => `<label class="opt"><input type="radio" name="${name}" value="${esc(v)}" data-change="op" ${o[name] === v ? 'checked' : ''}><span>${esc(v)}</span></label>`).join('')}</div>`;
   ctl.op = (el) => { rascunhoOpiniao[el.name] = el.value; };
   ctl.opTxt = (el) => { rascunhoOpiniao[el.name] = el.value.trim(); };
-  const pronto = () => { if (!rascunhoOpiniao.nota) { toast('Escolha uma nota de 1 a 5.'); document.querySelector('input[name=nota]')?.focus(); return null; } return textoOpiniao(rascunhoOpiniao); };
+  const pronto = () => {
+    const r = rascunhoOpiniao;
+    if (!r.tipo) { toast('Escolha o tipo de retorno.'); document.querySelector('input[name=tipo]')?.focus(); return null; }
+    if (!r.nota && !r.gostou && !r.melhorar) { toast('Dê uma nota ou escreva um comentário.'); return null; }
+    return textoOpiniao(r);
+  };
   ctl.whatsapp = () => { const t = pronto(); if (t) window.open(`https://wa.me/?text=${encodeURIComponent(t)}`, '_blank', 'noopener'); };
   ctl.copiar = async () => {
     const t = pronto(); if (!t) return;
@@ -1082,11 +1089,13 @@ function viewOpiniao() {
   <h1>Sua opinião</h1>
   <p class="muted">Leva um minuto. Nada é enviado sozinho: no fim, você escolhe mandar pelo WhatsApp ou copiar o texto.</p>
   <form class="card" onsubmit="return false">
-    <fieldset><legend>Nota geral para o projeto</legend>${chips('nota', ['1', '2', '3', '4', '5'])}<p class="hint">1 = precisa de muito trabalho · 5 = excelente</p></fieldset>
+    <fieldset><legend>Que tipo de retorno?</legend>${chips('tipo', ['Problema encontrado', 'Sugestão de melhoria', 'Novo recurso', 'Opinião geral'])}</fieldset>
+    <fieldset><legend>Em que parte? (opcional)</legend>${chips('tela', ['Hoje', 'Matérias', 'Lição', 'Revisões', 'Simulados', 'Caderno', 'Visual', 'Outra'])}</fieldset>
+    <fieldset><legend>Nota geral para o projeto (opcional)</legend>${chips('nota', ['1', '2', '3', '4', '5'])}<p class="hint">1 = precisa de muito trabalho · 5 = excelente</p></fieldset>
     <fieldset><legend>O visual parece de app profissional?</legend>${chips('visual', ['Sim', 'Mais ou menos', 'Não'])}</fieldset>
     <fieldset><legend>A lição ajudou a entender o conteúdo?</legend>${chips('licao', ['Sim', 'Em parte', 'Não', 'Não fiz a lição'])}</fieldset>
     <p><label class="field" for="op-gostou">O que você mais gostou?</label><textarea id="op-gostou" name="gostou" rows="3" data-input="opTxt">${esc(o.gostou || '')}</textarea></p>
-    <p><label class="field" for="op-melhorar">O que precisa melhorar?</label><textarea id="op-melhorar" name="melhorar" rows="3" data-input="opTxt">${esc(o.melhorar || '')}</textarea></p>
+    <p><label class="field" for="op-melhorar">Descreva o problema, a sugestão ou o recurso</label><textarea id="op-melhorar" name="melhorar" rows="4" data-input="opTxt" placeholder="Ex.: na lição 2, o botão Continuar ficou escondido no celular">${esc(o.melhorar || '')}</textarea></p>
     <p style="margin:0"><label class="field" for="op-nome">Seu nome (opcional)</label><input id="op-nome" name="nome" type="text" maxlength="60" autocomplete="name" data-input="opTxt" value="${esc(o.nome || '')}"></p>
   </form>
   <div class="stack">

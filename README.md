@@ -2,6 +2,14 @@
 
 Plataforma de estudo para **Agente de Tributos Estaduais — TI (SEFAZ-BA)**, organizada pela matriz histórica do **Edital SAEB nº 001/2022 (FGV)**. Base de continuidade: `SEFAZ-BA-TI-Conteudo-e-Projeto.md` v1.0.
 
+## Link público
+
+**https://jrsezar.github.io/sefaz-ti-central/**: GitHub Pages, gratuito, publicado a partir da branch `main`.
+
+- Cada pessoa que abre o link tem o próprio progresso, salvo só no aparelho dela.
+- “Dar opinião” (na capa, em Hoje e em Sobre): tipo de retorno (problema, sugestão, novo recurso, opinião), tela, nota e comentário. O texto é montado no aparelho e enviado pelo WhatsApp ou copiado; nada vai para servidor.
+- Para publicar uma atualização: commit e push na `main`. A cada versão, aumente o número em `index.html` (`?v=`) e em `sw.js` (`CACHE`) para que os navegadores busquem os arquivos novos.
+
 ## Como usar
 
 ```bash
