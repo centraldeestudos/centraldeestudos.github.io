@@ -87,7 +87,7 @@ function render() {
   try {
     if (partes[0] !== 'licao') licaoAberta = null;
     if (partes[0] !== 'revisao') filaRevisao = null;
-    html = P ? rotear(partes, query) : viewPerfis(true);
+    html = partes[0] === 'opiniao' ? viewOpiniao() : P ? rotear(partes, query) : viewPerfis(true);
   } catch (e) {
     console.error(e);
     html = `<h1 tabindex="-1">Algo deu errado</h1><p>Esta tela não pôde ser exibida. Seu progresso salvo não foi alterado.</p><p class="small muted">${esc(e.message)}</p><a class="btn" href="#/hoje">Voltar para Hoje</a>`;
@@ -322,7 +322,7 @@ function capaHTML({ comBotao = true } = {}) {
       <span class="chip"><b>10</b>&nbsp;disciplinas</span><span class="chip"><b>${maxObjetiva(DISCIPLINAS)}</b>&nbsp;pontos na objetiva</span>
       <span class="chip"><b>${nQ}</b>&nbsp;questões comentadas</span><span class="chip">Revisão espaçada</span><span class="chip">Caderno de erros</span>
     </div>
-    ${comBotao ? `<a class="btn primary" href="#/hoje">Entrar na Central →</a>` : ''}
+    <div class="row" style="gap:.5rem">${comBotao ? '<a class="btn primary" href="#/hoje">Entrar na Central →</a>' : ''}<a class="btn" href="#/opiniao" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.5)">Dar opinião</a></div>
     <div class="rodape">Matriz histórica · Edital 2022 · ${nLic} lições disponíveis</div>
   </section>
   <section class="card"><div class="kicker">Como usar, em 4 passos</div>
@@ -387,7 +387,7 @@ function viewHoje() {
     <p class="small muted" style="margin:.4rem 0 .8rem">Recuperar da memória no dia certo é o que fixa o conteúdo. Leva poucos minutos.</p>
     <a class="btn primary" href="#/revisao">Começar revisão</a></section>` : ''}
 
-  <div class="row" style="justify-content:flex-end"><a class="tag" href="#/capa">Capa e guia</a></div>
+  <div class="row" style="justify-content:flex-end;gap:.4rem"><a class="tag" href="#/opiniao">Dar opinião</a><a class="tag" href="#/capa">Capa e guia</a></div>
 
   <div class="section-t"><h2>Seu ciclo</h2><a href="#/ajustes">Ajustar escala</a></div>
   <section class="card" aria-label="Meta flexível do ciclo">
@@ -1052,6 +1052,51 @@ function viewEncerrado() {
   return `<h1>Até a próxima</h1><div class="card"><p>Sessão encerrada e progresso salvo.</p>${prox ? `<p style="margin:0">Próxima revisão: <strong>${relativeLabel(prox.vence, hoje())}</strong> (${fmtDate(prox.vence)}).</p>` : ''}</div><a class="btn" href="#/hoje">Voltar para Hoje</a>`;
 }
 
+// ---------- OPINIÃO (sem servidor: o texto é montado aqui e o colega escolhe como enviar) ----------
+let rascunhoOpiniao = {};
+function textoOpiniao(o) {
+  return [
+    'Opinião sobre a Central de Estudos SEFAZ-BA TI',
+    `Nota geral: ${o.nota}/5`,
+    o.visual ? `Visual profissional: ${o.visual}` : null,
+    o.licao ? `A lição ajudou a entender: ${o.licao}` : null,
+    o.gostou ? `O que mais gostei: ${o.gostou}` : null,
+    o.melhorar ? `O que precisa melhorar: ${o.melhorar}` : null,
+    o.nome ? `— ${o.nome}` : null,
+  ].filter(Boolean).join('\n');
+}
+function viewOpiniao() {
+  const o = rascunhoOpiniao;
+  const chips = (name, valores) => `<div class="chips">${valores.map((v) => `<label class="opt"><input type="radio" name="${name}" value="${esc(v)}" data-change="op" ${o[name] === v ? 'checked' : ''}><span>${esc(v)}</span></label>`).join('')}</div>`;
+  ctl.op = (el) => { rascunhoOpiniao[el.name] = el.value; };
+  ctl.opTxt = (el) => { rascunhoOpiniao[el.name] = el.value.trim(); };
+  const pronto = () => { if (!rascunhoOpiniao.nota) { toast('Escolha uma nota de 1 a 5.'); document.querySelector('input[name=nota]')?.focus(); return null; } return textoOpiniao(rascunhoOpiniao); };
+  ctl.whatsapp = () => { const t = pronto(); if (t) window.open(`https://wa.me/?text=${encodeURIComponent(t)}`, '_blank', 'noopener'); };
+  ctl.copiar = async () => {
+    const t = pronto(); if (!t) return;
+    try { await navigator.clipboard.writeText(t); toast('Texto copiado. Cole na conversa com quem te enviou o link.'); }
+    catch { const ta = document.getElementById('op-texto'); ta.hidden = false; ta.value = t; ta.select(); toast('Selecione e copie o texto abaixo.'); }
+  };
+  return `<p style="margin:0 0 .6rem"><a href="${P ? '#/hoje' : '#/'}" class="btn ghost small" style="padding-left:0">← Voltar</a></p>
+  <div class="kicker">Central de Estudos SEFAZ-BA TI</div>
+  <h1>Sua opinião</h1>
+  <p class="muted">Leva um minuto. Nada é enviado sozinho: no fim, você escolhe mandar pelo WhatsApp ou copiar o texto.</p>
+  <form class="card" onsubmit="return false">
+    <fieldset><legend>Nota geral para o projeto</legend>${chips('nota', ['1', '2', '3', '4', '5'])}<p class="hint">1 = precisa de muito trabalho · 5 = excelente</p></fieldset>
+    <fieldset><legend>O visual parece de app profissional?</legend>${chips('visual', ['Sim', 'Mais ou menos', 'Não'])}</fieldset>
+    <fieldset><legend>A lição ajudou a entender o conteúdo?</legend>${chips('licao', ['Sim', 'Em parte', 'Não', 'Não fiz a lição'])}</fieldset>
+    <p><label class="field" for="op-gostou">O que você mais gostou?</label><textarea id="op-gostou" name="gostou" rows="3" data-input="opTxt">${esc(o.gostou || '')}</textarea></p>
+    <p><label class="field" for="op-melhorar">O que precisa melhorar?</label><textarea id="op-melhorar" name="melhorar" rows="3" data-input="opTxt">${esc(o.melhorar || '')}</textarea></p>
+    <p style="margin:0"><label class="field" for="op-nome">Seu nome (opcional)</label><input id="op-nome" name="nome" type="text" maxlength="60" autocomplete="name" data-input="opTxt" value="${esc(o.nome || '')}"></p>
+  </form>
+  <div class="stack">
+    <button class="btn primary block grande" data-act="whatsapp"><span>Enviar pelo WhatsApp</span><span aria-hidden="true">→</span></button>
+    <button class="btn block" data-act="copiar">Copiar texto da opinião</button>
+  </div>
+  <label class="sr-only" for="op-texto">Texto da opinião</label><textarea id="op-texto" rows="7" hidden readonly style="margin-top:.8rem"></textarea>
+  <p class="nota-rodape">${ICO.info}<span>Este formulário não guarda nem envia dados para servidores.</span></p>`;
+}
+
 function viewSobre() {
   const v = EDITAL.verificacao;
   return `<h1>Sobre e fontes</h1>
@@ -1063,6 +1108,7 @@ function viewSobre() {
   <section class="card"><h2 style="margin-top:0">Verificação de atualização</h2>
     <p class="small">Consulta em ${fmtDate(v.consultaEm)}: ${esc(v.resultado)}</p>
     <ul>${v.fontes.map((f) => `<li><a href="${f.url}" rel="noopener" target="_blank">${esc(f.titulo)}</a></li>`).join('')}</ul></section>
+  <section class="card"><h2 style="margin-top:0">Sua opinião</h2><p class="small">Conte o que achou do projeto. Leva um minuto.</p><a class="btn primary" href="#/opiniao">Dar opinião</a></section>
   <section class="card"><h2 style="margin-top:0">Conteúdo</h2>
     <p class="small">Questões e lições são autorais e identificadas como tal. Nenhuma questão de prova real foi incluída. A validação humana do conteúdo está pendente.</p>
     <p class="small">Nenhum percentual deste aplicativo é previsão de aprovação.</p></section>

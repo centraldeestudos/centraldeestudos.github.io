@@ -166,7 +166,7 @@ legend { font-weight: 600; margin-bottom: .6rem; padding: 0; font-size: 1.02rem;
 .opt.check input { position: static; opacity: 1; width: 1.2rem; height: 1.2rem; margin-top: .15rem; accent-color: var(--accent); }
 button.opt { font: inherit; color: var(--text); width: 100%; }
 .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
-.chips .opt { flex: 1 1 8rem; margin: 0; justify-content: center; text-align: center; font-weight: 600; font-size: .9rem; }
+.chips .opt { flex: 1 1 5.5rem; margin: 0; justify-content: center; text-align: center; font-weight: 600; font-size: .9rem; }
 label.field { display: block; font-weight: 600; margin-bottom: .35rem; font-size: .92rem; }
 input[type=text], input[type=date], input[type=time], input[type=number], select, textarea { width: 100%; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sm); padding: .65rem .8rem; min-height: 48px; }
 input:focus, select:focus, textarea:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--primary-soft); }
@@ -331,3 +331,5 @@ details > summary { cursor: pointer; min-height: 44px; display: flex; align-item
 .brand-txt, .brand-t { overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 420px) { .brand-t { font-size: 1.22rem; } .mark { width: 42px; height: 42px; } .topbar { gap: .5rem; } .topbar .acts { gap: 0; } }
 .tts .btn { min-height: 36px; padding: .2rem .75rem; font-size: .8rem; border-radius: 999px; }
+.chips:has(input[name=nota]) { flex-wrap: nowrap; }
+.chips:has(input[name=nota]) .opt { flex: 1 1 0; min-width: 0; padding: .7rem 0; font-family: var(--display); font-size: 1.25rem; font-weight: 800; }
