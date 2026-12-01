@@ -72,8 +72,9 @@ export const PROVAS = [
     cargo: 'Auditor Fiscal da Receita Estadual', formato: 'Itens de certo ou errado', espelho: 'planejado', prioridade: 4,
   },
   {
-    id: 'sefaz-sp-2010-tefe', estado: 'SP', orgao: 'SEFAZ-SP', banca: 'FCC', ano: 2010,
-    cargo: 'Técnico da Fazenda Estadual (concurso: 80 questões; progressão: 50 questões)',
-    formato: '5 alternativas', espelho: 'planejado', prioridade: 4,
+    id: 'sefaz-sp-2010-tefe', estado: 'SP', orgao: 'SEFAZ-SP', banca: 'FCC', ano: 2010, rotulo: 'SEFAZ-SP 2010',
+    cargo: 'Técnico da Fazenda Estadual (concurso público)',
+    formato: '80 questões de 5 alternativas (caderno tipo 4)', espelho: 'disponivel', parcial: true, prioridade: 3,
+    nota: 'Espelhadas 39 questões: Português (12, com textos de apoio próprios), Raciocínio Lógico (9), Constitucional (10), Licitações (1, atualizada para a Lei nº 14.133/2021) e Tributário (7). Ficam fora informática básica, atualidades, estatuto e leis paulistas, Penal, Civil e Empresarial, as anuladas (Q72 e Q74) e a Q71. A prova de progressão interna de 2010 não foi usada: trata de atualidades e normas próprias da SEFAZ-SP.',
   },
 ];

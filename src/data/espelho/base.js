@@ -13,7 +13,7 @@ export const PROVA_BA_2022_TI = 'sefaz-ba-2022-ti';
 
 // q('id', 'DISC', 'TOPICO', nº da questão original, 'tema', 'enunciado', 'jeito simples de entender', [[texto, comentário, correta?], ...])
 // Questões cujas opções seguem uma ordem natural (números crescentes, níveis 1–5) não são embaralhadas.
-const ORDEM_FIXA = new Set(['esp-est-01', 'esp-est-02', 'esp-est-05', 'esp-rlm-01', 'esp-rlm-04', 'esp-rlm-05', 'esp-rlm-07', 'esp-ti-11', 'rj11-port-10', 'ma16p1-rlm-03', 'ma16p1-rlm-06', 'rs19-rlm-01', 'rs19-rlm-04', 'rs19-rlm-06', 'rs19-rlm-10', 'rs19-rlm-11', 'rs19-rlm-14', 'rs19-rlm-16', 'rs19-rlm-17', 'rs19b2-cont-02', 'rs19b2-cont-05']);
+const ORDEM_FIXA = new Set(['esp-est-01', 'esp-est-02', 'esp-est-05', 'esp-rlm-01', 'esp-rlm-04', 'esp-rlm-05', 'esp-rlm-07', 'esp-ti-11', 'rj11-port-10', 'ma16p1-rlm-03', 'ma16p1-rlm-06', 'rs19-rlm-01', 'rs19-rlm-04', 'rs19-rlm-06', 'rs19-rlm-10', 'rs19-rlm-11', 'rs19-rlm-14', 'rs19-rlm-16', 'rs19-rlm-17', 'rs19b2-cont-02', 'rs19b2-cont-05', 'sp10-rlm-03', 'sp10-rlm-07', 'sp10-rlm-09']);
 
 // Rotação determinística: a mesma questão sempre aparece na mesma ordem, mas o gabarito não fica preso a uma letra.
 function rotacionar(id, alts) {

@@ -314,3 +314,33 @@ test('lote SEFAZ-RS 2019 Bloco II: 55 questões, prova registrada à parte, cál
   assert.ok(corr('rs19b2-cont-09').includes(`R$ ${(80000 - Math.max(70000, 75000)).toLocaleString('pt-BR')}`));
   assert.ok(corr('rs19b2-cont-11').includes(`${(212000 - 200000).toLocaleString('pt-BR')}`));
 });
+
+test('lote SEFAZ-SP 2010 (FCC): 39 questões, anuladas fora, cálculos conferidos', () => {
+  const l = LOTES_EXTRA.filter((q) => q.origem.prova === 'sefaz-sp-2010-tefe');
+  assert.equal(l.length, 39);
+  const cont = (d) => l.filter((q) => q.disciplina === d).length;
+  assert.deepEqual([cont('PORT'), cont('RLM'), cont('CONST') + cont('IGUAL'), cont('GEST'), cont('TRIB')], [12, 9, 10, 1, 7]);
+  assert.equal(new Set(l.map((q) => q.origem.questao)).size, 39);
+  assert.ok(l.every((q) => ![71, 72, 74].includes(q.origem.questao)), 'anuladas e superada ficam fora');
+  assert.ok(PROVAS.find((p) => p.id === 'sefaz-sp-2010-tefe' && p.espelho === 'disponivel'));
+  for (const q of l) {
+    assert.equal(topico(q.topico).disciplina.id, q.disciplina, q.id);
+    assert.equal(q.alternativas.length, 5, q.id);
+    assert.equal(q.alternativas.filter((a) => a.correta).length, 1, q.id);
+    q.alternativas.forEach((a, i) => assert.ok(a.correta ? a.comentario.startsWith('Correta') : a.comentario.startsWith('Incorreta'), `${q.id}/${i}`));
+    assert.ok(q.simples.length > 40, q.id);
+  }
+  const corr = (id) => l.find((q) => q.id === id).alternativas.find((a) => a.correta).texto;
+  const raizes = [7, -1].map((s) => (7 + s * Math.sqrt(49 + 32)) / 4);
+  assert.ok(raizes[0] * raizes[1] < 0); assert.equal(corr('sp10-rlm-01'), 'têm sinais opostos.');
+  const nota = 630 / 15; const real = Number(String(nota).split('').reverse().join(''));
+  assert.equal(corr('sp10-rlm-02'), `R$ ${(real * 15).toFixed(2).replace('.', ',')}.`);
+  let t = 0, a = 20, b = 8; while (a !== b) { a += 1; b += 3; t += 10; } assert.equal(corr('sp10-rlm-03'), `${8 + Math.floor(t / 60)}h${String(t % 60).padStart(2, '0')}.`);
+  const op = (x, y) => 3 * x - y; assert.ok(op(5, 4) === 11 && op(7, 2) === 19 && op(10, 9) === 21 && op(4, 12) === 0 && op(6, 5) === 13);
+  let M = 0; for (let m = 1; m < 80; m++) if (5 * m === 3 * (80 - m)) M = m; const T = 80 - M;
+  assert.equal((2 * M / 3 + 3 * T / 5) - (M / 3 + 2 * T / 5), 20);
+  assert.equal(corr('sp10-rlm-06'), `R$ ${(2000 * 1.10 + 2000 * 1.05 ** 2).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}.`);
+  const fav = [0, 2, 4, 6, 8].filter((d) => ![2, 5, 8].includes(d)).length; assert.equal(corr('sp10-rlm-07'), `${fav * 10}%.`);
+  let tot = 0; for (let h = 1; h < 10; h++) for (let m = 1; m < 10; m++) if (m === 2 * (h - 1) && h === m - 1) tot = h + m;
+  assert.equal(corr('sp10-rlm-09'), `${tot} filhos.`);
+});
