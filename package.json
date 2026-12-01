@@ -1,0 +1,12 @@
+{
+  "name": "sefaz-ba-ti-central-de-estudos",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Plataforma de estudo — Agente de Tributos Estaduais TI (SEFAZ-BA), matriz histórica 2022.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test \"tests/*.test.js\""
+  },
+  "engines": { "node": ">=20" }
+}

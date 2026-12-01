@@ -1,0 +1,11 @@
+{
+  "name": "SEFAZ-BA TI — Central de Estudos",
+  "short_name": "Estudos TI",
+  "start_url": "./#/hoje",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f2f3",
+  "theme_color": "#0f3f45",
+  "lang": "pt-BR",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
