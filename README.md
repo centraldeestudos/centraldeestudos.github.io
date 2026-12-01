@@ -8,7 +8,8 @@ Plataforma de estudo para **Agente de Tributos Estaduais — TI (SEFAZ-BA)**, or
 
 - Cada pessoa que abre o link tem o próprio progresso, salvo só no aparelho dela.
 - “Dar opinião” (na capa, em Hoje e em Sobre): tipo de retorno (problema, sugestão, novo recurso, opinião), tela, nota e comentário. O texto é montado no aparelho e enviado pelo WhatsApp ou copiado; nada vai para servidor.
-- Instalar como app: ícone em `icones/` (livro aberto com marcador e “SEFAZ-BA”, fornecido pelo responsável; não é a marca oficial do órgão). Versão com margem para o recorte circular do Android. Cartão “Instalar como app” na capa, com botão quando o navegador permite e instruções para iPhone, Android, Mac e computador.
+- Paleta v4 (minimalista): ciano #00B8D8 como cor da marca em todas as telas, vermelho #E2131A só na ação principal, tinta #0B2A30 e branco.
+- Instalar como app: ícone vetorial em `icones/icone.svg` (releitura do livro aberto com marcador fornecido pelo responsável, nas cores novas; não é a marca oficial do órgão). Versão com margem para o recorte circular do Android em `icone-maskable.svg`. Cartão “Instalar como app” na capa, com botão quando o navegador permite e instruções para iPhone, Android, Mac e computador.
 - Para publicar uma atualização: commit e push na `main`. A cada versão, aumente o número em `index.html` (`?v=`) e em `sw.js` (`CACHE`) para que os navegadores busquem os arquivos novos.
 
 ## Como usar

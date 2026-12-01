@@ -79,17 +79,16 @@ for (const [nome, t] of [['claro', claro], ['escuro', escuro]]) {
       const r = ratio(t[a], t[b]);
       assert.ok(r >= 4.5, `${a} sobre ${b}: ${r.toFixed(2)}:1`);
     }
-    for (const [a, b] of [['focus', 'bg'], ['focus', 'surface'], ['ok', 'surface'], ['bad', 'surface'], ['primary', 'surface']]) {
+    for (const [a, b] of [['focus', 'bg'], ['focus', 'surface'], ['ok', 'surface'], ['bad', 'surface'], ['primary', 'surface'], ['brand-strong', 'surface'], ['brand-strong', 'bg']]) {
       const r = ratio(t[a], t[b]);
       assert.ok(r >= 3, `${a} sobre ${b}: ${r.toFixed(2)}:1`);
     }
   });
 }
 
-test('contraste: textos da capa (petróleo) legíveis nos dois temas', () => {
-  for (const t of [claro, escuro]) for (const k of ['hero-a', 'hero-b']) {
-    assert.ok(ratio('#ffffff', t[k]) >= 4.5, `branco sobre ${k}: ${ratio('#ffffff', t[k]).toFixed(2)}`);
-    assert.ok(ratio(claro['hero-accent'], t[k]) >= 3, `laranja da capa (texto grande) sobre ${k}`);
-    assert.ok(ratio(claro.mint, t[k]) >= 4.5, `menta sobre ${k}`);
+test('contraste: textos da capa (ciano) legíveis nos dois temas', () => {
+  for (const k of ['hero-a', 'hero-b']) {
+    assert.ok(ratio(claro['hero-ink'], claro[k]) >= 4.5, `tinta sobre ${k}: ${ratio(claro['hero-ink'], claro[k]).toFixed(2)}`);
+    assert.ok(ratio('#ffffff', claro.accent) >= 4.5, 'texto branco no botão vermelho da capa');
   }
 });

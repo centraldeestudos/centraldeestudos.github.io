@@ -282,18 +282,17 @@ function anel(valor, max, rotulo) {
   return `<svg class="ring" viewBox="0 0 86 86" role="img" aria-label="${esc(rotulo)}"><circle class="trilho" cx="43" cy="43" r="${r}" fill="none" stroke-width="10"/><circle class="valor" cx="43" cy="43" r="${r}" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c * (1 - p)).toFixed(1)}" transform="rotate(-90 43 43)"/><text x="43" y="48" text-anchor="middle">${Math.round(p * 100)}%</text></svg>`;
 }
 
-const LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="8" rx="10" ry="4" fill="#ff8a1f"/><path d="M6 8v16c0 2.2 4.5 4 10 4s10-1.8 10-4V8M6 16c0 2.2 4.5 4 10 4s10-1.8 10-4" fill="none" stroke="#9fe0c8" stroke-width="2.4"/></svg>';
 const ILUSTRA = `<svg class="ilustra" viewBox="0 0 240 260" aria-hidden="true">
   <g transform="rotate(-10 120 130)">
-    <rect x="30" y="40" width="190" height="170" rx="14" fill="rgba(255,255,255,.07)" stroke="rgba(159,224,200,.55)" stroke-width="2"/>
-    <rect x="30" y="40" width="190" height="34" rx="14" fill="rgba(159,224,200,.22)"/>
-    <rect x="30" y="74" width="62" height="136" fill="rgba(255,138,31,.85)"/>
-    ${[74, 108, 142, 176].map((y) => `<line x1="30" y1="${y}" x2="220" y2="${y}" stroke="rgba(159,224,200,.4)" stroke-width="2"/>`).join('')}
-    <line x1="92" y1="40" x2="92" y2="210" stroke="rgba(159,224,200,.4)" stroke-width="2"/>
-    <line x1="156" y1="40" x2="156" y2="210" stroke="rgba(159,224,200,.4)" stroke-width="2"/>
-    ${[91, 125, 159, 193].map((y) => `<rect x="44" y="${y - 5}" width="34" height="9" rx="4" fill="#0f3f45" opacity=".75"/><rect x="104" y="${y - 5}" width="40" height="9" rx="4" fill="rgba(255,255,255,.45)"/><rect x="168" y="${y - 5}" width="38" height="9" rx="4" fill="rgba(255,255,255,.3)"/>`).join('')}
+    <rect x="30" y="40" width="190" height="170" rx="14" fill="rgba(255,255,255,.55)" stroke="rgba(11,42,48,.35)" stroke-width="2"/>
+    <rect x="30" y="40" width="190" height="34" rx="14" fill="rgba(255,255,255,.75)"/>
+    <rect x="30" y="74" width="62" height="136" fill="#e2131a" opacity=".9"/>
+    ${[74, 108, 142, 176].map((y) => `<line x1="30" y1="${y}" x2="220" y2="${y}" stroke="rgba(11,42,48,.25)" stroke-width="2"/>`).join('')}
+    <line x1="92" y1="40" x2="92" y2="210" stroke="rgba(11,42,48,.25)" stroke-width="2"/>
+    <line x1="156" y1="40" x2="156" y2="210" stroke="rgba(11,42,48,.25)" stroke-width="2"/>
+    ${[91, 125, 159, 193].map((y) => `<rect x="44" y="${y - 5}" width="34" height="9" rx="4" fill="#ffffff" opacity=".9"/><rect x="104" y="${y - 5}" width="40" height="9" rx="4" fill="rgba(11,42,48,.35)"/><rect x="168" y="${y - 5}" width="38" height="9" rx="4" fill="rgba(11,42,48,.25)"/>`).join('')}
   </g>
-  <path d="M8 252 L232 228" stroke="#ff8a1f" stroke-width="6" stroke-dasharray="20 12" stroke-linecap="round"/>
+  <path d="M8 252 L232 228" stroke="#e2131a" stroke-width="6" stroke-dasharray="20 12" stroke-linecap="round"/>
 </svg>`;
 
 function renderChrome(atual) {
@@ -322,7 +321,7 @@ function capaHTML({ comBotao = true } = {}) {
       <span class="chip"><b>10</b>&nbsp;disciplinas</span><span class="chip"><b>${maxObjetiva(DISCIPLINAS)}</b>&nbsp;pontos na objetiva</span>
       <span class="chip"><b>${nQ}</b>&nbsp;questões comentadas</span><span class="chip">Revisão espaçada</span><span class="chip">Caderno de erros</span>
     </div>
-    <div class="row" style="gap:.5rem">${comBotao ? '<a class="btn primary" href="#/hoje">Entrar na Central →</a>' : ''}<a class="btn" href="#/opiniao" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.5)">Dar opinião</a></div>
+    <div class="row" style="gap:.5rem">${comBotao ? '<a class="btn primary" href="#/hoje">Entrar na Central →</a>' : ''}<a class="btn" href="#/opiniao" style="background:rgba(255,255,255,.55);color:var(--hero-ink);border-color:rgba(11,42,48,.25)">Dar opinião</a></div>
     <div class="rodape">Matriz histórica · Edital 2022 · ${nLic} lições disponíveis</div>
     <div class="rodape" style="margin-top:.3rem;text-transform:none;letter-spacing:0;font-family:var(--body)">Projeto independente de estudos, sem vínculo com a SEFAZ-BA.</div>
   </section>
@@ -449,7 +448,7 @@ function viewTrilha() {
   <div class="seg" role="group" aria-label="Filtrar disciplinas">
     ${[['todas', 'Todas'], ['esp', 'Específicas'], ['ger', 'Gerais']].map(([f, t]) => `<button data-act="filtro" data-f="${f}" aria-pressed="${filtroTrilha === f}">${t}</button>`).join('')}
   </div>
-  <div class="legend" aria-hidden="true"><span><i style="background:var(--ok)"></i>Retido</span><span><i style="background:var(--accent)"></i>Praticado</span><span><i style="background:var(--surface-2);border:1px solid var(--line)"></i>A estudar</span></div>
+  <div class="legend" aria-hidden="true"><span><i style="background:var(--ok)"></i>Retido</span><span><i style="background:var(--brand)"></i>Praticado</span><span><i style="background:var(--surface-2);border:1px solid var(--line)"></i>A estudar</span></div>
   ${lista.map((d) => {
     const nLic = d.topicos.reduce((s, t) => s + licoesDoTopico(t.id).length, 0);
     const pr = progressoDisc(d);
@@ -457,7 +456,7 @@ function viewTrilha() {
     return `<a class="card materia ${nLic ? 'destaque' : ''}" href="#/trilha/${d.id}">
       <span class="topo"><span class="kicker">Disciplina · ${d.grupo === 'Específicos' ? 'específica' : 'geral'} · peso ${d.peso}</span><span class="pct num">${Math.round(pr.retido)}% retido</span></span>
       <span class="nome">${esc(d.nome)}</span>
-      <span class="bar" role="img" aria-label="Retido ${Math.round(pr.retido)}%, praticado ${Math.round(pr.praticado)}% dos tópicos"><i style="width:${pr.retido}%;background:var(--ok)"></i><i style="width:${pr.praticado}%;background:var(--accent)"></i></span>
+      <span class="bar" role="img" aria-label="Retido ${Math.round(pr.retido)}%, praticado ${Math.round(pr.praticado)}% dos tópicos"><i style="width:${pr.retido}%;background:var(--ok)"></i><i style="width:${pr.praticado}%;background:var(--brand)"></i></span>
       <span class="chips-row">
         <span class="chip">${due} para revisar</span><span class="chip">${d.questoes} questões · ${d.questoes * d.peso} pts</span><span class="chip">${d.topicos.length} tópicos</span>
         <span class="chip">${nLic ? `${nLic} ${nLic === 1 ? 'lição' : 'lições'}` : 'Em produção'}</span>
