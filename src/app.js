@@ -1,6 +1,6 @@
 import { EDITAL, DISCIPLINAS, disciplina, topico } from './data/edital-2022.js';
 import { LICOES, QUESTOES, DISCURSIVAS, licao, questao as questaoLicao, questoesDaSkill, discursiva, etapasDa } from './data/licoes-bd.js';
-import { QUESTOES_ESPELHO } from './data/espelho/index.js';
+import { QUESTOES_ESPELHO, LOTES_EXTRA } from './data/espelho/index.js';
 import { PROVAS } from './data/provas.js';
 import { COMERCIAL } from './data/planos.js';
 import { localDate, addDays, diffDays, fmtDate, relativeLabel } from './logic/dates.js';
@@ -25,9 +25,9 @@ const $main = document.getElementById('main');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 const LETRAS = 'ABCDE';
-const ESPELHO_ID = new Map(QUESTOES_ESPELHO.map((q) => [q.id, q]));
+const ESPELHO_ID = new Map([...QUESTOES_ESPELHO, ...LOTES_EXTRA].map((q) => [q.id, q]));
 function questao(id) { return questaoLicao(id) || ESPELHO_ID.get(id); }
-function todasQuestoes() { return [...QUESTOES, ...QUESTOES_ESPELHO]; }
+function todasQuestoes() { return [...QUESTOES, ...QUESTOES_ESPELHO, ...LOTES_EXTRA]; }
 
 function carregar() {
   const id = store.atual();
@@ -130,7 +130,7 @@ function rotear(p, q) {
       if (p[1] === 'discursiva') return viewDiscursiva(p[2]);
       return viewSimulados();
     case 'caderno': return viewCaderno(q.get('aba') || 'notas');
-    case 'questoes': return p[1] === 'praticar' ? viewPraticar(q.get('d') || 'todas') : viewQuestoes();
+    case 'questoes': return p[1] === 'praticar' ? viewPraticar(q.get('p') ? `prova:${q.get('p')}` : (q.get('d') || 'todas')) : viewQuestoes();
     case 'provas': return viewProvas();
     case 'ajustes': return viewAjustes();
     case 'perfis': return viewPerfis(false);
@@ -186,7 +186,7 @@ function questaoHTML(q, { chave, tentativa, rotuloBotao = 'Confirmar resposta', 
   if (!tentativa) {
     inicioQuestao[chave] = performance.now();
     return `<form data-form="responder" data-chave="${esc(chave)}" data-q="${esc(q.id)}" class="card">
-      <p class="eyebrow" style="margin-bottom:.6rem">${numero ? `Questão ${numero} · ` : ''}${esc(q.topico)} · ${q.origem ? `espelho da Q${q.origem.questao} · SEFAZ-BA 2022` : 'autoral'}</p>
+      <p class="eyebrow" style="margin-bottom:.6rem">${numero ? `Questão ${numero} · ` : ''}${esc(q.topico)} · ${q.origem ? `espelho da Q${q.origem.questao} · ${esc(PROVAS.find((pp) => pp.id === q.origem.prova)?.orgao || '')} ${PROVAS.find((pp) => pp.id === q.origem.prova)?.ano || ''}` : 'autoral'}</p>
       <fieldset><legend>${esc(q.enunciado)}</legend>
       ${q.alternativas.map((a, i) => `<label class="opt"><input type="radio" name="alt" value="${i}" required><span class="letra" aria-hidden="true">${LETRAS[i]}</span><span><span class="sr-only">${LETRAS[i]}) </span>${esc(a.texto)}</span></label>`).join('')}
       </fieldset>
@@ -881,6 +881,7 @@ function viewQuestoes() {
   <h1>Banco de questões</h1>
   <p class="muted">Responda e veja na hora o comentário de cada alternativa, com um jeito simples de entender o assunto.</p>
   <a class="card materia destaque" href="#/questoes/praticar?d=todas"><span class="topo"><span class="kicker">Todas as matérias</span><span class="pct num">${feitas(qs)}/${qs.length} feitas</span></span><span class="nome">Praticar misturado</span></a>
+  ${PROVAS.filter((pp) => pp.espelho === 'disponivel').map((pp) => { const l = qs.filter((q) => q.origem?.prova === pp.id); return `<a class="card materia" href="#/questoes/praticar?p=${pp.id}"><span class="topo"><span class="kicker">Espelho · ${esc(pp.banca)} ${pp.ano}</span><span class="pct num">${feitas(l)}/${l.length} feitas</span></span><span class="nome">${esc(pp.orgao)} · ${esc(pp.cargo.split(' — ').pop())}</span></a>`; }).join('')}
   ${DISCIPLINAS.map((dd) => { const l = qs.filter((q) => q.disciplina === dd.id); if (!l.length) return ''; return `<a class="card materia" href="#/questoes/praticar?d=${dd.id}"><span class="topo"><span class="kicker">${dd.grupo === 'Específicos' ? 'Específica' : 'Geral'} · peso ${dd.peso}</span><span class="pct num">${feitas(l)}/${l.length} feitas</span></span><span class="nome">${esc(dd.nome)}</span></a>`; }).join('')}
   <p class="nota-rodape">${ICO.info}<span>Questões autorais. As do tipo “espelho” seguem o assunto de uma questão real e indicam a prova de origem.</span></p>`;
 }
@@ -888,12 +889,12 @@ function viewQuestoes() {
 function viewPraticar(disc) {
   if (!filaBanco || filaBanco.disc !== disc) {
     const ultimo = (id) => S.tentativas.filter((t) => t.questao === id).at(-1)?.quando || '';
-    const lista = todasQuestoes().filter((q) => disc === 'todas' || q.disciplina === disc).sort((a, b) => ultimo(a.id).localeCompare(ultimo(b.id)));
+    const lista = todasQuestoes().filter((q) => disc === 'todas' || (disc.startsWith('prova:') ? q.origem?.prova === disc.slice(6) : q.disciplina === disc)).sort((a, b) => ultimo(a.id).localeCompare(ultimo(b.id)));
     filaBanco = { disc, ids: lista.slice(0, 10).map((q) => q.id), idx: 0, tid: null };
   }
   const f = filaBanco;
   ctl.sair = () => { filaBanco = null; location.hash = '#/questoes'; };
-  const nome = disc === 'todas' ? 'Todas as matérias' : disciplina(disc)?.nome || disc;
+  const nome = disc === 'todas' ? 'Todas as matérias' : disc.startsWith('prova:') ? `${PROVAS.find((pp) => pp.id === disc.slice(6))?.orgao} ${PROVAS.find((pp) => pp.id === disc.slice(6))?.ano}` : disciplina(disc)?.nome || disc;
   const topo = `<div class="sessao-top"><button class="btn small" data-act="sair">Pausar e sair</button><span class="etapa">${esc(nome)} · ${Math.min(f.idx + 1, f.ids.length)} de ${f.ids.length}</span></div>`;
   if (!f.ids.length) return `${topo}<h1>Sem questões</h1><p>Ainda não há questões desta matéria.</p>`;
   if (f.idx >= f.ids.length) {
@@ -925,11 +926,11 @@ function viewProvas() {
   <h1>Provas anteriores</h1>
   <p class="muted">Provas de SEFAZ de vários estados. A Central não reproduz os cadernos originais: cada prova vira questões autorais no mesmo assunto, com gabarito e comentário de todas as alternativas.</p>
   ${PROVAS.map((p) => `<section class="card ${p.espelho === 'disponivel' ? 'destaque' : ''}">
-    <div class="split"><span class="kicker">${esc(p.banca)} · ${p.ano} · ${esc(p.orgao)}</span>${p.espelho === 'disponivel' ? '<span class="tag ok">Espelho disponível</span>' : '<span class="tag">Próximo lote</span>'}</div>
+    <div class="split"><span class="kicker">${esc(p.banca)} · ${p.ano} · ${esc(p.orgao)}</span>${p.espelho === 'disponivel' ? `<span class="tag ok">${p.parcial ? 'Espelho parcial' : 'Espelho disponível'}</span>` : '<span class="tag">Próximo lote</span>'}</div>
     <h2 style="margin:.3rem 0 .3rem;font-size:1.25rem">${esc(p.cargo)}</h2>
     <p class="small muted" style="margin:0">${esc(p.formato)}${p.anuladas ? ` · anuladas no gabarito definitivo: ${p.anuladas.join(', ')}` : ''}</p>
     ${p.nota ? `<p class="small" style="margin:.4rem 0 0">${esc(p.nota)}</p>` : ''}
-    ${p.espelho === 'disponivel' ? '<a class="btn primary small" style="margin-top:.7rem" href="#/simulados/espelho">Fazer o simulado espelho</a>' : ''}
+    ${p.espelho === 'disponivel' ? (p.id === 'sefaz-ba-2022-ti' ? '<a class="btn primary small" style="margin-top:.7rem" href="#/simulados/espelho">Fazer o simulado espelho</a>' : `<a class="btn primary small" style="margin-top:.7rem" href="#/questoes/praticar?p=${p.id}">Praticar as ${todasQuestoes().filter((qq) => qq.origem?.prova === p.id).length} questões</a>`) : ''}
     ${p.fonte ? `<p class="small" style="margin:.6rem 0 0"><a href="${p.fonte}" target="_blank" rel="noopener">Página oficial da banca</a></p>` : ''}
   </section>`).join('')}
   <h2>Mapa de assuntos · ${esc(ba.orgao)} ${ba.ano} (TI)</h2>

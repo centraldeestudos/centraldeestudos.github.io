@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { QUESTOES_ESPELHO } from '../src/data/espelho/index.js';
+import { QUESTOES_ESPELHO, LOTES_EXTRA } from '../src/data/espelho/index.js';
 import { QUESTOES } from '../src/data/licoes-bd.js';
 import { PROVAS } from '../src/data/provas.js';
 import { DISCIPLINAS, topico } from '../src/data/edital-2022.js';
@@ -44,7 +44,7 @@ test('espelho: 5 alternativas, 1 correta, comentário em todas e explicação si
 });
 
 test('espelho: ids únicos e sem colisão com as questões das lições', () => {
-  const ids = [...QUESTOES, ...QUESTOES_ESPELHO].map((q) => q.id);
+  const ids = [...QUESTOES, ...QUESTOES_ESPELHO, ...LOTES_EXTRA].map((q) => q.id);
   assert.equal(new Set(ids).size, ids.length);
 });
 
@@ -82,4 +82,25 @@ test('catálogo: provas com banca, ano e status; BA 2022 TI disponível', () => 
   const ba = PROVAS.find((p) => p.id === 'sefaz-ba-2022-ti');
   assert.equal(ba.espelho, 'disponivel');
   assert.deepEqual(ba.anuladas, [9, 20, 50]);
+});
+
+test('lote SEFAZ-MA 2016 TI: 25 questões de Informática (Q46–Q70), completas e comentadas', () => {
+  const ma = LOTES_EXTRA.filter((q) => q.origem.prova === 'sefaz-ma-2016-ti');
+  assert.equal(ma.length, 25);
+  assert.deepEqual(ma.map((q) => q.origem.questao), Array.from({ length: 25 }, (_, i) => 46 + i));
+  for (const q of ma) {
+    assert.equal(q.disciplina, 'TI');
+    assert.equal(q.alternativas.length, 5, q.id);
+    assert.equal(q.alternativas.filter((a) => a.correta).length, 1, q.id);
+    q.alternativas.forEach((a, i) => assert.ok(a.correta ? a.comentario.startsWith('Correta') : a.comentario.startsWith('Incorreta'), `${q.id}/${i}`));
+    assert.ok(q.simples.length > 40, q.id);
+    assert.equal(topico(q.topico).disciplina.id, 'TI', q.id);
+  }
+  const cont = [0, 0, 0, 0, 0];
+  for (const q of ma) cont[q.alternativas.findIndex((a) => a.correta)] += 1;
+  assert.ok(Math.max(...cont) <= 10, `letras: ${cont.join(',')}`);
+  const corr = (id) => ma.find((q) => q.id === id).alternativas.find((a) => a.correta).texto;
+  assert.equal(corr('ma16-ti-08'), `${Math.trunc(7 / 2)} ${7 % 2}`);
+  assert.equal(corr('ma16-ti-09'), `${[1, 2, 3, 4, 5, 6].filter((i) => i % 2 === 1).reduce((a, b) => a + b)}`);
+  assert.equal(corr('ma16-ti-10'), '−128 a 127.');
 });

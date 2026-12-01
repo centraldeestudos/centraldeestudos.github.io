@@ -24,12 +24,18 @@ function rotacionar(id, alts) {
   return [...alts.slice(k), ...alts.slice(0, k)];
 }
 
-export function q(id, disciplina, topico, numeroOriginal, tema, enunciado, simples, altsOriginais) {
+// Fábrica: cria o construtor de questões espelho de uma prova específica.
+export function criarQ(prova) {
+  return (...args) => montar(prova, ...args);
+}
+export const q = criarQ(PROVA_BA_2022_TI);
+
+function montar(prova, id, disciplina, topico, numeroOriginal, tema, enunciado, simples, altsOriginais) {
   const alts = rotacionar(id, altsOriginais);
   return {
     id, disciplina, topico, versao: 1, skill: `espelho-${disciplina.toLowerCase()}`,
     autoria: AUTORIA_ESPELHO,
-    origem: { prova: PROVA_BA_2022_TI, questao: numeroOriginal, tema },
+    origem: { prova, questao: numeroOriginal, tema },
     enunciado, simples,
     alternativas: alts.map(([texto, comentario, correta]) => ({ texto, comentario, ...(correta ? { correta: true } : {}) })),
   };
