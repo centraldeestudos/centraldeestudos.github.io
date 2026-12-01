@@ -36,10 +36,16 @@ export const PROVAS = [
     formato: 'Provas P1 (gerais) e P2 (específicos)', espelho: 'planejado', prioridade: 3,
   },
   {
-    id: 'sefaz-rj-2011-af', estado: 'RJ', orgao: 'SEFAZ-RJ', banca: 'FGV', ano: 2011,
-    cargo: 'Auditor Fiscal da Receita Estadual (concurso 2010)',
-    formato: 'Provas 1 e 2 (dias diferentes)', espelho: 'disponivel', parcial: true, prioridade: 3,
-    nota: 'Mesma banca da SEFAZ-BA 2022 (FGV). Espelhadas 39 questões da Prova 1 que pertencem à matriz de TI: Português, Constitucional, Administrativo, Informática, Gestão e Estatística. Próximo passo possível: Tributário e Contabilidade (Prova 2).',
+    id: 'sefaz-rj-2011-af', estado: 'RJ', orgao: 'SEFAZ-RJ', banca: 'FGV', ano: 2011, rotulo: 'SEFAZ-RJ 2011 · P1',
+    cargo: 'Auditor Fiscal da Receita Estadual (concurso 2010) — Prova 1',
+    formato: 'Prova 1 de 2 (Português, Matemática Financeira e Estatística, Economia, Administração e Informática, Direito)', espelho: 'disponivel', parcial: true, prioridade: 3,
+    nota: 'Mesma banca da SEFAZ-BA 2022 (FGV). Espelhadas 39 questões da Prova 1 que pertencem à matriz de TI: Português, Constitucional, Administrativo, Informática, Gestão e Estatística. Tributário e Contabilidade estão na Prova 2.',
+  },
+  {
+    id: 'sefaz-rj-2011-af-p2', estado: 'RJ', orgao: 'SEFAZ-RJ', banca: 'FGV', ano: 2011, rotulo: 'SEFAZ-RJ 2011 · P2',
+    cargo: 'Auditor Fiscal da Receita Estadual (concurso 2010) — Prova 2',
+    formato: 'Prova 2 de 2 (Civil e Empresarial, Tributário, Legislação do RJ, Contabilidade, Custos e Auditoria)', espelho: 'disponivel', parcial: true, prioridade: 3,
+    nota: 'Espelhadas 19 questões que pertencem à matriz de TI: Direito Tributário (14) e Contabilidade Geral (5). Custos, Auditoria, Civil, Empresarial e a legislação do RJ ficam fora.',
   },
   {
     id: 'sefaz-rs-2013-ae', estado: 'RS', orgao: 'SEFAZ-RS', banca: 'FUNDATEC', ano: 2013,

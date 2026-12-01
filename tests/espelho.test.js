@@ -106,7 +106,7 @@ test('lote SEFAZ-MA 2016 TI: 25 questões de Informática (Q46–Q70), completas
 });
 
 test('lote SEFAZ-MA 2016 Contabilidade: 10 questões (Q36–Q45) com cálculos conferidos', () => {
-  const c = LOTES_EXTRA.filter((q) => q.disciplina === 'CONT');
+  const c = LOTES_EXTRA.filter((q) => q.disciplina === 'CONT' && q.origem.prova === 'sefaz-ma-2016-ti');
   assert.equal(c.length, 10);
   assert.deepEqual(c.map((q) => q.origem.questao), Array.from({ length: 10 }, (_, i) => 36 + i));
   for (const q of c) {
@@ -182,4 +182,19 @@ test('lote SEFAZ-RJ Prova 1 — Português e Direito: 23 questões completas', (
   const crase = l.find((q) => q.id === 'rj11-port-10');
   assert.equal(crase.alternativas.find((a) => a.correta).texto, 'Dois.');
   assert.deepEqual(crase.alternativas.map((a) => a.texto), ['Nenhum.', 'Um.', 'Dois.', 'Três.', 'Quatro.'], 'ordem natural mantida');
+});
+
+test('lote SEFAZ-RJ Prova 2 — Tributário e Contabilidade: 19 questões, prova registrada à parte', () => {
+  const l = LOTES_EXTRA.filter((q) => q.origem.prova === 'sefaz-rj-2011-af-p2');
+  assert.equal(l.length, 19);
+  assert.equal(l.filter((q) => q.disciplina === 'TRIB').length, 14);
+  assert.equal(l.filter((q) => q.disciplina === 'CONT').length, 5);
+  assert.equal(new Set(l.map((q) => q.origem.questao)).size, 19, 'cada questão da P2 espelhada uma vez');
+  assert.ok(PROVAS.find((p) => p.id === 'sefaz-rj-2011-af-p2'), 'Prova 2 no catálogo');
+  for (const q of l) {
+    assert.equal(topico(q.topico).disciplina.id, q.disciplina, q.id);
+    assert.equal(q.alternativas.filter((a) => a.correta).length, 1, q.id);
+    q.alternativas.forEach((a, i) => assert.ok(a.correta ? a.comentario.startsWith('Correta') : a.comentario.startsWith('Incorreta'), `${q.id}/${i}`));
+    assert.ok(q.simples.length > 40, q.id);
+  }
 });

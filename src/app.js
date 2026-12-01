@@ -28,6 +28,7 @@ const LETRAS = 'ABCDE';
 const ESPELHO_ID = new Map([...QUESTOES_ESPELHO, ...LOTES_EXTRA].map((q) => [q.id, q]));
 function questao(id) { return questaoLicao(id) || ESPELHO_ID.get(id); }
 function todasQuestoes() { return [...QUESTOES, ...QUESTOES_ESPELHO, ...LOTES_EXTRA]; }
+function rotuloProva(id) { const pp = PROVAS.find((x) => x.id === id); return pp ? (pp.rotulo || `${pp.orgao} ${pp.ano}`) : ''; }
 
 function carregar() {
   const id = store.atual();
@@ -186,7 +187,7 @@ function questaoHTML(q, { chave, tentativa, rotuloBotao = 'Confirmar resposta', 
   if (!tentativa) {
     inicioQuestao[chave] = performance.now();
     return `<form data-form="responder" data-chave="${esc(chave)}" data-q="${esc(q.id)}" class="card">
-      <p class="eyebrow" style="margin-bottom:.6rem">${numero ? `Questão ${numero} · ` : ''}${esc(q.topico)} · ${q.origem ? `espelho da Q${q.origem.questao} · ${esc(PROVAS.find((pp) => pp.id === q.origem.prova)?.orgao || '')} ${PROVAS.find((pp) => pp.id === q.origem.prova)?.ano || ''}` : 'autoral'}</p>
+      <p class="eyebrow" style="margin-bottom:.6rem">${numero ? `Questão ${numero} · ` : ''}${esc(q.topico)} · ${q.origem ? `espelho da Q${q.origem.questao} · ${esc(rotuloProva(q.origem.prova))}` : 'autoral'}</p>
       <fieldset><legend>${esc(q.enunciado)}</legend>
       ${q.alternativas.map((a, i) => `<label class="opt"><input type="radio" name="alt" value="${i}" required><span class="letra" aria-hidden="true">${LETRAS[i]}</span><span><span class="sr-only">${LETRAS[i]}) </span>${esc(a.texto)}</span></label>`).join('')}
       </fieldset>
@@ -881,7 +882,7 @@ function viewQuestoes() {
   <h1>Banco de questões</h1>
   <p class="muted">Responda e veja na hora o comentário de cada alternativa, com um jeito simples de entender o assunto.</p>
   <a class="card materia destaque" href="#/questoes/praticar?d=todas"><span class="topo"><span class="kicker">Todas as matérias</span><span class="pct num">${feitas(qs)}/${qs.length} feitas</span></span><span class="nome">Praticar misturado</span></a>
-  ${PROVAS.filter((pp) => pp.espelho === 'disponivel').map((pp) => { const l = qs.filter((q) => q.origem?.prova === pp.id); return `<a class="card materia" href="#/questoes/praticar?p=${pp.id}"><span class="topo"><span class="kicker">Espelho · ${esc(pp.banca)} ${pp.ano}</span><span class="pct num">${feitas(l)}/${l.length} feitas</span></span><span class="nome">${esc(pp.orgao)} · ${esc(pp.cargo.split(' — ').pop())}</span></a>`; }).join('')}
+  ${PROVAS.filter((pp) => pp.espelho === 'disponivel').map((pp) => { const l = qs.filter((q) => q.origem?.prova === pp.id); return `<a class="card materia" href="#/questoes/praticar?p=${pp.id}"><span class="topo"><span class="kicker">Espelho · ${esc(pp.banca)} ${pp.ano}</span><span class="pct num">${feitas(l)}/${l.length} feitas</span></span><span class="nome">${esc(pp.rotulo || pp.orgao)} · ${esc(pp.cargo.split(' — ').length > 1 && !pp.rotulo ? pp.cargo.split(' — ').pop() : pp.cargo.split(' (')[0].replace(' — Prova 1', '').replace(' — Prova 2', ''))}</span></a>`; }).join('')}
   ${DISCIPLINAS.map((dd) => { const l = qs.filter((q) => q.disciplina === dd.id); if (!l.length) return ''; return `<a class="card materia" href="#/questoes/praticar?d=${dd.id}"><span class="topo"><span class="kicker">${dd.grupo === 'Específicos' ? 'Específica' : 'Geral'} · peso ${dd.peso}</span><span class="pct num">${feitas(l)}/${l.length} feitas</span></span><span class="nome">${esc(dd.nome)}</span></a>`; }).join('')}
   <p class="nota-rodape">${ICO.info}<span>Questões autorais. As do tipo “espelho” seguem o assunto de uma questão real e indicam a prova de origem.</span></p>`;
 }
@@ -894,7 +895,7 @@ function viewPraticar(disc) {
   }
   const f = filaBanco;
   ctl.sair = () => { filaBanco = null; location.hash = '#/questoes'; };
-  const nome = disc === 'todas' ? 'Todas as matérias' : disc.startsWith('prova:') ? `${PROVAS.find((pp) => pp.id === disc.slice(6))?.orgao} ${PROVAS.find((pp) => pp.id === disc.slice(6))?.ano}` : disciplina(disc)?.nome || disc;
+  const nome = disc === 'todas' ? 'Todas as matérias' : disc.startsWith('prova:') ? rotuloProva(disc.slice(6)) : disciplina(disc)?.nome || disc;
   const topo = `<div class="sessao-top"><button class="btn small" data-act="sair">Pausar e sair</button><span class="etapa">${esc(nome)} · ${Math.min(f.idx + 1, f.ids.length)} de ${f.ids.length}</span></div>`;
   if (!f.ids.length) return `${topo}<h1>Sem questões</h1><p>Ainda não há questões desta matéria.</p>`;
   if (f.idx >= f.ids.length) {
