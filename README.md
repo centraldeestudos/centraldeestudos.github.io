@@ -8,7 +8,7 @@ Plataforma de estudo para **Agente de Tributos Estaduais — TI (SEFAZ-BA)**, or
 
 - Cada pessoa que abre o link tem o próprio progresso, salvo só no aparelho dela.
 - “Dar opinião” (na capa, em Hoje e em Sobre): tipo de retorno (problema, sugestão, novo recurso, opinião), tela, nota e comentário. O texto é montado no aparelho e enviado pelo WhatsApp ou copiado; nada vai para servidor.
-- Instalar como app: ícone original em `icones/` (nota fiscal com `</>`, sol e mar da Bahia; sem marca oficial). Cartão “Instalar como app” na capa, com botão quando o navegador permite e instruções para iPhone, Android, Mac e computador.
+- Instalar como app: ícone em `icones/` (livro aberto com marcador e “SEFAZ-BA”, fornecido pelo responsável; não é a marca oficial do órgão). Versão com margem para o recorte circular do Android. Cartão “Instalar como app” na capa, com botão quando o navegador permite e instruções para iPhone, Android, Mac e computador.
 - Para publicar uma atualização: commit e push na `main`. A cada versão, aumente o número em `index.html` (`?v=`) e em `sw.js` (`CACHE`) para que os navegadores busquem os arquivos novos.
 
 ## Como usar
@@ -65,7 +65,8 @@ Para testar datas futuras (revisões D+1/D+7/D+30) sem esperar, abra `http://loc
 ## Estrutura
 
 ```
-index.html, styles.css, sw.js, manifest.webmanifest, icon.svg
+index.html, styles.css, sw.js, manifest.webmanifest
+icones/                     ícone do app (original: icone-sefaz-original.webp) e PNGs
 server.mjs                  servidor estático local
 src/app.js                  interface e rotas
 src/data/edital-2022.js     matriz, tópicos, fontes, verificação

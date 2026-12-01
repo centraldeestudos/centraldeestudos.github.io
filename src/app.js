@@ -324,6 +324,7 @@ function capaHTML({ comBotao = true } = {}) {
     </div>
     <div class="row" style="gap:.5rem">${comBotao ? '<a class="btn primary" href="#/hoje">Entrar na Central →</a>' : ''}<a class="btn" href="#/opiniao" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.5)">Dar opinião</a></div>
     <div class="rodape">Matriz histórica · Edital 2022 · ${nLic} lições disponíveis</div>
+    <div class="rodape" style="margin-top:.3rem;text-transform:none;letter-spacing:0;font-family:var(--body)">Projeto independente de estudos, sem vínculo com a SEFAZ-BA.</div>
   </section>
   <section class="card"><div class="kicker">Como usar, em 4 passos</div>
     <ol class="passos-uso">
@@ -1143,7 +1144,8 @@ function viewSobre() {
   <section class="card"><h2 style="margin-top:0">Sua opinião</h2><p class="small">Conte o que achou do projeto. Leva um minuto.</p><a class="btn primary" href="#/opiniao">Dar opinião</a></section>
   <section class="card"><h2 style="margin-top:0">Conteúdo</h2>
     <p class="small">Questões e lições são autorais e identificadas como tal. Nenhuma questão de prova real foi incluída. A validação humana do conteúdo está pendente.</p>
-    <p class="small">Nenhum percentual deste aplicativo é previsão de aprovação.</p></section>
+    <p class="small">Nenhum percentual deste aplicativo é previsão de aprovação.</p>
+    <p class="small">Projeto independente de estudos para o concurso, sem vínculo com a Secretaria da Fazenda da Bahia (SEFAZ-BA), a SAEB ou as bancas.</p></section>
   <section class="card"><h2 style="margin-top:0">Assinatura e cobrança</h2>
     <p class="small">${COMERCIAL.cobrancaAtiva ? '' : 'Sem cobrança, sem publicidade e sem conta remota. '}${esc(COMERCIAL.observacao)}</p></section>`;
 }
