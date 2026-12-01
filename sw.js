@@ -1,5 +1,5 @@
 // Rede primeiro, cache como reserva: funciona offline sem prender versões antigas.
-const CACHE = 'cde-v4';
+const CACHE = 'cde-v5';
 const SHELL = ['./', './index.html', './styles.css', './manifest.webmanifest', './icon.svg',
   './src/app.js', './src/data/edital-2022.js', './src/data/licoes-bd.js', './src/data/planos.js',
   './src/logic/dates.js', './src/logic/cycle.js', './src/logic/srs.js', './src/logic/scoring.js',
@@ -9,6 +9,6 @@ self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(fetch(e.request).then((r) => { const copy = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); return r; })
+  e.respondWith(fetch(e.request, { cache: 'no-cache' }).then((r) => { const copy = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); return r; })
     .catch(() => caches.match(e.request, { ignoreSearch: true })));
 });
