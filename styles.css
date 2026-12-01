@@ -1,21 +1,22 @@
-/* Central de Estudos — sistema visual v4 (paleta ciano + vermelho, minimalista).
+/* Central de Estudos — sistema visual v5 (paleta do site da SEFAZ-BA, minimalista).
    Pegada: tipografia condensada em caixa alta (Barlow Condensed), coluna única, cartões com borda fina.
-   Paleta: ciano #00b8d8 (marca), vermelho #e2131a (ação principal), tinta #0b2a30, branco.
+   Paleta: azul #1a7db0 (marca e ação), marinho #084880 (texto de destaque), faixa azul→vermelho, branco.
    Contraste verificado por tests/conteudo-visual.test.js. */
 :root {
-  --bg: #f2f9fa; --surface: #ffffff; --surface-2: #f4fafb; --line: #d3e7eb;
-  --text: #0b2a30; --text-2: #2c474e; --muted: #56707a;
-  --brand: #00b8d8; --brand-strong: #0096b0; --brand-soft: #ddf5f9;
-  --accent: #e2131a; --on-accent: #ffffff; --accent-hover: #c8101a; --coral: #eb4539;
-  --primary: #007a8f; --primary-soft: #ddf5f9; --on-soft: #005766;
-  --teal: #007a8f; --teal-soft: #ddf5f9; --on-teal-soft: #005766;
-  --info: #007a8f; --info-soft: #ddf5f9;
+  --bg: #f4f5f8; --surface: #ffffff; --surface-2: #f6f7fa; --line: #dfe3ea;
+  --text: #1d2733; --text-2: #3a4553; --muted: #5f6670;
+  --brand: #1a7db0; --brand-strong: #166fa0; --brand-soft: #e6f1f8;
+  --accent: #1a7db0; --on-accent: #ffffff; --accent-hover: #166fa0; --coral: #ba3f4b; --red: #ba3f4b;
+  --primary: #084880; --primary-soft: #e6f1f8; --on-soft: #08406f;
+  --teal: #084880; --teal-soft: #e6f1f8; --on-teal-soft: #08406f;
+  --info: #084880; --info-soft: #e6f1f8;
   --ok: #0e7a5f; --ok-soft: #e6f5ef; --on-ok: #075441;
-  --bad: #c8101a; --bad-soft: #fdeceb; --on-bad: #7a0f12;
+  --bad: #b42318; --bad-soft: #fdeceb; --on-bad: #7a1a12;
   --warn: #8a5a00; --warn-soft: #fff5e1; --on-warn: #5c3c00;
-  --focus: #0b2a30;
-  --hero-a: #02c6e4; --hero-b: #00b8d8; --hero-ink: #0b2a30; --hero-accent: #e2131a;
-  --dash: repeating-linear-gradient(90deg, var(--brand) 0 18px, transparent 18px 30px);
+  --focus: #1d2733;
+  --hero-a: #084880; --hero-b: #1a7db0; --hero-ink: #ffffff; --hero-accent: #ffffff;
+  --faixa: linear-gradient(90deg, #4267a1 0%, #8d7593 50%, #ba3f4b 100%);
+  --dash: var(--faixa);
   --r-lg: 14px; --r-md: 12px; --r-sm: 9px;
   --fs: 17px;
   --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", system-ui, sans-serif;
@@ -23,32 +24,34 @@
   color-scheme: light;
 }
 :root[data-tema="escuro"] {
-    --bg: #0b1a1e; --surface: #13262b; --surface-2: #183036; --line: #284349;
-    --text: #eaf4f6; --text-2: #c5d8dc; --muted: #9fb4ba;
-    --brand: #3fd0e8; --brand-strong: #3fd0e8; --brand-soft: #12343b;
-    --accent: #e2131a; --on-accent: #ffffff; --accent-hover: #ff2f36; --coral: #ff6b63;
-    --primary: #5fd8ec; --primary-soft: #12343b; --on-soft: #c9f2f8;
-    --teal: #5fd8ec; --teal-soft: #12343b; --on-teal-soft: #c9f2f8;
-    --info: #5fd8ec; --info-soft: #12343b;
+    --bg: #0f1620; --surface: #18222e; --surface-2: #1e2a38; --line: #2d3b4c;
+    --text: #e9eef4; --text-2: #c6d0db; --muted: #a2adba;
+    --brand: #5fb3e3; --brand-strong: #5fb3e3; --brand-soft: #16314a;
+    --accent: #1a7db0; --on-accent: #ffffff; --accent-hover: #2389c0; --coral: #ff7a84; --red: #ff7a84;
+    --primary: #7cc3ec; --primary-soft: #16314a; --on-soft: #cfe8f7;
+    --teal: #7cc3ec; --teal-soft: #16314a; --on-teal-soft: #cfe8f7;
+    --info: #7cc3ec; --info-soft: #16314a;
     --ok: #6fdcb5; --ok-soft: #0f2a22; --on-ok: #bff3df;
-    --bad: #ff6b63; --bad-soft: #301817; --on-bad: #ffd3cd;
+    --bad: #ff9b8f; --bad-soft: #301817; --on-bad: #ffd3cd;
     --warn: #ffcc66; --warn-soft: #2e2410; --on-warn: #ffe7b0;
     --focus: #ffcc66;
+    --hero-a: #0b3a66; --hero-b: #135f8c;
     color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   :root[data-tema="sistema"] {
-      --bg: #0b1a1e; --surface: #13262b; --surface-2: #183036; --line: #284349;
-      --text: #eaf4f6; --text-2: #c5d8dc; --muted: #9fb4ba;
-      --brand: #3fd0e8; --brand-strong: #3fd0e8; --brand-soft: #12343b;
-      --accent: #e2131a; --on-accent: #ffffff; --accent-hover: #ff2f36; --coral: #ff6b63;
-      --primary: #5fd8ec; --primary-soft: #12343b; --on-soft: #c9f2f8;
-      --teal: #5fd8ec; --teal-soft: #12343b; --on-teal-soft: #c9f2f8;
-      --info: #5fd8ec; --info-soft: #12343b;
+      --bg: #0f1620; --surface: #18222e; --surface-2: #1e2a38; --line: #2d3b4c;
+      --text: #e9eef4; --text-2: #c6d0db; --muted: #a2adba;
+      --brand: #5fb3e3; --brand-strong: #5fb3e3; --brand-soft: #16314a;
+      --accent: #1a7db0; --on-accent: #ffffff; --accent-hover: #2389c0; --coral: #ff7a84; --red: #ff7a84;
+      --primary: #7cc3ec; --primary-soft: #16314a; --on-soft: #cfe8f7;
+      --teal: #7cc3ec; --teal-soft: #16314a; --on-teal-soft: #cfe8f7;
+      --info: #7cc3ec; --info-soft: #16314a;
       --ok: #6fdcb5; --ok-soft: #0f2a22; --on-ok: #bff3df;
-      --bad: #ff6b63; --bad-soft: #301817; --on-bad: #ffd3cd;
+      --bad: #ff9b8f; --bad-soft: #301817; --on-bad: #ffd3cd;
       --warn: #ffcc66; --warn-soft: #2e2410; --on-warn: #ffe7b0;
       --focus: #ffcc66;
+      --hero-a: #0b3a66; --hero-b: #135f8c;
       color-scheme: dark;
   }
 }
@@ -80,7 +83,7 @@ h1[tabindex="-1"]:focus, .prompt[tabindex="-1"]:focus { outline: none; }
 /* ---------- estrutura (coluna única) ---------- */
 .app { min-height: 100vh; max-width: 42rem; margin: 0 auto; padding: 0 1rem; }
 .topbar { display: flex; align-items: center; gap: .8rem; padding: max(1.1rem, env(safe-area-inset-top)) 0 .9rem; position: relative; }
-.topbar::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--dash); border-radius: 2px; }
+.topbar::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--faixa); border-radius: 2px; }
 .brand { display: flex; align-items: center; gap: .8rem; color: var(--text); text-decoration: none; min-width: 0; flex: 1; }
 .mark { width: 48px; height: 48px; border-radius: 12px; background: var(--brand); display: grid; place-items: center; flex: none; position: relative; overflow: hidden; }
 .mark svg { width: 30px; height: 30px; }
@@ -88,7 +91,7 @@ h1[tabindex="-1"]:focus, .prompt[tabindex="-1"]:focus { outline: none; }
 .brand-k { font-family: var(--display); font-size: .66rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .brand-t { white-space: nowrap; font-family: var(--display); font-size: 1.45rem; font-weight: 800; text-transform: uppercase; line-height: 1; letter-spacing: .005em; }
 .topbar .acts { display: flex; gap: .3rem; align-items: center; flex: none; }
-.avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 1.05rem; text-decoration: none; }
+.avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--brand-strong); color: var(--on-accent); display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 1.05rem; text-decoration: none; }
 .estado-salvo { display: flex; align-items: center; gap: .45rem; font-size: .8rem; color: var(--muted); margin: 0 0 .9rem; }
 .estado-salvo i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); display: inline-block; }
 main { padding: 1rem 0 7rem; outline: none; }
@@ -99,7 +102,7 @@ main { padding: 1rem 0 7rem; outline: none; }
 .nav a svg { width: 24px; height: 24px; }
 .nav a[aria-current="page"] { color: var(--text); }
 .nav a[aria-current="page"]::before { content: ""; position: absolute; top: -.3rem; left: 22%; right: 22%; height: 4px; border-radius: 0 0 3px 3px; background: var(--brand); }
-.nav .count { position: absolute; top: 3px; left: calc(50% + 7px); min-width: 19px; height: 19px; padding: 0 5px; border-radius: 10px; background: var(--accent); color: var(--on-accent); font-family: var(--body); font-size: .68rem; font-weight: 700; display: grid; place-items: center; }
+.nav .count { position: absolute; top: 3px; left: calc(50% + 7px); min-width: 19px; height: 19px; padding: 0 5px; border-radius: 10px; background: var(--red); color: var(--on-accent); font-family: var(--body); font-size: .68rem; font-weight: 700; display: grid; place-items: center; }
 .foco .nav, .foco .topbar { display: none; }
 .foco main { padding-top: max(1rem, env(safe-area-inset-top)); padding-bottom: 7.5rem; }
 
@@ -184,10 +187,10 @@ textarea { min-height: 7rem; resize: vertical; }
 .capa .k { font-family: var(--display); font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--hero-ink); position: relative; opacity: .85; }
 .capa h1 { font-size: 3rem; line-height: .92; color: var(--hero-ink); margin: .6rem 0 .8rem; position: relative; max-width: 11ch; }
 .capa h1 span { color: var(--hero-ink); display: block; }
-.capa .tracos { height: 5px; width: 9.5rem; background: repeating-linear-gradient(90deg, var(--hero-accent) 0 16px, transparent 16px 26px); margin-bottom: .9rem; position: relative; }
+.capa .tracos { height: 4px; width: 9.5rem; border-radius: 2px; background: var(--faixa); margin-bottom: .9rem; position: relative; }
 .capa p { color: var(--hero-ink); font-weight: 600; max-width: 30ch; position: relative; }
 .capa .chips-row { position: relative; max-width: 26rem; }
-.capa .chip { background: rgba(255,255,255,.35); border-color: rgba(11,42,48,.25); color: var(--hero-ink); font-family: var(--display); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: .78rem; }
+.capa .chip { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.4); color: var(--hero-ink); font-family: var(--display); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: .78rem; }
 .capa .chip b { color: var(--hero-ink); }
 .capa .ilustra { position: absolute; right: -36px; bottom: -6px; width: 220px; pointer-events: none; }
 .capa .rodape { font-family: var(--display); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--hero-ink); opacity: .75; margin-top: 1rem; position: relative; }
@@ -336,3 +339,6 @@ details > summary { cursor: pointer; min-height: 44px; display: flex; align-item
 .chips:has(input[name=nota]) .opt { flex: 1 1 0; min-width: 0; padding: .7rem 0; font-family: var(--display); font-size: 1.25rem; font-weight: 800; }
 .mark img { width: 100%; height: 100%; display: block; }
 .mark:has(img) { background: none; }
+
+.passos li::before { background: var(--brand-strong); color: #ffffff; }
+.trap { border-left-color: var(--red); }

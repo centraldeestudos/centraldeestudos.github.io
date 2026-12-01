@@ -1,5 +1,5 @@
 // Rede primeiro, cache como reserva: funciona offline sem prender versões antigas.
-const CACHE = 'cde-v10';
+const CACHE = 'cde-v11';
 const SHELL = ['./', './index.html', './styles.css', './manifest.webmanifest',
   './src/app.js', './src/data/edital-2022.js', './src/data/licoes-bd.js', './src/data/planos.js',
   './src/logic/dates.js', './src/logic/cycle.js', './src/logic/srs.js', './src/logic/scoring.js',

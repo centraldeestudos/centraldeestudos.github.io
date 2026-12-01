@@ -332,7 +332,7 @@ function capaHTML({ comBotao = true } = {}) {
       <span class="chip"><b>10</b>&nbsp;disciplinas</span><span class="chip"><b>${maxObjetiva(DISCIPLINAS)}</b>&nbsp;pontos na objetiva</span>
       <span class="chip"><b>${nQ}</b>&nbsp;questões comentadas</span><span class="chip">Revisão espaçada</span><span class="chip">Caderno de erros</span>
     </div>
-    <div class="row" style="gap:.5rem">${comBotao ? '<a class="btn primary" href="#/hoje">Entrar na Central →</a>' : ''}<a class="btn" href="#/opiniao" style="background:rgba(255,255,255,.55);color:var(--hero-ink);border-color:rgba(11,42,48,.25)">Dar opinião</a></div>
+    <div class="row" style="gap:.5rem">${comBotao ? '<a class="btn primary" href="#/hoje">Entrar na Central →</a>' : ''}<a class="btn" href="#/opiniao" style="background:transparent;color:#ffffff;border-color:rgba(255,255,255,.6)">Dar opinião</a></div>
     <div class="rodape">Matriz histórica · Edital 2022 · ${nLic} lições disponíveis</div>
     <div class="rodape" style="margin-top:.3rem;text-transform:none;letter-spacing:0;font-family:var(--body)">Projeto independente de estudos, sem vínculo com a SEFAZ-BA.</div>
   </section>
