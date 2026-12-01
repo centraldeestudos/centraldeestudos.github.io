@@ -1,5 +1,7 @@
 import { EDITAL, DISCIPLINAS, disciplina, topico } from './data/edital-2022.js';
-import { LICOES, QUESTOES, DISCURSIVAS, licao, questao, questoesDaSkill, discursiva, etapasDa } from './data/licoes-bd.js';
+import { LICOES, QUESTOES, DISCURSIVAS, licao, questao as questaoLicao, questoesDaSkill, discursiva, etapasDa } from './data/licoes-bd.js';
+import { QUESTOES_ESPELHO } from './data/espelho/index.js';
+import { PROVAS } from './data/provas.js';
 import { COMERCIAL } from './data/planos.js';
 import { localDate, addDays, diffDays, fmtDate, relativeLabel } from './logic/dates.js';
 import { FASES, faseDoDia, projetar, janelaDoCiclo } from './logic/cycle.js';
@@ -23,6 +25,9 @@ const $main = document.getElementById('main');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 const LETRAS = 'ABCDE';
+const ESPELHO_ID = new Map(QUESTOES_ESPELHO.map((q) => [q.id, q]));
+function questao(id) { return questaoLicao(id) || ESPELHO_ID.get(id); }
+function todasQuestoes() { return [...QUESTOES, ...QUESTOES_ESPELHO]; }
 
 function carregar() {
   const id = store.atual();
@@ -53,7 +58,7 @@ const ICON = {
 };
 
 // ---------- sessões de estudo (tempo real medido) ----------
-const ROTAS_SESSAO = { licao: 'licao', revisao: 'revisao', 'simulados/mini': 'mini', 'simulados/discursiva': 'discursiva' };
+const ROTAS_SESSAO = { licao: 'licao', revisao: 'revisao', 'simulados/mini': 'mini', 'simulados/espelho': 'espelho', 'simulados/discursiva': 'discursiva', 'questoes/praticar': 'banco' };
 function tipoSessao(partes) {
   const chave2 = partes.slice(0, 2).join('/');
   return ROTAS_SESSAO[chave2] || ROTAS_SESSAO[partes[0]] || null;
@@ -87,6 +92,7 @@ function render() {
   try {
     if (partes[0] !== 'licao') licaoAberta = null;
     if (partes[0] !== 'revisao') filaRevisao = null;
+    if (partes[1] !== 'praticar') filaBanco = null;
     html = partes[0] === 'opiniao' ? viewOpiniao() : P ? rotear(partes, query) : viewPerfis(true);
   } catch (e) {
     console.error(e);
@@ -117,11 +123,15 @@ function rotear(p, q) {
     case 'revisoes': return viewRevisoes();
     case 'revisao': return viewSessaoRevisao(q.get('reduzida') === '1');
     case 'simulados':
-      if (p[1] === 'mini') return q.get('resultado') ? viewMiniComResultado() : viewMini();
+      if (p[1] === 'mini') return q.get('resultado') ? viewResultadoSimulado(q.get('resultado')) : viewSimulado('mini');
+      if (p[1] === 'espelho') return viewSimulado('espelho');
+      if (p[1] === 'resultado') return viewResultadoSimulado(p[2]);
       if (p[1] === 'historico') return viewHistorico();
       if (p[1] === 'discursiva') return viewDiscursiva(p[2]);
       return viewSimulados();
     case 'caderno': return viewCaderno(q.get('aba') || 'notas');
+    case 'questoes': return p[1] === 'praticar' ? viewPraticar(q.get('d') || 'todas') : viewQuestoes();
+    case 'provas': return viewProvas();
     case 'ajustes': return viewAjustes();
     case 'perfis': return viewPerfis(false);
     case 'encerrado': return viewEncerrado();
@@ -176,7 +186,7 @@ function questaoHTML(q, { chave, tentativa, rotuloBotao = 'Confirmar resposta', 
   if (!tentativa) {
     inicioQuestao[chave] = performance.now();
     return `<form data-form="responder" data-chave="${esc(chave)}" data-q="${esc(q.id)}" class="card">
-      <p class="eyebrow" style="margin-bottom:.6rem">${numero ? `Questão ${numero} · ` : ''}${esc(q.topico)} · autoral</p>
+      <p class="eyebrow" style="margin-bottom:.6rem">${numero ? `Questão ${numero} · ` : ''}${esc(q.topico)} · ${q.origem ? `espelho da Q${q.origem.questao} · SEFAZ-BA 2022` : 'autoral'}</p>
       <fieldset><legend>${esc(q.enunciado)}</legend>
       ${q.alternativas.map((a, i) => `<label class="opt"><input type="radio" name="alt" value="${i}" required><span class="letra" aria-hidden="true">${LETRAS[i]}</span><span><span class="sr-only">${LETRAS[i]}) </span>${esc(a.texto)}</span></label>`).join('')}
       </fieldset>
@@ -203,6 +213,7 @@ function feedbackHTML(q, t) {
   return `<section aria-label="Correção" id="correcao">
     <p class="small muted">${esc(q.enunciado)}</p>
     ${fb}${chute}
+    ${q.simples ? `<div class="info-box"><strong>Jeito simples de entender:</strong> ${esc(q.simples)}</div>` : ''}
     <h3>Comentário de todas as alternativas</h3>
     <ol class="clean alts-review">${q.alternativas.map((a, i) => `<li class="${a.correta ? 'gab' : ''} ${i === t.escolha ? 'marcada' : ''}">
       <div class="split"><strong>${LETRAS[i]}) ${esc(a.texto)}</strong><span>${a.correta ? '<span class="tag ok">Gabarito</span>' : ''} ${i === t.escolha ? '<span class="tag info">Sua resposta</span>' : ''}</span></div>
@@ -459,7 +470,8 @@ function viewTrilha() {
       <span class="bar" role="img" aria-label="Retido ${Math.round(pr.retido)}%, praticado ${Math.round(pr.praticado)}% dos tópicos"><i style="width:${pr.retido}%;background:var(--ok)"></i><i style="width:${pr.praticado}%;background:var(--brand)"></i></span>
       <span class="chips-row">
         <span class="chip">${due} para revisar</span><span class="chip">${d.questoes} questões · ${d.questoes * d.peso} pts</span><span class="chip">${d.topicos.length} tópicos</span>
-        <span class="chip">${nLic ? `${nLic} ${nLic === 1 ? 'lição' : 'lições'}` : 'Em produção'}</span>
+        <span class="chip">${nLic ? `${nLic} ${nLic === 1 ? 'lição' : 'lições'}` : 'Lições em produção'}</span>
+        <span class="chip">${todasQuestoes().filter((qq) => qq.disciplina === d.id).length} no banco</span>
       </span></a>`;
   }).join('')}
   <p class="nota-rodape">${ICO.info}<span>Conteúdo autoral em validação · <a href="#/sobre">o que isso significa</a></span></p>`;
@@ -471,6 +483,7 @@ function viewDisciplina(id) {
   return `<p style="margin:0 0 .6rem"><a href="#/trilha" class="btn ghost small" style="padding-left:0">← Trilha</a></p>
   <div class="row" style="gap:.9rem;margin-bottom:.6rem">${dicon(d)}<div><h1 style="margin:0">${esc(d.nome)}</h1>
   <div class="muted small">${d.grupo} · ${d.questoes} questões · peso ${d.peso} · ${d.questoes * d.peso} pontos</div></div></div>
+  <a class="btn primary block" style="margin-bottom:.9rem" href="#/questoes/praticar?d=${d.id}">Praticar ${todasQuestoes().filter((qq) => qq.disciplina === d.id).length} questões desta matéria</a>
   ${d.notas.length ? `<details class="card"><summary>Notas sobre o edital (${d.notas.length})</summary><ul class="small">${d.notas.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></details>` : ''}
   <ul class="clean card">${d.topicos.map((t) => {
     const ls = licoesDoTopico(t.id);
@@ -755,104 +768,174 @@ function viewSessaoRevisao(reduzida) {
 
 // ---------- SIMULADOS ----------
 function viewSimulados() {
-  const mini = S.simulados.filter((x) => x.tipo === 'mini' && x.resultado);
-  const andamento = S.simulados.find((x) => x.tipo === 'mini' && !x.resultado);
+  const res = (tipo) => S.simulados.filter((x) => x.tipo === tipo && x.resultado);
+  const andamento = (tipo) => S.simulados.find((x) => x.tipo === tipo && !x.resultado);
+  const linhaRes = (m) => `<li>${fmtDate(m.data)} · ${m.resultado.pontos}/${m.resultado.max} pontos · ${m.resultado.acertos} de ${m.questoes.length} corretas · <a href="#/simulados/resultado/${m.id}">ver correção</a></li>`;
+  const esp = andamento('espelho');
   return `<h1>Simulados</h1>
-  <section class="card"><h2 style="margin-top:0">Minissimulado · 10 questões</h2>
-    <p>Sem comentários até o fim, com pontuação pelo peso da disciplina na versão de edital selecionada.</p>
-    <p class="aviso">Cobertura atual: ${QUESTOES.length} questões autorais, todas de TI-06 (Banco de dados). Não representa a prova inteira.</p>
-    <a class="btn primary" href="#/simulados/mini">${andamento ? 'Continuar minissimulado' : 'Começar minissimulado'}</a>
-    ${mini.length ? `<h3>Resultados anteriores</h3><ul class="clean list">${mini.slice(-5).reverse().map((m) => `<li>${fmtDate(m.data)} · ${m.resultado.pontos}/${m.resultado.max} pontos · ${m.resultado.acertos} de ${m.questoes.length} corretas</li>`).join('')}</ul>` : ''}
+  <section class="card destaque"><div class="kicker">FGV · 2022 · formato da prova real</div>
+    <h2 style="margin:.3rem 0 .4rem">Simulado espelho SEFAZ-BA 2022</h2>
+    <p>70 questões autorais, uma para cada questão da prova de TI de 2022, no mesmo assunto e na mesma ordem. Pontuação com os pesos do edital: até ${maxObjetiva(DISCIPLINAS)} pontos.</p>
+    <a class="btn primary" href="#/simulados/espelho">${esp ? `Continuar (questão ${esp.idx + 1} de 70)` : 'Começar simulado completo'}</a>
+    ${res('espelho').length ? `<ul class="clean list" style="margin-top:.8rem">${res('espelho').slice(-3).reverse().map(linhaRes).join('')}</ul>` : ''}
   </section>
-  <section class="card"><h2 style="margin-top:0">Simulado histórico ponderado · 70 questões</h2>
-    <p>Matriz de 2022: 175 pontos na objetiva + até 25 na discursiva.</p>
-    <a class="btn" href="#/simulados/historico">Ver matriz e disponibilidade</a></section>
+  <section class="card"><h2 style="margin-top:0">Minissimulado · 10 questões</h2>
+    <p>Dez questões variadas do banco, sem comentários até o fim, com os pesos do edital.</p>
+    <a class="btn" href="#/simulados/mini">${andamento('mini') ? 'Continuar minissimulado' : 'Começar minissimulado'}</a>
+    ${res('mini').length ? `<ul class="clean list" style="margin-top:.8rem">${res('mini').slice(-3).reverse().map(linhaRes).join('')}</ul>` : ''}
+  </section>
+  <section class="card"><h2 style="margin-top:0">Banco de questões</h2>
+    <p>${todasQuestoes().length} questões com comentário logo após cada resposta. Escolha a matéria e pratique no seu ritmo.</p>
+    <a class="btn" href="#/questoes">Praticar por matéria</a></section>
+  <section class="card"><h2 style="margin-top:0">Provas anteriores</h2>
+    <p>Catálogo das provas de SEFAZ enviadas e o mapa de assuntos que a banca cobrou.</p>
+    <a class="btn" href="#/provas">Ver catálogo</a></section>
   <section class="card"><h2 style="margin-top:0">Discursiva</h2>
     ${DISCURSIVAS.map((d) => `<p>${esc(d.enunciado.slice(0, 120))}…</p><p class="small muted">Treino com rubrica pedagógica · resposta-modelo separada do enunciado.</p><a class="btn" href="#/simulados/discursiva/${d.id}">Abrir treino</a>`).join('')}
   </section>`;
 }
 
-function viewHistorico() {
-  const disp = (id) => QUESTOES.filter((q) => q.disciplina === id).length;
-  const pronto = DISCIPLINAS.every((d) => disp(d.id) >= d.questoes);
-  return `<p><a href="#/simulados">← Simulados</a></p><h1>Simulado histórico ponderado</h1>
-  <p class="muted">${esc(EDITAL.titulo)}. Cinco alternativas por questão.</p>
-  <div class="table-wrap card"><table><caption class="sr-only">Matriz de pesos e questões disponíveis</caption>
-  <thead><tr><th>Disciplina</th><th class="num">Questões</th><th class="num">Peso</th><th class="num">Máx.</th><th class="num">No banco</th></tr></thead>
-  <tbody>${DISCIPLINAS.map((d) => `<tr><td>${esc(d.nome)}</td><td class="num">${d.questoes}</td><td class="num">${d.peso}</td><td class="num">${d.questoes * d.peso}</td><td class="num">${disp(d.id)}</td></tr>`).join('')}
-  <tr><th>Objetiva</th><th class="num">${totalQuestoes(DISCIPLINAS)}</th><th></th><th class="num">${maxObjetiva(DISCIPLINAS)}</th><th class="num">${QUESTOES.length}</th></tr>
-  <tr><td>Discursiva</td><td class="num">1</td><td></td><td class="num">${EDITAL.discursiva.maxPontos}</td><td class="num">${DISCURSIVAS.length} treino</td></tr>
-  <tr><th>Total</th><td></td><td></td><th class="num">${maxObjetiva(DISCIPLINAS) + EDITAL.discursiva.maxPontos}</th><td></td></tr></tbody></table></div>
-  <p class="aviso">${pronto ? '' : `Indisponível por enquanto: o simulado integral exige ${totalQuestoes(DISCIPLINAS)} questões revisadas, distribuídas pelas dez disciplinas. O banco atual tem ${QUESTOES.length}, só de Informática (TI-06). O cálculo ponderado já está implementado e testado; falta conteúdo.`}</p>
-  <button class="btn primary" disabled aria-disabled="true">Iniciar simulado integral</button>
-  <p class="small muted" style="margin-top:1rem">Não existem pesos oficiais por subtema. Peso indica pontos, não horas obrigatórias de estudo.</p>`;
-}
-
-function viewMini() {
+// Simulado em andamento (mini = 10 variadas; espelho = 70 na ordem da prova)
+const ROTULO_SIM = { mini: 'Minissimulado', espelho: 'Simulado espelho SEFAZ-BA 2022' };
+function viewSimulado(tipo) {
   const d = hoje();
-  let sim = S.simulados.find((x) => x.tipo === 'mini' && !x.resultado);
-  ctl.sair = () => { salvar('Minissimulado pausado. Suas respostas foram salvas.'); location.hash = '#/simulados'; };
+  const sim = S.simulados.find((x) => x.tipo === tipo && !x.resultado);
+  ctl.sair = () => { salvar('Simulado pausado. Suas respostas foram salvas.'); location.hash = '#/simulados'; };
   if (!sim) {
     ctl.iniciar = () => {
-      const cont = (id) => S.tentativas.filter((t) => t.questao === id).length;
-      const ordem = [...QUESTOES].map((q) => ({ q, r: Math.random() })).sort((a, b) => (cont(a.q.id) - cont(b.q.id)) || (a.r - b.r)).slice(0, 10).map((x) => x.q.id);
-      S.simulados.push({ id: st.uid('s'), tipo: 'mini', data: d, questoes: ordem, respostas: {}, idx: 0, resultado: null });
+      let ordem;
+      if (tipo === 'espelho') ordem = QUESTOES_ESPELHO.map((q) => q.id);
+      else {
+        const cont = (id) => S.tentativas.filter((t) => t.questao === id).length;
+        ordem = todasQuestoes().map((q) => ({ q, r: Math.random() })).sort((a, b) => (cont(a.q.id) - cont(b.q.id)) || (a.r - b.r)).slice(0, 10).map((x) => x.q.id);
+      }
+      S.simulados.push({ id: st.uid('s'), tipo, data: d, questoes: ordem, respostas: {}, idx: 0, resultado: null, inicio: new Date().toISOString() });
       salvar(); render();
     };
-    return `<p><a href="#/simulados">← Simulados</a></p><h1>Minissimulado</h1>
-      <ul><li>10 questões, uma por tela.</li><li>Os comentários aparecem no fim.</li><li>Pontuação: peso 3 por questão de Informática (matriz 2022).</li><li>Pode pausar e continuar depois.</li></ul>
-      <p class="aviso">Todas as questões são de Banco de dados. Algumas você pode já ter visto nas lições; o resultado mostra quantas eram novas.</p>
+    const info = tipo === 'espelho'
+      ? `<ul><li>70 questões, na ordem da prova de 2022: Português, Constitucional, Administrativo, Tributário, Contabilidade, Estatística, Igualdade, Informática, Gestão e Raciocínio Lógico.</li><li>Comentários de todas as alternativas no fim.</li><li>Pontuação com os pesos do edital: gerais valem 2, específicas valem 3 (máximo ${maxObjetiva(DISCIPLINAS)}).</li><li>A prova real teve 6 horas, incluindo a discursiva. Pode pausar e continuar quando quiser.</li></ul>
+         <p class="small muted">Questões autorais “espelho”: mesmo assunto da questão original, com texto e situação próprios. A prova original não é reproduzida.</p>`
+      : '<ul><li>10 questões variadas, uma por tela.</li><li>Comentários no fim.</li><li>Pontuação pelo peso de cada disciplina.</li><li>Pode pausar e continuar depois.</li></ul>';
+    return `<p><a href="#/simulados">← Simulados</a></p><h1>${ROTULO_SIM[tipo]}</h1>${info}
       <button class="btn primary block" data-act="iniciar">Começar</button>`;
   }
-  const topo = `<div class="sessao-top"><button class="btn small" data-act="sair">Pausar e sair</button><span class="etapa">${sim.resultado ? 'Resultado' : `Questão ${sim.idx + 1} de ${sim.questoes.length}`}</span></div>`;
-  if (sim.idx < sim.questoes.length) {
-    const q = questao(sim.questoes[sim.idx]);
-    ctl.responder = (form) => {
-      const r = lerResposta(form);
-      sim.respostas[q.id] = { escolha: r.escolha, confianca: r.confianca, duracaoMs: r.duracaoMs };
-      sim.idx += 1;
-      if (sim.idx >= sim.questoes.length) finalizarMini(sim, d);
-      salvar(); render();
-    };
-    return `${topo}<h1 class="sr-only">Minissimulado</h1>${questaoHTML(q, { chave: `mini-${sim.id}-${q.id}`, rotuloBotao: sim.idx + 1 === sim.questoes.length ? 'Responder e ver resultado' : 'Responder e avançar', numero: sim.idx + 1 })}`;
-  }
-  return topo; // não deve ocorrer
+  const q = questao(sim.questoes[sim.idx]);
+  const disc = disciplina(q.disciplina);
+  const topo = `<div class="sessao-top"><button class="btn small" data-act="sair">Pausar e sair</button><span class="etapa">Questão ${sim.idx + 1} de ${sim.questoes.length}</span></div>
+    <div class="progress" aria-hidden="true" style="margin-bottom:1rem"><span style="width:${Math.round((sim.idx / sim.questoes.length) * 100)}%"></span></div>`;
+  ctl.responder = (form) => {
+    const r = lerResposta(form);
+    sim.respostas[q.id] = { escolha: r.escolha, confianca: r.confianca, duracaoMs: r.duracaoMs };
+    sim.idx += 1;
+    if (sim.idx >= sim.questoes.length) finalizarSimulado(sim, d);
+    salvar(); render();
+  };
+  return `${topo}<h1 class="sr-only">${ROTULO_SIM[tipo]}</h1><p class="kicker" style="margin:0 0 .4rem">${esc(disc.nome)} · peso ${disc.peso}</p>
+    ${questaoHTML(q, { chave: `sim-${sim.id}-${q.id}`, rotuloBotao: sim.idx + 1 === sim.questoes.length ? 'Responder e ver resultado' : 'Responder e avançar', numero: sim.idx + 1 })}`;
 }
 
-function finalizarMini(sim, d) {
+function finalizarSimulado(sim, d) {
   const tids = {};
   for (const qid of sim.questoes) {
     const q = questao(qid); const r = sim.respostas[qid];
-    const t = st.registrarTentativa(S, q, { ...r, data: d, quando: new Date().toISOString(), contexto: 'mini' });
+    const t = st.registrarTentativa(S, q, { ...r, data: d, quando: new Date().toISOString(), contexto: sim.tipo });
     tids[qid] = t.id;
     // Erro em simulado antecipa a revisão da habilidade (se houver estudo registrado). Acerto não avança estágio.
     if (!t.correta && S.revisoes[q.skill]) S.revisoes[q.skill] = { ...S.revisoes[q.skill], estagio: 0, vence: addDays(d, 1), historico: [...S.revisoes[q.skill].historico, { data: d, tipo: 'erro_simulado' }] };
   }
   const resp = sim.questoes.map((qid) => ({ disciplina: questao(qid).disciplina, correta: S.tentativas.find((t) => t.id === tids[qid]).correta }));
-  const p = pontuar(DISCIPLINAS, resp);
+  const p = pontuar(DISCIPLINAS, resp, { modo: sim.tipo === 'espelho' ? 'integral' : 'parcial' });
   sim.tentativas = tids;
-  sim.resultado = { pontos: p.pontos, max: p.max, acertos: resp.filter((r) => r.correta).length, novas: sim.questoes.filter((qid) => S.tentativas.find((t) => t.id === tids[qid]).nova).length };
-  sim.concluido = true;
-  location.hash = `#/simulados/mini?resultado=${sim.id}`;
+  sim.resultado = { pontos: p.pontos, max: p.max, acertos: resp.filter((r) => r.correta).length, novas: sim.questoes.filter((qid) => S.tentativas.find((t) => t.id === tids[qid]).nova).length, porDisciplina: p.porDisciplina };
+  location.hash = `#/simulados/resultado/${sim.id}`;
 }
 
-// resultado do minissimulado (rota com ?resultado=)
-function viewMiniComResultado() {
-  const { query } = rota();
-  const id = query.get('resultado');
-  const sim = id && S.simulados.find((x) => x.id === id);
-  if (!sim) return viewMini();
+function viewResultadoSimulado(id) {
+  const sim = S.simulados.find((x) => x.id === id && x.resultado);
+  if (!sim) return '<h1>Resultado não encontrado</h1><a class="btn" href="#/simulados">Voltar</a>';
   ligarCausa(liberarContinuar);
   ctl.encerrar = () => { location.hash = '#/encerrado'; };
   const r = sim.resultado;
+  const por = r.porDisciplina || pontuar(DISCIPLINAS, sim.questoes.map((qid) => ({ disciplina: questao(qid).disciplina, correta: S.tentativas.find((t) => t.id === sim.tentativas[qid])?.correta }))).porDisciplina;
+  const linhas = DISCIPLINAS.filter((dd) => por[dd.id]?.total).map((dd) => { const x = por[dd.id]; return `<tr><td>${esc(dd.nome)}</td><td class="num">${x.acertos}/${x.total}</td><td class="num">${x.pontos}/${x.max}</td></tr>`; }).join('');
   return `<div class="sessao-top"><a class="btn small" href="#/simulados">Sair</a><span class="etapa">Resultado</span></div>
-    <h1>Resultado do minissimulado</h1>
-    <div class="card"><p style="font-size:1.3rem;margin:0"><strong>${r.pontos} de ${r.max} pontos</strong></p>
+    <div class="kicker">${ROTULO_SIM[sim.tipo] || 'Simulado'}</div><h1>Resultado</h1>
+    <div class="card destaque"><div class="display" style="font-size:2.4rem;margin:0">${r.pontos} <span class="muted" style="font-size:1.2rem">de ${r.max} pontos</span></div>
     <p style="margin:.3rem 0 0">${r.acertos} de ${sim.questoes.length} corretas · ${r.novas} questões eram novas para você.</p>
-    <p class="small muted" style="margin:.3rem 0 0">Amostra de ${sim.questoes.length} questões de um único tópico: serve para orientar o estudo, não para estimar desempenho na prova.</p></div>
-    <h2>Correção</h2>
-    ${sim.questoes.map((qid, i) => { const t = S.tentativas.find((x) => x.id === sim.tentativas[qid]); return `<div class="card"><p class="small muted">Questão ${i + 1}</p>${feedbackHTML(questao(qid), t)}</div>`; }).join('')}
+    <p class="small muted" style="margin:.4rem 0 0">${sim.tipo === 'espelho' ? 'Estimativa com questões autorais no formato da prova de 2022. Não é previsão de nota nem de aprovação.' : `Amostra de ${sim.questoes.length} questões: orienta o estudo, mas não estima a nota da prova.`}</p></div>
+    <h2>Por disciplina</h2>
+    <div class="card table-wrap"><table><thead><tr><th>Disciplina</th><th class="num">Acertos</th><th class="num">Pontos</th></tr></thead><tbody>${linhas}</tbody></table></div>
+    <h2>Correção comentada</h2>
+    ${sim.questoes.map((qid, i) => { const t = S.tentativas.find((x) => x.id === sim.tentativas[qid]); const q = questao(qid); return `<details class="card" ${t?.correta ? '' : 'open'}><summary>${t?.correta ? '✓' : '✗'} Questão ${i + 1} · ${esc(disciplina(q.disciplina).nome)}</summary>${feedbackHTML(q, t)}</details>`; }).join('')}
     <div class="stack"><button class="btn primary block" data-act="encerrar">Encerrar por hoje</button><a class="btn block" href="#/hoje">Fazer mais uma atividade</a></div>`;
+}
+
+function viewHistorico() { location.hash = '#/simulados/espelho'; return ''; }
+
+// ---------- BANCO DE QUESTÕES ----------
+let filaBanco = null; // { disc, ids, idx, tid }
+function viewQuestoes() {
+  const qs = todasQuestoes();
+  const feitas = (lista) => lista.filter((q) => S.tentativas.some((t) => t.questao === q.id)).length;
+  return `<p style="margin:0 0 .6rem"><a href="#/simulados" class="btn ghost small" style="padding-left:0">← Simulados</a></p>
+  <h1>Banco de questões</h1>
+  <p class="muted">Responda e veja na hora o comentário de cada alternativa, com um jeito simples de entender o assunto.</p>
+  <a class="card materia destaque" href="#/questoes/praticar?d=todas"><span class="topo"><span class="kicker">Todas as matérias</span><span class="pct num">${feitas(qs)}/${qs.length} feitas</span></span><span class="nome">Praticar misturado</span></a>
+  ${DISCIPLINAS.map((dd) => { const l = qs.filter((q) => q.disciplina === dd.id); if (!l.length) return ''; return `<a class="card materia" href="#/questoes/praticar?d=${dd.id}"><span class="topo"><span class="kicker">${dd.grupo === 'Específicos' ? 'Específica' : 'Geral'} · peso ${dd.peso}</span><span class="pct num">${feitas(l)}/${l.length} feitas</span></span><span class="nome">${esc(dd.nome)}</span></a>`; }).join('')}
+  <p class="nota-rodape">${ICO.info}<span>Questões autorais. As do tipo “espelho” seguem o assunto de uma questão real e indicam a prova de origem.</span></p>`;
+}
+
+function viewPraticar(disc) {
+  if (!filaBanco || filaBanco.disc !== disc) {
+    const ultimo = (id) => S.tentativas.filter((t) => t.questao === id).at(-1)?.quando || '';
+    const lista = todasQuestoes().filter((q) => disc === 'todas' || q.disciplina === disc).sort((a, b) => ultimo(a.id).localeCompare(ultimo(b.id)));
+    filaBanco = { disc, ids: lista.slice(0, 10).map((q) => q.id), idx: 0, tid: null };
+  }
+  const f = filaBanco;
+  ctl.sair = () => { filaBanco = null; location.hash = '#/questoes'; };
+  const nome = disc === 'todas' ? 'Todas as matérias' : disciplina(disc)?.nome || disc;
+  const topo = `<div class="sessao-top"><button class="btn small" data-act="sair">Pausar e sair</button><span class="etapa">${esc(nome)} · ${Math.min(f.idx + 1, f.ids.length)} de ${f.ids.length}</span></div>`;
+  if (!f.ids.length) return `${topo}<h1>Sem questões</h1><p>Ainda não há questões desta matéria.</p>`;
+  if (f.idx >= f.ids.length) {
+    ctl.mais = () => { filaBanco = null; render(); };
+    const sessao = f.ids.map((id) => S.tentativas.filter((t) => t.questao === id).at(-1)).filter(Boolean);
+    return `${topo}<h1>Bloco concluído</h1><div class="card"><p style="margin:0">${sessao.filter((t) => t.correta).length} de ${sessao.length} corretas neste bloco.</p></div>
+      <div class="stack"><button class="btn primary block" data-act="mais">Fazer mais 10</button><a class="btn block" href="#/questoes">Escolher outra matéria</a><a class="btn ghost block" href="#/encerrado">Encerrar por hoje</a></div>`;
+  }
+  const q = questao(f.ids[f.idx]);
+  const t = f.tid && S.tentativas.find((x) => x.id === f.tid);
+  ctl.responder = (form) => {
+    const r = lerResposta(form);
+    const tt = st.registrarTentativa(S, q, { escolha: r.escolha, confianca: r.confianca, duracaoMs: r.duracaoMs, data: hoje(), quando: new Date().toISOString(), contexto: 'banco' });
+    f.tid = tt.id; focarApos = 'correcao'; salvar(); render();
+  };
+  ctl.proxima = () => { f.idx += 1; f.tid = null; render(); };
+  ligarCausa(liberarContinuar);
+  const podeSeguir = t && (t.correta || t.causa);
+  return `${topo}<h1 class="sr-only">Praticar questões</h1>
+    ${questaoHTML(q, { chave: `banco-${q.id}`, tentativa: t })}
+    ${t ? `${!podeSeguir ? '<p class="hint hint-causa">Escolha a causa do erro para continuar.</p>' : ''}<div class="bottom-cta"><div class="inner"><button class="btn primary" style="flex:1" data-act="proxima" ${podeSeguir ? '' : 'disabled'}>Próxima questão</button></div></div>` : ''}`;
+}
+
+// ---------- CATÁLOGO DE PROVAS ----------
+function viewProvas() {
+  const ba = PROVAS[0];
+  const porDisc = DISCIPLINAS.map((dd) => ({ dd, itens: QUESTOES_ESPELHO.filter((q) => q.disciplina === dd.id) })).filter((x) => x.itens.length);
+  return `<p style="margin:0 0 .6rem"><a href="#/simulados" class="btn ghost small" style="padding-left:0">← Simulados</a></p>
+  <h1>Provas anteriores</h1>
+  <p class="muted">Provas de SEFAZ de vários estados. A Central não reproduz os cadernos originais: cada prova vira questões autorais no mesmo assunto, com gabarito e comentário de todas as alternativas.</p>
+  ${PROVAS.map((p) => `<section class="card ${p.espelho === 'disponivel' ? 'destaque' : ''}">
+    <div class="split"><span class="kicker">${esc(p.banca)} · ${p.ano} · ${esc(p.orgao)}</span>${p.espelho === 'disponivel' ? '<span class="tag ok">Espelho disponível</span>' : '<span class="tag">Próximo lote</span>'}</div>
+    <h2 style="margin:.3rem 0 .3rem;font-size:1.25rem">${esc(p.cargo)}</h2>
+    <p class="small muted" style="margin:0">${esc(p.formato)}${p.anuladas ? ` · anuladas no gabarito definitivo: ${p.anuladas.join(', ')}` : ''}</p>
+    ${p.nota ? `<p class="small" style="margin:.4rem 0 0">${esc(p.nota)}</p>` : ''}
+    ${p.espelho === 'disponivel' ? '<a class="btn primary small" style="margin-top:.7rem" href="#/simulados/espelho">Fazer o simulado espelho</a>' : ''}
+    ${p.fonte ? `<p class="small" style="margin:.6rem 0 0"><a href="${p.fonte}" target="_blank" rel="noopener">Página oficial da banca</a></p>` : ''}
+  </section>`).join('')}
+  <h2>Mapa de assuntos · ${esc(ba.orgao)} ${ba.ano} (TI)</h2>
+  <p class="small muted">O que a banca cobrou em cada disciplina, questão a questão. Não há pesos oficiais por subtema: o mapa mostra uma prova, não uma regra.</p>
+  ${porDisc.map(({ dd, itens }) => `<details class="card"><summary>${esc(dd.nome)} · ${itens.length} ${itens.length === 1 ? 'questão' : 'questões'}</summary>
+    <ul class="clean list">${itens.map((q) => `<li class="small"><strong>Q${q.origem.questao}</strong> · ${esc(q.origem.tema)}${ba.anuladas.includes(q.origem.questao) ? ' <span class="tag warn">anulada</span>' : ''}</li>`).join('')}</ul></details>`).join('')}`;
 }
 
 function viewDiscursiva(id) {

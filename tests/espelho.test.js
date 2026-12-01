@@ -1,0 +1,85 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { QUESTOES_ESPELHO } from '../src/data/espelho/index.js';
+import { QUESTOES } from '../src/data/licoes-bd.js';
+import { PROVAS } from '../src/data/provas.js';
+import { DISCIPLINAS, topico } from '../src/data/edital-2022.js';
+import { pontuar } from '../src/logic/scoring.js';
+
+test('espelho: 70 questões com a distribuição exata da matriz 2022', () => {
+  assert.equal(QUESTOES_ESPELHO.length, 70);
+  for (const d of DISCIPLINAS) {
+    assert.equal(QUESTOES_ESPELHO.filter((q) => q.disciplina === d.id).length, d.questoes, d.id);
+  }
+});
+
+test('espelho: cada questão espelha uma questão diferente da prova (1 a 70), em ordem', () => {
+  const nums = QUESTOES_ESPELHO.map((q) => q.origem.questao);
+  assert.deepEqual(nums, Array.from({ length: 70 }, (_, i) => i + 1));
+  for (const q of QUESTOES_ESPELHO) assert.equal(q.origem.prova, 'sefaz-ba-2022-ti');
+});
+
+test('espelho: ordem das disciplinas igual à prova real', () => {
+  const blocos = [['PORT', 1, 7], ['CONST', 8, 12], ['ADM', 13, 17], ['TRIB', 18, 22], ['CONT', 23, 27], ['EST', 28, 32], ['IGUAL', 33, 35], ['TI', 36, 55], ['GEST', 56, 63], ['RLM', 64, 70]];
+  for (const [disc, ini, fim] of blocos) {
+    for (let n = ini; n <= fim; n++) assert.equal(QUESTOES_ESPELHO[n - 1].disciplina, disc, `Q${n}`);
+  }
+});
+
+test('espelho: 5 alternativas, 1 correta, comentário em todas e explicação simples', () => {
+  for (const q of QUESTOES_ESPELHO) {
+    assert.equal(q.alternativas.length, 5, q.id);
+    assert.equal(q.alternativas.filter((a) => a.correta).length, 1, q.id);
+    q.alternativas.forEach((a, i) => {
+      assert.ok(a.texto && a.texto.length > 1, `${q.id}/${i} sem texto`);
+      assert.ok(a.correta ? a.comentario.startsWith('Correta') : a.comentario.startsWith('Incorreta'), `${q.id}/${i} comentário`);
+      assert.ok(a.comentario.length > 25, `${q.id}/${i} comentário curto`);
+    });
+    assert.ok(q.simples && q.simples.length > 40, `${q.id} sem explicação simples`);
+    assert.ok(topico(q.topico), `${q.id}: tópico ${q.topico} fora do edital`);
+    assert.equal(topico(q.topico).disciplina.id, q.disciplina, `${q.id}: tópico de outra disciplina`);
+    assert.equal(q.autoria.tipo, 'autoral-espelho');
+    assert.equal(q.autoria.validacaoHumana, null, 'não marcar validado sem revisor');
+  }
+});
+
+test('espelho: ids únicos e sem colisão com as questões das lições', () => {
+  const ids = [...QUESTOES, ...QUESTOES_ESPELHO].map((q) => q.id);
+  assert.equal(new Set(ids).size, ids.length);
+});
+
+test('espelho: gabaritos variados (sem padrão fixo de letra)', () => {
+  const cont = [0, 0, 0, 0, 0];
+  for (const q of QUESTOES_ESPELHO) cont[q.alternativas.findIndex((a) => a.correta)] += 1;
+  assert.ok(cont.every((c) => c >= 5), `distribuição de letras: ${cont.join(',')}`);
+  assert.ok(Math.max(...cont) <= 30, `letra concentrada demais: ${cont.join(',')}`);
+});
+
+test('espelho: simulado integral todo certo = 175; só específicas certas = 105', () => {
+  const tudo = QUESTOES_ESPELHO.map((q) => ({ disciplina: q.disciplina, correta: true }));
+  assert.equal(pontuar(DISCIPLINAS, tudo, { modo: 'integral' }).pontos, 175);
+  const esp = QUESTOES_ESPELHO.map((q) => ({ disciplina: q.disciplina, correta: ['TI', 'GEST', 'RLM'].includes(q.disciplina) }));
+  assert.equal(pontuar(DISCIPLINAS, esp, { modo: 'integral' }).pontos, 105);
+});
+
+test('espelho: cálculos de Estatística e RLM conferem', () => {
+  const corr = (id) => QUESTOES_ESPELHO.find((q) => q.id === id).alternativas.find((a) => a.correta).texto;
+  assert.equal(corr('esp-est-01'), `${(0 * 0.1 + 2 * 0.3 + 4 * 0.4 + 8 * 0.2).toFixed(1).replace('.', ',')}.`);
+  assert.equal(corr('esp-est-02'), '0,375.'); // C(3,2)/8
+  assert.ok(corr('esp-est-04').includes('46,08') && corr('esp-est-04').includes('53,92')); // 50 ± 1,96·20/10
+  assert.equal(corr('esp-est-05'), '4.'); // 16/4
+  assert.equal(corr('esp-rlm-01'), '48 cm.'); // 3·2(12+4) − 4·12
+  const mult = (k) => Math.floor(30 / k);
+  assert.equal(corr('esp-rlm-04'), `${mult(2) + mult(3) - mult(6)}.`);
+  assert.equal(corr('esp-rlm-05'), `${6 * 6 + 1}.`);
+  assert.equal(corr('esp-rlm-06'), `${(10 * 6) / 2} cm².`);
+  assert.equal(corr('esp-rlm-07'), '4.'); // 1 + C(3,2)
+});
+
+test('catálogo: provas com banca, ano e status; BA 2022 TI disponível', () => {
+  assert.ok(PROVAS.length >= 10);
+  for (const p of PROVAS) assert.ok(p.id && p.banca && p.ano && p.cargo && ['disponivel', 'planejado'].includes(p.espelho), p.id);
+  const ba = PROVAS.find((p) => p.id === 'sefaz-ba-2022-ti');
+  assert.equal(ba.espelho, 'disponivel');
+  assert.deepEqual(ba.anuladas, [9, 20, 50]);
+});
