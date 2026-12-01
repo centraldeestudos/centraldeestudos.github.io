@@ -28,7 +28,7 @@ export const PROVAS = [
     id: 'sefaz-ma-2016-ti', estado: 'MA', orgao: 'SEFAZ-MA', banca: 'FCC', ano: 2016,
     cargo: 'Técnico da Receita Estadual — Tecnologia da Informação',
     formato: 'Provas P1 (gerais) e P2 (específicos)', espelho: 'disponivel', parcial: true, prioridade: 1,
-    nota: 'Espelho das 25 questões de Informática da P2 (Q46 a Q70). Tributário e legislação do Maranhão ficam fora, pois não fazem parte da matriz da Bahia.',
+    nota: 'Espelho de 35 questões da P2: Contabilidade (Q36 a Q45) e Informática (Q46 a Q70). Tributário e legislação do Maranhão ficam fora, pois não fazem parte da matriz da Bahia.',
   },
   {
     id: 'sefaz-ma-2016-arrec', estado: 'MA', orgao: 'SEFAZ-MA', banca: 'FCC', ano: 2016,

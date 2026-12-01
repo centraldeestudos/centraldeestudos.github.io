@@ -85,7 +85,7 @@ test('catálogo: provas com banca, ano e status; BA 2022 TI disponível', () => 
 });
 
 test('lote SEFAZ-MA 2016 TI: 25 questões de Informática (Q46–Q70), completas e comentadas', () => {
-  const ma = LOTES_EXTRA.filter((q) => q.origem.prova === 'sefaz-ma-2016-ti');
+  const ma = LOTES_EXTRA.filter((q) => q.origem.prova === 'sefaz-ma-2016-ti' && q.disciplina === 'TI');
   assert.equal(ma.length, 25);
   assert.deepEqual(ma.map((q) => q.origem.questao), Array.from({ length: 25 }, (_, i) => 46 + i));
   for (const q of ma) {
@@ -103,4 +103,28 @@ test('lote SEFAZ-MA 2016 TI: 25 questões de Informática (Q46–Q70), completas
   assert.equal(corr('ma16-ti-08'), `${Math.trunc(7 / 2)} ${7 % 2}`);
   assert.equal(corr('ma16-ti-09'), `${[1, 2, 3, 4, 5, 6].filter((i) => i % 2 === 1).reduce((a, b) => a + b)}`);
   assert.equal(corr('ma16-ti-10'), '−128 a 127.');
+});
+
+test('lote SEFAZ-MA 2016 Contabilidade: 10 questões (Q36–Q45) com cálculos conferidos', () => {
+  const c = LOTES_EXTRA.filter((q) => q.disciplina === 'CONT');
+  assert.equal(c.length, 10);
+  assert.deepEqual(c.map((q) => q.origem.questao), Array.from({ length: 10 }, (_, i) => 36 + i));
+  for (const q of c) {
+    assert.equal(q.alternativas.filter((a) => a.correta).length, 1, q.id);
+    q.alternativas.forEach((a, i) => assert.ok(a.correta ? a.comentario.startsWith('Correta') : a.comentario.startsWith('Incorreta'), `${q.id}/${i}`));
+    assert.equal(topico(q.topico).disciplina.id, 'CONT', q.id);
+    assert.ok(q.simples.length > 40, q.id);
+  }
+  const brl = (n) => `R$ ${n.toLocaleString('pt-BR')}`;
+  const corr = (id) => c.find((q) => q.id === id).alternativas.find((a) => a.correta).texto;
+  assert.ok(corr('ma16-cont-02').startsWith(brl(500000 - 20000 - 5000 - 75000 - 220000)));
+  const d1 = (500000 - 50000) / 10; const d2 = (500000 - d1 - 30000) / 5;
+  assert.ok(corr('ma16-cont-03').startsWith(brl(d1 + d2)));
+  assert.ok(corr('ma16-cont-04').startsWith(brl(300000 - Math.max(250000, 270000))));
+  assert.ok(corr('ma16-cont-05').startsWith(`${brl(100000 * 1.01)} e ${brl(196000)}`));
+  assert.ok(corr('ma16-cont-06').startsWith(brl(400000 + 6000 + 4000 + 20000)));
+  assert.ok(corr('ma16-cont-08').includes(`${(0.25 * 200000 - 0.6 * 100000) < 0 ? 'R$ 10.000 negativo' : ''}`));
+  assert.ok(corr('ma16-cont-09').startsWith(brl(20000 + 50000 + 40000)));
+  const compras = 500000 + 60000 - 40000;
+  assert.ok(corr('ma16-cont-10').startsWith(brl(70000 + compras - 50000)));
 });
