@@ -226,7 +226,7 @@ test('lote SEFAZ-MA 2016 P1 — Conhecimentos Gerais: 27 questões com cálculos
 });
 
 test('lote SEFAZ-RS 2019 Bloco I — TI: 25 questões, versões atuais de ITIL e COBIT', () => {
-  const l = LOTES_EXTRA.filter((q) => q.origem.prova === 'sefaz-rs-2019-afre');
+  const l = LOTES_EXTRA.filter((q) => q.origem.prova === 'sefaz-rs-2019-afre' && q.disciplina === 'TI');
   assert.equal(l.length, 25);
   assert.deepEqual(l.map((q) => q.origem.questao), Array.from({ length: 25 }, (_, i) => 55 + i));
   assert.ok(PROVAS.find((p) => p.id === 'sefaz-rs-2019-afre' && p.espelho === 'disponivel' && p.rotulo), 'Bloco I no catálogo');
@@ -239,4 +239,37 @@ test('lote SEFAZ-RS 2019 Bloco I — TI: 25 questões, versões atuais de ITIL e
     assert.ok(q.simples.length > 40, q.id);
     assert.ok(!/ITIL v3|COBIT 5/.test(q.enunciado), `${q.id}: ensina pela versão da matriz`);
   }
+});
+
+test('lote SEFAZ-RS 2019 Bloco I — RLM: 17 questões com cálculos conferidos', () => {
+  const l = LOTES_EXTRA.filter((q) => q.origem.prova === 'sefaz-rs-2019-afre' && q.disciplina === 'RLM');
+  assert.equal(l.length, 17);
+  const todas = LOTES_EXTRA.filter((q) => q.origem.prova === 'sefaz-rs-2019-afre');
+  assert.equal(new Set(todas.map((q) => q.origem.questao)).size, todas.length, 'cada questão do Bloco I espelhada uma vez');
+  assert.ok(l.every((q) => q.origem.questao >= 81 && q.origem.questao <= 100 && ![95, 97, 99].includes(q.origem.questao)));
+  for (const q of l) {
+    assert.equal(topico(q.topico).disciplina.id, 'RLM', q.id);
+    assert.equal(q.alternativas.length, 5, q.id);
+    assert.equal(q.alternativas.filter((a) => a.correta).length, 1, q.id);
+    q.alternativas.forEach((a, i) => assert.ok(a.correta ? a.comentario.startsWith('Correta') : a.comentario.startsWith('Incorreta'), `${q.id}/${i}`));
+    assert.ok(q.simples.length > 40, q.id);
+  }
+  const corr = (id) => l.find((q) => q.id === id).alternativas.find((a) => a.correta).texto;
+  const br = (n) => n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  assert.equal(corr('rs19-rlm-01'), `${6 * 5 / 2}.`);
+  assert.ok(corr('rs19-rlm-02').includes('1,5√3') && Math.abs(1.5 / Math.tan(Math.PI / 6) - 1.5 * Math.sqrt(3)) < 1e-9);
+  assert.equal(corr('rs19-rlm-04'), `${Math.sqrt(8 * 18)} cm².`);
+  assert.equal(corr('rs19-rlm-06'), `${(Math.sqrt(6250 / 4000) - 1) * 100}%.`);
+  assert.equal(corr('rs19-rlm-07'), `R$ ${br(1030 + 1030 / 1.03)}.`);
+  assert.equal(corr('rs19-rlm-08'), `${7 + -1}.`);
+  assert.equal(corr('rs19-rlm-09'), `R$ ${(3000 * (1 - 0.02 * 3)).toLocaleString('pt-BR')}.`);
+  assert.equal(corr('rs19-rlm-10'), `${String(6 * (450 / 240) * (8 / 10) * (5 / 6)).replace('.', ',')} dias.`);
+  // fila: simula a única configuração consistente
+  const fila = [true]; for (let i = 1; i < 50; i++) fila.push(!fila[i - 1]); // true = sonegador
+  assert.ok(fila[0] && fila.slice(1).some((s) => !s), 'a 1ª mente');
+  assert.equal(corr('rs19-rlm-11'), `${fila.filter(Boolean).length}.`);
+  assert.equal(corr('rs19-rlm-14'), `${120 / 4 + 1}ª a voltar.`);
+  let max = 0; for (let c = 0; c <= 30; c++) { const e = 3 * c - 50; if (e >= 0 && c + e <= 30) max = c; }
+  assert.equal(corr('rs19-rlm-16'), `${max}.`);
+  assert.equal(corr('rs19-rlm-17'), `${24 * 2 / 8} empresas.`);
 });

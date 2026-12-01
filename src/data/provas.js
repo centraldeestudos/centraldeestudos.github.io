@@ -60,7 +60,7 @@ export const PROVAS = [
   {
     id: 'sefaz-rs-2019-afre', estado: 'RS', orgao: 'SEFAZ-RS', banca: 'Cebraspe', ano: 2019, rotulo: 'SEFAZ-RS 2019 · Bloco I',
     cargo: 'Auditor-Fiscal da Receita Estadual — Bloco I', formato: 'Bloco I de 3, com 100 questões de múltipla escolha (Português, Civil e Penal, TI, Matemática e RLM)', espelho: 'disponivel', parcial: true, prioridade: 2,
-    nota: 'Espelhadas 25 questões de Tecnologia da Informação (Q55 a Q79). A prova cobra ITIL v3 e COBIT 5; os espelhos ensinam pelas versões da matriz da Bahia (ITIL 4 e COBIT 2019). A Q80 (auditoria, ISO 19011) fica fora. Português e RLM deste bloco, e o Bloco II (Contabilidade, Administrativo, Constitucional e Tributário), estão planejados.',
+    nota: 'Espelhadas 42 questões: Tecnologia da Informação (25, Q55 a Q79) e Matemática e Raciocínio Lógico (17, Q81 a Q100). A prova cobra ITIL v3 e COBIT 5; os espelhos ensinam pelas versões da matriz da Bahia (ITIL 4 e COBIT 2019). Ficam fora a Q80 (auditoria, ISO 19011), a Q95 (depende de figura), a Q97 (dedução extensa com tabela) e a Q99 (gabarito controverso). Português deste bloco e o Bloco II (Contabilidade, Administrativo, Constitucional e Tributário) estão planejados.',
   },
   {
     id: 'sefaz-al-2020-afre', estado: 'AL', orgao: 'SEFAZ-AL', banca: 'Cebraspe', ano: 2020,
