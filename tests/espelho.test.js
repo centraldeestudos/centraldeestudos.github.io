@@ -273,3 +273,19 @@ test('lote SEFAZ-RS 2019 Bloco I — RLM: 17 questões com cálculos conferidos'
   assert.equal(corr('rs19-rlm-16'), `${max}.`);
   assert.equal(corr('rs19-rlm-17'), `${24 * 2 / 8} empresas.`);
 });
+
+test('lote SEFAZ-RS 2019 Bloco I — Português: 26 questões sobre textos próprios', () => {
+  const l = LOTES_EXTRA.filter((q) => q.origem.prova === 'sefaz-rs-2019-afre' && q.disciplina === 'PORT');
+  assert.equal(l.length, 26);
+  assert.deepEqual(l.map((q) => q.origem.questao), Array.from({ length: 26 }, (_, i) => i + 1));
+  const todas = LOTES_EXTRA.filter((q) => q.origem.prova === 'sefaz-rs-2019-afre');
+  assert.equal(new Set(todas.map((q) => q.origem.questao)).size, todas.length);
+  for (const q of l) {
+    assert.equal(topico(q.topico).disciplina.id, 'PORT', q.id);
+    assert.equal(q.alternativas.length, 5, q.id);
+    assert.equal(q.alternativas.filter((a) => a.correta).length, 1, q.id);
+    q.alternativas.forEach((a, i) => assert.ok(a.correta ? a.comentario.startsWith('Correta') : a.comentario.startsWith('Incorreta'), `${q.id}/${i}`));
+    assert.ok(q.simples.length > 40, q.id);
+    assert.ok(!/Pixis|Liszt|guerra fiscal|Hobbes/.test(q.enunciado), `${q.id}: texto de apoio próprio`);
+  }
+});
