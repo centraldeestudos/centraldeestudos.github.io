@@ -299,7 +299,7 @@ const ILUSTRA = `<svg class="ilustra" viewBox="0 0 240 260" aria-hidden="true">
 function renderChrome(atual) {
   const top = document.getElementById('topbar');
   const nav = document.getElementById('nav');
-  const marca = `<span class="mark">${LOGO}</span><span class="brand-txt"><span class="brand-k">SEFAZ-BA · Agente de Tributos · TI</span><span class="brand-t">Central de Estudos</span></span>`;
+  const marca = `<span class="mark"><img src="icones/icone-192.png" alt="" width="48" height="48"></span><span class="brand-txt"><span class="brand-k">SEFAZ-BA · Agente de Tributos · TI</span><span class="brand-t">Central de Estudos</span></span>`;
   if (!P) { top.innerHTML = `<span class="brand">${marca}</span>`; nav.innerHTML = ''; return; }
   const nome = store.perfis().find((p) => p.id === P.id)?.nome || '';
   top.innerHTML = `<a class="brand" href="#/hoje" aria-label="Central de Estudos SEFAZ-BA, Agente de Tributos Estaduais, TI. Ir para Hoje">${marca}</a>
@@ -333,10 +333,33 @@ function capaHTML({ comBotao = true } = {}) {
       <li><strong>Teste como na prova.</strong> Minissimulado ponderado e discursiva com critérios explícitos.</li>
     </ol>
     <p class="small muted" style="margin:.6rem 0 0">O progresso fica salvo neste aparelho. A capa volta pelo botão “Capa e guia” em Hoje.</p>
-  </section>`;
+  </section>
+  ${instalarHTML()}`;
 }
 
 function viewCapa() { return capaHTML(); }
+
+// ---------- instalar como app (PWA) ----------
+let pedidoInstalacao = null;
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); pedidoInstalacao = e; document.querySelectorAll('[data-act=instalar]').forEach((b) => { b.hidden = false; }); });
+window.addEventListener('appinstalled', () => { pedidoInstalacao = null; toast('Central instalada. Abra pelo ícone no seu aparelho.'); });
+function instalarHTML() {
+  const instalado = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (instalado) return '';
+  ctl.instalar = async () => { if (!pedidoInstalacao) return; pedidoInstalacao.prompt(); await pedidoInstalacao.userChoice; pedidoInstalacao = null; render(); };
+  return `<section class="card" aria-labelledby="inst-t">
+    <div class="row" style="gap:.9rem;align-items:center;flex-wrap:nowrap"><img src="icones/icone-192.png" alt="" width="64" height="64" style="border-radius:16px;flex:none">
+      <div><div class="kicker" id="inst-t">Instalar como app</div><div class="small muted">Abra a Central pelo ícone, em tela cheia, como um aplicativo.</div></div></div>
+    <button class="btn primary block" data-act="instalar" style="margin-top:.9rem" ${pedidoInstalacao ? '' : 'hidden'}>Instalar agora</button>
+    <details style="margin-top:.4rem"><summary>Como instalar no seu aparelho</summary>
+      <ul class="small" style="padding-left:1.1rem;margin:.2rem 0 0">
+        <li><strong>iPhone ou iPad (Safari):</strong> toque em Compartilhar e depois em “Adicionar à Tela de Início”.</li>
+        <li><strong>Android (Chrome):</strong> toque no menu ⋮ e em “Instalar app” ou “Adicionar à tela inicial”.</li>
+        <li><strong>Mac (Safari):</strong> menu Arquivo → “Adicionar ao Dock”.</li>
+        <li><strong>Computador (Chrome ou Edge):</strong> clique no ícone de instalar, no fim da barra de endereço.</li>
+      </ul></details>
+  </section>`;
+}
 
 function viewHoje() {
   const d = hoje();

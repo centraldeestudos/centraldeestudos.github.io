@@ -1,9 +1,10 @@
 // Rede primeiro, cache como reserva: funciona offline sem prender versões antigas.
-const CACHE = 'cde-v6';
+const CACHE = 'cde-v7';
 const SHELL = ['./', './index.html', './styles.css', './manifest.webmanifest', './icon.svg',
   './src/app.js', './src/data/edital-2022.js', './src/data/licoes-bd.js', './src/data/planos.js',
   './src/logic/dates.js', './src/logic/cycle.js', './src/logic/srs.js', './src/logic/scoring.js',
-  './src/logic/store.js', './src/logic/state.js', './src/logic/recommend.js'];
+  './src/logic/store.js', './src/logic/state.js', './src/logic/recommend.js',
+  './icones/icone-192.png', './icones/icone-512.png', './icones/apple-touch-icon.png', './icones/favicon-32.png'];
 
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });

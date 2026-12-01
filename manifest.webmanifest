@@ -1,11 +1,21 @@
 {
-  "name": "SEFAZ-BA TI — Central de Estudos",
-  "short_name": "Estudos TI",
+  "name": "Central de Estudos SEFAZ-BA TI",
+  "short_name": "Central TI",
+  "description": "Estudos para Agente de Tributos Estaduais — TI (SEFAZ-BA): lições curtas, revisão espaçada e simulados.",
+  "id": "./",
   "start_url": "./#/hoje",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f1f2f3",
+  "orientation": "any",
+  "background_color": "#0f3f45",
   "theme_color": "#0f3f45",
   "lang": "pt-BR",
-  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+  "categories": ["education"],
+  "icons": [
+    { "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icones/icone-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icones/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
 }

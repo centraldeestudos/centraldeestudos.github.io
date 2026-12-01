@@ -8,6 +8,7 @@ Plataforma de estudo para **Agente de Tributos Estaduais — TI (SEFAZ-BA)**, or
 
 - Cada pessoa que abre o link tem o próprio progresso, salvo só no aparelho dela.
 - “Dar opinião” (na capa, em Hoje e em Sobre): tipo de retorno (problema, sugestão, novo recurso, opinião), tela, nota e comentário. O texto é montado no aparelho e enviado pelo WhatsApp ou copiado; nada vai para servidor.
+- Instalar como app: ícone original em `icones/` (nota fiscal com `</>`, sol e mar da Bahia; sem marca oficial). Cartão “Instalar como app” na capa, com botão quando o navegador permite e instruções para iPhone, Android, Mac e computador.
 - Para publicar uma atualização: commit e push na `main`. A cada versão, aumente o número em `index.html` (`?v=`) e em `sw.js` (`CACHE`) para que os navegadores busquem os arquivos novos.
 
 ## Como usar
