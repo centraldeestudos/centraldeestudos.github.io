@@ -148,3 +148,20 @@ test('lote SEFAZ-BA 2022 outras áreas: 15 questões só de disciplinas da matri
   assert.equal(corr('ba22at-rlm-02'), `${pares}/9.`);
   assert.equal(corr('ba22at-rlm-05'), `${(45 / 3) * 2 / 3}`);
 });
+
+test('lote SEFAZ-RJ (FGV): 16 questões da matriz de TI com cálculos conferidos', () => {
+  const rj = LOTES_EXTRA.filter((q) => q.origem.prova === 'sefaz-rj-2011-af');
+  assert.equal(rj.length, 16);
+  assert.equal(new Set(rj.map((q) => q.origem.questao)).size, 16);
+  for (const q of rj) {
+    assert.ok(['TI', 'GEST', 'EST'].includes(q.disciplina), q.id);
+    assert.equal(topico(q.topico).disciplina.id, q.disciplina, q.id);
+    assert.equal(q.alternativas.filter((a) => a.correta).length, 1, q.id);
+    q.alternativas.forEach((a, i) => assert.ok(a.correta ? a.comentario.startsWith('Correta') : a.comentario.startsWith('Incorreta'), `${q.id}/${i}`));
+    assert.ok(q.simples.length > 40, q.id);
+  }
+  const corr = (id) => rj.find((q) => q.id === id).alternativas.find((a) => a.correta).texto;
+  const m = 1.96 * 8 / Math.sqrt(64);
+  assert.equal(corr('rj11-est-01'), `[${(100 - m).toFixed(2).replace('.', ',')} ; ${(100 + m).toFixed(2).replace('.', ',')}].`);
+  assert.equal(corr('rj11-est-02'), `${(-20 / (10 * 5)).toString().replace('.', ',').replace('-', '−')}.`);
+});
