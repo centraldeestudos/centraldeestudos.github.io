@@ -3,10 +3,11 @@ import { GERAIS_2 } from './gerais-2.js';
 import { ESPECIFICOS } from './especificos.js';
 import { LOTE_MA16_TI } from './ma2016-ti.js';
 import { LOTE_MA16_CONT } from './ma2016-cont.js';
+import { LOTE_BA22_AREAS } from './ba2022-areas.js';
 
 // 70 questões, na mesma ordem e distribuição da prova SEFAZ-BA 2022 (TI).
 export const QUESTOES_ESPELHO = [...GERAIS_1, ...GERAIS_2, ...ESPECIFICOS]
   .sort((a, b) => a.origem.questao - b.origem.questao);
 
 // Lotes de outras provas (entram no banco de questões, não no simulado espelho da Bahia).
-export const LOTES_EXTRA = [...LOTE_MA16_CONT, ...LOTE_MA16_TI];
+export const LOTES_EXTRA = [...LOTE_BA22_AREAS, ...LOTE_MA16_CONT, ...LOTE_MA16_TI];

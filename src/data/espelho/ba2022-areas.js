@@ -1,0 +1,167 @@
+// Espelho SEFAZ-BA 2022 (FGV) — áreas Administração Tributária e Administração e Finanças.
+// Só as questões que pertencem à matriz de TI: as Q1–Q35 são idênticas às da prova de TI (já espelhadas)
+// e Legislação Tributária, Finanças Públicas, Orçamento etc. ficam fora (são de outras áreas).
+import { criarQ } from './base.js';
+
+export const PROVA_BA_2022_AT = 'sefaz-ba-2022-at';
+export const PROVA_BA_2022_AF = 'sefaz-ba-2022-af';
+const qat = criarQ(PROVA_BA_2022_AT);
+const qaf = criarQ(PROVA_BA_2022_AF);
+
+export const LOTE_BA22_AREAS = [
+  // ---------- ADMINISTRAÇÃO TRIBUTÁRIA: Informática (Q61–Q65) ----------
+  qat('ba22at-ti-01', 'TI', 'TI-06', 61, 'SQL: agrupamento com SUM e GROUP BY',
+    'A tabela NotaFiscal(numero, uf, valor) guarda notas de vários estados. Para obter o VALOR TOTAL de notas por UF, o comando SQL correto é',
+    'É como separar moedas em potes, um pote por estado (GROUP BY), e depois contar quanto dinheiro tem em cada pote (SUM).',
+    [
+      ['SELECT uf, SUM(valor) FROM NotaFiscal GROUP BY uf;', 'Correta. GROUP BY forma um grupo por UF, e SUM soma os valores de cada grupo.', true],
+      ['SELECT uf, SUM(valor) FROM NotaFiscal ORDER BY uf;', 'Incorreta. ORDER BY só ordena; sem GROUP BY, não há um total por UF.'],
+      ['SELECT uf, COUNT(valor) FROM NotaFiscal GROUP BY uf;', 'Incorreta. COUNT conta quantas notas existem, não soma os valores.'],
+      ['SELECT uf FROM NotaFiscal WHERE SUM(valor) > 0;', 'Incorreta. Funções de agregação não podem ser usadas no WHERE; para filtrar grupos usa-se HAVING.'],
+      ['SELECT SUM(uf) FROM NotaFiscal GROUP BY valor;', 'Incorreta. Soma a coluna errada e agrupa pelo campo errado.'],
+    ]),
+  qat('ba22at-ti-02', 'TI', 'TI-09', 62, 'Criptografia simétrica x assimétrica',
+    'Sobre os métodos criptográficos, assinale a afirmativa correta.',
+    'Simétrica é como uma única chave de casa: a mesma chave fecha e abre, e todos que entram precisam de uma cópia. Assimétrica é como uma caixa de correio: qualquer um coloca carta pela fresta (chave pública), mas só o dono abre com a chave dele (chave privada).',
+    [
+      ['A criptografia simétrica usa a mesma chave secreta para cifrar e decifrar, e costuma ser mais rápida; o AES é um exemplo.', 'Correta. Na simétrica, as partes compartilham uma única chave; ela é eficiente para grandes volumes de dados.', true],
+      ['A criptografia assimétrica usa uma única chave compartilhada entre as partes.', 'Incorreta. A assimétrica usa um par de chaves: pública e privada.'],
+      ['Na criptografia assimétrica, a chave privada deve ser divulgada a todos.', 'Incorreta. Divulga-se a chave pública; a privada fica em segredo com o dono.'],
+      ['O RSA é um algoritmo de criptografia simétrica.', 'Incorreta. O RSA é assimétrico (chave pública).'],
+      ['A criptografia simétrica dispensa qualquer forma de troca segura de chaves.', 'Incorreta. Esse é justamente o ponto fraco da simétrica: a chave precisa ser compartilhada com segurança.'],
+    ]),
+  qat('ba22at-ti-03', 'TI', 'TI-10', 63, 'Tipos de memória',
+    'Em um computador, a memória principal, de leitura e escrita, que perde seu conteúdo quando o equipamento é desligado, é a',
+    'A RAM é a mesa de trabalho do computador: rápida e fácil de usar, mas quando você vai embora (desliga), a mesa é limpa. O HD ou SSD é o armário, onde as coisas ficam guardadas mesmo desligado.',
+    [
+      ['ROM.', 'Incorreta. A ROM é de leitura e não volátil: mantém o conteúdo sem energia.'],
+      ['RAM.', 'Correta. A RAM é a memória principal, de leitura e escrita e volátil.', true],
+      ['SSD.', 'Incorreta. O SSD é armazenamento secundário e não volátil.'],
+      ['memória flash de um pen drive.', 'Incorreta. É não volátil: os arquivos continuam lá após desligar.'],
+      ['disco rígido (HD).', 'Incorreta. O HD é armazenamento secundário, não volátil.'],
+    ]),
+  qat('ba22at-ti-04', 'TI', 'TI-08', 64, 'Gerenciamento eletrônico de documentos: PDF/A',
+    'Um órgão público quer digitalizar processos e guardá-los por décadas, garantindo que o arquivo seja aberto da mesma forma no futuro. O padrão ISO de PDF voltado ao arquivamento de longo prazo é o',
+    'O PDF/A é como uma cápsula do tempo: leva junto tudo de que o documento precisa (como as fontes) para abrir igual daqui a muitos anos, sem depender de nada de fora.',
+    [
+      ['PDF/X.', 'Incorreta. O PDF/X é voltado à troca de arquivos para impressão gráfica.'],
+      ['PDF/A.', 'Correta. O PDF/A (ISO 19005) é o padrão para arquivamento de longo prazo: incorpora fontes e veda recursos que dependam de conteúdo externo.', true],
+      ['PDF/UA.', 'Incorreta. O PDF/UA trata de acessibilidade universal.'],
+      ['PDF/E.', 'Incorreta. O PDF/E é voltado a documentos de engenharia.'],
+      ['PDF/VT.', 'Incorreta. O PDF/VT é voltado à impressão de dados variáveis e transacionais.'],
+    ]),
+  qat('ba22at-ti-05', 'TI', 'TI-01', 65, 'PMBOK 6: comunicações',
+    'Segundo o Guia PMBOK (6ª edição), os processos da área de gerenciamento das comunicações são:',
+    'As comunicações seguem o trio de várias áreas no PMBOK 6: planejar, gerenciar e monitorar. Nomes como “distribuir as informações” e “controlar as comunicações” são de edições antigas.',
+    [
+      ['Planejar o gerenciamento das comunicações; Gerenciar as comunicações; Monitorar as comunicações.', 'Correta. São os três processos da área no PMBOK 6 (Planejamento, Execução e Monitoramento e Controle).', true],
+      ['Identificar as partes interessadas; Planejar as comunicações; Distribuir as informações.', 'Incorreta. Mistura nomes da 4ª edição; identificar as partes interessadas pertence a outra área.'],
+      ['Planejar o gerenciamento das comunicações; Gerenciar as comunicações; Controlar as comunicações.', 'Incorreta. “Controlar as comunicações” era o nome na 5ª edição; na 6ª passou a “Monitorar as comunicações”.'],
+      ['Planejar o gerenciamento da qualidade; Gerenciar a qualidade; Controlar a qualidade.', 'Incorreta. Esses são os processos da área de qualidade.'],
+      ['Coletar os requisitos; Definir o escopo; Validar o escopo.', 'Incorreta. Esses são processos da área de escopo.'],
+    ]),
+
+  // ---------- ADMINISTRAÇÃO TRIBUTÁRIA: Raciocínio Lógico (Q66–Q70) ----------
+  qat('ba22at-rlm-01', 'RLM', 'RLM-01', 66, 'Condicional falsa',
+    'A sentença “Se Caio não é mineiro, então Dora é paulista ou Elisa não é carioca” é FALSA. Então é correto concluir que',
+    'Um “se… então…” só é falso de um jeito: a primeira parte acontece e a segunda não. E um “ou” só é falso se as duas partes forem falsas.',
+    [
+      ['Caio não é mineiro, Dora não é paulista e Elisa é carioca.', 'Correta. A condicional falsa exige antecedente verdadeiro (Caio não é mineiro) e consequente falso. O “ou” falso exige as duas partes falsas: Dora não é paulista, e “Elisa não é carioca” falso, ou seja, Elisa é carioca.', true],
+      ['Caio é mineiro, Dora é paulista e Elisa não é carioca.', 'Incorreta. Com Caio mineiro, o antecedente seria falso e a condicional seria verdadeira.'],
+      ['Caio não é mineiro, Dora é paulista e Elisa é carioca.', 'Incorreta. Com Dora paulista, o “ou” seria verdadeiro, e a condicional também.'],
+      ['Caio é mineiro, Dora não é paulista e Elisa é carioca.', 'Incorreta. Antecedente falso torna a condicional verdadeira.'],
+      ['Não é possível concluir nada sobre Elisa.', 'Incorreta. Para o “ou” ser falso, “Elisa não é carioca” precisa ser falso: Elisa é carioca.'],
+    ]),
+  qat('ba22at-rlm-02', 'RLM', 'RLM-08', 67, 'Probabilidade: par ou ímpar',
+    'Duas pessoas brincam de par ou ímpar: cada uma mostra, ao acaso e com a mesma chance, 1, 2 ou 3 dedos. A probabilidade de a soma ser PAR é',
+    'Faça uma tabela 3 × 3 com todas as combinações (são 9). Depois conte quantas dão soma par.',
+    [
+      ['1/3.', 'Incorreta. Seriam 3 casos favoráveis em 9, mas são 5.'],
+      ['4/9.', 'Incorreta. 4/9 é a chance de a soma ser ÍMPAR.'],
+      ['1/2.', 'Incorreta. Com 9 resultados (número ímpar), a chance não fica exatamente na metade.'],
+      ['5/9.', 'Correta. Somas pares: (1,1), (1,3), (3,1), (3,3) e (2,2): 5 de 9 resultados.', true],
+      ['2/3.', 'Incorreta. Seriam 6 em 9; só há 5 somas pares.'],
+    ]),
+  qat('ba22at-rlm-03', 'RLM', 'RLM-04', 68, 'Proporcionalidade direta e inversa',
+    'A grandeza A é diretamente proporcional a B, e B é inversamente proporcional a C. Se C triplicar, A ficará',
+    'Siga a corrente. C triplica, então B (que é inverso de C) cai para um terço. A acompanha B (direta), então A também cai para um terço.',
+    [
+      ['multiplicada por 3.', 'Incorreta. Isso valeria se A fosse diretamente proporcional a C.'],
+      ['dividida por 3.', 'Correta. B = k/C cai para um terço; A = k′·B cai junto para um terço. Logo, A é inversamente proporcional a C.', true],
+      ['multiplicada por 9.', 'Incorreta. Não há quadrado envolvido.'],
+      ['inalterada.', 'Incorreta. A muda, porque depende de B, que depende de C.'],
+      ['dividida por 9.', 'Incorreta. Seria preciso duas relações inversas em sequência.'],
+    ]),
+  qat('ba22at-rlm-04', 'RLM', 'RLM-05', 69, 'Associação lógica',
+    'Ana, Bia e Caio trabalham na mesma Secretaria: um é analista, outro é auditor e outro é técnico, cada um com uma função diferente. Sabe-se que Bia não é técnica nem auditora, e que Caio não é auditor. Então o auditor é',
+    'Monte uma tabelinha de “sim” e “não”. Bia só pode ser analista. Sobram auditor e técnico para Ana e Caio; como Caio não é auditor, sobra para Ana.',
+    [
+      ['Ana.', 'Correta. Bia não é técnica nem auditora, então é analista. Caio não é auditor, então é técnico. Sobra Ana como auditora.', true],
+      ['Bia.', 'Incorreta. O enunciado diz que Bia não é auditora.'],
+      ['Caio.', 'Incorreta. O enunciado diz que Caio não é auditor.'],
+      ['Não é possível determinar.', 'Incorreta. As pistas bastam para fechar a tabela.'],
+      ['Ana ou Caio, indistintamente.', 'Incorreta. Caio está excluído; só Ana pode ser.'],
+    ]),
+  qat('ba22at-rlm-05', 'RLM', 'RLM-03', 70, 'Razão e proporção em grupo',
+    'Em uma equipe de 45 servidores, para cada homem há duas mulheres. Um terço das mulheres trabalha na fiscalização. Quantas mulheres trabalham na fiscalização?',
+    '“Para cada homem, duas mulheres” forma grupinhos de 3 pessoas (1 homem + 2 mulheres). Veja quantos grupinhos cabem em 45 e conte as mulheres.',
+    [
+      ['15', 'Incorreta. 15 é o número de homens.'],
+      ['30', 'Incorreta. 30 é o total de mulheres; falta tomar um terço.'],
+      ['10', 'Correta. 45 ÷ 3 = 15 grupos, logo 15 homens e 30 mulheres. Um terço de 30 = 10.', true],
+      ['20', 'Incorreta. 20 seria dois terços das mulheres.'],
+      ['5', 'Incorreta. 5 seria um terço dos homens.'],
+    ]),
+
+  // ---------- ADMINISTRAÇÃO E FINANÇAS: Informática (Q66–Q70) ----------
+  qaf('ba22af-ti-01', 'TI', 'TI-09', 66, 'Políticas de segurança da informação',
+    'Na política de segurança de um órgão, o documento que define o que os usuários podem e não podem fazer com os computadores, o e-mail e a internet institucionais é a política de',
+    'Uma política de segurança tem vários “capítulos”: um para senhas, outro para backup e outro com as regras de convivência, dizendo o que pode e o que não pode fazer com os equipamentos. Esse último é o uso aceitável.',
+    [
+      ['backup.', 'Incorreta. A política de backup define o que copiar, com que frequência e por quanto tempo guardar.'],
+      ['senhas.', 'Incorreta. A política de senhas define tamanho, complexidade e troca de senhas.'],
+      ['uso aceitável.', 'Correta. A política de uso aceitável estabelece as regras de uso dos recursos de TI pelos usuários.', true],
+      ['descarte de mídias.', 'Incorreta. Trata de como eliminar dados com segurança.'],
+      ['continuidade de negócio.', 'Incorreta. Trata de manter as atividades críticas funcionando em crises.'],
+    ]),
+  qaf('ba22af-ti-02', 'TI', 'TI-01', 67, 'PMBOK 6: custos',
+    'No PMBOK (6ª edição), o processo que agrega os custos estimados das atividades ou pacotes de trabalho para estabelecer a linha de base dos custos autorizada é',
+    'Primeiro você estima o preço de cada pedacinho (estimar custos). Depois soma tudo e fecha o “orçamento oficial” do projeto (determinar o orçamento). Por fim, acompanha se está gastando como previsto (controlar).',
+    [
+      ['Planejar o gerenciamento dos custos.', 'Incorreta. Define como os custos serão estimados, orçados e controlados.'],
+      ['Estimar os custos.', 'Incorreta. Calcula o custo de cada atividade, mas não forma a linha de base.'],
+      ['Determinar o orçamento.', 'Correta. Esse processo agrega os custos estimados e estabelece a linha de base dos custos.', true],
+      ['Controlar os custos.', 'Incorreta. Monitora o andamento e gerencia mudanças na linha de base.'],
+      ['Validar o escopo.', 'Incorreta. É processo da área de escopo.'],
+    ]),
+  qaf('ba22af-ti-03', 'TI', 'TI-09', 68, 'Navegação: modo anônimo e navegação segura',
+    'Sobre os recursos de privacidade e segurança dos navegadores, assinale a afirmativa correta.',
+    'O modo anônimo é como apagar o quadro depois da aula: o seu computador não guarda histórico. Mas a escola (o provedor ou a rede do trabalho) ainda pode ver por onde você passou.',
+    [
+      ['O modo anônimo impede que o provedor de internet e a rede da empresa vejam os sites visitados.', 'Incorreta. O modo anônimo só evita gravar histórico e cookies no próprio aparelho.'],
+      ['No modo anônimo, o navegador não salva o histórico nem os cookies daquela sessão no dispositivo, mas a navegação continua visível para a rede e para os sites.', 'Correta. Ele protege a privacidade local, não esconde a navegação de terceiros.', true],
+      ['O recurso de navegação segura garante que nenhum site malicioso será acessado.', 'Incorreta. Ele alerta sobre sites conhecidamente perigosos, mas não oferece garantia absoluta.'],
+      ['Arquivos baixados no modo anônimo são apagados automaticamente ao fechar a janela.', 'Incorreta. Os downloads permanecem no computador.'],
+      ['O modo anônimo funciona como antivírus.', 'Incorreta. Não detecta nem remove malware.'],
+    ]),
+  qaf('ba22af-ti-04', 'TI', 'TI-10', 69, 'Hierarquia de memória',
+    'Assinale a opção que ordena corretamente os componentes de armazenamento, do MAIS RÁPIDO (e de menor capacidade) para o MAIS LENTO (e de maior capacidade).',
+    'Quanto mais perto do “cérebro” (o processador), mais rápida e menor é a memória: como o bolso da camisa (registrador), a mochila (cache), a mesa (RAM) e o armário (SSD ou HD).',
+    [
+      ['Registradores, cache, memória RAM, SSD/HD.', 'Correta. Essa é a hierarquia de memória: velocidade cai e capacidade aumenta a cada nível.', true],
+      ['SSD/HD, memória RAM, cache, registradores.', 'Incorreta. A ordem está invertida (do mais lento ao mais rápido).'],
+      ['Memória RAM, registradores, SSD/HD, cache.', 'Incorreta. A ordem está embaralhada.'],
+      ['Cache, SSD/HD, registradores, memória RAM.', 'Incorreta. O SSD/HD é o mais lento entre esses.'],
+      ['Registradores, SSD/HD, cache, memória RAM.', 'Incorreta. O SSD/HD não fica entre registradores e cache.'],
+    ]),
+  qaf('ba22af-ti-05', 'TI', 'TI-06', 70, 'Normalização: terceira forma normal',
+    'A tabela Funcionario(matricula, nome, cod_depto, nome_depto) tem chave primária matricula. Como nome_depto depende de cod_depto, que por sua vez depende de matricula, essa tabela',
+    'É uma “fofoca de segunda mão”: o nome do departamento não vem direto da matrícula, vem do código do departamento. Na 3FN, cada informação deve depender direto da chave, sem intermediário.',
+    [
+      ['viola a terceira forma normal, por haver dependência transitiva de um atributo não chave em relação à chave.', 'Correta. matricula → cod_depto → nome_depto é dependência transitiva. A solução é criar a tabela Departamento(cod_depto, nome_depto).', true],
+      ['viola a segunda forma normal, por ter chave primária composta.', 'Incorreta. A chave aqui é simples (só matricula); não há dependência parcial.'],
+      ['viola a primeira forma normal, por ter atributos multivalorados.', 'Incorreta. Todos os atributos são atômicos.'],
+      ['está na forma normal de Boyce-Codd, sem nenhum problema.', 'Incorreta. Se nem está na 3FN, também não está na FNBC, que é mais exigente.'],
+      ['só seria corrigida removendo a coluna nome.', 'Incorreta. O problema é nome_depto; a coluna nome depende direto da matrícula.'],
+    ]),
+];

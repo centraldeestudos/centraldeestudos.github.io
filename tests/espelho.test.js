@@ -128,3 +128,23 @@ test('lote SEFAZ-MA 2016 Contabilidade: 10 questões (Q36–Q45) com cálculos c
   const compras = 500000 + 60000 - 40000;
   assert.ok(corr('ma16-cont-10').startsWith(brl(70000 + compras - 50000)));
 });
+
+test('lote SEFAZ-BA 2022 outras áreas: 15 questões só de disciplinas da matriz de TI', () => {
+  const at = LOTES_EXTRA.filter((q) => q.origem.prova === 'sefaz-ba-2022-at');
+  const af = LOTES_EXTRA.filter((q) => q.origem.prova === 'sefaz-ba-2022-af');
+  assert.equal(at.length, 10); assert.equal(af.length, 5);
+  assert.deepEqual(at.map((q) => q.origem.questao), [61, 62, 63, 64, 65, 66, 67, 68, 69, 70]);
+  assert.deepEqual(af.map((q) => q.origem.questao), [66, 67, 68, 69, 70]);
+  for (const q of [...at, ...af]) {
+    assert.ok(['TI', 'RLM'].includes(q.disciplina), `${q.id}: disciplina fora da matriz de TI`);
+    assert.equal(topico(q.topico).disciplina.id, q.disciplina, q.id);
+    assert.equal(q.alternativas.filter((a) => a.correta).length, 1, q.id);
+    q.alternativas.forEach((a, i) => assert.ok(a.correta ? a.comentario.startsWith('Correta') : a.comentario.startsWith('Incorreta'), `${q.id}/${i}`));
+    assert.ok(!/anteriores/i.test(q.alternativas.map((a) => a.texto).join(' ')), `${q.id}: alternativa que depende da ordem`);
+  }
+  const corr = (id) => at.find((q) => q.id === id).alternativas.find((a) => a.correta).texto;
+  // par ou ímpar com 1..3 dedos: somas pares
+  let pares = 0; for (let a = 1; a <= 3; a++) for (let b = 1; b <= 3; b++) if ((a + b) % 2 === 0) pares++;
+  assert.equal(corr('ba22at-rlm-02'), `${pares}/9.`);
+  assert.equal(corr('ba22at-rlm-05'), `${(45 / 3) * 2 / 3}`);
+});

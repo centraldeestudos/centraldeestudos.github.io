@@ -13,16 +13,16 @@ export const PROVAS = [
   {
     id: 'sefaz-ba-2022-at', estado: 'BA', orgao: 'SEFAZ-BA', banca: 'FGV', ano: 2022,
     cargo: 'Agente de Tributos Estaduais — Administração Tributária',
-    formato: '70 questões objetivas + 1 discursiva', espelho: 'planejado', prioridade: 2,
+    formato: '70 questões objetivas + 1 discursiva', espelho: 'disponivel', parcial: true, prioridade: 2,
     fonte: 'https://conhecimento.fgv.br/concursos/saebba22',
-    nota: 'Conhecimentos gerais semelhantes aos da área de TI; útil para treinar as disciplinas comuns.',
+    nota: 'As Q1–Q35 são idênticas às da prova de TI (já no simulado espelho). Espelhadas aqui: Informática (Q61–Q65) e Raciocínio Lógico (Q66–Q70). Legislação Tributária (Q36–Q60) é de outra área e fica fora da matriz de TI.',
   },
   {
     id: 'sefaz-ba-2022-af', estado: 'BA', orgao: 'SEFAZ-BA', banca: 'FGV', ano: 2022,
     cargo: 'Agente de Tributos Estaduais — Administração e Finanças',
-    formato: '70 questões objetivas + 1 discursiva', espelho: 'planejado', prioridade: 2,
+    formato: '70 questões objetivas + 1 discursiva', espelho: 'disponivel', parcial: true, prioridade: 2,
     fonte: 'https://conhecimento.fgv.br/concursos/saebba22',
-    nota: 'Conhecimentos gerais semelhantes aos da área de TI.',
+    nota: 'As Q1–Q35 são idênticas às da prova de TI (já no simulado espelho). Espelhadas aqui: Informática (Q66–Q70). Finanças Públicas, Orçamento, Matemática Financeira e Contabilidade Pública são de outra área.',
   },
   {
     id: 'sefaz-ma-2016-ti', estado: 'MA', orgao: 'SEFAZ-MA', banca: 'FCC', ano: 2016,
