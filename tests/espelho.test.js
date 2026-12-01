@@ -198,3 +198,29 @@ test('lote SEFAZ-RJ Prova 2 — Tributário e Contabilidade: 19 questões, prova
     assert.ok(q.simples.length > 40, q.id);
   }
 });
+
+test('lote SEFAZ-MA 2016 P1 — Conhecimentos Gerais: 27 questões com cálculos conferidos', () => {
+  const l = LOTES_EXTRA.filter((q) => q.origem.prova === 'sefaz-ma-2016-ti-p1');
+  assert.equal(l.length, 27);
+  const cont = (d) => l.filter((q) => q.disciplina === d).length;
+  assert.deepEqual([cont('PORT'), cont('RLM'), cont('ADM'), cont('CONST'), cont('IGUAL')], [7, 10, 5, 4, 1]);
+  assert.equal(new Set(l.map((q) => q.origem.questao)).size, 27, 'cada questão da P1 espelhada uma vez');
+  assert.ok(PROVAS.find((p) => p.id === 'sefaz-ma-2016-ti-p1' && p.rotulo), 'P1 no catálogo com rótulo');
+  for (const q of l) {
+    assert.equal(topico(q.topico).disciplina.id, q.disciplina, q.id);
+    assert.equal(q.alternativas.length, 5, q.id);
+    assert.equal(q.alternativas.filter((a) => a.correta).length, 1, q.id);
+    q.alternativas.forEach((a, i) => assert.ok(a.correta ? a.comentario.startsWith('Correta') : a.comentario.startsWith('Incorreta'), `${q.id}/${i}`));
+    assert.ok(q.simples.length > 40, q.id);
+  }
+  const corr = (id) => l.find((q) => q.id === id).alternativas.find((a) => a.correta).texto;
+  const [A, B, C] = [10 ** 4, 26 ** 3, 26 * 26 * 100];
+  assert.ok(A < B && B < C); assert.equal(corr('ma16p1-rlm-01'), 'A; B; C.');
+  assert.equal(corr('ma16p1-rlm-02'), `${(250 / A * 100).toString().replace('.', ',')}%.`);
+  let n = 1, t = 1 / 3; while (t <= 100) { t *= 3; n++; } assert.equal(corr('ma16p1-rlm-03'), `${n}.`);
+  assert.equal(corr('ma16p1-rlm-05'), `${20 * 30 / 25} dias.`);
+  assert.equal(corr('ma16p1-rlm-06'), `${(18 / 4 - 12 / 3).toString().replace('.', ',')}.`);
+  const media = (5 * 4 + 4 * 3 + 3 * 2 + 1) / 10;
+  assert.equal(corr('ma16p1-rlm-07'), `${(5 - media).toFixed(1).replace('.', ',')}.`);
+  assert.equal(corr('ma16p1-rlm-08'), `${180 / 9 * 4} processos.`);
+});

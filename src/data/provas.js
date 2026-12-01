@@ -25,10 +25,16 @@ export const PROVAS = [
     nota: 'As Q1–Q35 são idênticas às da prova de TI (já no simulado espelho). Espelhadas aqui: Informática (Q66–Q70). Finanças Públicas, Orçamento, Matemática Financeira e Contabilidade Pública são de outra área.',
   },
   {
-    id: 'sefaz-ma-2016-ti', estado: 'MA', orgao: 'SEFAZ-MA', banca: 'FCC', ano: 2016,
-    cargo: 'Técnico da Receita Estadual — Tecnologia da Informação',
-    formato: 'Provas P1 (gerais) e P2 (específicos)', espelho: 'disponivel', parcial: true, prioridade: 1,
+    id: 'sefaz-ma-2016-ti', estado: 'MA', orgao: 'SEFAZ-MA', banca: 'FCC', ano: 2016, rotulo: 'SEFAZ-MA 2016 · P2',
+    cargo: 'Técnico da Receita Estadual — Tecnologia da Informação (Conhecimentos Específicos)',
+    formato: 'Prova P2 de 2 (Contabilidade, Tributário, legislação do MA e Informática)', espelho: 'disponivel', parcial: true, prioridade: 1,
     nota: 'Espelho de 35 questões da P2: Contabilidade (Q36 a Q45) e Informática (Q46 a Q70). Tributário e legislação do Maranhão ficam fora, pois não fazem parte da matriz da Bahia.',
+  },
+  {
+    id: 'sefaz-ma-2016-ti-p1', estado: 'MA', orgao: 'SEFAZ-MA', banca: 'FCC', ano: 2016, rotulo: 'SEFAZ-MA 2016 · P1',
+    cargo: 'Técnico da Receita Estadual — Tecnologia da Informação (Conhecimentos Gerais)',
+    formato: 'Prova P1 de 2 (Português, Inglês, Matemática e RLM, Direito Administrativo, Empresarial, Constitucional, Civil e Penal)', espelho: 'disponivel', parcial: true, prioridade: 1,
+    nota: 'Espelhadas 27 questões que pertencem à matriz de TI: Português (7), Raciocínio Lógico-Matemático (10), Direito Administrativo (5), Constitucional (4) e relações internacionais da CF (1). Inglês, Empresarial, Civil, Penal e a lei estadual do Maranhão ficam fora.',
   },
   {
     id: 'sefaz-ma-2016-arrec', estado: 'MA', orgao: 'SEFAZ-MA', banca: 'FCC', ano: 2016,

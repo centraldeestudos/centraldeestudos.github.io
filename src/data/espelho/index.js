@@ -7,10 +7,11 @@ import { LOTE_BA22_AREAS } from './ba2022-areas.js';
 import { LOTE_RJ11 } from './rj2011.js';
 import { LOTE_RJ11_DIR_PORT } from './rj2011-p1-direito-port.js';
 import { LOTE_RJ11_P2 } from './rj2011-p2.js';
+import { LOTE_MA16_P1 } from './ma2016-p1.js';
 
 // 70 questões, na mesma ordem e distribuição da prova SEFAZ-BA 2022 (TI).
 export const QUESTOES_ESPELHO = [...GERAIS_1, ...GERAIS_2, ...ESPECIFICOS]
   .sort((a, b) => a.origem.questao - b.origem.questao);
 
 // Lotes de outras provas (entram no banco de questões, não no simulado espelho da Bahia).
-export const LOTES_EXTRA = [...LOTE_BA22_AREAS, ...LOTE_MA16_CONT, ...LOTE_MA16_TI, ...LOTE_RJ11, ...LOTE_RJ11_DIR_PORT, ...LOTE_RJ11_P2];
+export const LOTES_EXTRA = [...LOTE_BA22_AREAS, ...LOTE_MA16_CONT, ...LOTE_MA16_TI, ...LOTE_RJ11, ...LOTE_RJ11_DIR_PORT, ...LOTE_RJ11_P2, ...LOTE_MA16_P1];
