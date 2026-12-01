@@ -13,7 +13,7 @@ export const PROVA_BA_2022_TI = 'sefaz-ba-2022-ti';
 
 // q('id', 'DISC', 'TOPICO', nº da questão original, 'tema', 'enunciado', 'jeito simples de entender', [[texto, comentário, correta?], ...])
 // Questões cujas opções seguem uma ordem natural (números crescentes, níveis 1–5) não são embaralhadas.
-const ORDEM_FIXA = new Set(['esp-est-01', 'esp-est-02', 'esp-est-05', 'esp-rlm-01', 'esp-rlm-04', 'esp-rlm-05', 'esp-rlm-07', 'esp-ti-11']);
+const ORDEM_FIXA = new Set(['esp-est-01', 'esp-est-02', 'esp-est-05', 'esp-rlm-01', 'esp-rlm-04', 'esp-rlm-05', 'esp-rlm-07', 'esp-ti-11', 'rj11-port-10']);
 
 // Rotação determinística: a mesma questão sempre aparece na mesma ordem, mas o gabarito não fica preso a uma letra.
 function rotacionar(id, alts) {

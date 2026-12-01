@@ -150,7 +150,7 @@ test('lote SEFAZ-BA 2022 outras áreas: 15 questões só de disciplinas da matri
 });
 
 test('lote SEFAZ-RJ (FGV): 16 questões da matriz de TI com cálculos conferidos', () => {
-  const rj = LOTES_EXTRA.filter((q) => q.origem.prova === 'sefaz-rj-2011-af');
+  const rj = LOTES_EXTRA.filter((q) => q.origem.prova === 'sefaz-rj-2011-af' && ['TI', 'GEST', 'EST'].includes(q.disciplina));
   assert.equal(rj.length, 16);
   assert.equal(new Set(rj.map((q) => q.origem.questao)).size, 16);
   for (const q of rj) {
@@ -164,4 +164,22 @@ test('lote SEFAZ-RJ (FGV): 16 questões da matriz de TI com cálculos conferidos
   const m = 1.96 * 8 / Math.sqrt(64);
   assert.equal(corr('rj11-est-01'), `[${(100 - m).toFixed(2).replace('.', ',')} ; ${(100 + m).toFixed(2).replace('.', ',')}].`);
   assert.equal(corr('rj11-est-02'), `${(-20 / (10 * 5)).toString().replace('.', ',').replace('-', '−')}.`);
+});
+
+test('lote SEFAZ-RJ Prova 1 — Português e Direito: 23 questões completas', () => {
+  const l = LOTES_EXTRA.filter((q) => q.origem.prova === 'sefaz-rj-2011-af' && ['PORT', 'CONST', 'ADM', 'TRIB'].includes(q.disciplina));
+  assert.equal(l.length, 23);
+  const cont = (d) => l.filter((q) => q.disciplina === d).length;
+  assert.deepEqual([cont('PORT'), cont('CONST'), cont('ADM'), cont('TRIB')], [10, 5, 7, 1]);
+  const todasRj = LOTES_EXTRA.filter((q) => q.origem.prova === 'sefaz-rj-2011-af');
+  assert.equal(new Set(todasRj.map((q) => q.origem.questao)).size, todasRj.length, 'cada questão original espelhada uma vez');
+  for (const q of l) {
+    assert.equal(topico(q.topico).disciplina.id, q.disciplina, q.id);
+    assert.equal(q.alternativas.filter((a) => a.correta).length, 1, q.id);
+    q.alternativas.forEach((a, i) => assert.ok(a.correta ? a.comentario.startsWith('Correta') : a.comentario.startsWith('Incorreta'), `${q.id}/${i}`));
+    assert.ok(q.simples.length > 40, q.id);
+  }
+  const crase = l.find((q) => q.id === 'rj11-port-10');
+  assert.equal(crase.alternativas.find((a) => a.correta).texto, 'Dois.');
+  assert.deepEqual(crase.alternativas.map((a) => a.texto), ['Nenhum.', 'Um.', 'Dois.', 'Três.', 'Quatro.'], 'ordem natural mantida');
 });

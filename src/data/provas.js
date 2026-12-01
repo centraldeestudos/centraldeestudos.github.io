@@ -39,7 +39,7 @@ export const PROVAS = [
     id: 'sefaz-rj-2011-af', estado: 'RJ', orgao: 'SEFAZ-RJ', banca: 'FGV', ano: 2011,
     cargo: 'Auditor Fiscal da Receita Estadual (concurso 2010)',
     formato: 'Provas 1 e 2 (dias diferentes)', espelho: 'disponivel', parcial: true, prioridade: 3,
-    nota: 'Mesma banca da SEFAZ-BA 2022 (FGV). Espelhadas 16 questões da Prova 1 que pertencem à matriz de TI: Informática e Gestão (Noções de Administração e de Informática) e Estatística. Próximos passos possíveis: Português, Constitucional e Administrativo (Prova 1), Tributário e Contabilidade (Prova 2).',
+    nota: 'Mesma banca da SEFAZ-BA 2022 (FGV). Espelhadas 39 questões da Prova 1 que pertencem à matriz de TI: Português, Constitucional, Administrativo, Informática, Gestão e Estatística. Próximo passo possível: Tributário e Contabilidade (Prova 2).',
   },
   {
     id: 'sefaz-rs-2013-ae', estado: 'RS', orgao: 'SEFAZ-RS', banca: 'FUNDATEC', ano: 2013,
