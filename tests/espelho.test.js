@@ -224,3 +224,19 @@ test('lote SEFAZ-MA 2016 P1 — Conhecimentos Gerais: 27 questões com cálculos
   assert.equal(corr('ma16p1-rlm-07'), `${(5 - media).toFixed(1).replace('.', ',')}.`);
   assert.equal(corr('ma16p1-rlm-08'), `${180 / 9 * 4} processos.`);
 });
+
+test('lote SEFAZ-RS 2019 Bloco I — TI: 25 questões, versões atuais de ITIL e COBIT', () => {
+  const l = LOTES_EXTRA.filter((q) => q.origem.prova === 'sefaz-rs-2019-afre');
+  assert.equal(l.length, 25);
+  assert.deepEqual(l.map((q) => q.origem.questao), Array.from({ length: 25 }, (_, i) => 55 + i));
+  assert.ok(PROVAS.find((p) => p.id === 'sefaz-rs-2019-afre' && p.espelho === 'disponivel' && p.rotulo), 'Bloco I no catálogo');
+  for (const q of l) {
+    assert.equal(q.disciplina, 'TI', q.id);
+    assert.equal(topico(q.topico).disciplina.id, 'TI', q.id);
+    assert.equal(q.alternativas.length, 5, q.id);
+    assert.equal(q.alternativas.filter((a) => a.correta).length, 1, q.id);
+    q.alternativas.forEach((a, i) => assert.ok(a.correta ? a.comentario.startsWith('Correta') : a.comentario.startsWith('Incorreta'), `${q.id}/${i}`));
+    assert.ok(q.simples.length > 40, q.id);
+    assert.ok(!/ITIL v3|COBIT 5/.test(q.enunciado), `${q.id}: ensina pela versão da matriz`);
+  }
+});
