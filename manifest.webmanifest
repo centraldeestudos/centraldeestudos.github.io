@@ -1,7 +1,7 @@
 {
-  "name": "Central de Estudos SEFAZ-BA TI",
-  "short_name": "Central TI",
-  "description": "Estudos para Agente de Tributos Estaduais — TI (SEFAZ-BA): lições curtas, revisão espaçada e simulados.",
+  "name": "Central de Estudos",
+  "short_name": "Central",
+  "description": "Central de Estudos (Klogan Labs): lições curtas, questões comentadas, revisão espaçada e simulados.",
   "id": "./",
   "start_url": "./#/hoje",
   "scope": "./",

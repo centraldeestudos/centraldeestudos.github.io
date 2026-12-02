@@ -1,9 +1,9 @@
 // Estado de estudo de um perfil e operações puras sobre ele.
 // Nada aqui inventa estudo: tudo nasce de ações registradas pelo aluno.
-import { defaultSchedule } from './cycle.js';
+import { planoPadrao, dominadas, ofensiva, maiorOfensiva, algumDiaBateuMeta } from './plano.js';
 import { novoItem, aplicarRevisao } from './srs.js';
 
-export const VERSAO_ESTADO = 1;
+export const VERSAO_ESTADO = 2;
 export const CAUSAS = {
   desconhecimento: 'Desconhecimento',
   confusao: 'Confusão de regra',
@@ -18,7 +18,9 @@ export function estadoInicial() {
     versao: VERSAO_ESTADO,
     editalSelecionado: 'saeb-001-2022-ti',
     ajustes: { fonte: 18, tema: 'sistema', movimento: 'sistema', vozVelocidade: 1 },
-    escala: defaultSchedule(),
+    perfil: { tipo: null, objetivo: null, dataProva: null, foto: null, cidade: '', bio: '' },
+    plano: planoPadrao(),
+    onboarding: { concluidoEm: null },
     licoes: {}, // id → { status, etapa, visitas, iniciadaEm, concluidaEm, duvida, respostas }
     tentativas: [], // { id, questao, versaoQuestao, skill, disciplina, escolha, correta, confianca, causa, duracaoMs, data, quando, contexto, nova }
     revisoes: {}, // skill → item SRS
@@ -34,7 +36,16 @@ export function estadoInicial() {
 export function migrar(s) {
   if (!s || typeof s !== 'object') return estadoInicial();
   const base = estadoInicial();
-  return { ...base, ...s, ajustes: { ...base.ajustes, ...(s.ajustes || {}) }, escala: { ...base.escala, ...(s.escala || {}) } };
+  // v1 → v2: a escala de trabalho saiu do app. Perfis antigos já usavam o app: não reabrem as boas-vindas.
+  const { escala, ...resto } = s;
+  const antigo = (s.versao || 1) < 2;
+  return {
+    ...base, ...resto, versao: VERSAO_ESTADO,
+    ajustes: { ...base.ajustes, ...(s.ajustes || {}) },
+    perfil: { ...base.perfil, ...(s.perfil || {}) },
+    plano: { ...base.plano, ...(s.plano || {}) },
+    onboarding: s.onboarding || (antigo ? { concluidoEm: 'migrado' } : base.onboarding),
+  };
 }
 
 let seq = 0;
@@ -111,13 +122,23 @@ export function metricasSkill(s, skill) {
   return { tentativas: ts.length, novas: novas.length, acertosNovas, acertosBaixaConfianca: baixaConf, causas };
 }
 
-export function conquistas(s) {
-  const notasProprias = s.notas.length;
+// 12 conquistas, todas ligadas a ações registradas. `hoje` só é usado para a ofensiva atual.
+export function conquistas(s, hoje = null) {
+  const dom = dominadas(s).size;
+  const melhor = Math.max(maiorOfensiva(s), hoje ? ofensiva(s, hoje).dias : 0);
+  const simPerfeito = (s.simulados || []).some((x) => x.resultado && x.resultado.acertos === x.questoes.length && x.questoes.length >= 5);
   return [
-    { id: 'primeira-licao', nome: 'Primeira microlição', criterio: 'Concluir todas as etapas de uma microlição.', ok: Object.values(s.licoes).some((l) => l.status === 'concluida' || l.concluidaEm) },
-    { id: 'primeira-retencao', nome: 'Retenção demonstrada', criterio: 'Acertar com certeza uma revisão feita pelo menos 7 dias depois do estudo anterior.', ok: Object.values(s.revisoes).some((r) => r.retencaoDemonstrada) },
-    { id: 'erro-classificado', nome: 'Erro investigado', criterio: 'Classificar a causa de um erro e escrever a correção no caderno.', ok: s.erros.some((e) => e.causa && e.correcao.trim()) },
-    { id: 'caderno', nome: 'Caderno ativo', criterio: 'Escrever 3 notas com suas próprias palavras.', ok: notasProprias >= 3 },
-    { id: 'discursiva', nome: 'Discursiva entregue', criterio: 'Enviar uma resposta discursiva e fazer a autoavaliação.', ok: s.discursivas.some((d) => d.autoavaliacao) },
+    { id: 'primeiro-passo', nome: 'Primeiro passo', criterio: 'Acerte 1 questão', ok: s.tentativas.some((t) => t.correta) },
+    { id: 'primeira-licao', nome: 'Primeira lição', criterio: 'Conclua uma lição', ok: Object.values(s.licoes).some((l) => l.status === 'concluida' || l.concluidaEm) },
+    { id: 'ritmo', nome: 'Pegou o ritmo', criterio: '50 questões dominadas', ok: dom >= 50 },
+    { id: 'centuriao', nome: 'Centurião', criterio: '100 questões dominadas', ok: dom >= 100 },
+    { id: 'meta-dia', nome: 'Meta do dia', criterio: 'Bata sua meta diária', ok: algumDiaBateuMeta(s) },
+    { id: 'chamas', nome: 'Em chamas', criterio: '3 dias seguidos', ok: melhor >= 3 },
+    { id: 'ferro', nome: 'Disciplina de ferro', criterio: '7 dias seguidos', ok: melhor >= 7 },
+    { id: 'primeira-retencao', nome: 'Memória firme', criterio: 'Acerte com certeza uma revisão feita 7+ dias depois', ok: Object.values(s.revisoes).some((r) => r.retencaoDemonstrada) },
+    { id: 'erro-classificado', nome: 'Detetive de erros', criterio: 'Classifique um erro e escreva a correção', ok: s.erros.some((e) => e.causa && e.correcao.trim()) },
+    { id: 'caderno', nome: 'Caderno ativo', criterio: '3 notas com suas palavras', ok: s.notas.length >= 3 },
+    { id: 'discursiva', nome: 'Mão na caneta', criterio: 'Entregue e avalie uma discursiva', ok: s.discursivas.some((d) => d.autoavaliacao) },
+    { id: 'nota10', nome: 'Nota 10', criterio: 'Gabarite um simulado (5+ questões)', ok: simPerfeito },
   ];
 }

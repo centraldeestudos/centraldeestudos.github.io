@@ -61,6 +61,9 @@ export function createStore(backend) {
       write(`${ROOT}:perfis`, read(`${ROOT}:perfis`, []).filter((p) => p.id !== id));
       if (read(`${ROOT}:atual`, null) === id) backend.removeItem(`${ROOT}:atual`);
     },
+    renomear(id, nome) {
+      write(`${ROOT}:perfis`, read(`${ROOT}:perfis`, []).map((p) => (p.id === id ? { ...p, nome: String(nome).slice(0, 40) } : p)));
+    },
     atual: () => read(`${ROOT}:atual`, null),
     selecionar: (id) => write(`${ROOT}:atual`, id),
     perfil,

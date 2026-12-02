@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { DISCIPLINAS, EDITAL } from '../src/data/edital-2022.js';
 import { LICOES, QUESTOES, DISCURSIVAS } from '../src/data/licoes-bd.js';
 import { pontuar, maxObjetiva, totalQuestoes, totalComDiscursiva } from '../src/logic/scoring.js';
-import { faseDoDia, projetar, janelaDoCiclo, defaultSchedule } from '../src/logic/cycle.js';
+import * as pl from '../src/logic/plano.js';
 import { novoItem, aplicarRevisao, adiar, vencidos } from '../src/logic/srs.js';
 import { localDate, addDays, diffDays } from '../src/logic/dates.js';
 import { createStore, memoryBackend } from '../src/logic/store.js';
@@ -87,7 +87,7 @@ test('gabaritos de BD: posição da alternativa correta varia (sem padrão fixo)
   assert.ok(pos.size >= 2);
 });
 
-// ---------- datas e escala ----------
+// ---------- datas ----------
 test('datas em America/Bahia: 01/12/2026 02:00Z ainda é 30/11 na Bahia', () => {
   assert.equal(localDate(new Date('2026-12-01T02:00:00Z')), '2026-11-30');
   assert.equal(localDate(new Date('2026-12-01T03:00:00Z')), '2026-12-01');
@@ -96,36 +96,72 @@ test('datas em America/Bahia: 01/12/2026 02:00Z ainda é 30/11 na Bahia', () => 
   assert.equal(diffDays('2026-11-27', '2026-12-02'), 5);
 });
 
-test('escala: ciclo de 5 dias a partir de 27/11/2026', () => {
-  const s = defaultSchedule();
-  const seq = projetar('2026-11-27', 11, s).map((d) => d.chave);
-  assert.deepEqual(seq, ['diurno', 'pre_noturno', 'pos_noturno', 'folga', 'folga', 'diurno', 'pre_noturno', 'pos_noturno', 'folga', 'folga', 'diurno']);
-  assert.equal(faseDoDia('2026-11-30', s).chave, 'folga');
-  assert.equal(faseDoDia('2026-11-26', s).chave, 'folga', 'antes da âncora também projeta');
-  assert.equal(faseDoDia('2027-03-01', s).chave, ['diurno', 'pre_noturno', 'pos_noturno', 'folga', 'folga'][diffDays('2026-11-27', '2027-03-01') % 5]);
-  // não fixa dia da semana: diurnos caem em dias da semana diferentes
-  const diurnos = projetar('2026-11-27', 40, s).filter((d) => d.chave === 'diurno').map((d) => new Date(`${d.date}T12:00:00Z`).getUTCDay());
-  assert.ok(new Set(diurnos).size > 1);
+// ---------- rotina: ofensiva, XP, meta, ciclo semanal, domínio ----------
+const tent = (questao, data, correta, extra = {}) => ({ questao, data, correta, confianca: 'certeza', disciplina: 'TI', nova: true, ...extra });
+
+test('ofensiva: conta dias seguidos e não quebra antes do fim de hoje', () => {
+  const S = st.estadoInicial();
+  assert.equal(pl.ofensiva(S, '2026-12-05').dias, 0);
+  S.tentativas.push(tent('a', '2026-12-02', true), tent('b', '2026-12-03', false), tent('c', '2026-12-04', true));
+  assert.deepEqual(pl.ofensiva(S, '2026-12-05'), { dias: 3, estudouHoje: false }, 'ontem ainda mantém a ofensiva');
+  assert.equal(pl.ofensiva(S, '2026-12-06').dias, 0, 'um dia inteiro sem estudo zera');
+  S.sessoes.push({ data: '2026-12-05', minutos: 5 });
+  assert.deepEqual(pl.ofensiva(S, '2026-12-05'), { dias: 4, estudouHoje: true });
+  assert.equal(pl.maiorOfensiva(S), 4);
 });
 
-test('escala: carga planejada do ciclo = 20+60+30+180+180 = 470 min', () => {
-  const j = janelaDoCiclo('2026-11-29', defaultSchedule());
-  assert.equal(j.inicio, '2026-11-27'); assert.equal(j.fim, '2026-12-01');
-  assert.equal(j.minutosPlanejados, 470);
+test('XP premia acerto e prática, não tempo de tela', () => {
+  const S = st.estadoInicial();
+  assert.equal(pl.xpTotal(S), 0);
+  S.sessoes.push({ data: '2026-12-05', minutos: 90 });
+  assert.equal(pl.xpTotal(S), 0, 'tempo sozinho não gera XP');
+  S.tentativas.push(tent('a', '2026-12-05', true), tent('a', '2026-12-05', true, { nova: false }), tent('b', '2026-12-05', false));
+  assert.equal(pl.xpTotal(S), 10 + 5 + 1);
 });
 
-test('escala: troca pontual, serviço extra e mudança permanente de ciclo', () => {
-  const s = defaultSchedule();
-  s.ajustes['2026-11-30'] = 'servico_extra';
-  assert.equal(faseDoDia('2026-11-30', s).chave, 'servico_extra');
-  assert.equal(faseDoDia('2026-11-30', s).minutos, 0);
-  assert.equal(faseDoDia('2026-12-01', s).chave, 'folga', 'ajuste não afeta outros dias');
-  s.ancoras.push({ desde: '2026-12-05', ancora: '2026-12-05' });
-  assert.equal(faseDoDia('2026-12-02', s).chave, 'diurno', 'antes da nova âncora mantém ciclo antigo');
-  assert.equal(faseDoDia('2026-12-05', s).chave, 'diurno');
-  assert.equal(faseDoDia('2026-12-06', s).chave, 'pre_noturno');
-  s.minutos.folga = 120;
-  assert.equal(faseDoDia('2026-12-08', s).minutos, 120);
+test('meta do dia, missões e semana usam só o que foi registrado', () => {
+  const S = st.estadoInicial();
+  S.plano = { questoesDia: 5, dias: [1, 3, 5] };
+  for (let i = 0; i < 3; i++) S.tentativas.push(tent(`q${i}`, '2026-12-02', i < 2));
+  const m = pl.metaDoDia(S, '2026-12-02');
+  assert.deepEqual([m.feitas, m.meta, m.ok, m.pct], [3, 5, false, 60]);
+  assert.equal(pl.missoes(S, '2026-12-02')[1].feito, 2);
+  const w = pl.semana(S, '2026-12-02'); // quarta-feira
+  assert.equal(w.inicio, '2026-11-29'); assert.equal(w.fim, '2026-12-05');
+  assert.equal(w.metaSemana, 15); assert.equal(w.feitas, 3);
+  assert.deepEqual(w.dias.map((d) => d.planejado), [false, true, false, true, false, true, false]);
+  assert.ok(w.dias[3].hoje && w.dias[3].estudou && w.dias[4].futuro);
+  assert.equal(pl.algumDiaBateuMeta(S), false);
+  for (let i = 3; i < 5; i++) S.tentativas.push(tent(`q${i}`, '2026-12-02', true));
+  assert.equal(pl.algumDiaBateuMeta(S), true);
+});
+
+test('domínio: vale a última tentativa; chute não domina', () => {
+  const S = st.estadoInicial();
+  S.tentativas.push(tent('a', '2026-12-01', true), tent('a', '2026-12-02', false), tent('b', '2026-12-02', true, { confianca: 'chute' }), tent('c', '2026-12-02', true));
+  assert.deepEqual([...pl.dominadas(S)], ['c']);
+  const pr = pl.progressoPorDisciplina(S, [{ id: 'TI', nome: 'TI' }], [{ id: 'a', disciplina: 'TI' }, { id: 'b', disciplina: 'TI' }, { id: 'c', disciplina: 'TI' }, { id: 'd', disciplina: 'TI' }]);
+  assert.deepEqual([pr[0].dominadas, pr[0].feitas, pr[0].total, pr[0].pct], [1, 3, 4, 25]);
+});
+
+test('ciclo de matérias: sem histórico começa pela de maior valor; depois equilibra', () => {
+  const S = st.estadoInicial();
+  let c = pl.proximaDoCiclo(S, DISCIPLINAS, '2026-12-02');
+  const maior = [...DISCIPLINAS].sort((a, b) => b.questoes * b.peso - a.questoes * a.peso)[0];
+  assert.equal(c.proxima.id, maior.id);
+  assert.ok(Math.abs(c.linhas.reduce((a, l) => a + l.alvo, 0) - 1) < 1e-9);
+  for (let i = 0; i < 30; i++) S.tentativas.push(tent(`x${i}`, '2026-12-01', true, { disciplina: maior.id }));
+  c = pl.proximaDoCiclo(S, DISCIPLINAS, '2026-12-02');
+  assert.notEqual(c.proxima.id, maior.id, 'depois de muito ' + maior.id + ', sugere outra');
+});
+
+test('migração v1 → v2: remove a escala, preserva o progresso e não reabre as boas-vindas', () => {
+  const v1 = { versao: 1, escala: { ancoras: [] }, tentativas: [tent('a', '2026-11-30', true)], ajustes: { fonte: 20 } };
+  const S = st.migrar(v1);
+  assert.equal(S.escala, undefined); assert.equal(S.versao, 2);
+  assert.equal(S.tentativas.length, 1); assert.equal(S.ajustes.fonte, 20);
+  assert.ok(S.onboarding.concluidoEm); assert.equal(S.plano.questoesDia, 10);
+  assert.equal(st.migrar(null).onboarding.concluidoEm, null, 'perfil novo vê as boas-vindas');
 });
 
 // ---------- revisão espaçada ----------
@@ -203,7 +239,7 @@ test('jornada: abrir → responder → erro classificado → concluir → revis�
 
 test('recomendação: explica o motivo e respeita pré-requisitos e revisões', () => {
   const S = st.estadoInicial();
-  const base = { licoes: LICOES, discursivas: DISCURSIVAS, hoje: '2026-11-30', fase: { minutos: 180 } };
+  const base = { licoes: LICOES, discursivas: DISCURSIVAS, hoje: '2026-11-30', fase: { minutos: 60 } };
   let r = recomendar({ estado: S, ...base });
   assert.equal(r.principal.href, '#/licao/bd-01', 'bd-02 exige bd-01');
   assert.ok(r.principal.motivo.length > 20);
@@ -221,7 +257,10 @@ test('recomendação: explica o motivo e respeita pré-requisitos e revisões', 
 
 test('conquistas dependem de critérios registrados, nunca presumidos', () => {
   const S = st.estadoInicial();
-  assert.ok(st.conquistas(S).every((c) => !c.ok));
+  assert.ok(st.conquistas(S, '2026-12-01').every((c) => !c.ok));
+  assert.equal(st.conquistas(S).length, 12);
+  S.tentativas.push(tent('a', '2026-12-01', true));
+  assert.deepEqual(st.conquistas(S, '2026-12-01').filter((c) => c.ok).map((c) => c.id), ['primeiro-passo']);
 });
 
 // ---------- isolamento entre perfis ----------

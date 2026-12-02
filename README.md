@@ -1,4 +1,4 @@
-# SEFAZ-BA TI — Central de Estudos (v0.3)
+# Central de Estudos (v0.4) · Klogan Labs
 
 Plataforma de estudo para **Agente de Tributos Estaduais — TI (SEFAZ-BA)**, organizada pela matriz histórica do **Edital SAEB nº 001/2022 (FGV)**. Base de continuidade: `SEFAZ-BA-TI-Conteudo-e-Projeto.md` v1.0.
 
@@ -60,7 +60,9 @@ Para testar datas futuras (revisões D+1/D+7/D+30) sem esperar, abra `http://loc
 - **Revisão por habilidade**, não por questão: cada revisão usa, de preferência, uma questão ainda não vista do mesmo objetivo.
 - **Regras de revisão**: D+1 depois do estudo; acerto com certeza avança (D+7, D+30, 90); dúvida repete o intervalo; erro ou chute volta para D+1; adiar não conta como revisão. Retenção demonstrada = acerto com certeza depois de pelo menos 7 dias reais.
 - **Erro em simulado** antecipa a revisão daquela habilidade para D+1; acerto em simulado não avança estágio.
-- **Fases da escala por dia**: dia 0 diurno (20 min), dia 1 folga com noturno à noite (60), dia 2 saída do noturno (30, opcional), dias 3–4 folga (180 cada). Ciclo de 470 min sugeridos.
+- **Rotina do aluno** (v0.4, substitui a antiga escala de trabalho): meta diária em questões e dias planejados, ofensiva (dias seguidos com estudo registrado), XP só por prática e acerto (nunca por tempo de tela), missões do dia, 12 conquistas e ciclo de matérias proporcional a questões × peso. Estado v2 migra perfis v1 sem perder progresso.
+- **Aulas completas** (`src/data/aulas.js`): três camadas, comparação com limites, visual interativo em HTML/SVG dentro do app (funciona offline), exercícios com pistas, revisão e referências. Piloto: RLM-01 (conectivos e tabela-verdade), em revisão.
+- **Configurações extras** (experiência, notificações, conta, redes sociais, privacidade, assinatura, suporte) aparecem desligadas até aprovação.
 - **Edital**: em 30/11/2026, nenhum novo edital de abertura localizado; Cesgranrio contratada (notícias de 27–30/11/2026). Contratação de banca não é edital.
 
 ## Estrutura
@@ -72,6 +74,7 @@ server.mjs                  servidor estático local
 src/app.js                  interface e rotas
 src/data/edital-2022.js     matriz, tópicos, fontes, verificação
 src/data/licoes-bd.js       lições, questões e discursiva de TI-06
-src/logic/*.js              datas, escala, revisão, pontuação, armazenamento, estado, recomendação
+src/data/aulas.js           aulas completas (piloto RLM-01) e suas questões
+src/logic/*.js              datas, rotina (plano.js), revisão, pontuação, armazenamento, estado, recomendação
 tests/*.test.js             27 testes (lógica, conteúdo e contraste)
 ```
