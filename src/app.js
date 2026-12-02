@@ -6,6 +6,7 @@ import { COMERCIAL } from './data/planos.js';
 import { localDate, addDays, diffDays, fmtDate, relativeLabel } from './logic/dates.js';
 import * as pl from './logic/plano.js';
 import { AULAS, QUESTOES_AULAS, aula as aulaPorId, aulasDoTopico } from './data/aulas.js';
+import { REMEDIOS, TRIAGEM, CASOS } from './data/aula-const-02.js';
 import { INTERVALOS, vencidos, adiar } from './logic/srs.js';
 import { pontuar, maxObjetiva, totalQuestoes } from './logic/scoring.js';
 import { createStore, localStorageBackend } from './logic/store.js';
@@ -643,11 +644,47 @@ function explicarOp(op, p, q) {
   return `${base} Com p = ${VF(p)} e q = ${VF(q)}, o resultado é ${VF(r)}.`;
 }
 
+let remedio = { passo: 0, resultado: null, caminho: [], casos: {} };
+function qualRemedioHTML() {
+  const r = remedio; const res = r.resultado && REMEDIOS[r.resultado];
+  const acertos = CASOS.filter((c, i) => r.casos[i] === c.certo).length; const feitos = Object.keys(r.casos).length;
+  return `<section class="card visual" aria-labelledby="tri-t" id="tri-sec">
+    <div class="kicker">Recurso visual interativo</div>
+    <h2 id="tri-t" tabindex="-1" style="margin:.2rem 0 .4rem;font-size:1.35rem">Qual remédio usar?</h2>
+    <p class="small"><b>O que está representado:</b> a ordem de perguntas que um profissional faz para escolher o remédio. <b>Onde começar:</b> pense num caso (por exemplo, o da situação inicial) e responda sim ou não. Repare que o mandado de segurança vem por último: ele é residual.</p>
+    <ol class="clean triagem" aria-label="Perguntas da triagem">${TRIAGEM.map((t, i) => {
+      const resp = r.caminho.find(([k]) => k === i);
+      const atual = !r.resultado && i === r.passo;
+      const est = resp ? (resp[1] ? 'sim' : 'nao') : atual ? 'atual' : 'futuro';
+      return `<li class="tri-item ${est}"><span class="tri-n" aria-hidden="true">${i + 1}</span><div><p style="margin:0">${esc(t.pergunta)}</p>
+        ${resp ? `<span class="small"><b>${resp[1] ? 'Sim' : 'Não'}</b>${resp[1] ? ` → ${esc(REMEDIOS[t.sim].nome)}` : ' → próxima pergunta'}</span>` : ''}
+        ${atual ? '<div class="row" style="gap:.5rem;margin-top:.5rem"><button class="btn small primary" data-act="triSim">Sim</button><button class="btn small" data-act="triNao">Não</button></div>' : ''}</div></li>`;
+    }).join('')}</ol>
+    ${r.resultado ? `<div class="fb ${res ? 'ok' : 'bad'}" role="status">${res ? ICO.ok : ICO.info}<div>${res ? `<b>${esc(res.nome)}</b> ${esc(res.protege)} <span class="small">(${esc(res.base)})</span>` : '<b>Nenhum remédio constitucional se encaixa.</b> O caso vai por uma ação comum. Remédio constitucional não serve para tudo: cada um tem requisitos próprios.'}</div></div>
+      <button class="btn small ghost" data-act="triReset">Recomeçar com outro caso</button>` : ''}
+
+    <h3 style="margin-top:1.2rem">Classifique os casos <span class="small muted num">(${acertos} de ${CASOS.length} certos)</span></h3>
+    <p class="small muted">Preveja: qual remédio cada pessoa deve usar? Toque em uma sigla.</p>
+    <ol class="clean casos">${CASOS.map((c, i) => {
+      const esc8 = r.casos[i]; const ok = esc8 === c.certo;
+      return `<li id="caso-${i}" tabindex="-1"><p style="margin:0 0 .4rem">${esc(c.texto)}</p>
+        <div class="chips siglas" role="group" aria-label="Remédio para o caso ${i + 1}">${Object.entries(REMEDIOS).map(([k, m]) => `<button class="opt sigla" data-act="caso" data-i="${i}" data-r="${k}" aria-pressed="${esc8 === k}" style="--c:${m.cor}" title="${esc(m.nome)}">${m.sigla}<span class="sr-only"> (${esc(m.nome)})</span></button>`).join('')}</div>
+        ${esc8 ? `<p class="small ${ok ? 'ok-txt' : 'bad-txt'}" role="status" style="margin:.4rem 0 0">${ok ? '✓ Certo.' : `✗ Não: é ${esc(REMEDIOS[c.certo].nome)}.`} ${esc(c.porque)}</p>` : ''}</li>`;
+    }).join('')}</ol>
+    ${feitos === CASOS.length ? `<p class="info-box small">${acertos === CASOS.length ? 'Todos certos! A lógica da triagem está firme.' : `Você acertou ${acertos} de ${CASOS.length}. Releia os casos marcados com ✗ e refaça a triagem com eles.`}</p>` : ''}
+
+    <details style="margin-top:1rem"><summary><b>Quadro comparativo dos cinco remédios</b></summary>
+      <div class="quadro">${Object.values(REMEDIOS).map((m) => `<div class="quadro-item" style="--c:${m.cor}"><div class="quadro-t"><span class="sigla-bola">${m.sigla}</span><b>${esc(m.nome)}</b></div>
+        <p class="small"><b>Protege:</b> ${esc(m.protege)}</p><p class="small"><b>Quem usa:</b> ${esc(m.quem)}</p><p class="small"><b>Custos e prazo:</b> ${esc(m.custo)}</p><p class="small muted" style="margin:0">${esc(m.base)}</p></div>`).join('')}</div></details>
+    <p class="small muted" style="margin:.7rem 0 0"><b>Relação com o conceito técnico:</b> as perguntas seguem os incisos LXVIII a LXXIII do art. 5º. Simplificação: a triagem mostra só o essencial; requisitos como competência do juízo, prazo e legitimidade estão no quadro e no texto da aula.</p>
+  </section>`;
+}
+
 let estadoAula = {}; // por aula: { expl, ex, pistas: {qid: n}, revelar: {i: true}, camada }
 function viewAula(id) {
   const a = aulaPorId(id);
   if (!a) return '<h1>Aula não encontrada</h1><a class="btn" href="#/trilha">Voltar</a>';
-  if (licaoAberta !== id) { st.abrirLicao(S, id, new Date().toISOString()); licaoAberta = id; salvar(); visualAula = { op: 'se', p: true, q: false, previsao: null, comparar: false }; }
+  if (licaoAberta !== id) { st.abrirLicao(S, id, new Date().toISOString()); licaoAberta = id; salvar(); visualAula = { op: 'se', p: true, q: false, previsao: null, comparar: false }; remedio = { passo: 0, resultado: null, caminho: [], casos: {} }; }
   const ea = (estadoAula[id] = estadoAula[id] || { expl: -1, ex: -1, pistas: {}, revelar: {}, camada: 'zero' });
   const reg = S.licoes[id];
   const rerender = (alvo) => { focarApos = alvo; render(); };
@@ -663,6 +700,10 @@ function viewAula(id) {
   ctl.visPrever = (el) => { visualAula.previsao = el.dataset.r === '1'; rerender('vis-t'); };
   ctl.visReset = () => { visualAula.previsao = null; rerender('vis-t'); };
   ctl.visComparar = () => { visualAula.comparar = !visualAula.comparar; rerender('vis-t'); };
+  ctl.triSim = () => { const t = TRIAGEM[remedio.passo]; remedio.caminho.push([remedio.passo, true]); remedio.resultado = t.sim; rerender('tri-t'); };
+  ctl.triNao = () => { remedio.caminho.push([remedio.passo, false]); if (remedio.passo + 1 >= TRIAGEM.length) remedio.resultado = 'nenhum'; else remedio.passo += 1; rerender('tri-t'); };
+  ctl.triReset = () => { remedio.passo = 0; remedio.resultado = null; remedio.caminho = []; rerender('tri-t'); };
+  ctl.caso = (el) => { remedio.casos[el.dataset.i] = el.dataset.r; rerender(`caso-${el.dataset.i}`); };
   ctl.explicacao = (el) => { reg.explicacao = el.value; salvar(); };
   ctl.salvarNota = () => {
     const txt = (reg.explicacao || '').trim();
@@ -727,7 +768,7 @@ function viewAula(id) {
     <div class="limites"><b>Onde a comparação falha</b>${esc(a.analogia.limites)}</div>
   </section>
 
-  ${tabelaVerdadeHTML()}
+  ${a.visual === 'qual-remedio' ? qualRemedioHTML() : tabelaVerdadeHTML()}
 
   <section class="card concept"><span class="term">Termo de prova</span><h3>${esc(a.definicao.titulo)}</h3><ul>${a.definicao.itens.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
 
@@ -737,7 +778,7 @@ function viewAula(id) {
 
   ${exercicio(a.exercicioAcompanhado, 'Exercício acompanhado', 'Tente com pistas, se precisar')}
   ${exercicio(a.exercicioIndependente, 'Exercício independente', 'Agora, outra situação')}
-  ${exercicio(a.exercicioExtra, 'Desafio (opcional)', 'Suficiente, necessário e equivalente')}
+  ${exercicio(a.exercicioExtra, 'Desafio (opcional)', esc(a.desafioTitulo || 'Mais um'))}
 
   <section class="bloco" aria-labelledby="erros-t"><h2 id="erros-t" class="bloco-t">Erros frequentes</h2>
     <ul class="clean erros-freq">${a.errosFrequentes.map(([e, c]) => `<li><span class="x" aria-hidden="true">${ICO.x}</span><div><b>${esc(e)}</b><span class="small">${esc(c)}</span></div></li>`).join('')}</ul></section>

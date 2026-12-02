@@ -1,0 +1,49 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { AULAS, QUESTOES_AULAS } from '../src/data/aulas.js';
+import { REMEDIOS, TRIAGEM, CASOS } from '../src/data/aula-const-02.js';
+import { DISCIPLINAS, topico } from '../src/data/edital-2022.js';
+
+test('aulas: estrutura completa do padrão (camadas, comparação, exercícios, revisão, referências)', () => {
+  for (const a of AULAS) {
+    assert.ok(topico(a.topico), `${a.id}: tópico fora da matriz`);
+    assert.ok(DISCIPLINAS.some((d) => d.id === a.disciplina));
+    for (const k of ['zero', 'melhor', 'prova']) assert.ok(a.camadas[k].length >= 3, `${a.id}: camada ${k}`);
+    assert.ok(a.explicacoesAlternativas.length >= 2 && a.exemplos.length >= 3);
+    assert.ok(a.analogia.limites.length > 40 && a.analogia.correspondencias.length >= 3, `${a.id}: analogia sem limites ou correspondências`);
+    assert.ok(['tabela-verdade', 'qual-remedio'].includes(a.visual), `${a.id}: visual desconhecido`);
+    assert.ok(a.exemploResolvido.passos.length >= 4);
+    assert.ok(a.errosFrequentes.length >= 3 && a.revisao.length >= 3);
+    assert.equal(a.estado, 'em_revisao', 'nenhuma aula aparece como validada sem revisor humano');
+    assert.equal(a.autoria.validacaoHumana, null);
+    for (const r of a.referencias) { assert.match(r.url, /^https:\/\//); assert.match(r.consulta, /^\d{4}-\d{2}-\d{2}$/); assert.ok(r.trechos.length > 10); }
+    for (const qid of [a.exercicioAcompanhado, a.exercicioIndependente, a.exercicioExtra]) {
+      const q = QUESTOES_AULAS.find((x) => x.id === qid);
+      assert.ok(q, `${a.id}: questão ${qid} ausente`);
+      assert.equal(q.skill, a.skill); assert.equal(q.topico, a.topico);
+    }
+  }
+});
+
+test('questões das aulas: 5 alternativas, 1 correta, comentário em todas, pistas graduais, gabarito variado', () => {
+  const ids = new Set();
+  for (const q of QUESTOES_AULAS) {
+    assert.ok(!ids.has(q.id), `id repetido ${q.id}`); ids.add(q.id);
+    assert.equal(q.alternativas.length, 5, q.id);
+    assert.equal(q.alternativas.filter((x) => x.correta).length, 1, q.id);
+    for (const alt of q.alternativas) assert.match(alt.comentario, alt.correta ? /^Correta\./ : /^Incorreta\./, `${q.id}: ${alt.texto}`);
+    assert.ok(q.pistas.length >= 3, `${q.id}: pistas`);
+    assert.ok(q.simples.length > 30);
+  }
+  for (const a of AULAS) {
+    const pos = [a.exercicioAcompanhado, a.exercicioIndependente, a.exercicioExtra].map((id) => QUESTOES_AULAS.find((q) => q.id === id).alternativas.findIndex((x) => x.correta));
+    assert.ok(new Set(pos).size >= 2, `${a.id}: gabaritos na mesma posição`);
+  }
+});
+
+test('visual de remédios: triagem termina no mandado de segurança (residual) e todos os casos têm resposta válida', () => {
+  assert.deepEqual(TRIAGEM.map((t) => t.sim), ['hc', 'hd', 'mi', 'ap', 'ms']);
+  for (const c of CASOS) { assert.ok(REMEDIOS[c.certo], c.texto); assert.ok(c.porque.length > 20); }
+  assert.ok(new Set(CASOS.map((c) => c.certo)).size === 5, 'os casos cobrem os cinco remédios');
+  for (const m of Object.values(REMEDIOS)) assert.match(m.base, /CF, art\. 5º/);
+});

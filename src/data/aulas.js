@@ -1,3 +1,4 @@
+import { AULA_CONST02, QUESTOES_CONST02 } from './aula-const-02.js';
 // Aulas completas (padrão do "prompt mestre"): três camadas, comparação com limites, visual interativo,
 // exercícios com pistas, erros frequentes, explicação pelo aluno, revisão e referências rastreáveis.
 // Estado editorial: "em_revisao" = rascunho conferido pelo autor contra a fonte; revisão humana PENDENTE.
@@ -20,6 +21,7 @@ const SKILL = 'rlm-condicional';
 const base = { skill: SKILL, disciplina: 'RLM', topico: 'RLM-01', versao: 1, autoria: AUTORIA };
 
 export const QUESTOES_AULAS = [
+  ...QUESTOES_CONST02,
   {
     ...base, id: 'aula-rlm01-q1',
     enunciado: 'Um professor promete: “Se a turma entregar o trabalho, então haverá revisão na sexta”. Em qual situação a promessa foi QUEBRADA (a frase é falsa)?',
@@ -80,6 +82,8 @@ export const AULAS = [
     topico: 'RLM-01',
     skill: SKILL,
     titulo: 'Conectivos lógicos e tabela-verdade',
+    visual: 'tabela-verdade',
+    desafioTitulo: 'Suficiente, necessário e equivalente',
     subtitulo: 'Quando uma frase com “e”, “ou” e “se… então” é verdadeira',
     duracaoMin: 15,
     estado: 'em_revisao',
@@ -173,6 +177,7 @@ export const AULAS = [
     ],
     referencias: [FONTE_UFMG],
   },
+  AULA_CONST02,
 ];
 
 export function aula(id) { return AULAS.find((a) => a.id === id); }

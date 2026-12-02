@@ -492,3 +492,22 @@ main { padding-bottom: 2rem; }
 @media (min-width: 900px) { .rodape-site { padding-bottom: 2rem; } }
 @media (prefers-reduced-motion: reduce) { .btn, .caminho .no, .bar.grossa i { transition: none; } }
 :root[data-movimento="reduzido"] .btn, :root[data-movimento="reduzido"] .bar.grossa i { transition: none; }
+
+/* visual "qual remédio usar?" */
+.triagem li.tri-item { display: flex; gap: .7rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.triagem .tri-n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; flex: none; font-weight: 700; background: var(--surface-2); border: 2px solid var(--line); }
+.triagem .atual .tri-n { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.triagem .sim .tri-n { background: var(--ok); color: #fff; border-color: var(--ok); }
+.triagem .nao .tri-n { background: var(--surface-2); color: var(--muted); }
+.triagem .futuro { opacity: .55; }
+.casos li { padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.chips.siglas { display: grid; grid-template-columns: repeat(5, 1fr); gap: .35rem; }
+.siglas .sigla { min-width: 0; min-height: 44px; padding: .4rem 0; justify-content: center; font-weight: 800; }
+.siglas .sigla[aria-pressed="true"] { background: var(--c); color: #fff; border-color: var(--c); }
+.ok-txt { color: var(--on-ok); } .bad-txt { color: var(--on-bad); }
+:root[data-tema="escuro"] .ok-txt, :root[data-tema="escuro"] .bad-txt { color: var(--text); }
+.quadro { display: grid; gap: .6rem; margin-top: .7rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.quadro-item { border: 1px solid var(--line); border-left: 6px solid var(--c); border-radius: var(--r-md); padding: .7rem .8rem; background: var(--surface-2); }
+.quadro-item p { margin: .3rem 0; }
+.quadro-t { display: flex; gap: .5rem; align-items: center; }
+.sigla-bola { width: 34px; height: 34px; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: .8rem; flex: none; }
