@@ -8,6 +8,7 @@ import * as pl from './logic/plano.js';
 import { AULAS, QUESTOES_AULAS, aula as aulaPorId, aulasDoTopico } from './data/aulas.js';
 import { REMEDIOS, TRIAGEM, CASOS } from './data/aula-const-02.js';
 import { FRASES_CRASE } from './data/aula-port-05.js';
+import { CHAVES, RESULTADO_CHAVE, OBJETIVOS_CRIPTO } from './data/aula-ti-09.js';
 import { INTERVALOS, vencidos, adiar } from './logic/srs.js';
 import { pontuar, maxObjetiva, totalQuestoes } from './logic/scoring.js';
 import { createStore, localStorageBackend } from './logic/store.js';
@@ -704,11 +705,60 @@ function craseHTML() {
   </section>`;
 }
 
+let labChaves = { obj: 'sigilo', chave: null, acertos: {} };
+const HASH_BASE = 'Pague R$ 100,00 ao fornecedor.';
+let hashBaseHex = null;
+async function sha256(txt) {
+  if (!globalThis.crypto?.subtle) return null;
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+async function calcHash(txt) {
+  const out = document.getElementById('hash-out'); const cmp = document.getElementById('hash-cmp');
+  if (!out) return;
+  hashBaseHex = hashBaseHex || await sha256(HASH_BASE);
+  const h = await sha256(txt);
+  if (!h) { out.textContent = 'Este navegador não permite calcular o hash aqui.'; return; }
+  const dif = [...h].filter((c, i) => c !== hashBaseHex[i]).length;
+  out.innerHTML = [...h].map((c, i) => `<span class="${c !== hashBaseHex[i] ? 'dif' : ''}">${c}</span>`).join('');
+  cmp.textContent = txt === HASH_BASE ? 'Texto original: este é o hash de referência.' : `${dif} de 64 caracteres do hash mudaram (destacados). O tamanho continua o mesmo: 64 caracteres hexadecimais (256 bits).`;
+}
+function chavesHTML() {
+  const L = labChaves; const obj = OBJETIVOS_CRIPTO[L.obj]; const r = L.chave && RESULTADO_CHAVE[L.chave];
+  const ok = L.chave === obj.certo; const ch = CHAVES.find((c) => c.id === L.chave);
+  return `<section class="card visual" aria-labelledby="ch-t">
+    <div class="kicker">Recurso visual interativo</div>
+    <h2 id="ch-t" tabindex="-1" style="margin:.2rem 0 .4rem;font-size:1.35rem">Laboratório das chaves</h2>
+    <p class="small"><b>O que está representado:</b> Ana envia uma mensagem a Beto. Cada um tem um par de chaves (pública e privada). <b>Onde começar:</b> escolha o objetivo, preveja qual chave Ana deve usar e toque nela.</p>
+    <div class="seg" role="group" aria-label="Objetivo">${Object.entries(OBJETIVOS_CRIPTO).map(([k, o]) => `<button data-act="chObj" data-o="${k}" aria-pressed="${L.obj === k}">${L.acertos[k] ? '✓ ' : ''}${esc(o.titulo.split(' (')[0])}</button>`).join('')}</div>
+    <div class="cenario" aria-hidden="true">
+      <div class="pessoa"><span class="av">A</span><b>Ana</b><span class="kp pub">pública A</span><span class="kp priv">privada A</span></div>
+      <div class="envio"><span class="msg ${r ? (r.sigilo ? 'trancada' : 'aberta') : ''}">${r ? (r.sigilo ? ICO.cadeado : ICO.lapis) : '✉'}</span><span class="seta">→</span><span class="small muted">${ch ? esc(ch.rotulo) : 'escolha uma chave'}</span></div>
+      <div class="pessoa"><span class="av b">B</span><b>Beto</b><span class="kp pub">pública B</span><span class="kp priv">privada B</span></div>
+    </div>
+    <p style="margin:.5rem 0"><b>${esc(obj.pergunta)}</b></p>
+    <div class="chaves-grid">${CHAVES.map((c) => `<button class="chave ${c.tipo === 'privada' ? 'priv' : 'pub'}" data-act="chChave" data-k="${c.id}" aria-pressed="${L.chave === c.id}"><span aria-hidden="true">🔑</span> ${esc(c.rotulo)}</button>`).join('')}</div>
+    ${r ? `<div class="fb ${ok ? 'ok' : 'bad'}" role="status">${ok ? ICO.ok : ICO.x}<div><b>${ok ? 'Isso mesmo.' : 'Não atende a este objetivo.'}</b> ${esc(r.abre)} ${esc(r.nota)}</div></div>
+      <table class="tv" style="margin-top:.5rem"><caption class="small muted" style="caption-side:top;text-align:left">O que essa escolha garante</caption><tbody><tr><th scope="row">Sigilo</th><td class="${r.sigilo ? 'v' : 'f'}">${r.sigilo ? 'Sim' : 'Não'}</td></tr><tr><th scope="row">Prova de que foi Ana</th><td class="${r.assinatura ? 'v' : 'f'}">${r.assinatura ? 'Sim' : 'Não'}</td></tr></tbody></table>` : ''}
+    ${L.acertos.sigilo && L.acertos.assinatura ? '<p class="info-box small">Você resolveu os dois objetivos. Resumo: sigilo usa a chave pública de quem recebe; assinatura usa a chave privada de quem envia.</p>' : ''}
+
+    <h3 style="margin-top:1.3rem">Calculador de hash (SHA-256 real)</h3>
+    <p class="small muted">Preveja: se você mudar só uma letra ou um número do texto, quanto do hash muda? Edite e veja. O cálculo é feito no seu aparelho; nada é enviado.</p>
+    <label class="field" for="hash-txt">Texto</label>
+    <textarea id="hash-txt" rows="2" data-input="hashIn">${esc(L.texto ?? HASH_BASE)}</textarea>
+    <button class="btn small ghost" data-act="hashReset" style="padding-left:0">Voltar ao texto original</button>
+    <p class="small" style="margin:.4rem 0 .2rem"><b>Hash:</b></p>
+    <code class="hash-out" id="hash-out" aria-live="polite">calculando…</code>
+    <p class="small" id="hash-cmp" style="margin:.4rem 0 0"></p>
+    <p class="small muted" style="margin:.7rem 0 0"><b>Relação com o conceito técnico:</b> o laboratório mostra a regra “o que uma chave do par fecha, só a outra abre”. O calculador mostra que o hash tem tamanho fixo e muda por inteiro com qualquer alteração. Simplificação: na prática, a assinatura é feita sobre o hash e o sigilo usa uma chave de sessão simétrica.</p>
+  </section>`;
+}
+
 let estadoAula = {}; // por aula: { expl, ex, pistas: {qid: n}, revelar: {i: true}, camada }
 function viewAula(id) {
   const a = aulaPorId(id);
   if (!a) return '<h1>Aula não encontrada</h1><a class="btn" href="#/trilha">Voltar</a>';
-  if (licaoAberta !== id) { st.abrirLicao(S, id, new Date().toISOString()); licaoAberta = id; salvar(); visualAula = { op: 'se', p: true, q: false, previsao: null, comparar: false }; remedio = { passo: 0, resultado: null, caminho: [], casos: {} }; labCrase = { resp: {}, teste: {} }; }
+  if (licaoAberta !== id) { st.abrirLicao(S, id, new Date().toISOString()); licaoAberta = id; salvar(); visualAula = { op: 'se', p: true, q: false, previsao: null, comparar: false }; remedio = { passo: 0, resultado: null, caminho: [], casos: {} }; labCrase = { resp: {}, teste: {} }; labChaves = { obj: 'sigilo', chave: null, acertos: {} }; }
   const ea = (estadoAula[id] = estadoAula[id] || { expl: -1, ex: -1, pistas: {}, revelar: {}, camada: 'zero' });
   const reg = S.licoes[id];
   const rerender = (alvo) => { focarApos = alvo; render(); };
@@ -727,6 +777,10 @@ function viewAula(id) {
   ctl.triSim = () => { const t = TRIAGEM[remedio.passo]; remedio.caminho.push([remedio.passo, true]); remedio.resultado = t.sim; rerender('tri-t'); };
   ctl.triNao = () => { remedio.caminho.push([remedio.passo, false]); if (remedio.passo + 1 >= TRIAGEM.length) remedio.resultado = 'nenhum'; else remedio.passo += 1; rerender('tri-t'); };
   ctl.triReset = () => { remedio.passo = 0; remedio.resultado = null; remedio.caminho = []; rerender('tri-t'); };
+  ctl.chObj = (el) => { labChaves.obj = el.dataset.o; labChaves.chave = null; rerender('ch-t'); };
+  ctl.chChave = (el) => { labChaves.chave = el.dataset.k; if (el.dataset.k === OBJETIVOS_CRIPTO[labChaves.obj].certo) labChaves.acertos[labChaves.obj] = true; rerender('ch-t'); };
+  ctl.hashIn = (el) => { labChaves.texto = el.value; calcHash(el.value); };
+  ctl.hashReset = () => { const ta = document.getElementById('hash-txt'); ta.value = HASH_BASE; labChaves.texto = HASH_BASE; calcHash(HASH_BASE); };
   ctl.craseTeste = (el) => { labCrase.teste[el.dataset.i] = true; rerender(`fr-${el.dataset.i}`); };
   ctl.craseResp = (el) => { labCrase.resp[el.dataset.i] = el.dataset.v; rerender(`fr-${el.dataset.i}`); };
   ctl.caso = (el) => { remedio.casos[el.dataset.i] = el.dataset.r; rerender(`caso-${el.dataset.i}`); };
@@ -752,6 +806,7 @@ function viewAula(id) {
     st.concluirLicao(S, { id, skill: a.skill }, hoje(), new Date().toISOString());
     salvar('Aula concluída. A primeira revisão fica para amanhã.'); rerender('concluida');
   };
+  if (a.visual === 'chaves') ctl.depois = () => calcHash(document.getElementById('hash-txt')?.value ?? HASH_BASE);
   ligarTTS(() => [a.situacao, ...a.camadas[ea.camada]].join(' ').replace(/\*\*/g, ''));
 
   const exercicio = (qid, rotulo, sub) => {
@@ -794,7 +849,7 @@ function viewAula(id) {
     <div class="limites"><b>Onde a comparação falha</b>${esc(a.analogia.limites)}</div>
   </section>
 
-  ${a.visual === 'qual-remedio' ? qualRemedioHTML() : a.visual === 'crase' ? craseHTML() : tabelaVerdadeHTML()}
+  ${a.visual === 'qual-remedio' ? qualRemedioHTML() : a.visual === 'crase' ? craseHTML() : a.visual === 'chaves' ? chavesHTML() : tabelaVerdadeHTML()}
 
   <section class="card concept"><span class="term">Termo de prova</span><h3>${esc(a.definicao.titulo)}</h3><ul>${a.definicao.itens.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
 

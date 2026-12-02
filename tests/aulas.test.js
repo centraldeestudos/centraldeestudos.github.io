@@ -4,6 +4,7 @@ import { AULAS, QUESTOES_AULAS } from '../src/data/aulas.js';
 import { REMEDIOS, TRIAGEM, CASOS } from '../src/data/aula-const-02.js';
 import { DISCIPLINAS, topico } from '../src/data/edital-2022.js';
 import { FRASES_CRASE } from '../src/data/aula-port-05.js';
+import { CHAVES, RESULTADO_CHAVE, OBJETIVOS_CRIPTO } from '../src/data/aula-ti-09.js';
 
 test('aulas: estrutura completa do padrão (camadas, comparação, exercícios, revisão, referências)', () => {
   for (const a of AULAS) {
@@ -12,7 +13,7 @@ test('aulas: estrutura completa do padrão (camadas, comparação, exercícios, 
     for (const k of ['zero', 'melhor', 'prova']) assert.ok(a.camadas[k].length >= 3, `${a.id}: camada ${k}`);
     assert.ok(a.explicacoesAlternativas.length >= 2 && a.exemplos.length >= 3);
     assert.ok(a.analogia.limites.length > 40 && a.analogia.correspondencias.length >= 3, `${a.id}: analogia sem limites ou correspondências`);
-    assert.ok(['tabela-verdade', 'qual-remedio', 'crase'].includes(a.visual), `${a.id}: visual desconhecido`);
+    assert.ok(['tabela-verdade', 'qual-remedio', 'crase', 'chaves'].includes(a.visual), `${a.id}: visual desconhecido`);
     assert.ok(a.exemploResolvido.passos.length >= 4);
     assert.ok(a.errosFrequentes.length >= 3 && a.revisao.length >= 3);
     assert.equal(a.estado, 'em_revisao', 'nenhuma aula aparece como validada sem revisor humano');
@@ -54,4 +55,12 @@ test('laboratório da crase: cada frase tem resposta entre as opções, teste e 
   for (const f of FRASES_CRASE) { assert.ok(f.opcoes.includes(f.certo), f.antes); assert.ok(f.teste.length > 20 && f.regra.length > 15); }
   const comAcento = FRASES_CRASE.filter((f) => /[àÀ]/.test(f.certo)).length;
   assert.ok(comAcento >= 3 && FRASES_CRASE.length - comAcento >= 3, 'equilíbrio entre casos com e sem crase');
+});
+
+test('laboratório das chaves: sigilo = pública do destinatário; assinatura = privada do remetente', () => {
+  assert.equal(OBJETIVOS_CRIPTO.sigilo.certo, 'pubB');
+  assert.equal(OBJETIVOS_CRIPTO.assinatura.certo, 'privA');
+  for (const c of CHAVES) assert.ok(RESULTADO_CHAVE[c.id], c.id);
+  assert.deepEqual(CHAVES.filter((c) => RESULTADO_CHAVE[c.id].sigilo).map((c) => c.id), ['pubB']);
+  assert.deepEqual(CHAVES.filter((c) => RESULTADO_CHAVE[c.id].assinatura).map((c) => c.id), ['privA']);
 });

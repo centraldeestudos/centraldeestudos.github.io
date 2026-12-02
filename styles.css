@@ -533,3 +533,25 @@ form.card > fieldset:first-of-type > legend { white-space: pre-line; }
 .frases-crase .opt { width: auto; flex: none; min-width: 4rem; min-height: 44px; justify-content: center; font-weight: 700; font-size: 1.05rem; }
 .frases-crase .opt[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 @media (max-width: 430px) { .fusao { gap: .3rem; } .fusao .peca { min-width: 3.7rem; font-size: 1.6rem; padding: .45rem .4rem; } .fusao .peca small { font-size: .58rem; } .fusao .op { font-size: 1.4rem; } }
+
+/* laboratório das chaves */
+.cenario { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: .4rem; align-items: center; margin: .9rem 0 .4rem; text-align: center; }
+.pessoa { display: flex; flex-direction: column; align-items: center; gap: .2rem; }
+.pessoa .av { width: 44px; height: 44px; border-radius: 50%; background: var(--chama); color: #fff; display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 1.3rem; }
+.pessoa .av.b { background: var(--accent); }
+.kp { font-size: .66rem; padding: .1rem .4rem; border-radius: 999px; font-weight: 700; }
+.kp.pub { background: var(--ok-soft); color: var(--on-ok); }
+.kp.priv { background: var(--warn-soft); color: var(--on-warn); }
+.envio { display: flex; flex-direction: column; align-items: center; gap: .15rem; }
+.envio .msg { width: 44px; height: 36px; border-radius: 8px; display: grid; place-items: center; background: var(--surface-2); border: 2px solid var(--line); font-size: 1.2rem; }
+.envio .msg svg { width: 20px; height: 20px; }
+.envio .msg.trancada { border-color: var(--ok); color: var(--ok); }
+.envio .msg.aberta { border-color: var(--warn); color: var(--warn); }
+.envio .seta { font-size: 1.4rem; color: var(--primary); line-height: 1; }
+.chaves-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; }
+.chave { min-height: 52px; border-radius: var(--r-md); border: 2px solid var(--line); background: var(--surface); color: var(--text); font: inherit; font-weight: 600; font-size: .9rem; cursor: pointer; box-shadow: 0 3px 0 var(--line); text-align: left; padding: .5rem .6rem; }
+.chave.pub { border-left: 6px solid var(--ok); }
+.chave.priv { border-left: 6px solid var(--warn); }
+.chave[aria-pressed="true"] { background: var(--brand-soft); border-color: var(--brand-strong); }
+.hash-out { display: block; word-break: break-all; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: .6rem .7rem; font-size: .82rem; line-height: 1.6; }
+.hash-out .dif { background: var(--warn-soft); color: var(--on-warn); border-radius: 3px; }

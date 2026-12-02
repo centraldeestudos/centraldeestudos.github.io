@@ -1,3 +1,4 @@
+import { AULA_TI09, QUESTOES_TI09 } from './aula-ti-09.js';
 import { AULA_PORT05, QUESTOES_PORT05 } from './aula-port-05.js';
 import { AULA_CONST02, QUESTOES_CONST02 } from './aula-const-02.js';
 // Aulas completas (padrão do "prompt mestre"): três camadas, comparação com limites, visual interativo,
@@ -22,6 +23,7 @@ const SKILL = 'rlm-condicional';
 const base = { skill: SKILL, disciplina: 'RLM', topico: 'RLM-01', versao: 1, autoria: AUTORIA };
 
 export const QUESTOES_AULAS = [
+  ...QUESTOES_TI09,
   ...QUESTOES_PORT05,
   ...QUESTOES_CONST02,
   {
@@ -181,6 +183,7 @@ export const AULAS = [
   },
   AULA_CONST02,
   AULA_PORT05,
+  AULA_TI09,
 ];
 
 export function aula(id) { return AULAS.find((a) => a.id === id); }
