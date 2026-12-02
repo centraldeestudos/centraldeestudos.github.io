@@ -555,3 +555,18 @@ form.card > fieldset:first-of-type > legend { white-space: pre-line; }
 .chave[aria-pressed="true"] { background: var(--brand-soft); border-color: var(--brand-strong); }
 .hash-out { display: block; word-break: break-all; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: .6rem .7rem; font-size: .82rem; line-height: 1.6; }
 .hash-out .dif { background: var(--warn-soft); color: var(--on-warn); border-radius: 3px; }
+
+/* cubo OLAP */
+.cubo-eixos { display: flex; flex-wrap: wrap; gap: .35rem; margin: .7rem 0; }
+.eixo { font-size: .78rem; font-weight: 700; padding: .2rem .55rem; border-radius: 999px; border: 1.5px solid; }
+.eixo.t { border-color: var(--brand-strong); color: var(--primary); }
+.eixo.r { border-color: var(--ok); color: var(--on-ok); }
+.eixo.tr { border-color: var(--chama); color: var(--text); }
+table.cubo td { font-variant-numeric: tabular-nums; }
+table.cubo tfoot th, table.cubo tfoot td { font-weight: 800; border-top: 2px solid var(--line); }
+.ops-cubo { display: flex; flex-wrap: wrap; gap: .4rem; margin: .7rem 0 .4rem; }
+.desafios-cubo li { display: flex; gap: .6rem; align-items: flex-start; padding: .4rem 0; }
+.desafios-cubo .bolinha { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--brand-strong); flex: none; display: grid; place-items: center; }
+.desafios-cubo .bolinha svg { width: 14px; height: 14px; }
+.desafios-cubo li.ok .bolinha { background: var(--ok); border-color: var(--ok); color: #fff; }
+table.cubo th, table.cubo td { padding: .4rem .35rem; font-size: .88rem; }

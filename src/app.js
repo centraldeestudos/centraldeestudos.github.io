@@ -9,6 +9,7 @@ import { AULAS, QUESTOES_AULAS, aula as aulaPorId, aulasDoTopico } from './data/
 import { REMEDIOS, TRIAGEM, CASOS } from './data/aula-const-02.js';
 import { FRASES_CRASE } from './data/aula-port-05.js';
 import { CHAVES, RESULTADO_CHAVE, OBJETIVOS_CRIPTO } from './data/aula-ti-09.js';
+import { FATOS, MESES, TRIMESTRE_DO_MES, REGIOES, DESAFIOS_CUBO } from './data/aula-ti-12.js';
 import { INTERVALOS, vencidos, adiar } from './logic/srs.js';
 import { pontuar, maxObjetiva, totalQuestoes } from './logic/scoring.js';
 import { createStore, localStorageBackend } from './logic/store.js';
@@ -754,11 +755,72 @@ function chavesHTML() {
   </section>`;
 }
 
+const cuboInicial = () => ({ nivel: 'trimestre', linhas: 'tempo', tributo: null, dice: false, ultima: null, feitos: {} });
+let cubo = cuboInicial();
+const OPS_CUBO = {
+  drill: { nome: 'Drill-down', txt: 'Desceu na hierarquia do tempo (trimestre → mês): mais detalhe, mesmos totais.' },
+  rollup: { nome: 'Roll-up', txt: 'Subiu na hierarquia do tempo (mês → trimestre): os meses foram somados em trimestres.' },
+  sliceICMS: { nome: 'Slice (ICMS)', txt: 'Fixou Tributo = ICMS. O cubo perdeu a dimensão tributo: sobrou a fatia Tempo × Região.' },
+  sliceIPVA: { nome: 'Slice (IPVA)', txt: 'Fixou Tributo = IPVA. Repare como o IPVA se concentra no início do ano.' },
+  dice: { nome: 'Dice', txt: 'Filtrou duas dimensões ao mesmo tempo: Tempo = 1º trimestre e Região = Capital. É um subcubo menor.' },
+  pivot: { nome: 'Pivot', txt: 'Girou os eixos: o que estava nas linhas foi para as colunas. Os números não mudam.' },
+  reset: { nome: 'Recomeçar', txt: 'Voltou à visão inicial: trimestres × regiões, todos os tributos somados.' },
+};
+function aplicarOpCubo(op) {
+  const c = cubo;
+  if (op === 'drill') c.nivel = 'mes';
+  if (op === 'rollup') c.nivel = 'trimestre';
+  if (op === 'sliceICMS') c.tributo = 'ICMS';
+  if (op === 'sliceIPVA') c.tributo = 'IPVA';
+  if (op === 'dice') c.dice = true;
+  if (op === 'pivot') c.linhas = c.linhas === 'tempo' ? 'regiao' : 'tempo';
+  if (op === 'reset') { const f = c.feitos; cubo = { ...cuboInicial(), feitos: f, ultima: 'reset' }; return; }
+  c.ultima = op;
+  if (c.nivel === 'mes') c.feitos.mes = true;
+  if (c.tributo === 'ICMS') c.feitos.icms = true;
+  if (c.linhas === 'regiao') c.feitos.girar = true;
+  if (c.dice) c.feitos.dice = true;
+}
+function cuboHTML() {
+  const c = cubo;
+  const tempos = (c.nivel === 'mes' ? MESES : ['1º tri', '2º tri']).filter((t) => !c.dice || (c.nivel === 'mes' ? TRIMESTRE_DO_MES[t] === '1º tri' : t === '1º tri'));
+  const regioes = REGIOES.filter((r) => !c.dice || r === 'Capital');
+  const soma = (t, r) => FATOS.filter((f) => (c.nivel === 'mes' ? f.mes === t : f.trimestre === t) && f.regiao === r && (!c.tributo || f.tributo === c.tributo)).reduce((a, f) => a + f.valor, 0);
+  const [L, C] = c.linhas === 'tempo' ? [tempos, regioes] : [regioes, tempos];
+  const cel = (l, co) => (c.linhas === 'tempo' ? soma(l, co) : soma(co, l));
+  const fmt = (n) => n.toLocaleString('pt-BR');
+  const nomeTempo = c.nivel === 'mes' ? 'mes' : 'trimestre';
+  const where = [c.tributo ? `tributo = '${c.tributo}'` : null, c.dice ? "trimestre = '1º tri'" : null, c.dice ? "regiao = 'Capital'" : null].filter(Boolean);
+  const sql = `SELECT ${nomeTempo}, regiao, SUM(valor)\nFROM fato_arrecadacao${where.length ? `\nWHERE ${where.join(' AND ')}` : ''}\nGROUP BY ${nomeTempo}, regiao;`;
+  const btn = (op, des = false) => `<button class="btn small ${c.ultima === op ? 'primary' : ''}" data-act="cuboOp" data-op="${op}" ${des ? 'disabled' : ''}>${OPS_CUBO[op].nome}</button>`;
+  const total = L.reduce((a, l) => a + C.reduce((b, co) => b + cel(l, co), 0), 0);
+  return `<section class="card visual" aria-labelledby="cubo-t">
+    <div class="kicker">Recurso visual interativo</div>
+    <h2 id="cubo-t" tabindex="-1" style="margin:.2rem 0 .4rem;font-size:1.35rem">Cubo de arrecadação</h2>
+    <p class="small"><b>O que está representado:</b> um cubo com três dimensões (Tempo, Região e Tributo) e um fato (valor arrecadado, em R$ milhões, <b>dados fictícios</b>). <b>Onde começar:</b> antes de tocar numa operação, preveja como a tabela vai mudar (mais linhas? menos? os números trocam de lugar?).</p>
+    <div class="cubo-eixos" aria-label="Dimensões em uso">
+      <span class="eixo t">Tempo: ${c.nivel === 'mes' ? 'mês' : 'trimestre'}${c.dice ? ' (só 1º tri)' : ''}</span>
+      <span class="eixo r">Região${c.dice ? ': só Capital' : ''}</span>
+      <span class="eixo tr">Tributo: ${c.tributo ? `só ${c.tributo} (slice)` : 'todos, somados'}</span>
+    </div>
+    <div class="table-wrap"><table class="tv cubo"><caption class="small muted" style="caption-side:top;text-align:left">Linhas: ${c.linhas === 'tempo' ? 'tempo' : 'região'} · Colunas: ${c.linhas === 'tempo' ? 'região' : 'tempo'}</caption>
+      <thead><tr><th scope="col"></th>${C.map((co) => `<th scope="col">${esc(co)}</th>`).join('')}</tr></thead>
+      <tbody>${L.map((l) => `<tr><th scope="row">${esc(l)}</th>${C.map((co) => `<td class="num">${fmt(cel(l, co))}</td>`).join('')}</tr>`).join('')}</tbody>
+      <tfoot><tr><th scope="row">Total</th><td class="num" colspan="${C.length}">${fmt(total)}</td></tr></tfoot></table></div>
+    <div class="ops-cubo" role="group" aria-label="Operações OLAP">${btn('drill', c.nivel === 'mes')}${btn('rollup', c.nivel === 'trimestre')}${btn('sliceICMS', c.tributo === 'ICMS')}${btn('sliceIPVA', c.tributo === 'IPVA')}${btn('dice', c.dice)}${btn('pivot')}${btn('reset')}</div>
+    ${c.ultima ? `<div class="fb ok" role="status">${ICO.info}<div><b>${esc(OPS_CUBO[c.ultima].nome)}.</b> ${esc(OPS_CUBO[c.ultima].txt)}</div></div>` : ''}
+    <details style="margin-top:.6rem"><summary class="small"><b>Ver a consulta equivalente em SQL (ROLAP)</b></summary><pre><code>${esc(sql.replace(/\\n/g, '\n'))}</code></pre><p class="small muted" style="margin:0">Roll-up e drill-down mudam o GROUP BY; slice e dice acrescentam condições no WHERE; pivot só muda a apresentação.</p></details>
+    <h3 style="margin-top:1rem">Desafios do cubo <span class="small muted num">(${DESAFIOS_CUBO.filter((d) => c.feitos[d.id]).length} de ${DESAFIOS_CUBO.length})</span></h3>
+    <ul class="clean desafios-cubo">${DESAFIOS_CUBO.map((d) => `<li class="${c.feitos[d.id] ? 'ok' : ''}"><span class="bolinha" aria-hidden="true">${c.feitos[d.id] ? ICO.check : ''}</span><span>${esc(d.texto)}${c.feitos[d.id] ? '' : ` <span class="small muted">Dica: ${esc(d.dica)}</span>`}</span><span class="sr-only">${c.feitos[d.id] ? ' (feito)' : ' (a fazer)'}</span></li>`).join('')}</ul>
+    <p class="small muted" style="margin:.7rem 0 0"><b>Relação com o conceito técnico:</b> cada botão aplica uma operação OLAP ao mesmo conjunto de fatos. Simplificação: o cubo tem só 3 dimensões e 6 meses; cubos reais têm muitas dimensões e hierarquias mais longas.</p>
+  </section>`;
+}
+
 let estadoAula = {}; // por aula: { expl, ex, pistas: {qid: n}, revelar: {i: true}, camada }
 function viewAula(id) {
   const a = aulaPorId(id);
   if (!a) return '<h1>Aula não encontrada</h1><a class="btn" href="#/trilha">Voltar</a>';
-  if (licaoAberta !== id) { st.abrirLicao(S, id, new Date().toISOString()); licaoAberta = id; salvar(); visualAula = { op: 'se', p: true, q: false, previsao: null, comparar: false }; remedio = { passo: 0, resultado: null, caminho: [], casos: {} }; labCrase = { resp: {}, teste: {} }; labChaves = { obj: 'sigilo', chave: null, acertos: {} }; }
+  if (licaoAberta !== id) { st.abrirLicao(S, id, new Date().toISOString()); licaoAberta = id; salvar(); visualAula = { op: 'se', p: true, q: false, previsao: null, comparar: false }; remedio = { passo: 0, resultado: null, caminho: [], casos: {} }; labCrase = { resp: {}, teste: {} }; labChaves = { obj: 'sigilo', chave: null, acertos: {} }; cubo = cuboInicial(); }
   const ea = (estadoAula[id] = estadoAula[id] || { expl: -1, ex: -1, pistas: {}, revelar: {}, camada: 'zero' });
   const reg = S.licoes[id];
   const rerender = (alvo) => { focarApos = alvo; render(); };
@@ -777,6 +839,7 @@ function viewAula(id) {
   ctl.triSim = () => { const t = TRIAGEM[remedio.passo]; remedio.caminho.push([remedio.passo, true]); remedio.resultado = t.sim; rerender('tri-t'); };
   ctl.triNao = () => { remedio.caminho.push([remedio.passo, false]); if (remedio.passo + 1 >= TRIAGEM.length) remedio.resultado = 'nenhum'; else remedio.passo += 1; rerender('tri-t'); };
   ctl.triReset = () => { remedio.passo = 0; remedio.resultado = null; remedio.caminho = []; rerender('tri-t'); };
+  ctl.cuboOp = (el) => { aplicarOpCubo(el.dataset.op); rerender('cubo-t'); };
   ctl.chObj = (el) => { labChaves.obj = el.dataset.o; labChaves.chave = null; rerender('ch-t'); };
   ctl.chChave = (el) => { labChaves.chave = el.dataset.k; if (el.dataset.k === OBJETIVOS_CRIPTO[labChaves.obj].certo) labChaves.acertos[labChaves.obj] = true; rerender('ch-t'); };
   ctl.hashIn = (el) => { labChaves.texto = el.value; calcHash(el.value); };
@@ -849,7 +912,7 @@ function viewAula(id) {
     <div class="limites"><b>Onde a comparação falha</b>${esc(a.analogia.limites)}</div>
   </section>
 
-  ${a.visual === 'qual-remedio' ? qualRemedioHTML() : a.visual === 'crase' ? craseHTML() : a.visual === 'chaves' ? chavesHTML() : tabelaVerdadeHTML()}
+  ${a.visual === 'qual-remedio' ? qualRemedioHTML() : a.visual === 'crase' ? craseHTML() : a.visual === 'chaves' ? chavesHTML() : a.visual === 'cubo' ? cuboHTML() : tabelaVerdadeHTML()}
 
   <section class="card concept"><span class="term">Termo de prova</span><h3>${esc(a.definicao.titulo)}</h3><ul>${a.definicao.itens.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
 
