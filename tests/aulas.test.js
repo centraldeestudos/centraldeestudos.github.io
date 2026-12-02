@@ -5,6 +5,7 @@ import { REMEDIOS, TRIAGEM, CASOS } from '../src/data/aula-const-02.js';
 import { DISCIPLINAS, topico } from '../src/data/edital-2022.js';
 import { FRASES_CRASE } from '../src/data/aula-port-05.js';
 import { FATOS, MESES, REGIOES } from '../src/data/aula-ti-12.js';
+import { DOMINIOS, ATIVIDADES } from '../src/data/aula-ti-03.js';
 import { CHAVES, RESULTADO_CHAVE, OBJETIVOS_CRIPTO } from '../src/data/aula-ti-09.js';
 
 test('aulas: estrutura completa do padrão (camadas, comparação, exercícios, revisão, referências)', () => {
@@ -14,7 +15,7 @@ test('aulas: estrutura completa do padrão (camadas, comparação, exercícios, 
     for (const k of ['zero', 'melhor', 'prova']) assert.ok(a.camadas[k].length >= 3, `${a.id}: camada ${k}`);
     assert.ok(a.explicacoesAlternativas.length >= 2 && a.exemplos.length >= 3);
     assert.ok(a.analogia.limites.length > 40 && a.analogia.correspondencias.length >= 3, `${a.id}: analogia sem limites ou correspondências`);
-    assert.ok(['tabela-verdade', 'qual-remedio', 'crase', 'chaves', 'cubo'].includes(a.visual), `${a.id}: visual desconhecido`);
+    assert.ok(['tabela-verdade', 'qual-remedio', 'crase', 'chaves', 'cubo', 'cobit'].includes(a.visual), `${a.id}: visual desconhecido`);
     assert.ok(a.exemploResolvido.passos.length >= 4);
     assert.ok(a.errosFrequentes.length >= 3 && a.revisao.length >= 3);
     assert.equal(a.estado, 'em_revisao', 'nenhuma aula aparece como validada sem revisor humano');
@@ -72,4 +73,12 @@ test('cubo OLAP: 6 meses × 2 regiões × 2 tributos e roll-up preserva o total'
   const porTri = ['1º tri', '2º tri'].reduce((a, t) => a + FATOS.filter((f) => f.trimestre === t).reduce((b, f) => b + f.valor, 0), 0);
   assert.equal(porTri, total, 'agregar por trimestre não muda o total');
   assert.ok(FATOS.every((f) => f.valor > 0));
+});
+
+test('COBIT: 1 domínio de governança (EDM) e 4 de gestão; atividades com domínio válido e cobrindo os 5', () => {
+  assert.deepEqual(Object.keys(DOMINIOS), ['EDM', 'APO', 'BAI', 'DSS', 'MEA']);
+  assert.deepEqual(Object.entries(DOMINIOS).filter(([, d]) => d.tipo === 'governanca').map(([k]) => k), ['EDM']);
+  for (const a of ATIVIDADES) { assert.ok(DOMINIOS[a.certo]); if (a.certo !== 'EDM') assert.match(a.obj, new RegExp(`^${a.certo}\\d{2}`)); }
+  assert.equal(new Set(ATIVIDADES.map((a) => a.certo)).size, 5);
+  for (const d of Object.values(DOMINIOS)) for (const ex of d.ex) assert.ok(ex.startsWith(Object.keys(DOMINIOS).find((k) => DOMINIOS[k] === d)));
 });

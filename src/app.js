@@ -9,6 +9,7 @@ import { AULAS, QUESTOES_AULAS, aula as aulaPorId, aulasDoTopico } from './data/
 import { REMEDIOS, TRIAGEM, CASOS } from './data/aula-const-02.js';
 import { FRASES_CRASE } from './data/aula-port-05.js';
 import { CHAVES, RESULTADO_CHAVE, OBJETIVOS_CRIPTO } from './data/aula-ti-09.js';
+import { DOMINIOS, ATIVIDADES } from './data/aula-ti-03.js';
 import { FATOS, MESES, TRIMESTRE_DO_MES, REGIOES, DESAFIOS_CUBO } from './data/aula-ti-12.js';
 import { INTERVALOS, vencidos, adiar } from './logic/srs.js';
 import { pontuar, maxObjetiva, totalQuestoes } from './logic/scoring.js';
@@ -755,6 +756,35 @@ function chavesHTML() {
   </section>`;
 }
 
+let labCobit = { dom: null, resp: {} };
+function cobitHTML() {
+  const L = labCobit; const d = L.dom && DOMINIOS[L.dom];
+  const acertos = ATIVIDADES.filter((a, i) => L.resp[i] === a.certo).length; const feitos = Object.keys(L.resp).length;
+  const caixa = (k) => `<button class="dom-box ${k.toLowerCase()} ${L.dom === k ? 'sel' : ''}" data-act="cobDom" data-d="${k}" aria-pressed="${L.dom === k}" style="--c:${DOMINIOS[k].cor}"><b>${k}</b><span>${esc(DOMINIOS[k].nome)}</span></button>`;
+  return `<section class="card visual" aria-labelledby="cob-t">
+    <div class="kicker">Recurso visual interativo</div>
+    <h2 id="cob-t" style="margin:.2rem 0 .4rem;font-size:1.35rem">Mapa do COBIT 2019</h2>
+    <p class="small"><b>O que está representado:</b> os cinco domínios na mesma disposição do modelo da ISACA. A faixa de cima é a governança; o bloco de baixo é a gestão. <b>Onde começar:</b> toque em um domínio para ver o que ele faz e exemplos de objetivos.</p>
+    <div class="cobit-mapa">
+      <div class="faixa-gov"><span class="rot-camada">Governança</span>${caixa('EDM')}</div>
+      <div class="bloco-gest"><span class="rot-camada">Gestão</span>
+        <div class="gest-grid"><div class="gest-col">${caixa('APO')}${caixa('BAI')}${caixa('DSS')}</div>${caixa('MEA')}</div></div>
+    </div>
+    <div id="cob-det" tabindex="-1">${d ? `<div class="card flat" style="border-left:6px solid ${d.cor};margin-top:.7rem"><div class="kicker">${L.dom} · ${esc(d.en)} · ${d.tipo === 'governanca' ? 'GOVERNANÇA' : 'GESTÃO'}</div><p style="margin:.3rem 0">${esc(d.desc)}</p><ul class="small" style="margin:0">${d.ex.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}</div>
+
+    <h3 style="margin-top:1.2rem">Em que domínio fica? <span class="small muted num">(${acertos} de ${ATIVIDADES.length} certas)</span></h3>
+    <p class="small muted">Preveja antes de tocar: quem faz a atividade e em que fase do ciclo (planejar, implantar, operar, medir ou decidir rumos)?</p>
+    <ol class="clean casos">${ATIVIDADES.map((a, i) => {
+      const r = L.resp[i]; const ok = r === a.certo;
+      return `<li id="at-${i}" tabindex="-1"><p style="margin:0 0 .4rem">${esc(a.texto)}</p>
+        <div class="chips siglas" role="group" aria-label="Domínio da atividade ${i + 1}">${Object.keys(DOMINIOS).map((k) => `<button class="opt sigla" data-act="cobResp" data-i="${i}" data-d="${k}" aria-pressed="${r === k}" style="--c:${DOMINIOS[k].cor}" title="${esc(DOMINIOS[k].nome)}">${k}</button>`).join('')}</div>
+        ${r ? `<p class="small ${ok ? 'ok-txt' : 'bad-txt'}" role="status" style="margin:.4rem 0 0">${ok ? '✓ Certo' : `✗ É ${a.certo}`} · ${esc(a.obj)}. ${esc(a.porque)}</p>` : ''}</li>`;
+    }).join('')}</ol>
+    ${feitos === ATIVIDADES.length ? `<p class="info-box small">${acertos === ATIVIDADES.length ? 'Todas certas! Você separou governança e gestão e encaixou cada atividade no ciclo.' : `Você acertou ${acertos} de ${ATIVIDADES.length}. Revise as marcadas com ✗ tocando no domínio correto no mapa acima.`}</p>` : ''}
+    <p class="small muted" style="margin:.7rem 0 0"><b>Relação com o conceito técnico:</b> o mapa reproduz a organização dos 40 objetivos em domínios. Simplificação: aqui aparecem só alguns objetivos de exemplo; numa organização real, várias atividades envolvem mais de um objetivo ao mesmo tempo.</p>
+  </section>`;
+}
+
 const cuboInicial = () => ({ nivel: 'trimestre', linhas: 'tempo', tributo: null, dice: false, ultima: null, feitos: {} });
 let cubo = cuboInicial();
 const OPS_CUBO = {
@@ -820,7 +850,7 @@ let estadoAula = {}; // por aula: { expl, ex, pistas: {qid: n}, revelar: {i: tru
 function viewAula(id) {
   const a = aulaPorId(id);
   if (!a) return '<h1>Aula não encontrada</h1><a class="btn" href="#/trilha">Voltar</a>';
-  if (licaoAberta !== id) { st.abrirLicao(S, id, new Date().toISOString()); licaoAberta = id; salvar(); visualAula = { op: 'se', p: true, q: false, previsao: null, comparar: false }; remedio = { passo: 0, resultado: null, caminho: [], casos: {} }; labCrase = { resp: {}, teste: {} }; labChaves = { obj: 'sigilo', chave: null, acertos: {} }; cubo = cuboInicial(); }
+  if (licaoAberta !== id) { st.abrirLicao(S, id, new Date().toISOString()); licaoAberta = id; salvar(); visualAula = { op: 'se', p: true, q: false, previsao: null, comparar: false }; remedio = { passo: 0, resultado: null, caminho: [], casos: {} }; labCrase = { resp: {}, teste: {} }; labChaves = { obj: 'sigilo', chave: null, acertos: {} }; cubo = cuboInicial(); labCobit = { dom: null, resp: {} }; }
   const ea = (estadoAula[id] = estadoAula[id] || { expl: -1, ex: -1, pistas: {}, revelar: {}, camada: 'zero' });
   const reg = S.licoes[id];
   const rerender = (alvo) => { focarApos = alvo; render(); };
@@ -839,6 +869,8 @@ function viewAula(id) {
   ctl.triSim = () => { const t = TRIAGEM[remedio.passo]; remedio.caminho.push([remedio.passo, true]); remedio.resultado = t.sim; rerender('tri-t'); };
   ctl.triNao = () => { remedio.caminho.push([remedio.passo, false]); if (remedio.passo + 1 >= TRIAGEM.length) remedio.resultado = 'nenhum'; else remedio.passo += 1; rerender('tri-t'); };
   ctl.triReset = () => { remedio.passo = 0; remedio.resultado = null; remedio.caminho = []; rerender('tri-t'); };
+  ctl.cobDom = (el) => { labCobit.dom = el.dataset.d; rerender('cob-det'); };
+  ctl.cobResp = (el) => { labCobit.resp[el.dataset.i] = el.dataset.d; rerender(`at-${el.dataset.i}`); };
   ctl.cuboOp = (el) => { aplicarOpCubo(el.dataset.op); rerender('cubo-t'); };
   ctl.chObj = (el) => { labChaves.obj = el.dataset.o; labChaves.chave = null; rerender('ch-t'); };
   ctl.chChave = (el) => { labChaves.chave = el.dataset.k; if (el.dataset.k === OBJETIVOS_CRIPTO[labChaves.obj].certo) labChaves.acertos[labChaves.obj] = true; rerender('ch-t'); };
@@ -912,7 +944,7 @@ function viewAula(id) {
     <div class="limites"><b>Onde a comparação falha</b>${esc(a.analogia.limites)}</div>
   </section>
 
-  ${a.visual === 'qual-remedio' ? qualRemedioHTML() : a.visual === 'crase' ? craseHTML() : a.visual === 'chaves' ? chavesHTML() : a.visual === 'cubo' ? cuboHTML() : tabelaVerdadeHTML()}
+  ${a.visual === 'qual-remedio' ? qualRemedioHTML() : a.visual === 'crase' ? craseHTML() : a.visual === 'chaves' ? chavesHTML() : a.visual === 'cubo' ? cuboHTML() : a.visual === 'cobit' ? cobitHTML() : tabelaVerdadeHTML()}
 
   <section class="card concept"><span class="term">Termo de prova</span><h3>${esc(a.definicao.titulo)}</h3><ul>${a.definicao.itens.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
 

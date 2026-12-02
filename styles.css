@@ -570,3 +570,17 @@ table.cubo tfoot th, table.cubo tfoot td { font-weight: 800; border-top: 2px sol
 .desafios-cubo .bolinha svg { width: 14px; height: 14px; }
 .desafios-cubo li.ok .bolinha { background: var(--ok); border-color: var(--ok); color: #fff; }
 table.cubo th, table.cubo td { padding: .4rem .35rem; font-size: .88rem; }
+
+/* mapa COBIT */
+.cobit-mapa { border-radius: var(--r-lg); background: #0d2a4a; padding: .6rem; display: grid; gap: .6rem; margin-top: .6rem; }
+.faixa-gov, .bloco-gest { position: relative; border-radius: 12px; padding: 1.4rem .5rem .5rem; }
+.faixa-gov { background: #12385f; }
+.bloco-gest { background: #2a3f63; }
+.rot-camada { position: absolute; top: .3rem; left: .6rem; font-family: var(--display); font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #cfe1f5; }
+.gest-grid { display: grid; grid-template-columns: 1fr 7rem; gap: .5rem; }
+.gest-col { display: grid; gap: .5rem; }
+.dom-box { width: 100%; min-height: 58px; border-radius: 10px; border: 2px solid transparent; background: #ffffff; color: #1d2733; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: .4rem; box-shadow: 0 3px 0 rgba(0,0,0,.35); border-top: 5px solid var(--c); }
+.dom-box b { font-family: var(--display); font-size: 1.15rem; color: var(--c); }
+.dom-box span { font-size: .72rem; line-height: 1.2; }
+.dom-box.mea { height: 100%; }
+.dom-box.sel { outline: 3px solid #ffcc66; outline-offset: 2px; }
