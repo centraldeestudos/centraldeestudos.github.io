@@ -7,6 +7,7 @@ import { localDate, addDays, diffDays, fmtDate, relativeLabel } from './logic/da
 import * as pl from './logic/plano.js';
 import { AULAS, QUESTOES_AULAS, aula as aulaPorId, aulasDoTopico } from './data/aulas.js';
 import { REMEDIOS, TRIAGEM, CASOS } from './data/aula-const-02.js';
+import { FRASES_CRASE } from './data/aula-port-05.js';
 import { INTERVALOS, vencidos, adiar } from './logic/srs.js';
 import { pontuar, maxObjetiva, totalQuestoes } from './logic/scoring.js';
 import { createStore, localStorageBackend } from './logic/store.js';
@@ -680,11 +681,34 @@ function qualRemedioHTML() {
   </section>`;
 }
 
+let labCrase = { resp: {}, teste: {} };
+function craseHTML() {
+  const L = labCrase; const acertos = FRASES_CRASE.filter((f, i) => L.resp[i] === f.certo).length;
+  return `<section class="card visual" aria-labelledby="cr-t">
+    <div class="kicker">Recurso visual interativo</div>
+    <h2 id="cr-t" style="margin:.2rem 0 .4rem;font-size:1.35rem">Laboratório da crase</h2>
+    <div class="fusao" aria-label="preposição a mais artigo a é igual a crase">
+      <span class="peca prep">a<small>preposição</small></span><span class="op" aria-hidden="true">+</span><span class="peca art">a<small>artigo</small></span><span class="op" aria-hidden="true">=</span><span class="peca cr">à<small>crase</small></span>
+    </div>
+    <p class="small"><b>O que está representado:</b> a preposição “a” (pedida pela palavra anterior) e o artigo “a” (que vem com a palavra seguinte) se juntam em “à”. <b>Onde começar:</b> em cada frase, preveja a resposta. Se ficar em dúvida, toque em “Fazer o teste”, que troca a palavra pelo masculino ou usa “para”.</p>
+    <ol class="clean frases-crase">${FRASES_CRASE.map((f, i) => {
+      const r = L.resp[i]; const ok = r === f.certo;
+      return `<li id="fr-${i}" tabindex="-1"><p class="frase">${esc(f.antes)} <span class="lacuna ${r ? (ok ? 'ok' : 'bad') : ''}">${r ? esc(r) : '___'}</span> ${esc(f.depois)}</p>
+        <div class="row" style="gap:.4rem;flex-wrap:wrap">${f.opcoes.map((o) => `<button class="opt" data-act="craseResp" data-i="${i}" data-v="${esc(o)}" aria-pressed="${r === o}">${esc(o)}</button>`).join('')}
+        ${L.teste[i] ? '' : `<button class="btn small ghost" data-act="craseTeste" data-i="${i}">Fazer o teste</button>`}</div>
+        ${L.teste[i] ? `<p class="small teste-crase">${ICO.lupa}<span>${esc(f.teste)}</span></p>` : ''}
+        ${r ? `<p class="small ${ok ? 'ok-txt' : 'bad-txt'}" role="status" style="margin:.35rem 0 0">${ok ? '✓ Certo.' : `✗ O certo é “${esc(f.certo)}”.`} ${esc(f.regra)}</p>` : ''}</li>`;
+    }).join('')}</ol>
+    <p class="small"><b>Placar:</b> ${acertos} de ${FRASES_CRASE.length} certas.${Object.keys(L.resp).length === FRASES_CRASE.length ? (acertos === FRASES_CRASE.length ? ' Excelente: você aplicou os testes em todos os casos.' : ' Refaça as frases marcadas com ✗ usando “Fazer o teste”.') : ''}</p>
+    <p class="small muted" style="margin:.5rem 0 0"><b>Relação com o conceito técnico:</b> os testes revelam se existe o artigo “a” na posição. Simplificação: os casos facultativos (nome próprio feminino, possessivo, depois de “até”) e as locuções usadas por clareza (“à noite”, “à mão”) não entram no laboratório e estão explicados no texto da aula.</p>
+  </section>`;
+}
+
 let estadoAula = {}; // por aula: { expl, ex, pistas: {qid: n}, revelar: {i: true}, camada }
 function viewAula(id) {
   const a = aulaPorId(id);
   if (!a) return '<h1>Aula não encontrada</h1><a class="btn" href="#/trilha">Voltar</a>';
-  if (licaoAberta !== id) { st.abrirLicao(S, id, new Date().toISOString()); licaoAberta = id; salvar(); visualAula = { op: 'se', p: true, q: false, previsao: null, comparar: false }; remedio = { passo: 0, resultado: null, caminho: [], casos: {} }; }
+  if (licaoAberta !== id) { st.abrirLicao(S, id, new Date().toISOString()); licaoAberta = id; salvar(); visualAula = { op: 'se', p: true, q: false, previsao: null, comparar: false }; remedio = { passo: 0, resultado: null, caminho: [], casos: {} }; labCrase = { resp: {}, teste: {} }; }
   const ea = (estadoAula[id] = estadoAula[id] || { expl: -1, ex: -1, pistas: {}, revelar: {}, camada: 'zero' });
   const reg = S.licoes[id];
   const rerender = (alvo) => { focarApos = alvo; render(); };
@@ -703,6 +727,8 @@ function viewAula(id) {
   ctl.triSim = () => { const t = TRIAGEM[remedio.passo]; remedio.caminho.push([remedio.passo, true]); remedio.resultado = t.sim; rerender('tri-t'); };
   ctl.triNao = () => { remedio.caminho.push([remedio.passo, false]); if (remedio.passo + 1 >= TRIAGEM.length) remedio.resultado = 'nenhum'; else remedio.passo += 1; rerender('tri-t'); };
   ctl.triReset = () => { remedio.passo = 0; remedio.resultado = null; remedio.caminho = []; rerender('tri-t'); };
+  ctl.craseTeste = (el) => { labCrase.teste[el.dataset.i] = true; rerender(`fr-${el.dataset.i}`); };
+  ctl.craseResp = (el) => { labCrase.resp[el.dataset.i] = el.dataset.v; rerender(`fr-${el.dataset.i}`); };
   ctl.caso = (el) => { remedio.casos[el.dataset.i] = el.dataset.r; rerender(`caso-${el.dataset.i}`); };
   ctl.explicacao = (el) => { reg.explicacao = el.value; salvar(); };
   ctl.salvarNota = () => {
@@ -768,7 +794,7 @@ function viewAula(id) {
     <div class="limites"><b>Onde a comparação falha</b>${esc(a.analogia.limites)}</div>
   </section>
 
-  ${a.visual === 'qual-remedio' ? qualRemedioHTML() : tabelaVerdadeHTML()}
+  ${a.visual === 'qual-remedio' ? qualRemedioHTML() : a.visual === 'crase' ? craseHTML() : tabelaVerdadeHTML()}
 
   <section class="card concept"><span class="term">Termo de prova</span><h3>${esc(a.definicao.titulo)}</h3><ul>${a.definicao.itens.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
 

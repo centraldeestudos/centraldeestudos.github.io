@@ -511,3 +511,25 @@ main { padding-bottom: 2rem; }
 .quadro-item p { margin: .3rem 0; }
 .quadro-t { display: flex; gap: .5rem; align-items: center; }
 .sigla-bola { width: 34px; height: 34px; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: .8rem; flex: none; }
+
+/* laboratório da crase */
+.fusao { display: flex; align-items: center; justify-content: center; gap: .5rem; margin: .8rem 0; flex-wrap: wrap; }
+.fusao .peca { min-width: 4.6rem; padding: .5rem .6rem; border-radius: 14px; text-align: center; font-family: var(--display); font-size: 2rem; font-weight: 800; line-height: 1; border: 2px solid var(--line); background: var(--surface-2); }
+.fusao .peca small { display: block; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; margin-top: .3rem; color: var(--muted); }
+.fusao .prep { border-color: var(--brand-strong); }
+.fusao .art { border-color: var(--chama); }
+.fusao .cr { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.fusao .cr small { color: var(--on-accent); }
+.fusao .op { font-family: var(--display); font-size: 1.8rem; font-weight: 800; color: var(--primary); }
+.frases-crase li { padding: .75rem 0; border-bottom: 1px solid var(--line); }
+.frases-crase .frase { font-size: 1.08rem; margin: 0 0 .45rem; }
+.lacuna { display: inline-block; min-width: 3.2rem; text-align: center; padding: 0 .35rem; border-bottom: 3px solid var(--brand-strong); font-weight: 800; }
+.lacuna.ok { border-color: var(--ok); color: var(--on-ok); }
+.lacuna.bad { border-color: var(--bad); color: var(--on-bad); }
+:root[data-tema="escuro"] .lacuna.ok, :root[data-tema="escuro"] .lacuna.bad { color: var(--text); }
+.teste-crase { display: flex; gap: .4rem; align-items: flex-start; margin: .45rem 0 0; background: var(--brand-soft); color: var(--on-soft); border-radius: 10px; padding: .45rem .6rem; }
+.teste-crase svg { width: 18px; height: 18px; flex: none; margin-top: .1rem; }
+form.card > fieldset:first-of-type > legend { white-space: pre-line; }
+.frases-crase .opt { width: auto; flex: none; min-width: 4rem; min-height: 44px; justify-content: center; font-weight: 700; font-size: 1.05rem; }
+.frases-crase .opt[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+@media (max-width: 430px) { .fusao { gap: .3rem; } .fusao .peca { min-width: 3.7rem; font-size: 1.6rem; padding: .45rem .4rem; } .fusao .peca small { font-size: .58rem; } .fusao .op { font-size: 1.4rem; } }
