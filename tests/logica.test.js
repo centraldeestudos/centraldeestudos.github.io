@@ -1,14 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DISCIPLINAS, EDITAL } from '../src/data/edital-2022.js';
-import { LICOES, QUESTOES, DISCURSIVAS } from '../src/data/licoes-bd.js';
-import { pontuar, maxObjetiva, totalQuestoes, totalComDiscursiva } from '../src/logic/scoring.js';
-import * as pl from '../src/logic/plano.js';
-import { novoItem, aplicarRevisao, adiar, vencidos } from '../src/logic/srs.js';
-import { localDate, addDays, diffDays } from '../src/logic/dates.js';
-import { createStore, memoryBackend } from '../src/logic/store.js';
-import * as st from '../src/logic/state.js';
-import { recomendar } from '../src/logic/recommend.js';
+import { DISCIPLINAS, EDITAL } from '../sefaz/src/data/edital-2022.js';
+import { LICOES, QUESTOES, DISCURSIVAS } from '../sefaz/src/data/licoes-bd.js';
+import { pontuar, maxObjetiva, totalQuestoes, totalComDiscursiva } from '../sefaz/src/logic/scoring.js';
+import * as pl from '../sefaz/src/logic/plano.js';
+import { novoItem, aplicarRevisao, adiar, vencidos } from '../sefaz/src/logic/srs.js';
+import { localDate, addDays, diffDays } from '../sefaz/src/logic/dates.js';
+import { createStore, memoryBackend } from '../sefaz/src/logic/store.js';
+import * as st from '../sefaz/src/logic/state.js';
+import { recomendar } from '../sefaz/src/logic/recommend.js';
 
 // ---------- matriz e pontuação ----------
 test('matriz: 10 disciplinas, 70 questões, 175 pontos; específicos 105 e gerais 70', () => {

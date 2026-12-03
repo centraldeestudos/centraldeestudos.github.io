@@ -1,10 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { QUESTOES_ESPELHO, LOTES_EXTRA } from '../src/data/espelho/index.js';
-import { QUESTOES } from '../src/data/licoes-bd.js';
-import { PROVAS } from '../src/data/provas.js';
-import { DISCIPLINAS, topico } from '../src/data/edital-2022.js';
-import { pontuar } from '../src/logic/scoring.js';
+import { QUESTOES_ESPELHO, LOTES_EXTRA } from '../sefaz/src/data/espelho/index.js';
+import { QUESTOES } from '../sefaz/src/data/licoes-bd.js';
+import { PROVAS } from '../sefaz/src/data/provas.js';
+import { DISCIPLINAS, topico } from '../sefaz/src/data/edital-2022.js';
+import { pontuar } from '../sefaz/src/logic/scoring.js';
 
 test('espelho: 70 questões com a distribuição exata da matriz 2022', () => {
   assert.equal(QUESTOES_ESPELHO.length, 70);

@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { AULAS } from '../src/data/aulas.js';
-import { LABS } from '../src/data/labs/index.js';
-import { TIPOS_LAB, estadoLab, labHTML, labClassificar, labSequenciar, labValor, acertosParte, embaralhar } from '../src/logic/lab.js';
+import { AULAS } from '../sefaz/src/data/aulas.js';
+import { LABS } from '../sefaz/src/data/labs/index.js';
+import { TIPOS_LAB, estadoLab, labHTML, labClassificar, labSequenciar, labValor, acertosParte, embaralhar } from '../sefaz/src/logic/lab.js';
 
 test('laboratórios: cada um pertence a uma aula existente e substitui só o aviso "em produção"', () => {
   for (const id of Object.keys(LABS)) {

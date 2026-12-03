@@ -6,7 +6,7 @@
   "description": "Central de Estudos (Klogan Labs): lições, aulas interativas, questões comentadas, revisão espaçada e simulados.",
   "scripts": {
     "start": "node server.mjs",
-    "test": "node --check src/app.js && node --test \"tests/*.test.js\""
+    "test": "node --check sefaz/src/app.js && node --test \"tests/*.test.js\""
   },
   "engines": {
     "node": ">=20"

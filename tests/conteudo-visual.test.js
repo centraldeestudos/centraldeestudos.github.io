@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { LICOES, etapasDa } from '../src/data/licoes-bd.js';
+import { LICOES, etapasDa } from '../sefaz/src/data/licoes-bd.js';
 
 // ---------- microetapas ----------
 test('microetapas: lição 1 tem toque, checagem, conceito e as duas questões registradas', () => {
@@ -61,7 +61,7 @@ test('microetapas: lição sem etapas próprias vira uma ideia por tela', () => 
 });
 
 // ---------- contraste (WCAG 2.2) calculado a partir do CSS ----------
-const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+const css = readFileSync(new URL('../sefaz/styles.css', import.meta.url), 'utf8');
 function tokens(bloco) {
   const m = {}; for (const [, k, v] of bloco.matchAll(/--([a-z0-9-]+):\s*(#[0-9a-f]{6})/gi)) m[k] = v; return m;
 }

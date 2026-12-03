@@ -1,20 +1,20 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { AULAS, QUESTOES_AULAS } from '../src/data/aulas.js';
-import { REMEDIOS, TRIAGEM, CASOS } from '../src/data/aula-const-02.js';
-import { DISCIPLINAS, topico } from '../src/data/edital-2022.js';
-import { FRASES_CRASE } from '../src/data/aula-port-05.js';
-import { FATOS, MESES, REGIOES } from '../src/data/aula-ti-12.js';
-import { DOMINIOS, ATIVIDADES } from '../src/data/aula-ti-03.js';
-import { PROGRAMAS } from '../src/data/aula-ti-07.js';
-import { CAMADAS, PROTOCOLOS } from '../src/data/aula-ti-11.js';
-import { rotear } from '../src/data/aula-ti-02.js';
-import { TRIBUTOS_ANT, dataMinima } from '../src/data/aula-trib-05.js';
-import { estadoITCMD, QUEM_COBRA } from '../src/data/aula-trib-07.js';
-import { octal, deOctal, lsString, simbolico } from '../src/data/aula-ti-10.js';
-import { CASOS_OBRIG, CASOS_CAPAC, ANATOMIA } from '../src/data/aula-trib-04.js';
-import { EVENTOS, ORDEM_EVENTOS, PAPEIS, RESPONSABILIDADES } from '../src/data/aula-ti-05.js';
-import { CHAVES, RESULTADO_CHAVE, OBJETIVOS_CRIPTO } from '../src/data/aula-ti-09.js';
+import { AULAS, QUESTOES_AULAS } from '../sefaz/src/data/aulas.js';
+import { REMEDIOS, TRIAGEM, CASOS } from '../sefaz/src/data/aula-const-02.js';
+import { DISCIPLINAS, topico } from '../sefaz/src/data/edital-2022.js';
+import { FRASES_CRASE } from '../sefaz/src/data/aula-port-05.js';
+import { FATOS, MESES, REGIOES } from '../sefaz/src/data/aula-ti-12.js';
+import { DOMINIOS, ATIVIDADES } from '../sefaz/src/data/aula-ti-03.js';
+import { PROGRAMAS } from '../sefaz/src/data/aula-ti-07.js';
+import { CAMADAS, PROTOCOLOS } from '../sefaz/src/data/aula-ti-11.js';
+import { rotear } from '../sefaz/src/data/aula-ti-02.js';
+import { TRIBUTOS_ANT, dataMinima } from '../sefaz/src/data/aula-trib-05.js';
+import { estadoITCMD, QUEM_COBRA } from '../sefaz/src/data/aula-trib-07.js';
+import { octal, deOctal, lsString, simbolico } from '../sefaz/src/data/aula-ti-10.js';
+import { CASOS_OBRIG, CASOS_CAPAC, ANATOMIA } from '../sefaz/src/data/aula-trib-04.js';
+import { EVENTOS, ORDEM_EVENTOS, PAPEIS, RESPONSABILIDADES } from '../sefaz/src/data/aula-ti-05.js';
+import { CHAVES, RESULTADO_CHAVE, OBJETIVOS_CRIPTO } from '../sefaz/src/data/aula-ti-09.js';
 
 test('aulas: estrutura completa do padrão (camadas, comparação, exercícios, revisão, referências)', () => {
   for (const a of AULAS) {

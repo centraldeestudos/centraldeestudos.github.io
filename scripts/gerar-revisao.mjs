@@ -2,14 +2,14 @@
 // Uso: node scripts/gerar-revisao.mjs  →  pasta revisao/ com uma página (.html) por matéria,
 // a auditoria detalhada e o lembrete do próximo edital. Depois, scripts/revisao-docx.sh converte para Word.
 import { mkdirSync, writeFileSync, copyFileSync } from 'node:fs';
-import { AULAS, QUESTOES_AULAS } from '../src/data/aulas.js';
-import { DISCIPLINAS, topico } from '../src/data/edital-2022.js';
-import { QUESTOES_ESPELHO, LOTES_EXTRA } from '../src/data/espelho/index.js';
-import { LICOES, QUESTOES as QUESTOES_BD } from '../src/data/licoes-bd.js';
-import { estadoLab } from '../src/logic/lab.js';
+import { AULAS, QUESTOES_AULAS } from '../sefaz/src/data/aulas.js';
+import { DISCIPLINAS, topico } from '../sefaz/src/data/edital-2022.js';
+import { QUESTOES_ESPELHO, LOTES_EXTRA } from '../sefaz/src/data/espelho/index.js';
+import { LICOES, QUESTOES as QUESTOES_BD } from '../sefaz/src/data/licoes-bd.js';
+import { estadoLab } from '../sefaz/src/logic/lab.js';
 import { GERAIS, MUDANCAS_NORMAS, POR_MATERIA } from './auditoria-dados.mjs';
 
-const BASE = 'https://jrsezar.github.io/sefaz-ti-central/';
+const BASE = 'https://jrsezar.github.io/centraldeestudos/sefaz/';
 const HOJE = '03/12/2026';
 const OUT = new URL('../revisao/', import.meta.url);
 mkdirSync(OUT, { recursive: true });
