@@ -11,6 +11,7 @@ import { CAMADAS, PROTOCOLOS } from '../src/data/aula-ti-11.js';
 import { rotear } from '../src/data/aula-ti-02.js';
 import { TRIBUTOS_ANT, dataMinima } from '../src/data/aula-trib-05.js';
 import { estadoITCMD, QUEM_COBRA } from '../src/data/aula-trib-07.js';
+import { octal, deOctal, lsString, simbolico } from '../src/data/aula-ti-10.js';
 import { CASOS_OBRIG, CASOS_CAPAC, ANATOMIA } from '../src/data/aula-trib-04.js';
 import { EVENTOS, ORDEM_EVENTOS, PAPEIS, RESPONSABILIDADES } from '../src/data/aula-ti-05.js';
 import { CHAVES, RESULTADO_CHAVE, OBJETIVOS_CRIPTO } from '../src/data/aula-ti-09.js';
@@ -22,7 +23,7 @@ test('aulas: estrutura completa do padrão (camadas, comparação, exercícios, 
     for (const k of ['zero', 'melhor', 'prova']) assert.ok(a.camadas[k].length >= 3, `${a.id}: camada ${k}`);
     assert.ok(a.explicacoesAlternativas.length >= 2 && a.exemplos.length >= 3);
     assert.ok(a.analogia.limites.length > 40 && a.analogia.correspondencias.length >= 3, `${a.id}: analogia sem limites ou correspondências`);
-    assert.ok(['tabela-verdade', 'qual-remedio', 'crase', 'chaves', 'cubo', 'cobit', 'executor', 'camadas', 'gateways', 'sprint', 'obrigacao', 'anterioridade', 'estados'].includes(a.visual), `${a.id}: visual desconhecido`);
+    assert.ok(['tabela-verdade', 'qual-remedio', 'crase', 'chaves', 'cubo', 'cobit', 'executor', 'camadas', 'gateways', 'sprint', 'obrigacao', 'anterioridade', 'estados', 'permissoes'].includes(a.visual), `${a.id}: visual desconhecido`);
     assert.ok(a.exemploResolvido.passos.length >= 4);
     assert.ok(a.errosFrequentes.length >= 3 && a.revisao.length >= 3);
     assert.equal(a.estado, 'em_revisao', 'nenhuma aula aparece como validada sem revisor humano');
@@ -155,4 +156,17 @@ test('ITCMD: imóvel → situação do bem; móvel → domicílio do de cujus ou
   assert.equal(estadoITCMD({ ...b, tipo: 'movel', evento: 'heranca', exterior: true }).uf, null);
   assert.equal(estadoITCMD({ ...b, tipo: 'imovel', evento: 'heranca', exterior: true }).uf, 'PE');
   assert.equal(QUEM_COBRA.find((q) => q.nome.startsWith('ITBI')).certo, 'M');
+});
+
+test('permissões Linux: exemplos do manual GNU (4751 e 664), ls -l e ida e volta octal', () => {
+  assert.equal(simbolico(deOctal('4751')), 'u=srwx,g=rx,o=x');
+  assert.equal(lsString(deOctal('4751')), '-rwsr-x--x');
+  assert.equal(simbolico(deOctal('664')), 'u=rw,g=rw,o=r');
+  assert.equal(lsString(deOctal('640')), '-rw-r-----');
+  assert.equal(lsString(deOctal('1777'), 'd'), 'drwxrwxrwt');
+  assert.equal(lsString(deOctal('1776'), 'd'), 'drwxrwxrwT');
+  assert.equal(lsString(deOctal('4644')), '-rwSr--r--');
+  for (const m of ['0', '600', '644', '755', '2750', '1777']) assert.equal(octal(deOctal(m)), m === '0' ? '000' : m);
+  assert.equal(deOctal('0755') && octal(deOctal('0755')), '755');
+  assert.equal(deOctal('8'), null);
 });

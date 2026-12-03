@@ -14,6 +14,7 @@ import { PROGRAMAS } from './data/aula-ti-07.js';
 import { CAMADAS, PROTOCOLOS } from './data/aula-ti-11.js';
 import { ANATOMIA, CASOS_OBRIG, CASOS_CAPAC } from './data/aula-trib-04.js';
 import { TRIBUTOS_ANT, dataMinima, fmtBR } from './data/aula-trib-05.js';
+import { octal, deOctal, lsString, simbolico, DESAFIOS_PERM } from './data/aula-ti-10.js';
 import { ESTADOS_UF, estadoITCMD, QUEM_COBRA, ENTES, TRANSICAO_ICMS } from './data/aula-trib-07.js';
 import { EVENTOS, ORDEM_EVENTOS, PAPEIS, RESPONSABILIDADES } from './data/aula-ti-05.js';
 import { SAIDAS_SIM, rotear as rotearGateway, GATEWAYS, SIMBOLOS } from './data/aula-ti-02.js';
@@ -763,6 +764,38 @@ function chavesHTML() {
   </section>`;
 }
 
+let perm = { bits: deOctal('777'), tipo: '-', feitos: {}, erro: '' };
+function marcarDesafios() { const o = octal(perm.bits); for (const d of DESAFIOS_PERM) if (o === d.alvo) perm.feitos[d.alvo] = true; }
+function permissoesHTML() {
+  const P8 = perm; const b = P8.bits; const o = octal(b);
+  const cel = (k, rot) => `<label class="pm-cel ${b[k] ? 'on' : ''}" id="pm-${k}"><input type="checkbox" data-change="pmBit" data-b="${k}" ${b[k] ? 'checked' : ''}><span>${rot}</span></label>`;
+  const linha = (nome, pre, val) => `<tr><th scope="row">${nome}</th>${cel(pre + 'r', 'r').replace(/^/, '<td>').replace(/$/, '</td>')}${cel(pre + 'w', 'w').replace(/^/, '<td>').replace(/$/, '</td>')}${cel(pre + 'x', 'x').replace(/^/, '<td>').replace(/$/, '</td>')}<td class="num pm-dig">${val}</td></tr>`;
+  const d = (r, w, x) => (r ? 4 : 0) + (w ? 2 : 0) + (x ? 1 : 0);
+  const feitos = DESAFIOS_PERM.filter((x) => P8.feitos[x.alvo]).length;
+  return `<section class="card visual" aria-labelledby="pm-t">
+    <div class="kicker">Recurso visual interativo</div>
+    <h2 id="pm-t" style="margin:.2rem 0 .4rem;font-size:1.35rem">Calculadora de permissões</h2>
+    <p class="small"><b>O que está representado:</b> os três trios de permissões (dono, grupo, outros), os bits especiais e as três formas de escrever a mesma coisa: ls -l, octal e simbólico. <b>Onde começar:</b> está em 777, como na situação inicial. Desmarque o que não deveria existir, ou digite um número.</p>
+    <div class="table-wrap"><table class="tv pm-grade"><thead><tr><th scope="col"></th><th scope="col">ler<br><small>r = 4</small></th><th scope="col">escrever<br><small>w = 2</small></th><th scope="col">executar<br><small>x = 1</small></th><th scope="col">dígito</th></tr></thead>
+      <tbody>${linha('Dono<br><small>u</small>', 'u', d(b.ur, b.uw, b.ux))}${linha('Grupo<br><small>g</small>', 'g', d(b.gr, b.gw, b.gx))}${linha('Outros<br><small>o</small>', 'o', d(b.or, b.ow, b.ox))}</tbody></table></div>
+    <fieldset class="pm-esp"><legend class="small"><b>Bits especiais</b></legend>${cel('suid', 'setuid · 4000')}${cel('sgid', 'setgid · 2000')}${cel('sticky', 'sticky · 1000')}</fieldset>
+    <div class="row" style="gap:.6rem;align-items:end;flex-wrap:wrap;margin-top:.5rem">
+      <div><label class="field" for="pm-oct">Digite o modo numérico</label><input id="pm-oct" inputmode="numeric" maxlength="4" value="${o}" data-change="pmOct" style="width:7rem"></div>
+      <div><label class="field" for="pm-tipo">Tipo</label><select id="pm-tipo" data-change="pmTipo"><option value="-" ${P8.tipo === '-' ? 'selected' : ''}>- arquivo comum</option><option value="d" ${P8.tipo === 'd' ? 'selected' : ''}>d diretório</option></select></div>
+    </div>
+    ${P8.erro ? `<p class="small bad-txt" role="alert">${esc(P8.erro)}</p>` : ''}
+    <div class="pm-saidas" aria-live="polite">
+      <div><span class="small muted">ls -l</span><code>${esc(lsString(b, P8.tipo))}</code></div>
+      <div><span class="small muted">octal (chmod)</span><code>chmod ${o}</code></div>
+      <div><span class="small muted">simbólico (chmod)</span><code>chmod ${esc(simbolico(b))}</code></div>
+    </div>
+    ${o === '777' || o.endsWith('777') ? '<p class="small bad-txt" style="margin:.4rem 0 0">⚠ 777: qualquer usuário lê, altera e executa. Em arquivo sensível, é falha grave.</p>' : ''}
+    <h3 style="margin-top:1.1rem">Desafios <span class="small muted num">(${feitos} de ${DESAFIOS_PERM.length})</span></h3>
+    <ul class="clean desafios-cubo">${DESAFIOS_PERM.map((x) => `<li class="${P8.feitos[x.alvo] ? 'ok' : ''}"><span class="bolinha" aria-hidden="true">${P8.feitos[x.alvo] ? ICO.check : ''}</span><span>${esc(x.texto)}${P8.feitos[x.alvo] ? ` <b>(${x.alvo})</b>` : ''}</span><span class="sr-only">${P8.feitos[x.alvo] ? ' (feito)' : ' (a fazer)'}</span></li>`).join('')}</ul>
+    <p class="small muted" style="margin:.7rem 0 0"><b>Relação com o conceito técnico:</b> a tabela segue os valores do manual GNU (400/200/100, 40/20/10, 4/2/1 e 4000/2000/1000) e a saída do ls usa as letras s/S e t/T. Simplificação: não mostra ACLs nem atributos do sistema de arquivos.</p>
+  </section>`;
+}
+
 let itc = { tipo: 'imovel', evento: 'heranca', ufBem: 'PE', ufFalecido: 'BA', ufInventario: 'SP', ufDoador: 'MG', exterior: false, prev: null, ver: false, cobra: {} };
 function estadosHTML() {
   const I = itc; const r = estadoITCMD(I);
@@ -1077,7 +1110,7 @@ let estadoAula = {}; // por aula: { expl, ex, pistas: {qid: n}, revelar: {i: tru
 function viewAula(id) {
   const a = aulaPorId(id);
   if (!a) return '<h1>Aula não encontrada</h1><a class="btn" href="#/trilha">Voltar</a>';
-  if (licaoAberta !== id) { st.abrirLicao(S, id, new Date().toISOString()); licaoAberta = id; salvar(); visualAula = { op: 'se', p: true, q: false, previsao: null, comparar: false }; remedio = { passo: 0, resultado: null, caminho: [], casos: {} }; labCrase = { resp: {}, teste: {} }; labChaves = { obj: 'sigilo', chave: null, acertos: {} }; cubo = cuboInicial(); labCobit = { dom: null, resp: {} }; exe = { prog: 0, passo: -1, prev: {} }; enc = { nivel: 0, modo: 'envio', resp: {} }; gw = { tipo: 'xor', v: { aud: true, doc: true, fis: false }, prev: null, res: null, simb: {} }; spr = { seq: [], resp: {} }; obr = { no: 'fg', resp: {}, cap: {} }; ant = { trib: 'icms', pub: '2026-12-20', prev: null, calc: false }; itc = { tipo: 'imovel', evento: 'heranca', ufBem: 'PE', ufFalecido: 'BA', ufInventario: 'SP', ufDoador: 'MG', exterior: false, prev: null, ver: false, cobra: {} }; }
+  if (licaoAberta !== id) { st.abrirLicao(S, id, new Date().toISOString()); licaoAberta = id; salvar(); visualAula = { op: 'se', p: true, q: false, previsao: null, comparar: false }; remedio = { passo: 0, resultado: null, caminho: [], casos: {} }; labCrase = { resp: {}, teste: {} }; labChaves = { obj: 'sigilo', chave: null, acertos: {} }; cubo = cuboInicial(); labCobit = { dom: null, resp: {} }; exe = { prog: 0, passo: -1, prev: {} }; enc = { nivel: 0, modo: 'envio', resp: {} }; gw = { tipo: 'xor', v: { aud: true, doc: true, fis: false }, prev: null, res: null, simb: {} }; spr = { seq: [], resp: {} }; obr = { no: 'fg', resp: {}, cap: {} }; ant = { trib: 'icms', pub: '2026-12-20', prev: null, calc: false }; itc = { tipo: 'imovel', evento: 'heranca', ufBem: 'PE', ufFalecido: 'BA', ufInventario: 'SP', ufDoador: 'MG', exterior: false, prev: null, ver: false, cobra: {} }; perm = { bits: deOctal('777'), tipo: '-', feitos: {}, erro: '' }; }
   const ea = (estadoAula[id] = estadoAula[id] || { expl: -1, ex: -1, pistas: {}, revelar: {}, camada: 'zero' });
   const reg = S.licoes[id];
   const rerender = (alvo) => { focarApos = alvo; render(); };
@@ -1096,6 +1129,9 @@ function viewAula(id) {
   ctl.triSim = () => { const t = TRIAGEM[remedio.passo]; remedio.caminho.push([remedio.passo, true]); remedio.resultado = t.sim; rerender('tri-t'); };
   ctl.triNao = () => { remedio.caminho.push([remedio.passo, false]); if (remedio.passo + 1 >= TRIAGEM.length) remedio.resultado = 'nenhum'; else remedio.passo += 1; rerender('tri-t'); };
   ctl.triReset = () => { remedio.passo = 0; remedio.resultado = null; remedio.caminho = []; rerender('tri-t'); };
+  ctl.pmBit = (el) => { perm.bits[el.dataset.b] = el.checked; perm.erro = ''; marcarDesafios(); rerender(`pm-${el.dataset.b}`); };
+  ctl.pmOct = (el) => { const b = deOctal(el.value); if (!b) { perm.erro = 'Use de 1 a 4 dígitos de 0 a 7.'; rerender('pm-oct'); return; } perm.bits = b; perm.erro = ''; marcarDesafios(); rerender('pm-oct'); };
+  ctl.pmTipo = (el) => { perm.tipo = el.value; rerender('pm-tipo'); };
   ctl.itcSet = (el) => { const k = el.dataset.k; itc[k] = el.type === 'checkbox' ? el.checked : el.value; itc.ver = false; itc.prev = null; rerender('itc-res'); };
   ctl.itcPrev = (el) => { itc.prev = el.dataset.uf; rerender('itc-prev'); };
   ctl.itcVer = () => { itc.ver = true; rerender('itc-res'); };
@@ -1196,7 +1232,7 @@ function viewAula(id) {
     <div class="limites"><b>Onde a comparação falha</b>${esc(a.analogia.limites)}</div>
   </section>
 
-  ${a.visual === 'qual-remedio' ? qualRemedioHTML() : a.visual === 'crase' ? craseHTML() : a.visual === 'chaves' ? chavesHTML() : a.visual === 'cubo' ? cuboHTML() : a.visual === 'cobit' ? cobitHTML() : a.visual === 'executor' ? executorHTML() : a.visual === 'camadas' ? camadasHTML() : a.visual === 'gateways' ? gatewaysHTML() : a.visual === 'sprint' ? sprintHTML() : a.visual === 'obrigacao' ? obrigacaoHTML() : a.visual === 'anterioridade' ? anterioridadeHTML() : a.visual === 'estados' ? estadosHTML() : tabelaVerdadeHTML()}
+  ${a.visual === 'qual-remedio' ? qualRemedioHTML() : a.visual === 'crase' ? craseHTML() : a.visual === 'chaves' ? chavesHTML() : a.visual === 'cubo' ? cuboHTML() : a.visual === 'cobit' ? cobitHTML() : a.visual === 'executor' ? executorHTML() : a.visual === 'camadas' ? camadasHTML() : a.visual === 'gateways' ? gatewaysHTML() : a.visual === 'sprint' ? sprintHTML() : a.visual === 'obrigacao' ? obrigacaoHTML() : a.visual === 'anterioridade' ? anterioridadeHTML() : a.visual === 'estados' ? estadosHTML() : a.visual === 'permissoes' ? permissoesHTML() : tabelaVerdadeHTML()}
 
   <section class="card concept"><span class="term">Termo de prova</span><h3>${esc(a.definicao.titulo)}</h3><ul>${a.definicao.itens.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
 
