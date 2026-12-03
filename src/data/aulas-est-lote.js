@@ -27,9 +27,9 @@ const e01 = mk({ id: 'est-01-dados', disciplina: D, topico: 'EST-01', skill: 'es
     ['Assinale a variável quantitativa contínua:', ['Pista 1: contínua = medida.', 'Pista 2: pode ter casas decimais em qualquer ponto.', 'Pista 3: não é contagem nem categoria.'], 'Variável contínua é resultado de medir, não de contar.',
       [alt('número de dependentes.', 'Incorreta. Contagem: discreta.'), alt('estado civil.', 'Incorreta. Qualitativa.'), alt('tempo de espera em minutos.', 'Correta. Medida contínua.', true), alt('CEP do endereço.', 'Incorreta. Código: qualitativa.'), alt('porte da empresa.', 'Incorreta. Qualitativa ordinal.')]],
     ['A variável “escolaridade (fundamental, médio, superior)” é', ['Pista 1: categorias.', 'Pista 2: há ordem?', 'Pista 3: sim.'], 'Categorias com ordem: qualitativa ordinal.',
-      [alt('quantitativa discreta.', 'Incorreta.'), alt('quantitativa contínua.', 'Incorreta.'), alt('qualitativa nominal.', 'Incorreta. Há ordem natural.'), alt('qualitativa ordinal.', 'Correta.', true), alt('série temporal.', 'Incorreta.')]],
+      [alt('quantitativa discreta.', 'Incorreta. Não é contagem; são categorias.'), alt('quantitativa contínua.', 'Incorreta. Não é medida; são categorias.'), alt('qualitativa nominal.', 'Incorreta. Há ordem natural.'), alt('qualitativa ordinal.', 'Correta. Categorias com ordem natural.', true), alt('série temporal.', 'Incorreta. Série temporal é sequência no tempo.')]],
     ['Dados obtidos por contagem, como o número de autos de infração por mês, são', ['Pista 1: contagem.', 'Pista 2: valores inteiros.', 'Pista 3: discretos.'], 'Contagem: quantitativa discreta.',
-      [alt('quantitativos discretos.', 'Correta.', true), alt('quantitativos contínuos.', 'Incorreta.'), alt('qualitativos nominais.', 'Incorreta.'), alt('qualitativos ordinais.', 'Incorreta.'), alt('não são dados estatísticos.', 'Incorreta.')]],
+      [alt('quantitativos discretos.', 'Correta. Contagem gera valores inteiros.', true), alt('quantitativos contínuos.', 'Incorreta. Contínua vem de medida.'), alt('qualitativos nominais.', 'Incorreta. São números de contagem, não categorias.'), alt('qualitativos ordinais.', 'Incorreta. São números de contagem, não categorias.'), alt('não são dados estatísticos.', 'Incorreta. São dados quantitativos.')]],
   ] });
 
 const e02 = mk({ id: 'est-02-frequencias', disciplina: D, topico: 'EST-02', skill: 'est-frequencias',
@@ -52,11 +52,11 @@ const e02 = mk({ id: 'est-02-frequencias', disciplina: D, topico: 'EST-02', skil
     referencias: [IS('2.2 Histograms, Frequency Polygons, and Time Series Graphs', '2-2-histograms-frequency-polygons-and-time-series-graphs', 'Frequência, frequência relativa e histogramas para dados agrupados.')] },
   qs: [
     ['Numa turma de 40 alunos, 8 tiraram nota entre 5 e 7. A frequência relativa dessa classe é', ['Pista 1: fr = fi ÷ n.', 'Pista 2: 8 ÷ 40.', 'Pista 3: em porcentagem.'], 'Frequência relativa = absoluta ÷ total.',
-      [alt('8%.', 'Incorreta. Confundiu absoluta com percentual.'), alt('32%.', 'Incorreta.'), alt('5%.', 'Incorreta.'), alt('20%.', 'Correta. 8 ÷ 40 = 0,20.', true), alt('40%.', 'Incorreta.')]],
+      [alt('8%.', 'Incorreta. Confundiu absoluta com percentual.'), alt('32%.', 'Incorreta. 32% seria 12,8 de 40.'), alt('5%.', 'Incorreta. 5% seria 2 de 40.'), alt('20%.', 'Correta. 8 ÷ 40 = 0,20.', true), alt('40%.', 'Incorreta. 40% seria 16 de 40.')]],
     ['Em três classes com frequências absolutas 4, 6 e 10, a frequência acumulada da terceira classe é', ['Pista 1: some até a classe.', 'Pista 2: 4 + 6 + 10.', 'Pista 3: é o total.'], 'Frequência acumulada = soma das absolutas até a classe.',
-      [alt('20.', 'Correta. 4 + 6 + 10.', true), alt('10.', 'Incorreta. É a absoluta da 3ª.'), alt('16.', 'Incorreta.'), alt('6.', 'Incorreta.'), alt('50%.', 'Incorreta.')]],
+      [alt('20.', 'Correta. 4 + 6 + 10.', true), alt('10.', 'Incorreta. É a absoluta da 3ª.'), alt('16.', 'Incorreta. 16 é 6 + 10; faltou a primeira classe.'), alt('6.', 'Incorreta. 6 é a absoluta da 2ª classe.'), alt('50%.', 'Incorreta. A acumulada absoluta é um número de observações, não porcentagem.')]],
     ['A soma das frequências relativas de todas as classes de uma distribuição é', ['Pista 1: cada fr é uma fatia.', 'Pista 2: as fatias formam o todo.', 'Pista 3: 100%.'], 'As frequências relativas sempre somam 1, ou seja, 100%.',
-      [alt('igual ao número de classes.', 'Incorreta.'), alt('igual a n.', 'Incorreta. Isso vale para as absolutas.'), alt('igual a 1 (100%).', 'Correta.', true), alt('sempre 50%.', 'Incorreta.'), alt('variável conforme a amplitude.', 'Incorreta.')]],
+      [alt('igual ao número de classes.', 'Incorreta. O número de classes não tem relação com a soma.'), alt('igual a n.', 'Incorreta. Isso vale para as absolutas.'), alt('igual a 1 (100%).', 'Correta. As fatias somam o todo.', true), alt('sempre 50%.', 'Incorreta. A soma é sempre 100%.'), alt('variável conforme a amplitude.', 'Incorreta. A soma é sempre 1.')]],
   ] });
 
 const e03 = mk({ id: 'est-03-posicao', disciplina: D, topico: 'EST-03', skill: 'est-posicao',
@@ -79,11 +79,11 @@ const e03 = mk({ id: 'est-03-posicao', disciplina: D, topico: 'EST-03', skill: '
     referencias: [IS('2.3 Measures of the Location of the Data', '2-3-measures-of-the-location-of-the-data', 'Quartis e percentis; mediana; intervalo interquartil.')] },
   qs: [
     ['Para os dados 2, 4, 6, 8, 10, 12, 14, 16, a mediana é', ['Pista 1: n = 8, par.', 'Pista 2: dois valores centrais: 8 e 10.', 'Pista 3: média deles.'], 'n par: mediana = média dos dois centrais.',
-      [alt('8.', 'Incorreta. É só um dos centrais.'), alt('10.', 'Incorreta.'), alt('9.', 'Correta. (8 + 10) ÷ 2.', true), alt('72.', 'Incorreta. É a soma.'), alt('4,5.', 'Incorreta. É a posição, não o valor.')]],
+      [alt('8.', 'Incorreta. É só um dos centrais.'), alt('10.', 'Incorreta. 10 é só um dos dois valores centrais.'), alt('9.', 'Correta. (8 + 10) ÷ 2.', true), alt('72.', 'Incorreta. É a soma.'), alt('4,5.', 'Incorreta. É a posição, não o valor.')]],
     ['Usando o método das metades, o primeiro quartil (Q1) de 2, 4, 6, 8, 10, 12, 14, 16 é', ['Pista 1: metade inferior: 2, 4, 6, 8.', 'Pista 2: mediana dessa metade.', 'Pista 3: (4 + 6) ÷ 2.'], 'Q1 = mediana da metade inferior.',
-      [alt('4.', 'Incorreta.'), alt('6.', 'Incorreta.'), alt('2.', 'Incorreta.'), alt('9.', 'Incorreta. É a mediana geral.'), alt('5.', 'Correta. (4 + 6) ÷ 2.', true)]],
+      [alt('4.', 'Incorreta. 4 é um dos valores centrais da metade inferior; falta tirar a média com 6.'), alt('6.', 'Incorreta. 6 é o outro central; a média é 5.'), alt('2.', 'Incorreta. 2 é o mínimo.'), alt('9.', 'Incorreta. É a mediana geral.'), alt('5.', 'Correta. (4 + 6) ÷ 2.', true)]],
     ['O segundo quartil (Q2) de um conjunto de dados coincide com', ['Pista 1: 50% dos dados abaixo.', 'Pista 2: valor central.', 'Pista 3: mediana.'], 'O segundo quartil é sempre igual à mediana.',
-      [alt('a mediana.', 'Correta.', true), alt('a média.', 'Incorreta. Só coincidem em distribuições simétricas.'), alt('a moda.', 'Incorreta.'), alt('a amplitude.', 'Incorreta.'), alt('o desvio padrão.', 'Incorreta.')]],
+      [alt('a mediana.', 'Correta. Q2 é a mediana.', true), alt('a média.', 'Incorreta. Só coincidem em distribuições simétricas.'), alt('a moda.', 'Incorreta. Moda é o valor mais frequente.'), alt('a amplitude.', 'Incorreta. Amplitude é medida de dispersão.'), alt('o desvio padrão.', 'Incorreta. Desvio padrão é medida de dispersão.')]],
   ] });
 
 const e04 = mk({ id: 'est-04-dispersao', disciplina: D, topico: 'EST-04', skill: 'est-dispersao',
@@ -106,11 +106,11 @@ const e04 = mk({ id: 'est-04-dispersao', disciplina: D, topico: 'EST-04', skill:
     referencias: [IS('2.7 Measures of the Spread of the Data', '2-7-measures-of-the-spread-of-the-data', 'Variância como média dos quadrados dos desvios; desvio padrão populacional e amostral.'), IS('2.3 Measures of the Location of the Data', '2-3-measures-of-the-location-of-the-data', 'Intervalo interquartil: IQR = Q3 − Q1.'), WP('Coeficiente de variação', 'CV como razão entre desvio padrão e média, medida padronizada de dispersão, frequentemente em porcentagem.')] },
   qs: [
     ['O setor A tem média 50 e desvio padrão 5; o setor B, média 200 e desvio padrão 10. Sobre a dispersão relativa, é correto afirmar:', ['Pista 1: use o CV.', 'Pista 2: A: 5/50; B: 10/200.', 'Pista 3: menor CV = mais homogêneo.'], 'Compare pelo coeficiente de variação: CV = DP ÷ média.',
-      [alt('A é mais homogêneo, pois tem menor desvio padrão.', 'Incorreta. O DP absoluto não compara médias diferentes.'), alt('B é mais homogêneo, com CV de 5% contra 10% de A.', 'Correta.', true), alt('Ambos têm a mesma dispersão relativa.', 'Incorreta.'), alt('Não é possível comparar.', 'Incorreta. O CV permite.'), alt('A tem CV de 5%.', 'Incorreta. CV de A é 10%.')]],
+      [alt('A é mais homogêneo, pois tem menor desvio padrão.', 'Incorreta. O DP absoluto não compara médias diferentes.'), alt('B é mais homogêneo, com CV de 5% contra 10% de A.', 'Correta. CV de B = 10/200 = 5%; de A = 5/50 = 10%.', true), alt('Ambos têm a mesma dispersão relativa.', 'Incorreta. Os CVs são 10% e 5%.'), alt('Não é possível comparar.', 'Incorreta. O CV permite.'), alt('A tem CV de 5%.', 'Incorreta. CV de A é 10%.')]],
     ['O intervalo interquartil de um conjunto com Q1 = 5 e Q3 = 13 é', ['Pista 1: IQR = Q3 − Q1.', 'Pista 2: 13 − 5.', 'Pista 3: espalhamento dos 50% centrais.'], 'Intervalo interquartil: IQR = Q3 − Q1.',
-      [alt('18.', 'Incorreta. Somou.'), alt('9.', 'Incorreta. É a média dos quartis.'), alt('8.', 'Correta.', true), alt('4.', 'Incorreta.'), alt('2,6.', 'Incorreta.')]],
+      [alt('18.', 'Incorreta. Somou.'), alt('9.', 'Incorreta. É a média dos quartis.'), alt('8.', 'Correta. 13 − 5 = 8.', true), alt('4.', 'Incorreta. 4 é a metade do IQR.'), alt('2,6.', 'Incorreta. Divisão sem sentido aqui.')]],
     ['A variância de um conjunto de dados é 16. O desvio padrão é', ['Pista 1: desvio = raiz da variância.', 'Pista 2: √16.', 'Pista 3: mesma unidade dos dados.'], 'O desvio padrão é a raiz quadrada da variância.',
-      [alt('256.', 'Incorreta. Elevou ao quadrado.'), alt('8.', 'Incorreta. Dividiu por 2.'), alt('16.', 'Incorreta.'), alt('2.', 'Incorreta.'), alt('4.', 'Correta. √16 = 4.', true)]],
+      [alt('256.', 'Incorreta. Elevou ao quadrado.'), alt('8.', 'Incorreta. Dividiu por 2.'), alt('16.', 'Incorreta. 16 é a variância; falta a raiz.'), alt('2.', 'Incorreta. √16 = 4, não 2.'), alt('4.', 'Correta. √16 = 4.', true)]],
   ] });
 
 const e05 = mk({ id: 'est-05-exploracao', disciplina: D, topico: 'EST-05', skill: 'est-exploracao',
@@ -133,11 +133,11 @@ const e05 = mk({ id: 'est-05-exploracao', disciplina: D, topico: 'EST-05', skill
     referencias: [IS('2.3 Measures of the Location of the Data', '2-3-measures-of-the-location-of-the-data', 'IQR e regra de 1,5 × IQR para possíveis atípicos, que exigem investigação.'), IS('2.4 Box Plots', '2-4-box-plots', 'Construção do boxplot com mínimo, quartis e máximo.'), IS('12.3 The Regression Equation', '12-3-the-regression-equation', 'Coeficiente de correlação r entre −1 e +1; importância de ver o diagrama de dispersão.')] },
   qs: [
     ['Com Q1 = 5 e Q3 = 13, pela regra de 1,5 × IQR, é possível valor atípico superior o valor acima de', ['Pista 1: IQR = 8.', 'Pista 2: 1,5 × 8 = 12.', 'Pista 3: Q3 + 12.'], 'Limite superior = Q3 + 1,5·IQR.',
-      [alt('13.', 'Incorreta. É o Q3.'), alt('21.', 'Incorreta.'), alt('25.', 'Correta. 13 + 1,5 × 8.', true), alt('17.', 'Incorreta.'), alt('29.', 'Incorreta.')]],
+      [alt('13.', 'Incorreta. É o Q3.'), alt('21.', 'Incorreta. 21 = 13 + 8 usou 1 × IQR.'), alt('25.', 'Correta. 13 + 1,5 × 8.', true), alt('17.', 'Incorreta. Não segue a regra.'), alt('29.', 'Incorreta. Usou 2 × IQR.')]],
     ['O coeficiente de correlação linear de Pearson', ['Pista 1: faixa de valores.', 'Pista 2: sinal indica direção.', 'Pista 3: mede relação linear.'], '−1 ≤ r ≤ 1; mede força e direção linear.',
-      [alt('pode assumir qualquer valor real.', 'Incorreta.'), alt('varia entre 0 e 100.', 'Incorreta.'), alt('igual a zero prova que as variáveis são independentes em qualquer sentido.', 'Incorreta. Indica ausência de relação linear.'), alt('está sempre entre −1 e +1 e mede a força e a direção da relação linear.', 'Correta.', true), alt('mede apenas relações curvas.', 'Incorreta.')]],
+      [alt('pode assumir qualquer valor real.', 'Incorreta. r está limitado entre −1 e +1.'), alt('varia entre 0 e 100.', 'Incorreta. Não é porcentagem.'), alt('igual a zero prova que as variáveis são independentes em qualquer sentido.', 'Incorreta. Indica ausência de relação linear.'), alt('está sempre entre −1 e +1 e mede a força e a direção da relação linear.', 'Correta. −1 ≤ r ≤ 1; mede força e direção linear.', true), alt('mede apenas relações curvas.', 'Incorreta. Mede relação linear.')]],
     ['Um coeficiente de correlação r = −0,9 indica', ['Pista 1: sinal negativo.', 'Pista 2: valor perto de 1 em módulo.', 'Pista 3: forte e inversa.'], 'r próximo de −1: relação linear negativa forte.',
-      [alt('relação linear negativa forte.', 'Correta.', true), alt('relação linear positiva forte.', 'Incorreta. O sinal é negativo.'), alt('ausência de relação.', 'Incorreta.'), alt('relação linear fraca.', 'Incorreta.'), alt('erro de cálculo, pois r não pode ser negativo.', 'Incorreta.')]],
+      [alt('relação linear negativa forte.', 'Correta. Perto de −1, relação linear negativa forte.', true), alt('relação linear positiva forte.', 'Incorreta. O sinal é negativo.'), alt('ausência de relação.', 'Incorreta. Ausência seria r perto de 0.'), alt('relação linear fraca.', 'Incorreta. |r| = 0,9 é forte.'), alt('erro de cálculo, pois r não pode ser negativo.', 'Incorreta. r pode ser negativo.')]],
   ] });
 
 const e06 = mk({ id: 'est-06-distribuicoes', disciplina: D, topico: 'EST-06', skill: 'est-distribuicoes',
@@ -160,11 +160,11 @@ const e06 = mk({ id: 'est-06-distribuicoes', disciplina: D, topico: 'EST-06', sk
     referencias: [IS('4.3 Binomial Distribution', '4-3-binomial-distribution', 'Três características do experimento binomial; μ = np; σ² = npq; exemplo com n = 20 e p = 0,41.'), IS('6.1 The Standard Normal Distribution', '6-1-the-standard-normal-distribution', 'Regra empírica 68-95-99,7 e escore z.')] },
   qs: [
     ['Um candidato chuta 20 questões de certo/errado (p = 0,5). O número esperado de acertos é', ['Pista 1: binomial.', 'Pista 2: μ = np.', 'Pista 3: 20 × 0,5.'], 'Na binomial, a média (valor esperado) é μ = n·p.',
-      [alt('5.', 'Incorreta. É a variância.'), alt('20.', 'Incorreta.'), alt('2,5.', 'Incorreta.'), alt('10.', 'Correta. 20 × 0,5.', true), alt('15.', 'Incorreta.')]],
+      [alt('5.', 'Incorreta. É a variância.'), alt('20.', 'Incorreta. Seria acertar todas.'), alt('2,5.', 'Incorreta. Não segue μ = np.'), alt('10.', 'Correta. 20 × 0,5.', true), alt('15.', 'Incorreta. 15 = 20 × 0,75.')]],
     ['Numa distribuição aproximadamente normal com média 100 e desvio padrão 10, a proporção aproximada de valores entre 80 e 120 é', ['Pista 1: 80 e 120 estão a quantos DP?', 'Pista 2: 2 desvios.', 'Pista 3: regra 68-95-99,7.'], 'Regra empírica: a até 2 desvios padrão ficam cerca de 95%.',
-      [alt('68%.', 'Incorreta. Seria entre 90 e 110.'), alt('95%.', 'Correta. A até 2 desvios padrão.', true), alt('99,7%.', 'Incorreta. Seria entre 70 e 130.'), alt('50%.', 'Incorreta.'), alt('100%.', 'Incorreta.')]],
+      [alt('68%.', 'Incorreta. Seria entre 90 e 110.'), alt('95%.', 'Correta. A até 2 desvios padrão.', true), alt('99,7%.', 'Incorreta. Seria entre 70 e 130.'), alt('50%.', 'Incorreta. 50% fica de um lado da média.'), alt('100%.', 'Incorreta. A normal sempre deixa uma pequena parte fora.')]],
     ['A probabilidade de obter exatamente 2 caras em 3 lançamentos de uma moeda honesta é', ['Pista 1: C(3,2) = 3.', 'Pista 2: cada sequência tem (1/2)³.', 'Pista 3: 3 × 1/8.'], 'Binomial: P(k) = C(n,k)·p^k·q^(n−k).',
-      [alt('3/8.', 'Correta. 3 × (1/2)³.', true), alt('1/8.', 'Incorreta. É uma sequência só.'), alt('1/2.', 'Incorreta.'), alt('2/3.', 'Incorreta.'), alt('1/4.', 'Incorreta.')]],
+      [alt('3/8.', 'Correta. 3 × (1/2)³.', true), alt('1/8.', 'Incorreta. É uma sequência só.'), alt('1/2.', 'Incorreta. 1/2 seria 4 de 8 sequências.'), alt('2/3.', 'Incorreta. Não há 3 casos possíveis.'), alt('1/4.', 'Incorreta. 1/4 seria 2 de 8.')]],
   ] });
 
 const e07 = mk({ id: 'est-07-inferencia', disciplina: D, topico: 'EST-07', skill: 'est-inferencia',
@@ -187,11 +187,11 @@ const e07 = mk({ id: 'est-07-inferencia', disciplina: D, topico: 'EST-07', skill
     referencias: [IS('8.1 A Single Population Mean using the Normal Distribution', '8-1-a-single-population-mean-using-the-normal-distribution', 'Estimativa pontual, margem de erro (EBM), forma do intervalo e nível de confiança.'), IS('9.1 Null and Alternative Hypotheses', '9-1-null-and-alternative-hypotheses', 'H0 como afirmação de não diferença e Ha.'), IS('9.2 Outcomes and the Type I and Type II Errors', '9-2-outcomes-and-the-type-i-and-type-ii-errors', 'Erros tipo I e II, α, β e poder do teste.')] },
   qs: [
     ['Rejeitar a hipótese nula quando ela é verdadeira caracteriza', ['Pista 1: H0 era verdadeira.', 'Pista 2: decisão errada.', 'Pista 3: probabilidade α.'], 'Erro tipo I: rejeitar H0 verdadeira.',
-      [alt('erro tipo II.', 'Incorreta. Tipo II é não rejeitar H0 falsa.'), alt('decisão correta.', 'Incorreta.'), alt('poder do teste.', 'Incorreta.'), alt('erro tipo I.', 'Correta.', true), alt('nível de confiança.', 'Incorreta.')]],
+      [alt('erro tipo II.', 'Incorreta. Tipo II é não rejeitar H0 falsa.'), alt('decisão correta.', 'Incorreta. Rejeitar H0 verdadeira é erro.'), alt('poder do teste.', 'Incorreta. Poder é rejeitar H0 falsa.'), alt('erro tipo I.', 'Correta. Rejeitar H0 verdadeira é erro tipo I (α).', true), alt('nível de confiança.', 'Incorreta. Nível de confiança é outro conceito.')]],
     ['Com média amostral 10 e margem de erro 2, o intervalo de confiança é', ['Pista 1: x̄ ± E.', 'Pista 2: 10 − 2 e 10 + 2.', 'Pista 3: (8, 12).'], 'Intervalo de confiança: (x̄ − E, x̄ + E).',
-      [alt('(8, 12).', 'Correta.', true), alt('(10, 12).', 'Incorreta.'), alt('(6, 14).', 'Incorreta. Usou 2E.'), alt('(9, 11).', 'Incorreta.'), alt('(2, 10).', 'Incorreta.')]],
+      [alt('(8, 12).', 'Correta. 10 − 2 e 10 + 2.', true), alt('(10, 12).', 'Incorreta. Faltou subtrair a margem.'), alt('(6, 14).', 'Incorreta. Usou 2E.'), alt('(9, 11).', 'Incorreta. Usou metade da margem.'), alt('(2, 10).', 'Incorreta. Sem relação com x̄ ± E.')]],
     ['Mantidos os demais fatores, aumentar o nível de confiança de 90% para 99% faz o intervalo de confiança', ['Pista 1: mais confiança exige rede maior.', 'Pista 2: margem cresce.', 'Pista 3: intervalo alarga.'], 'Maior confiança → intervalo mais largo.',
-      [alt('ficar mais estreito.', 'Incorreta.'), alt('não mudar.', 'Incorreta.'), alt('desaparecer.', 'Incorreta.'), alt('mudar de centro.', 'Incorreta. O centro continua sendo x̄.'), alt('ficar mais largo.', 'Correta. A margem de erro aumenta.', true)]],
+      [alt('ficar mais estreito.', 'Incorreta. Mais confiança exige margem maior.'), alt('não mudar.', 'Incorreta. A margem muda.'), alt('desaparecer.', 'Incorreta. O intervalo continua existindo.'), alt('mudar de centro.', 'Incorreta. O centro continua sendo x̄.'), alt('ficar mais largo.', 'Correta. A margem de erro aumenta.', true)]],
   ] });
 
 const e08 = mk({ id: 'est-08-regressao', disciplina: D, topico: 'EST-08', skill: 'est-regressao',
@@ -214,11 +214,11 @@ const e08 = mk({ id: 'est-08-regressao', disciplina: D, topico: 'EST-08', skill:
     referencias: [IS('1.2 Data, Sampling, and Variation', '1-2-data-sampling-and-variation-in-data-and-sampling', 'Amostragem aleatória simples, estratificada, por conglomerados e sistemática.'), IS('12.3 The Regression Equation', '12-3-the-regression-equation', 'Reta de regressão, coeficiente de correlação r e r².')] },
   qs: [
     ['Pela reta ŷ = 2 + 3x, o valor previsto para x = 4 é', ['Pista 1: substitua x.', 'Pista 2: 3 × 4 = 12.', 'Pista 3: some 2.'], 'Para prever, substitua x na reta ŷ = a + bx.',
-      [alt('9.', 'Incorreta.'), alt('20.', 'Incorreta.'), alt('14.', 'Correta. 2 + 3 × 4.', true), alt('24.', 'Incorreta.'), alt('5.', 'Incorreta.')]],
+      [alt('9.', 'Incorreta. 9 = 5 + 4, sem a multiplicação.'), alt('20.', 'Incorreta. 20 = (2 + 3) × 4.'), alt('14.', 'Correta. 2 + 3 × 4.', true), alt('24.', 'Incorreta. Multiplicou errado.'), alt('5.', 'Incorreta. Somou os coeficientes.')]],
     ['Dividir a população em grupos homogêneos e sortear, de cada grupo, uma quantidade proporcional caracteriza a amostragem', ['Pista 1: grupos = estratos.', 'Pista 2: sorteio dentro de cada um.', 'Pista 3: proporcional.'], 'Estratificada: sorteio proporcional em cada estrato.',
-      [alt('por conglomerados.', 'Incorreta. Sorteia grupos inteiros.'), alt('sistemática.', 'Incorreta.'), alt('por conveniência.', 'Incorreta. Não é aleatória.'), alt('estratificada.', 'Correta.', true), alt('aleatória simples sem grupos.', 'Incorreta.')]],
+      [alt('por conglomerados.', 'Incorreta. Sorteia grupos inteiros.'), alt('sistemática.', 'Incorreta. Sistemática pega a cada k-ésimo elemento.'), alt('por conveniência.', 'Incorreta. Não é aleatória.'), alt('estratificada.', 'Correta. Sorteio proporcional em cada estrato.', true), alt('aleatória simples sem grupos.', 'Incorreta. Há grupos e sorteio proporcional.')]],
     ['Na reta ŷ = 2 + 3x, o coeficiente 3 indica que', ['Pista 1: é o coeficiente angular.', 'Pista 2: multiplica x.', 'Pista 3: variação por unidade de x.'], 'b: variação de ŷ por unidade de x.',
-      [alt('cada aumento de 1 unidade em x aumenta ŷ, em média, em 3 unidades.', 'Correta.', true), alt('ŷ vale 3 quando x = 0.', 'Incorreta. Isso é o intercepto (2).'), alt('a correlação é 3.', 'Incorreta. r está entre −1 e 1.'), alt('x vale 3 sempre.', 'Incorreta.'), alt('a reta é horizontal.', 'Incorreta.')]],
+      [alt('cada aumento de 1 unidade em x aumenta ŷ, em média, em 3 unidades.', 'Correta. b é a variação de ŷ por unidade de x.', true), alt('ŷ vale 3 quando x = 0.', 'Incorreta. Isso é o intercepto (2).'), alt('a correlação é 3.', 'Incorreta. r está entre −1 e 1.'), alt('x vale 3 sempre.', 'Incorreta. x é a variável.'), alt('a reta é horizontal.', 'Incorreta. Horizontal teria b = 0.')]],
   ] });
 
 const e09 = mk({ id: 'est-09-series', disciplina: D, topico: 'EST-09', skill: 'est-series',
@@ -241,11 +241,11 @@ const e09 = mk({ id: 'est-09-series', disciplina: D, topico: 'EST-09', skill: 'e
     referencias: [NIST('6.4.1 Definitions, Applications and Techniques', 'pmc41.htm', 'Definição de série temporal e aplicações (previsão econômica e de vendas, análise orçamentária etc.).'), NIST('6.4.2.1 Single Moving Average', 'pmc421.htm', 'Média móvel simples com M = 3; exemplo (9 + 8 + 9) ÷ 3 = 8,667.'), NIST('6.4.4.3 Seasonality', 'pmc443.htm', 'Sazonalidade como flutuações periódicas; exemplo do varejo.')] },
   qs: [
     ['Na série 10, 12, 14, 16, a média móvel de 3 períodos calculada no quarto período é', ['Pista 1: use os três últimos.', 'Pista 2: 12, 14 e 16.', 'Pista 3: soma ÷ 3.'], 'MM de k: média dos k últimos valores.',
-      [alt('13.', 'Incorreta. É a média dos quatro.'), alt('12.', 'Incorreta. É a MM do 3º período.'), alt('16.', 'Incorreta.'), alt('42.', 'Incorreta. É a soma.'), alt('14.', 'Correta. (12 + 14 + 16) ÷ 3.', true)]],
+      [alt('13.', 'Incorreta. É a média dos quatro.'), alt('12.', 'Incorreta. É a MM do 3º período.'), alt('16.', 'Incorreta. 16 é só o último valor.'), alt('42.', 'Incorreta. É a soma.'), alt('14.', 'Correta. (12 + 14 + 16) ÷ 3.', true)]],
     ['Vendas de varejo que sobem de setembro a dezembro e caem em janeiro e fevereiro, todos os anos, ilustram', ['Pista 1: padrão que se repete.', 'Pista 2: período fixo (ano).', 'Pista 3: sazonal.'], 'Padrão periódico: sazonalidade.',
-      [alt('sazonalidade.', 'Correta. Flutuação periódica.', true), alt('tendência de longo prazo.', 'Incorreta.'), alt('erro de medida.', 'Incorreta.'), alt('correlação negativa.', 'Incorreta.'), alt('amostragem estratificada.', 'Incorreta.')]],
+      [alt('sazonalidade.', 'Correta. Flutuação periódica.', true), alt('tendência de longo prazo.', 'Incorreta. Tendência é direção de longo prazo.'), alt('erro de medida.', 'Incorreta. Padrão repetido não é erro.'), alt('correlação negativa.', 'Incorreta. Correlação envolve duas variáveis.'), alt('amostragem estratificada.', 'Incorreta. É técnica de amostragem.')]],
     ['Uma série temporal é', ['Pista 1: ordem importa.', 'Pista 2: tempo.', 'Pista 3: intervalos iguais.'], 'Sequência ordenada no tempo, em intervalos iguais.',
-      [alt('um conjunto de dados sem ordem.', 'Incorreta.'), alt('uma amostra estratificada.', 'Incorreta.'), alt('uma sequência ordenada de valores de uma variável em intervalos de tempo igualmente espaçados.', 'Correta. Definição do NIST.', true), alt('um gráfico de setores.', 'Incorreta.'), alt('a reta de regressão.', 'Incorreta.')]],
+      [alt('um conjunto de dados sem ordem.', 'Incorreta. A ordem temporal é essencial.'), alt('uma amostra estratificada.', 'Incorreta. É técnica de amostragem.'), alt('uma sequência ordenada de valores de uma variável em intervalos de tempo igualmente espaçados.', 'Correta. Definição do NIST.', true), alt('um gráfico de setores.', 'Incorreta. Gráfico de setores mostra partes de um todo.'), alt('a reta de regressão.', 'Incorreta. Reta de regressão é outro conceito.')]],
   ] });
 
 const T = juntar([e01, e02, e03, e04, e05, e06, e07, e08, e09]);

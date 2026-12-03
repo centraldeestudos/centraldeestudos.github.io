@@ -44,6 +44,7 @@ test('questões das aulas: 5 alternativas, 1 correta, comentário em todas, pist
     assert.equal(q.alternativas.length, 5, q.id);
     assert.equal(q.alternativas.filter((x) => x.correta).length, 1, q.id);
     for (const alt of q.alternativas) assert.match(alt.comentario, alt.correta ? /^Correta\./ : /^Incorreta\./, `${q.id}: ${alt.texto}`);
+    for (const alt of q.alternativas) assert.ok(alt.comentario.trim().length > 14, `${q.id}: comentário sem explicação em “${alt.texto}”`);
     assert.ok(q.pistas.length >= 3, `${q.id}: pistas`);
     assert.ok(q.simples.length > 30);
   }
