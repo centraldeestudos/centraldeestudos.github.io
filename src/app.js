@@ -11,6 +11,7 @@ import { FRASES_CRASE } from './data/aula-port-05.js';
 import { CHAVES, RESULTADO_CHAVE, OBJETIVOS_CRIPTO } from './data/aula-ti-09.js';
 import { DOMINIOS, ATIVIDADES } from './data/aula-ti-03.js';
 import { PROGRAMAS } from './data/aula-ti-07.js';
+import { CAMADAS, PROTOCOLOS } from './data/aula-ti-11.js';
 import { FATOS, MESES, TRIMESTRE_DO_MES, REGIOES, DESAFIOS_CUBO } from './data/aula-ti-12.js';
 import { INTERVALOS, vencidos, adiar } from './logic/srs.js';
 import { pontuar, maxObjetiva, totalQuestoes } from './logic/scoring.js';
@@ -757,6 +758,41 @@ function chavesHTML() {
   </section>`;
 }
 
+let enc = { nivel: 0, modo: 'envio', resp: {} };
+function camadasHTML() {
+  const E = enc; const n = E.nivel; // n = quantas camadas abaixo da aplicação já agiram (0..3)
+  const envolve = (k) => { // monta caixas aninhadas: camada k (0 = aplicação) até n
+    if (k === 0) return `<div class="env-box" style="--c:${CAMADAS[0].cor}"><span class="env-cab">${esc(CAMADAS[0].cab)}</span><span class="env-uni">dados</span></div>`;
+    return `<div class="env-box" style="--c:${CAMADAS[k].cor}"><span class="env-cab">${esc(CAMADAS[k].cab)}</span>${envolve(k - 1)}<span class="env-uni">${esc(CAMADAS[k].unidade)}</span></div>`;
+  };
+  const atual = CAMADAS[n];
+  const acertos = PROTOCOLOS.filter((p, i) => E.resp[i] === p.certo).length;
+  const nota = E.modo === 'envio'
+    ? (n === 0 ? 'A aplicação criou os dados (uma requisição HTTP). Toque em “Descer” para passar à camada de transporte.' : `A camada de ${atual.nome.toLowerCase()} acrescentou o seu cabeçalho. Agora a unidade se chama: ${atual.unidade}.`)
+    : (n === 3 ? 'O quadro chegou ao servidor. Toque em “Subir” para retirar o primeiro cabeçalho.' : n === 0 ? 'Todos os cabeçalhos foram retirados: a aplicação do servidor lê a requisição HTTP.' : `A camada de ${CAMADAS[n + 1].nome.toLowerCase()} retirou o seu cabeçalho e entregou o conteúdo à camada de ${atual.nome.toLowerCase()}.`);
+  return `<section class="card visual" aria-labelledby="enc-t">
+    <div class="kicker">Recurso visual interativo</div>
+    <h2 id="enc-t" tabindex="-1" style="margin:.2rem 0 .4rem;font-size:1.35rem">Encapsulamento camada por camada</h2>
+    <p class="small"><b>O que está representado:</b> as quatro camadas do TCP/IP e a unidade de dados que passa entre elas. Cada cor é o cabeçalho de uma camada. <b>Onde começar:</b> no modo Envio, preveja qual cabeçalho entra a seguir e toque em “Descer”. Depois experimente o modo Recebimento.</p>
+    <div class="seg" role="group" aria-label="Modo">${[['envio', 'Envio (encapsular)'], ['receb', 'Recebimento (desencapsular)']].map(([m, t]) => `<button data-act="encModo" data-m="${m}" aria-pressed="${E.modo === m}">${t}</button>`).join('')}</div>
+    <div class="enc-grid">
+      <ol class="clean pilha" aria-label="Camadas">${CAMADAS.map((c, i) => `<li class="${i === n ? 'atual' : ''} ${i <= n ? 'ativa' : ''}" style="--c:${c.cor}"><b>${esc(c.nome)}</b><span class="small">${esc(c.unidade)}</span></li>`).join('')}</ol>
+      <div class="envelope" aria-label="Unidade de dados atual">${envolve(n)}</div>
+    </div>
+    <p class="exe-nota" id="enc-nota" tabindex="-1" role="status"><b>${esc(atual.nome)}:</b> ${esc(nota)}</p>
+    <p class="small muted" style="margin:0 0 .5rem">${esc(atual.desc)}</p>
+    <div class="row" style="gap:.4rem">${E.modo === 'envio'
+      ? `<button class="btn small" data-act="encPasso" data-d="-1" ${n === 0 ? 'disabled' : ''}>← Voltar</button><button class="btn small primary" data-act="encPasso" data-d="1" ${n === 3 ? 'disabled' : ''}>Descer uma camada ↓</button>`
+      : `<button class="btn small" data-act="encPasso" data-d="1" ${n === 3 ? 'disabled' : ''}>← Voltar</button><button class="btn small primary" data-act="encPasso" data-d="-1" ${n === 0 ? 'disabled' : ''}>Subir uma camada ↑</button>`}</div>
+
+    <h3 style="margin-top:1.2rem">Em que camada fica? <span class="small muted num">(${acertos} de ${PROTOCOLOS.length} certos)</span></h3>
+    <ol class="clean casos">${PROTOCOLOS.map((p, i) => { const r = E.resp[i]; const ok = r === p.certo; return `<li id="pr-${i}" tabindex="-1"><p style="margin:0 0 .35rem"><b>${esc(p.nome)}</b></p>
+      <div class="chips siglas camadas-op" role="group" aria-label="Camada do ${esc(p.nome)}">${CAMADAS.map((c) => `<button class="opt sigla" data-act="encResp" data-i="${i}" data-c="${c.id}" aria-pressed="${r === c.id}" style="--c:${c.cor}">${esc(c.nome)}</button>`).join('')}</div>
+      ${r ? `<p class="small ${ok ? 'ok-txt' : 'bad-txt'}" role="status" style="margin:.35rem 0 0">${ok ? '✓ Certo.' : `✗ Fica na camada de ${esc(CAMADAS.find((c) => c.id === p.certo).nome.toLowerCase())}.`} ${esc(p.dica)}</p>` : ''}</li>`; }).join('')}</ol>
+    <p class="small muted" style="margin:.7rem 0 0"><b>Relação com o conceito técnico:</b> o envelope reproduz a terminologia do RFC 1122 (segmento dentro de datagrama, dentro de quadro). Simplificação: na rede real, dados grandes viram vários segmentos, o quadro é trocado a cada rede atravessada, e os endereços usados aqui são de exemplo.</p>
+  </section>`;
+}
+
 let exe = { prog: 0, passo: -1, prev: {} };
 function executorHTML() {
   const pr = PROGRAMAS[exe.prog]; const p = exe.passo >= 0 ? pr.passos[exe.passo] : null; const prev = exe.prev[exe.prog];
@@ -874,7 +910,7 @@ let estadoAula = {}; // por aula: { expl, ex, pistas: {qid: n}, revelar: {i: tru
 function viewAula(id) {
   const a = aulaPorId(id);
   if (!a) return '<h1>Aula não encontrada</h1><a class="btn" href="#/trilha">Voltar</a>';
-  if (licaoAberta !== id) { st.abrirLicao(S, id, new Date().toISOString()); licaoAberta = id; salvar(); visualAula = { op: 'se', p: true, q: false, previsao: null, comparar: false }; remedio = { passo: 0, resultado: null, caminho: [], casos: {} }; labCrase = { resp: {}, teste: {} }; labChaves = { obj: 'sigilo', chave: null, acertos: {} }; cubo = cuboInicial(); labCobit = { dom: null, resp: {} }; exe = { prog: 0, passo: -1, prev: {} }; }
+  if (licaoAberta !== id) { st.abrirLicao(S, id, new Date().toISOString()); licaoAberta = id; salvar(); visualAula = { op: 'se', p: true, q: false, previsao: null, comparar: false }; remedio = { passo: 0, resultado: null, caminho: [], casos: {} }; labCrase = { resp: {}, teste: {} }; labChaves = { obj: 'sigilo', chave: null, acertos: {} }; cubo = cuboInicial(); labCobit = { dom: null, resp: {} }; exe = { prog: 0, passo: -1, prev: {} }; enc = { nivel: 0, modo: 'envio', resp: {} }; }
   const ea = (estadoAula[id] = estadoAula[id] || { expl: -1, ex: -1, pistas: {}, revelar: {}, camada: 'zero' });
   const reg = S.licoes[id];
   const rerender = (alvo) => { focarApos = alvo; render(); };
@@ -893,6 +929,9 @@ function viewAula(id) {
   ctl.triSim = () => { const t = TRIAGEM[remedio.passo]; remedio.caminho.push([remedio.passo, true]); remedio.resultado = t.sim; rerender('tri-t'); };
   ctl.triNao = () => { remedio.caminho.push([remedio.passo, false]); if (remedio.passo + 1 >= TRIAGEM.length) remedio.resultado = 'nenhum'; else remedio.passo += 1; rerender('tri-t'); };
   ctl.triReset = () => { remedio.passo = 0; remedio.resultado = null; remedio.caminho = []; rerender('tri-t'); };
+  ctl.encPasso = (el) => { const d = Number(el.dataset.d); enc.nivel = Math.max(0, Math.min(3, enc.nivel + d)); rerender('enc-nota'); };
+  ctl.encModo = (el) => { enc.modo = el.dataset.m; enc.nivel = enc.modo === 'envio' ? 0 : 3; rerender('enc-t'); };
+  ctl.encResp = (el) => { enc.resp[el.dataset.i] = el.dataset.c; rerender(`pr-${el.dataset.i}`); };
   ctl.exProg = (el) => { exe.prog = Number(el.dataset.p); exe.passo = -1; rerender('exe-t'); };
   ctl.exPrev = (el) => { exe.prev[exe.prog] = Number(el.dataset.o); rerender('exe-t'); };
   ctl.exPasso = (el) => { const n = PROGRAMAS[exe.prog].passos.length; const d = el.dataset.d; exe.passo = d === 'fim' ? n - 1 : d === 'ini' ? -1 : Math.max(-1, Math.min(n - 1, exe.passo + Number(d))); rerender('exe-nota'); };
@@ -971,7 +1010,7 @@ function viewAula(id) {
     <div class="limites"><b>Onde a comparação falha</b>${esc(a.analogia.limites)}</div>
   </section>
 
-  ${a.visual === 'qual-remedio' ? qualRemedioHTML() : a.visual === 'crase' ? craseHTML() : a.visual === 'chaves' ? chavesHTML() : a.visual === 'cubo' ? cuboHTML() : a.visual === 'cobit' ? cobitHTML() : a.visual === 'executor' ? executorHTML() : tabelaVerdadeHTML()}
+  ${a.visual === 'qual-remedio' ? qualRemedioHTML() : a.visual === 'crase' ? craseHTML() : a.visual === 'chaves' ? chavesHTML() : a.visual === 'cubo' ? cuboHTML() : a.visual === 'cobit' ? cobitHTML() : a.visual === 'executor' ? executorHTML() : a.visual === 'camadas' ? camadasHTML() : tabelaVerdadeHTML()}
 
   <section class="card concept"><span class="term">Termo de prova</span><h3>${esc(a.definicao.titulo)}</h3><ul>${a.definicao.itens.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
 

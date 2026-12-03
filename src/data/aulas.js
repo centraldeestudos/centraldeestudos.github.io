@@ -1,3 +1,4 @@
+import { AULA_TI11, QUESTOES_TI11 } from './aula-ti-11.js';
 import { AULA_TI07, QUESTOES_TI07 } from './aula-ti-07.js';
 import { AULA_TI03, QUESTOES_TI03 } from './aula-ti-03.js';
 import { AULA_TI12, QUESTOES_TI12 } from './aula-ti-12.js';
@@ -26,6 +27,7 @@ const SKILL = 'rlm-condicional';
 const base = { skill: SKILL, disciplina: 'RLM', topico: 'RLM-01', versao: 1, autoria: AUTORIA };
 
 export const QUESTOES_AULAS = [
+  ...QUESTOES_TI11,
   ...QUESTOES_TI07,
   ...QUESTOES_TI03,
   ...QUESTOES_TI12,
@@ -193,6 +195,7 @@ export const AULAS = [
   AULA_TI12,
   AULA_TI03,
   AULA_TI07,
+  AULA_TI11,
 ];
 
 export function aula(id) { return AULAS.find((a) => a.id === id); }

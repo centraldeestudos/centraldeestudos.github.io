@@ -601,3 +601,19 @@ pre.console { background: #0f1a26; color: #9ff0c4; min-height: 3rem; margin: 0; 
 .texto-licao code, .limites code { background: var(--surface-2); padding: 0 .25rem; border-radius: 4px; }
 .chips.progs { grid-template-columns: 1fr; gap: .3rem; } .progs .opt { min-height: 40px; padding: .35rem .7rem; justify-content: flex-start; text-align: left; } .progs .opt[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); } .previsao .opt { min-height: 40px; padding: .35rem .7rem; width: auto; }
 .previsao .opt[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+
+/* camadas TCP/IP */
+.enc-grid { display: grid; grid-template-columns: 9.5rem 1fr; gap: .7rem; margin: .8rem 0 .3rem; align-items: start; }
+@media (max-width: 480px) { .enc-grid { grid-template-columns: 1fr; } }
+.pilha { display: grid; gap: .3rem; }
+.pilha li { border: 2px solid var(--line); border-left: 6px solid var(--c); border-radius: 10px; padding: .35rem .5rem; display: flex; flex-direction: column; opacity: .55; background: var(--surface); }
+.pilha li.ativa { opacity: 1; }
+.pilha li.atual { border-color: var(--c); box-shadow: 0 3px 0 var(--c); }
+.pilha li span { color: var(--muted); line-height: 1.2; }
+.envelope { min-width: 0; }
+.env-box { border: 3px solid var(--c); border-radius: 10px; padding: .35rem; display: flex; flex-direction: column; gap: .3rem; background: color-mix(in srgb, var(--c) 8%, var(--surface)); }
+.env-cab { background: var(--c); color: #fff; font-size: .75rem; font-weight: 700; padding: .2rem .45rem; border-radius: 6px; word-break: break-word; }
+.env-uni { font-size: .7rem; color: var(--muted); text-align: right; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.camadas-op.chips.siglas { grid-template-columns: repeat(4, 1fr); }
+.camadas-op .sigla { font-size: .72rem; font-weight: 700; padding: .35rem .1rem; }
+@media (max-width: 480px) { .pilha { grid-template-columns: repeat(4, 1fr); gap: .25rem; } .pilha li { padding: .3rem .25rem; text-align: center; border-left-width: 2px; border-top: 5px solid var(--c); } .pilha li b { font-size: .72rem; } .pilha li span { display: none; } }
