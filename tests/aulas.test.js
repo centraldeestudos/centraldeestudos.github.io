@@ -6,6 +6,7 @@ import { DISCIPLINAS, topico } from '../src/data/edital-2022.js';
 import { FRASES_CRASE } from '../src/data/aula-port-05.js';
 import { FATOS, MESES, REGIOES } from '../src/data/aula-ti-12.js';
 import { DOMINIOS, ATIVIDADES } from '../src/data/aula-ti-03.js';
+import { PROGRAMAS } from '../src/data/aula-ti-07.js';
 import { CHAVES, RESULTADO_CHAVE, OBJETIVOS_CRIPTO } from '../src/data/aula-ti-09.js';
 
 test('aulas: estrutura completa do padrão (camadas, comparação, exercícios, revisão, referências)', () => {
@@ -15,7 +16,7 @@ test('aulas: estrutura completa do padrão (camadas, comparação, exercícios, 
     for (const k of ['zero', 'melhor', 'prova']) assert.ok(a.camadas[k].length >= 3, `${a.id}: camada ${k}`);
     assert.ok(a.explicacoesAlternativas.length >= 2 && a.exemplos.length >= 3);
     assert.ok(a.analogia.limites.length > 40 && a.analogia.correspondencias.length >= 3, `${a.id}: analogia sem limites ou correspondências`);
-    assert.ok(['tabela-verdade', 'qual-remedio', 'crase', 'chaves', 'cubo', 'cobit'].includes(a.visual), `${a.id}: visual desconhecido`);
+    assert.ok(['tabela-verdade', 'qual-remedio', 'crase', 'chaves', 'cubo', 'cobit', 'executor'].includes(a.visual), `${a.id}: visual desconhecido`);
     assert.ok(a.exemploResolvido.passos.length >= 4);
     assert.ok(a.errosFrequentes.length >= 3 && a.revisao.length >= 3);
     assert.equal(a.estado, 'em_revisao', 'nenhuma aula aparece como validada sem revisor humano');
@@ -81,4 +82,16 @@ test('COBIT: 1 domínio de governança (EDM) e 4 de gestão; atividades com dom�
   for (const a of ATIVIDADES) { assert.ok(DOMINIOS[a.certo]); if (a.certo !== 'EDM') assert.match(a.obj, new RegExp(`^${a.certo}\\d{2}`)); }
   assert.equal(new Set(ATIVIDADES.map((a) => a.certo)).size, 5);
   for (const d of Object.values(DOMINIOS)) for (const ex of d.ex) assert.ok(ex.startsWith(Object.keys(DOMINIOS).find((k) => DOMINIOS[k] === d)));
+});
+
+test('executor: as saídas simuladas batem com o que o Python imprimiria', () => {
+  const saida = (id) => PROGRAMAS.find((p) => p.id === id).passos.at(-1).saida.join(' ');
+  assert.equal(saida('fib'), '0 1 1 2 3 5 8', 'igual ao tutorial oficial');
+  assert.equal(saida('fib-errado'), '0 1 2 4 8');
+  assert.equal(saida('aprov'), '2');
+  assert.equal(saida('dobra'), '96 5');
+  for (const p of PROGRAMAS) {
+    assert.ok(p.previsao.opcoes[p.previsao.certa]);
+    for (const s of p.passos) assert.ok(s.linha >= 0 && s.linha < p.linhas.length && s.nota.length > 5, `${p.id}: passo inválido`);
+  }
 });

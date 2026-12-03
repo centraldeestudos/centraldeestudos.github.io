@@ -10,6 +10,7 @@ import { REMEDIOS, TRIAGEM, CASOS } from './data/aula-const-02.js';
 import { FRASES_CRASE } from './data/aula-port-05.js';
 import { CHAVES, RESULTADO_CHAVE, OBJETIVOS_CRIPTO } from './data/aula-ti-09.js';
 import { DOMINIOS, ATIVIDADES } from './data/aula-ti-03.js';
+import { PROGRAMAS } from './data/aula-ti-07.js';
 import { FATOS, MESES, TRIMESTRE_DO_MES, REGIOES, DESAFIOS_CUBO } from './data/aula-ti-12.js';
 import { INTERVALOS, vencidos, adiar } from './logic/srs.js';
 import { pontuar, maxObjetiva, totalQuestoes } from './logic/scoring.js';
@@ -29,7 +30,7 @@ const hoje = () => (simulada && /^\d{4}-\d{2}-\d{2}$/.test(simulada) ? simulada 
 const $main = document.getElementById('main');
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>');
 const LETRAS = 'ABCDE';
 const ESPELHO_ID = new Map([...QUESTOES_ESPELHO, ...LOTES_EXTRA, ...QUESTOES_AULAS].map((q) => [q.id, q]));
 function questao(id) { return questaoLicao(id) || ESPELHO_ID.get(id); }
@@ -756,6 +757,29 @@ function chavesHTML() {
   </section>`;
 }
 
+let exe = { prog: 0, passo: -1, prev: {} };
+function executorHTML() {
+  const pr = PROGRAMAS[exe.prog]; const p = exe.passo >= 0 ? pr.passos[exe.passo] : null; const prev = exe.prev[exe.prog];
+  const nomes = p ? Object.keys(p.vars) : Object.keys(pr.passos[0].vars);
+  return `<section class="card visual" aria-labelledby="exe-t">
+    <div class="kicker">Recurso visual interativo</div>
+    <h2 id="exe-t" tabindex="-1" style="margin:.2rem 0 .4rem;font-size:1.35rem">Executor passo a passo</h2>
+    <p class="small"><b>O que está representado:</b> um programa curto, a linha que acabou de rodar (destacada), o valor de cada variável e o que já foi impresso. <b>Onde começar:</b> escolha um programa, responda a previsão e avance um passo de cada vez, conferindo seu teste de mesa.</p>
+    <div class="chips progs" role="group" aria-label="Programa">${PROGRAMAS.map((x, i) => `<button class="opt" data-act="exProg" data-p="${i}" aria-pressed="${exe.prog === i}">${esc(x.titulo)}</button>`).join('')}</div>
+    <div class="previsao card flat"><b>${esc(pr.previsao.pergunta)}</b>
+      <div class="row" style="gap:.4rem;flex-wrap:wrap;margin-top:.4rem">${pr.previsao.opcoes.map((o, i) => `<button class="opt" data-act="exPrev" data-o="${i}" aria-pressed="${prev === i}">${esc(o)}</button>`).join('')}</div>
+      ${prev != null ? `<p class="small ${prev === pr.previsao.certa ? 'ok-txt' : 'bad-txt'}" role="status" style="margin:.4rem 0 0">${prev === pr.previsao.certa ? '✓ Boa previsão. Agora confira passo a passo.' : '✗ Não é essa. Execute passo a passo para descobrir por quê.'}</p>` : ''}</div>
+    <div class="exec-grid">
+      <ol class="codigo" aria-label="Código">${pr.linhas.map((l, i) => `<li class="${p && p.linha === i ? 'atual' : ''}"><span class="ln" aria-hidden="true">${i + 1}</span><code>${esc(l)}</code>${p && p.linha === i ? '<span class="sr-only"> (linha executada)</span>' : ''}</li>`).join('')}</ol>
+      <div><table class="tv vars"><caption class="small muted" style="caption-side:top;text-align:left">Variáveis</caption><tbody>${nomes.map((n) => `<tr><th scope="row"><code>${esc(n)}</code></th><td>${p ? esc(String(p.vars[n])) : '—'}</td></tr>`).join('')}</tbody></table>
+        <p class="small muted" style="margin:.5rem 0 .2rem">Saída (print)</p><pre class="console" aria-live="polite">${p && p.saida.length ? esc(p.saida.join('\n')) : ' '}</pre></div>
+    </div>
+    <p class="exe-nota" id="exe-nota" tabindex="-1" role="status">${p ? `<b>Passo ${exe.passo + 1} de ${pr.passos.length}:</b> ${esc(p.nota)}` : 'Toque em “Próximo passo” para executar a primeira linha.'}</p>
+    <div class="row" style="gap:.4rem;flex-wrap:wrap"><button class="btn small" data-act="exPasso" data-d="-1" ${exe.passo < 0 ? 'disabled' : ''}>← Voltar</button><button class="btn small primary" data-act="exPasso" data-d="1" ${exe.passo >= pr.passos.length - 1 ? 'disabled' : ''}>Próximo passo →</button><button class="btn small" data-act="exPasso" data-d="fim">Ir ao fim</button><button class="btn small ghost" data-act="exPasso" data-d="ini">Reiniciar</button></div>
+    <p class="small muted" style="margin:.7rem 0 0"><b>Relação com o conceito técnico:</b> é exatamente o teste de mesa. Os programas são fixos e simulados pelo app (nada do que você digita é executado). Compare os dois Fibonacci: a única diferença é a atribuição múltipla.</p>
+  </section>`;
+}
+
 let labCobit = { dom: null, resp: {} };
 function cobitHTML() {
   const L = labCobit; const d = L.dom && DOMINIOS[L.dom];
@@ -850,7 +874,7 @@ let estadoAula = {}; // por aula: { expl, ex, pistas: {qid: n}, revelar: {i: tru
 function viewAula(id) {
   const a = aulaPorId(id);
   if (!a) return '<h1>Aula não encontrada</h1><a class="btn" href="#/trilha">Voltar</a>';
-  if (licaoAberta !== id) { st.abrirLicao(S, id, new Date().toISOString()); licaoAberta = id; salvar(); visualAula = { op: 'se', p: true, q: false, previsao: null, comparar: false }; remedio = { passo: 0, resultado: null, caminho: [], casos: {} }; labCrase = { resp: {}, teste: {} }; labChaves = { obj: 'sigilo', chave: null, acertos: {} }; cubo = cuboInicial(); labCobit = { dom: null, resp: {} }; }
+  if (licaoAberta !== id) { st.abrirLicao(S, id, new Date().toISOString()); licaoAberta = id; salvar(); visualAula = { op: 'se', p: true, q: false, previsao: null, comparar: false }; remedio = { passo: 0, resultado: null, caminho: [], casos: {} }; labCrase = { resp: {}, teste: {} }; labChaves = { obj: 'sigilo', chave: null, acertos: {} }; cubo = cuboInicial(); labCobit = { dom: null, resp: {} }; exe = { prog: 0, passo: -1, prev: {} }; }
   const ea = (estadoAula[id] = estadoAula[id] || { expl: -1, ex: -1, pistas: {}, revelar: {}, camada: 'zero' });
   const reg = S.licoes[id];
   const rerender = (alvo) => { focarApos = alvo; render(); };
@@ -869,6 +893,9 @@ function viewAula(id) {
   ctl.triSim = () => { const t = TRIAGEM[remedio.passo]; remedio.caminho.push([remedio.passo, true]); remedio.resultado = t.sim; rerender('tri-t'); };
   ctl.triNao = () => { remedio.caminho.push([remedio.passo, false]); if (remedio.passo + 1 >= TRIAGEM.length) remedio.resultado = 'nenhum'; else remedio.passo += 1; rerender('tri-t'); };
   ctl.triReset = () => { remedio.passo = 0; remedio.resultado = null; remedio.caminho = []; rerender('tri-t'); };
+  ctl.exProg = (el) => { exe.prog = Number(el.dataset.p); exe.passo = -1; rerender('exe-t'); };
+  ctl.exPrev = (el) => { exe.prev[exe.prog] = Number(el.dataset.o); rerender('exe-t'); };
+  ctl.exPasso = (el) => { const n = PROGRAMAS[exe.prog].passos.length; const d = el.dataset.d; exe.passo = d === 'fim' ? n - 1 : d === 'ini' ? -1 : Math.max(-1, Math.min(n - 1, exe.passo + Number(d))); rerender('exe-nota'); };
   ctl.cobDom = (el) => { labCobit.dom = el.dataset.d; rerender('cob-det'); };
   ctl.cobResp = (el) => { labCobit.resp[el.dataset.i] = el.dataset.d; rerender(`at-${el.dataset.i}`); };
   ctl.cuboOp = (el) => { aplicarOpCubo(el.dataset.op); rerender('cubo-t'); };
@@ -944,7 +971,7 @@ function viewAula(id) {
     <div class="limites"><b>Onde a comparação falha</b>${esc(a.analogia.limites)}</div>
   </section>
 
-  ${a.visual === 'qual-remedio' ? qualRemedioHTML() : a.visual === 'crase' ? craseHTML() : a.visual === 'chaves' ? chavesHTML() : a.visual === 'cubo' ? cuboHTML() : a.visual === 'cobit' ? cobitHTML() : tabelaVerdadeHTML()}
+  ${a.visual === 'qual-remedio' ? qualRemedioHTML() : a.visual === 'crase' ? craseHTML() : a.visual === 'chaves' ? chavesHTML() : a.visual === 'cubo' ? cuboHTML() : a.visual === 'cobit' ? cobitHTML() : a.visual === 'executor' ? executorHTML() : tabelaVerdadeHTML()}
 
   <section class="card concept"><span class="term">Termo de prova</span><h3>${esc(a.definicao.titulo)}</h3><ul>${a.definicao.itens.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
 
