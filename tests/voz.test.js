@@ -21,6 +21,8 @@ test('voz: texto preparado para ser falado (abreviações, símbolos e incisos p
   assert.equal(prepararTexto('custa R$ 1.000 → lucro'), 'custa 1.000 reais, então, lucro');
   assert.equal(prepararTexto('50 × 2 = 100'), '50 vezes 2 igual a 100');
   assert.equal(prepararTexto('Ex.: 10 − 4'), 'Por exemplo: 10 menos 4');
+  assert.equal(prepararTexto('n(A ∪ B) = n(A) + n(B) − n(A ∩ B)'), 'n de A união B igual a n de A + n de B menos n de A interseção B');
+  assert.equal(prepararTexto('a₁₀ = 39; √9 = 3; x²'), 'a 10 igual a 39; raiz de 9 igual a 3; x ao quadrado');
 });
 
 test('voz: divide em frases com pausas maiores no ponto e no fim do parágrafo', () => {

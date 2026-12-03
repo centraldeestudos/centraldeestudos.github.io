@@ -51,6 +51,13 @@ export function prepararTexto(t) {
     .replace(/(\d)\s*−\s*(\d)/g, '$1 menos $2').replace(/\s*≥\s*/g, ' maior ou igual a ').replace(/\s*≤\s*/g, ' menor ou igual a ')
     .replace(/(\S)\s*=\s*(\S)/g, '$1 igual a $2').replace(/\s*≠\s*/g, ' diferente de ')
     .replace(/\s*\/\s*(?=[A-ZÁÉÍÓÚ])/g, ', ')
+    .replace(/\bn\(([^()]+)\)/g, 'n de $1')
+    .replace(/\s*∪\s*/g, ' união ').replace(/\s*∩\s*/g, ' interseção ').replace(/\s*⊂\s*/g, ' está contido em ').replace(/\s*∈\s*/g, ' pertence a ').replace(/∅/g, 'conjunto vazio')
+    .replace(/([A-Za-z0-9)])\s*−\s*([A-Za-z0-9(])/g, '$1 menos $2').replace(/\s*−\s*/g, ' menos ')
+    .replace(/√\s*\(?([^\s)]+)\)?/g, 'raiz de $1').replace(/²/g, ' ao quadrado').replace(/³/g, ' ao cubo').replace(/\s*≈\s*/g, ' aproximadamente ')
+    .replace(/x̄/g, 'x barra').replace(/ŷ/g, 'y chapéu').replace(/σ/g, 'sigma').replace(/μ/g, 'mi').replace(/α/g, 'alfa').replace(/β/g, 'beta').replace(/Σ/g, 'soma de')
+    .replace(/[₀₁₂₃₄₅₆₇₈₉]+/g, (m) => ' ' + [...m].map((c) => '₀₁₂₃₄₅₆₇₈₉'.indexOf(c)).join(''))
+    .replace(/\s*·\s*/g, ' vezes ')
     .replace(/\s{2,}/g, ' ')
     .trim();
 }

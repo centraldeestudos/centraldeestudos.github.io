@@ -8,6 +8,7 @@ import * as pl from './logic/plano.js';
 import { videoDaAula } from './data/videos.js';
 import { configurarEfeitos, som, celebrar, explodir, ligarSonsDeInterface } from './logic/efeitos.js';
 import { criarLeitor, escolherVoz, vozesPortugues } from './logic/voz.js';
+import { audioDaCamada } from './logic/narracao.js';
 import { labHTML, estadoLab, labClassificar, labSequenciar, labLimpar, labValor } from './logic/lab.js';
 import { AULAS, QUESTOES_AULAS, aula as aulaPorId, aulasDoTopico } from './data/aulas.js';
 import { REMEDIOS, TRIAGEM, CASOS } from './data/aula-const-02.js';
@@ -123,7 +124,7 @@ function rota() {
 }
 
 function render() {
-  leitor?.parar();
+  leitor?.parar(); pararAudio();
   carregar();
   aplicarAjustes();
   const { partes, query } = rota();
@@ -302,15 +303,29 @@ let vozes = [];
 function carregarVozes() { vozes = window.speechSynthesis?.getVoices() || []; }
 if (leitor) { carregarVozes(); window.speechSynthesis.onvoiceschanged = () => { carregarVozes(); if (location.hash.startsWith('#/ajustes')) render(); }; }
 const vozAtual = () => escolherVoz(vozes, S?.ajustes?.voz);
-function ttsHTML() {
-  if (!('speechSynthesis' in window)) return '';
-  return `<div class="tts" aria-label="Leitura em voz alta"><button class="btn small" data-act="ouvir">▶ Ouvir</button><button class="btn small" data-act="pausarVoz">Pausar</button><button class="btn small" data-act="continuarVoz">Retomar</button><button class="btn small" data-act="pararVoz">Parar</button>${vozAtual() ? `<span class="small muted voz-nome">Voz: ${esc(vozAtual().name.replace(/^Microsoft\s+/, '').replace(/\s*-\s*Portuguese.*$/i, ''))}</span>` : ''}</div>`;
+// Narração neural gravada (voz Antonio): quando a aula tem áudio atualizado, toca o arquivo; senão, usa a voz do aparelho.
+let audioEl = null;
+function pararAudio() { if (audioEl) { audioEl.pause(); audioEl.removeAttribute('src'); audioEl = null; } }
+const nomeVoz = (v) => v.name.replace(/^Microsoft\s+/, '').replace(/\s*-\s*Portuguese.*$/i, '');
+function ttsHTML(temAudio = false) {
+  if (!temAudio && !leitor) return '';
+  const rotulo = temAudio ? 'Voz: Antonio (narração gravada)' : vozAtual() ? `Voz: ${nomeVoz(vozAtual())}` : '';
+  return `<div class="tts" aria-label="Leitura em voz alta"><button class="btn small" data-act="ouvir">▶ Ouvir</button><button class="btn small" data-act="pausarVoz">Pausar</button><button class="btn small" data-act="continuarVoz">Retomar</button><button class="btn small" data-act="pararVoz">Parar</button>${rotulo ? `<span class="small muted voz-nome">${esc(rotulo)}</span>` : ''}</div>`;
 }
-function ligarTTS(textoFn) {
-  ctl.ouvir = () => { const t = textoFn(); leitor.ler(Array.isArray(t) ? t : [t], { voz: vozAtual(), velocidade: S.ajustes.vozVelocidade || 1 }); };
-  ctl.pausarVoz = () => leitor.pausar();
-  ctl.continuarVoz = () => leitor.continuar();
-  ctl.pararVoz = () => leitor.parar();
+function ligarTTS(textoFn, audioFn = null) {
+  const falar = () => { if (!leitor) return; const t = textoFn(); leitor.ler(Array.isArray(t) ? t : [t], { voz: vozAtual(), velocidade: S.ajustes.vozVelocidade || 1 }); };
+  ctl.ouvir = () => {
+    leitor?.parar(); pararAudio();
+    const au = audioFn?.();
+    if (!au) { falar(); return; }
+    const el = new Audio(au.src); audioEl = el;
+    el.playbackRate = S.ajustes.vozVelocidade || 1;
+    el.onended = () => { if (audioEl === el) audioEl = null; };
+    el.play().catch(() => { if (audioEl === el) { audioEl = null; falar(); } }); // sem rede ou sem arquivo: voz do aparelho
+  };
+  ctl.pausarVoz = () => (audioEl ? audioEl.pause() : leitor?.pausar());
+  ctl.continuarVoz = () => (audioEl ? audioEl.play().catch(() => {}) : leitor?.continuar());
+  ctl.pararVoz = () => { pararAudio(); leitor?.parar(); };
 }
 
 // ---------- HOJE ----------
@@ -1236,7 +1251,8 @@ function viewAula(id) {
     salvar('Aula concluída. A primeira revisão fica para amanhã.'); rerender('concluida');
   };
   if (a.visual === 'chaves') ctl.depois = () => calcHash(document.getElementById('hash-txt')?.value ?? HASH_BASE);
-  ligarTTS(() => [a.situacao, ...a.camadas[ea.camada]]);
+  const narracao = audioDaCamada(a, ea.camada);
+  ligarTTS(() => [a.situacao, ...a.camadas[ea.camada]], () => narracao);
 
   const exercicio = (qid, rotulo, sub) => {
     const q = questao(qid); const tid = reg.respostas?.[qid]; const t = tid && S.tentativas.find((x) => x.id === tid);
@@ -1263,7 +1279,7 @@ function viewAula(id) {
 
   <section class="bloco" id="camadas" tabindex="-1" aria-labelledby="cam-t"><h2 id="cam-t" class="bloco-t">Explicação em três camadas</h2>
     <div class="seg" role="tablist" aria-label="Camadas da explicação">${[['zero', 'Começando do zero'], ['melhor', 'Entendendo melhor'], ['prova', 'Como aparece na prova']].map(([k, t]) => `<button role="tab" data-act="camada" data-c="${k}" aria-selected="${ea.camada === k}" aria-pressed="${ea.camada === k}">${t}</button>`).join('')}</div>
-    ${ttsHTML()}
+    ${ttsHTML(!!narracao)}
     <div class="texto-licao" role="tabpanel">${a.camadas[ea.camada].map((t) => `<p>${md(t)}</p>`).join('')}</div>
     <div class="acoes-aula" role="group" aria-label="Ajudas">
       <button class="btn small" data-act="outroJeito">Explique de outro jeito</button>
