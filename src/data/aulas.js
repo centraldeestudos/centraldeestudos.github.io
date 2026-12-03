@@ -1,3 +1,4 @@
+import { AULAS_PORT_L, QUESTOES_PORT_L } from './aulas-port-lote.js';
 import { AULAS_RLM_L, QUESTOES_RLM_L } from './aulas-rlm-lote.js';
 import { AULAS_GEST_L2, QUESTOES_GEST_L2 } from './aulas-gest-lote2.js';
 import { AULA_GEST06, AULA_GEST04, QUESTOES_GEST06, QUESTOES_GEST04 } from './aulas-gest-lote.js';
@@ -37,6 +38,7 @@ const SKILL = 'rlm-condicional';
 const base = { skill: SKILL, disciplina: 'RLM', topico: 'RLM-01', versao: 1, autoria: AUTORIA };
 
 export const QUESTOES_AULAS = [
+  ...QUESTOES_PORT_L,
   ...QUESTOES_RLM_L,
   ...QUESTOES_GEST_L2,
   ...QUESTOES_GEST06, ...QUESTOES_GEST04,
@@ -229,6 +231,7 @@ export const AULAS = [
   AULA_GEST04,
   ...AULAS_GEST_L2,
   ...AULAS_RLM_L,
+  ...AULAS_PORT_L,
 ];
 
 export function aula(id) { return AULAS.find((a) => a.id === id); }
