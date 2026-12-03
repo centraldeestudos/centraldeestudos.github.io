@@ -629,3 +629,21 @@ svg.bpmn { width: 100%; max-width: 480px; display: block; margin: .3rem auto; co
 .ic-bpmn { flex: none; color: var(--text); }
 .simb-op.chips.siglas { grid-template-columns: repeat(4, 1fr); }
 .simb-op .sigla { font-size: .68rem; padding: .3rem .1rem; min-height: 38px; font-weight: 700; }
+
+/* monte a Sprint */
+.sprint-op.chips { grid-template-columns: 1fr 1fr; }
+.sprint-op .opt { min-height: 44px; justify-content: center; font-weight: 700; font-size: .9rem; }
+.sprint-caixa { border: 3px solid var(--brand-strong); border-radius: 14px; padding: 1.5rem .5rem .5rem; margin: .8rem 0 .5rem; position: relative; background: var(--brand-soft); }
+.sprint-rot { position: absolute; top: .35rem; left: .7rem; font-family: var(--display); font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--on-soft); }
+.sprint-linha { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35rem; }
+.sprint-linha li { min-height: 76px; border: 2px dashed var(--line); border-radius: 10px; background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: .3rem .2rem; font-size: .76rem; line-height: 1.15; gap: .2rem; }
+.sprint-linha li .n { width: 20px; height: 20px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; font-size: .7rem; font-weight: 700; }
+.sprint-linha li.cheio { border-style: solid; border-color: var(--brand-strong); }
+.sprint-linha li.ok { border-style: solid; border-color: var(--ok); background: var(--ok-soft); color: var(--on-ok); }
+.sprint-linha li.bad { border-style: solid; border-color: var(--bad); background: var(--bad-soft); color: var(--on-bad); }
+.sprint-linha .tb { font-weight: 800; }
+.sprint-refino { margin-top: .4rem; text-align: center; color: var(--on-soft); border-top: 1px dashed var(--brand-strong); padding-top: .3rem; }
+.eventos-det li { padding: .45rem 0; border-bottom: 1px solid var(--line); }
+.papeis-op.chips.siglas { grid-template-columns: repeat(3, 1fr); }
+.papeis-op .sigla { font-size: .75rem; padding: .35rem .1rem; font-weight: 700; }
+.sprint-linha li b { overflow-wrap: anywhere; font-size: .72rem; }

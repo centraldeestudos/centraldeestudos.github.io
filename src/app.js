@@ -12,6 +12,7 @@ import { CHAVES, RESULTADO_CHAVE, OBJETIVOS_CRIPTO } from './data/aula-ti-09.js'
 import { DOMINIOS, ATIVIDADES } from './data/aula-ti-03.js';
 import { PROGRAMAS } from './data/aula-ti-07.js';
 import { CAMADAS, PROTOCOLOS } from './data/aula-ti-11.js';
+import { EVENTOS, ORDEM_EVENTOS, PAPEIS, RESPONSABILIDADES } from './data/aula-ti-05.js';
 import { SAIDAS_SIM, rotear as rotearGateway, GATEWAYS, SIMBOLOS } from './data/aula-ti-02.js';
 import { FATOS, MESES, TRIMESTRE_DO_MES, REGIOES, DESAFIOS_CUBO } from './data/aula-ti-12.js';
 import { INTERVALOS, vencidos, adiar } from './logic/srs.js';
@@ -759,6 +760,35 @@ function chavesHTML() {
   </section>`;
 }
 
+let spr = { seq: [], resp: {} };
+function sprintHTML() {
+  const S8 = spr; const completa = S8.seq.length === 4; const certa = completa && S8.seq.every((e, i) => e === ORDEM_EVENTOS[i]);
+  const ev = (id) => EVENTOS.find((e) => e.id === id);
+  const acertos = RESPONSABILIDADES.filter((r, i) => S8.resp[i] === r.certo).length;
+  return `<section class="card visual" aria-labelledby="spr-t">
+    <div class="kicker">Recurso visual interativo</div>
+    <h2 id="spr-t" style="margin:.2rem 0 .4rem;font-size:1.35rem">Monte a Sprint</h2>
+    <p class="small"><b>O que está representado:</b> uma Sprint de um mês (o contêiner) e os quatro eventos que acontecem dentro dela. <b>Onde começar:</b> toque nos eventos na ordem em que acontecem. Depois confira o timebox de cada um.</p>
+    <div class="chips sprint-op" role="group" aria-label="Eventos disponíveis">${EVENTOS.map((e) => `<button class="opt" data-act="sprAdd" data-e="${e.id}" ${S8.seq.includes(e.id) ? 'disabled aria-disabled="true"' : ''}>${esc(e.nome)}</button>`).join('')}</div>
+    <div id="spr-linha" tabindex="-1" class="sprint-caixa" aria-label="Sua Sprint">
+      <div class="sprint-rot">Sprint · até 1 mês</div>
+      <ol class="clean sprint-linha">${[0, 1, 2, 3].map((i) => { const id = S8.seq[i]; const e = id && ev(id); const ok = completa && id === ORDEM_EVENTOS[i];
+        return `<li class="${e ? (completa ? (ok ? 'ok' : 'bad') : 'cheio') : ''}"><span class="n">${i + 1}</span>${e ? `<b>${esc(e.nome)}</b>${completa ? `<span class="tb">${esc(e.timebox)}</span>` : ''}` : '<span class="muted small">—</span>'}</li>`; }).join('')}</ol>
+      <div class="sprint-refino small">Refinamento do Product Backlog: contínuo, ao longo da Sprint (não é evento)</div>
+    </div>
+    ${completa ? `<div class="fb ${certa ? 'ok' : 'bad'}" role="status">${certa ? ICO.ok : ICO.x}<div><b>${certa ? 'Ordem certa!' : 'A ordem não é essa.'}</b> ${certa ? 'Planning inicia, Daily acontece todo dia, Review é o penúltimo evento e Retrospective conclui a Sprint.' : 'Dica: a Planning inicia a Sprint, a Review é o penúltimo evento e a Retrospective a conclui.'}</div></div>
+      <ul class="clean eventos-det">${ORDEM_EVENTOS.map((id) => { const e = ev(id); return `<li><b>${esc(e.nome)}</b> <span class="tag">${esc(e.timebox)}</span><br><span class="small">${esc(e.resumo)}</span></li>`; }).join('')}</ul>
+      <p class="small muted">Timeboxes máximos para uma Sprint de um mês. Em Sprints mais curtas, os eventos geralmente são mais curtos (a Daily continua com 15 min).</p>` : ''}
+    <button class="btn small ghost" data-act="sprLimpar">Recomeçar a Sprint</button>
+
+    <h3 style="margin-top:1.2rem">De quem é a responsabilidade? <span class="small muted num">(${acertos} de ${RESPONSABILIDADES.length})</span></h3>
+    <ol class="clean casos">${RESPONSABILIDADES.map((r, i) => { const x = S8.resp[i]; const ok = x === r.certo; return `<li id="rs-${i}" tabindex="-1"><p style="margin:0 0 .35rem">${esc(r.texto)}</p>
+      <div class="chips siglas papeis-op" role="group" aria-label="Responsável pela atividade ${i + 1}">${Object.entries(PAPEIS).map(([k, n]) => `<button class="opt sigla" data-act="sprResp" data-i="${i}" data-p="${k}" aria-pressed="${x === k}" style="--c:var(--accent)">${esc(n)}</button>`).join('')}</div>
+      ${x ? `<p class="small ${ok ? 'ok-txt' : 'bad-txt'}" role="status" style="margin:.35rem 0 0">${ok ? '✓ Certo.' : `✗ É ${esc(PAPEIS[r.certo])}.`} ${esc(r.porque)}</p>` : ''}</li>`; }).join('')}</ol>
+    <p class="small muted" style="margin:.7rem 0 0"><b>Relação com o conceito técnico:</b> a linha do tempo segue a ordem e os timeboxes do Guia do Scrum 2020; as responsabilidades vêm das listas do próprio Guia. Simplificação: a Daily aparece uma vez, mas acontece todos os dias da Sprint.</p>
+  </section>`;
+}
+
 let gw = { tipo: 'xor', v: { aud: true, doc: true, fis: false }, prev: null, res: null, simb: {} };
 function iconeBPMN(id, tam = 44) {
   const s = tam; const c = s / 2;
@@ -955,7 +985,7 @@ let estadoAula = {}; // por aula: { expl, ex, pistas: {qid: n}, revelar: {i: tru
 function viewAula(id) {
   const a = aulaPorId(id);
   if (!a) return '<h1>Aula não encontrada</h1><a class="btn" href="#/trilha">Voltar</a>';
-  if (licaoAberta !== id) { st.abrirLicao(S, id, new Date().toISOString()); licaoAberta = id; salvar(); visualAula = { op: 'se', p: true, q: false, previsao: null, comparar: false }; remedio = { passo: 0, resultado: null, caminho: [], casos: {} }; labCrase = { resp: {}, teste: {} }; labChaves = { obj: 'sigilo', chave: null, acertos: {} }; cubo = cuboInicial(); labCobit = { dom: null, resp: {} }; exe = { prog: 0, passo: -1, prev: {} }; enc = { nivel: 0, modo: 'envio', resp: {} }; gw = { tipo: 'xor', v: { aud: true, doc: true, fis: false }, prev: null, res: null, simb: {} }; }
+  if (licaoAberta !== id) { st.abrirLicao(S, id, new Date().toISOString()); licaoAberta = id; salvar(); visualAula = { op: 'se', p: true, q: false, previsao: null, comparar: false }; remedio = { passo: 0, resultado: null, caminho: [], casos: {} }; labCrase = { resp: {}, teste: {} }; labChaves = { obj: 'sigilo', chave: null, acertos: {} }; cubo = cuboInicial(); labCobit = { dom: null, resp: {} }; exe = { prog: 0, passo: -1, prev: {} }; enc = { nivel: 0, modo: 'envio', resp: {} }; gw = { tipo: 'xor', v: { aud: true, doc: true, fis: false }, prev: null, res: null, simb: {} }; spr = { seq: [], resp: {} }; }
   const ea = (estadoAula[id] = estadoAula[id] || { expl: -1, ex: -1, pistas: {}, revelar: {}, camada: 'zero' });
   const reg = S.licoes[id];
   const rerender = (alvo) => { focarApos = alvo; render(); };
@@ -974,6 +1004,9 @@ function viewAula(id) {
   ctl.triSim = () => { const t = TRIAGEM[remedio.passo]; remedio.caminho.push([remedio.passo, true]); remedio.resultado = t.sim; rerender('tri-t'); };
   ctl.triNao = () => { remedio.caminho.push([remedio.passo, false]); if (remedio.passo + 1 >= TRIAGEM.length) remedio.resultado = 'nenhum'; else remedio.passo += 1; rerender('tri-t'); };
   ctl.triReset = () => { remedio.passo = 0; remedio.resultado = null; remedio.caminho = []; rerender('tri-t'); };
+  ctl.sprAdd = (el) => { if (!spr.seq.includes(el.dataset.e) && spr.seq.length < 4) spr.seq.push(el.dataset.e); rerender('spr-linha'); };
+  ctl.sprLimpar = () => { spr.seq = []; rerender('spr-linha'); };
+  ctl.sprResp = (el) => { spr.resp[el.dataset.i] = el.dataset.p; rerender(`rs-${el.dataset.i}`); };
   ctl.gwTipo = (el) => { gw.tipo = el.dataset.t; gw.res = null; gw.prev = null; rerender('gw-t'); };
   ctl.gwCond = (el) => { gw.v[el.dataset.c] = el.checked; gw.res = null; gw.prev = null; rerender(`gwc-${el.dataset.c}`); };
   ctl.gwPrev = (el) => { gw.prev = Number(el.dataset.n); rerender('gw-prev'); };
@@ -1060,7 +1093,7 @@ function viewAula(id) {
     <div class="limites"><b>Onde a comparação falha</b>${esc(a.analogia.limites)}</div>
   </section>
 
-  ${a.visual === 'qual-remedio' ? qualRemedioHTML() : a.visual === 'crase' ? craseHTML() : a.visual === 'chaves' ? chavesHTML() : a.visual === 'cubo' ? cuboHTML() : a.visual === 'cobit' ? cobitHTML() : a.visual === 'executor' ? executorHTML() : a.visual === 'camadas' ? camadasHTML() : a.visual === 'gateways' ? gatewaysHTML() : tabelaVerdadeHTML()}
+  ${a.visual === 'qual-remedio' ? qualRemedioHTML() : a.visual === 'crase' ? craseHTML() : a.visual === 'chaves' ? chavesHTML() : a.visual === 'cubo' ? cuboHTML() : a.visual === 'cobit' ? cobitHTML() : a.visual === 'executor' ? executorHTML() : a.visual === 'camadas' ? camadasHTML() : a.visual === 'gateways' ? gatewaysHTML() : a.visual === 'sprint' ? sprintHTML() : tabelaVerdadeHTML()}
 
   <section class="card concept"><span class="term">Termo de prova</span><h3>${esc(a.definicao.titulo)}</h3><ul>${a.definicao.itens.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
 
