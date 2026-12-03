@@ -574,7 +574,7 @@ function estadoTopico(t) {
   const itens = [...aulas.map((a) => ({ id: a.id, href: `#/aula/${a.id}` })), ...ls.map((l) => ({ id: l.id, href: `#/licao/${l.id}` }))];
   const pend = itens.find((x) => !S.licoes[x.id]?.concluidaEm);
   if (itens.length && !pend) return { cls: 'feito', href: itens[0].href, rot: 'Concluído', nQ };
-  if (itens.length) return { cls: 'aula', href: pend.href, rot: aulas.length ? 'Aula interativa' : 'Microlição', nQ };
+  if (itens.length) return { cls: 'aula', href: pend.href, rot: aulas.length ? (aulas.some((x) => x.visual) ? 'Aula interativa' : 'Aula (exercício interativo em produção)') : 'Microlição', nQ };
   if (nQ) return { cls: 'questoes', href: `#/questoes/praticar?t=${t.id}`, rot: `${nQ} ${nQ === 1 ? 'questão' : 'questões'}`, nQ };
   return { cls: 'vazio', href: null, rot: 'Aula em produção', nQ };
 }
@@ -1232,7 +1232,7 @@ function viewAula(id) {
     <div class="limites"><b>Onde a comparação falha</b>${esc(a.analogia.limites)}</div>
   </section>
 
-  ${a.visual === 'qual-remedio' ? qualRemedioHTML() : a.visual === 'crase' ? craseHTML() : a.visual === 'chaves' ? chavesHTML() : a.visual === 'cubo' ? cuboHTML() : a.visual === 'cobit' ? cobitHTML() : a.visual === 'executor' ? executorHTML() : a.visual === 'camadas' ? camadasHTML() : a.visual === 'gateways' ? gatewaysHTML() : a.visual === 'sprint' ? sprintHTML() : a.visual === 'obrigacao' ? obrigacaoHTML() : a.visual === 'anterioridade' ? anterioridadeHTML() : a.visual === 'estados' ? estadosHTML() : a.visual === 'permissoes' ? permissoesHTML() : tabelaVerdadeHTML()}
+  ${a.visual === 'qual-remedio' ? qualRemedioHTML() : a.visual === 'crase' ? craseHTML() : a.visual === 'chaves' ? chavesHTML() : a.visual === 'cubo' ? cuboHTML() : a.visual === 'cobit' ? cobitHTML() : a.visual === 'executor' ? executorHTML() : a.visual === 'camadas' ? camadasHTML() : a.visual === 'gateways' ? gatewaysHTML() : a.visual === 'sprint' ? sprintHTML() : a.visual === 'obrigacao' ? obrigacaoHTML() : a.visual === 'anterioridade' ? anterioridadeHTML() : a.visual === 'estados' ? estadosHTML() : a.visual === 'permissoes' ? permissoesHTML() : a.visual === 'tabela-verdade' ? tabelaVerdadeHTML() : '<p class="info-box small">Exercício interativo desta aula em produção. Por enquanto, use as questões com pistas e a revisão rápida abaixo.</p>'}
 
   <section class="card concept"><span class="term">Termo de prova</span><h3>${esc(a.definicao.titulo)}</h3><ul>${a.definicao.itens.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
 
