@@ -8,6 +8,7 @@ import { FATOS, MESES, REGIOES } from '../src/data/aula-ti-12.js';
 import { DOMINIOS, ATIVIDADES } from '../src/data/aula-ti-03.js';
 import { PROGRAMAS } from '../src/data/aula-ti-07.js';
 import { CAMADAS, PROTOCOLOS } from '../src/data/aula-ti-11.js';
+import { rotear } from '../src/data/aula-ti-02.js';
 import { CHAVES, RESULTADO_CHAVE, OBJETIVOS_CRIPTO } from '../src/data/aula-ti-09.js';
 
 test('aulas: estrutura completa do padrão (camadas, comparação, exercícios, revisão, referências)', () => {
@@ -17,7 +18,7 @@ test('aulas: estrutura completa do padrão (camadas, comparação, exercícios, 
     for (const k of ['zero', 'melhor', 'prova']) assert.ok(a.camadas[k].length >= 3, `${a.id}: camada ${k}`);
     assert.ok(a.explicacoesAlternativas.length >= 2 && a.exemplos.length >= 3);
     assert.ok(a.analogia.limites.length > 40 && a.analogia.correspondencias.length >= 3, `${a.id}: analogia sem limites ou correspondências`);
-    assert.ok(['tabela-verdade', 'qual-remedio', 'crase', 'chaves', 'cubo', 'cobit', 'executor', 'camadas'].includes(a.visual), `${a.id}: visual desconhecido`);
+    assert.ok(['tabela-verdade', 'qual-remedio', 'crase', 'chaves', 'cubo', 'cobit', 'executor', 'camadas', 'gateways'].includes(a.visual), `${a.id}: visual desconhecido`);
     assert.ok(a.exemploResolvido.passos.length >= 4);
     assert.ok(a.errosFrequentes.length >= 3 && a.revisao.length >= 3);
     assert.equal(a.estado, 'em_revisao', 'nenhuma aula aparece como validada sem revisor humano');
@@ -102,4 +103,14 @@ test('camadas TCP/IP: quatro camadas na ordem do RFC 1122 e protocolos classific
   const de = (n) => PROTOCOLOS.find((p) => p.nome === n).certo;
   assert.equal(de('TCP'), 'tra'); assert.equal(de('UDP'), 'tra'); assert.equal(de('IP'), 'int'); assert.equal(de('ICMP'), 'int'); assert.equal(de('ARP'), 'enl'); assert.equal(de('DNS'), 'apl');
   assert.equal(new Set(PROTOCOLOS.map((p) => p.certo)).size, 4);
+});
+
+test('gateways BPMN: XOR = primeira verdadeira; OR = todas as verdadeiras; AND = todas; padrão só sem verdadeiras', () => {
+  const v = (aud, doc, fis) => ({ aud, doc, fis });
+  assert.deepEqual(rotear('xor', v(true, true, false)).saidas, ['aud']);
+  assert.deepEqual(rotear('xor', v(false, true, true)).saidas, ['doc']);
+  assert.deepEqual(rotear('xor', v(false, false, false)).saidas, ['pad']);
+  assert.deepEqual(rotear('or', v(true, false, true)).saidas, ['aud', 'fis']);
+  assert.deepEqual(rotear('or', v(false, false, false)).saidas, ['pad']);
+  assert.deepEqual(rotear('and', v(false, false, false)).saidas, ['aud', 'doc', 'fis', 'pad']);
 });

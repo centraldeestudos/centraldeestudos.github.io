@@ -3,10 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Plataforma de estudo — Agente de Tributos Estaduais TI (SEFAZ-BA), matriz histórica 2022.",
+  "description": "Central de Estudos (Klogan Labs): lições, aulas interativas, questões comentadas, revisão espaçada e simulados.",
   "scripts": {
     "start": "node server.mjs",
-    "test": "node --test \"tests/*.test.js\""
+    "test": "node --check src/app.js && node --test \"tests/*.test.js\""
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }

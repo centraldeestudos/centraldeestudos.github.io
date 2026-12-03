@@ -12,6 +12,7 @@ import { CHAVES, RESULTADO_CHAVE, OBJETIVOS_CRIPTO } from './data/aula-ti-09.js'
 import { DOMINIOS, ATIVIDADES } from './data/aula-ti-03.js';
 import { PROGRAMAS } from './data/aula-ti-07.js';
 import { CAMADAS, PROTOCOLOS } from './data/aula-ti-11.js';
+import { SAIDAS_SIM, rotear as rotearGateway, GATEWAYS, SIMBOLOS } from './data/aula-ti-02.js';
 import { FATOS, MESES, TRIMESTRE_DO_MES, REGIOES, DESAFIOS_CUBO } from './data/aula-ti-12.js';
 import { INTERVALOS, vencidos, adiar } from './logic/srs.js';
 import { pontuar, maxObjetiva, totalQuestoes } from './logic/scoring.js';
@@ -758,6 +759,50 @@ function chavesHTML() {
   </section>`;
 }
 
+let gw = { tipo: 'xor', v: { aud: true, doc: true, fis: false }, prev: null, res: null, simb: {} };
+function iconeBPMN(id, tam = 44) {
+  const s = tam; const c = s / 2;
+  const losango = (m) => `<polygon points="${c},3 ${s - 3},${c} ${c},${s - 3} 3,${c}" fill="var(--surface)" stroke="currentColor" stroke-width="2"/>${m}`;
+  const m = { xor: `<path d="M${c - 7} ${c - 7}l14 14M${c + 7} ${c - 7}l-14 14" stroke="currentColor" stroke-width="3"/>`, and: `<path d="M${c} ${c - 9}v18M${c - 9} ${c}h18" stroke="currentColor" stroke-width="3"/>`, or: `<circle cx="${c}" cy="${c}" r="7" fill="none" stroke="currentColor" stroke-width="3"/>` };
+  const corpo = { ini: `<circle cx="${c}" cy="${c}" r="${c - 5}" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>`, int: `<circle cx="${c}" cy="${c}" r="${c - 4}" fill="var(--surface)" stroke="currentColor" stroke-width="1.3"/><circle cx="${c}" cy="${c}" r="${c - 8}" fill="none" stroke="currentColor" stroke-width="1.3"/>`, fim: `<circle cx="${c}" cy="${c}" r="${c - 6}" fill="var(--surface)" stroke="currentColor" stroke-width="4.5"/>`, ati: `<rect x="2" y="${c - 13}" width="${s - 4}" height="26" rx="7" fill="var(--surface)" stroke="currentColor" stroke-width="2"/>`, xor: losango(m.xor), and: losango(m.and), or: losango(m.or) }[id];
+  return `<svg viewBox="0 0 ${s} ${s}" width="${s}" height="${s}" aria-hidden="true">${corpo}</svg>`;
+}
+function gatewaysHTML() {
+  const G = gw; const g = GATEWAYS[G.tipo]; const ativas = G.res ? new Set(G.res.saidas) : new Set();
+  const n = G.res ? G.res.saidas.length : null;
+  const ramos = SAIDAS_SIM.map((s, i) => { const y = 8 + i * 58; const on = ativas.has(s.id); const dim = G.res && !on;
+    const sub = G.tipo === 'and' ? 'sem condição' : s.cond ? `${i + 1}º · ${s.cond}` : 'fluxo padrão';
+    return `<path d="M120 120 L135 ${y + 25} L150 ${y + 25}" fill="none" stroke="${on ? 'var(--ok)' : 'currentColor'}" stroke-width="${on ? 3.5 : 1.5}" opacity="${dim ? .35 : 1}"/>
+      <rect x="150" y="${y}" width="176" height="50" rx="8" fill="${on ? 'var(--ok-soft)' : 'var(--surface)'}" stroke="${on ? 'var(--ok)' : 'currentColor'}" stroke-width="${on ? 2.5 : 1.3}" opacity="${dim ? .5 : 1}"/>
+      <text x="${on ? 172 : 160}" y="${y + 21}" font-size="12.5" fill="currentColor" font-weight="700" opacity="${dim ? .6 : 1}">${esc(s.rotulo)}</text>
+      <text x="${on ? 172 : 160}" y="${y + 38}" font-size="10.5" fill="currentColor" opacity="${dim ? .5 : .8}">${esc(sub)}</text>
+      ${on ? `<circle cx="161" cy="${y + 25}" r="6" fill="var(--chama)"/>` : ''}`; }).join('');
+  const marca = { xor: '<path d="M88 108l24 24M112 108l-24 24" stroke="currentColor" stroke-width="4"/>', and: '<path d="M100 104v32M84 120h32" stroke="currentColor" stroke-width="4"/>', or: '<circle cx="100" cy="120" r="11" fill="none" stroke="currentColor" stroke-width="4"/>' }[G.tipo];
+  const certosSb = SIMBOLOS.filter((sb, i) => G.simb[i] === sb.id).length;
+  return `<section class="card visual" aria-labelledby="gw-t">
+    <div class="kicker">Recurso visual interativo</div>
+    <h2 id="gw-t" tabindex="-1" style="margin:.2rem 0 .4rem;font-size:1.35rem">Simulador de gateways</h2>
+    <p class="small"><b>O que está representado:</b> um pedido de restituição que chega a um gateway com três saídas condicionais (avaliadas na ordem 1, 2, 3) e um fluxo padrão. A bolinha laranja é a ficha. <b>Onde começar:</b> escolha o tipo de gateway, marque quais condições são verdadeiras, preveja quantas saídas recebem ficha e toque em “Enviar ficha”.</p>
+    <div class="seg" role="group" aria-label="Tipo de gateway">${Object.entries(GATEWAYS).map(([k, x]) => `<button data-act="gwTipo" data-t="${k}" aria-pressed="${G.tipo === k}">${x.marca} · ${esc(x.nome.split(' ')[0])}</button>`).join('')}</div>
+    <fieldset class="gw-conds"><legend class="small"><b>Condições deste pedido</b>${G.tipo === 'and' ? ' <span class="muted">(o paralelo ignora condições)</span>' : ''}</legend>
+      ${SAIDAS_SIM.filter((s) => s.cond).map((s) => `<label class="gw-cond" id="gwc-${s.id}"><input type="checkbox" data-change="gwCond" data-c="${s.id}" ${G.v[s.id] ? 'checked' : ''}> ${esc(s.cond)}</label>`).join('')}</fieldset>
+    <svg class="bpmn" viewBox="0 0 330 240" role="img" aria-label="Diagrama: início, gateway ${esc(g.nome)} e quatro atividades${G.res ? `; ficha em: ${G.res.saidas.map((id) => SAIDAS_SIM.find((s) => s.id === id).rotulo).join(', ')}` : ''}">
+      <circle cx="20" cy="120" r="14" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/><text x="20" y="148" font-size="10" text-anchor="middle" fill="currentColor">início</text>
+      <path d="M34 120 H74" stroke="currentColor" stroke-width="1.5"/>
+      <polygon points="100,94 126,120 100,146 74,120" fill="var(--surface)" stroke="currentColor" stroke-width="2"/>${marca}${ramos}
+    </svg>
+    <div id="gw-prev" tabindex="-1" class="row" style="gap:.4rem;flex-wrap:wrap;align-items:center"><span class="small"><b>Preveja:</b> quantas saídas recebem ficha?</span>${[1, 2, 3, 4].map((k) => `<button class="opt" data-act="gwPrev" data-n="${k}" aria-pressed="${G.prev === k}">${k}</button>`).join('')}</div>
+    <button class="btn primary block" data-act="gwEnviar" style="margin-top:.6rem">Enviar ficha</button>
+    <div id="gw-res" tabindex="-1">${G.res ? `<div class="fb ${G.prev == null || G.prev === n ? 'ok' : 'bad'}" role="status">${ICO.info}<div><b>${n} ${n === 1 ? 'saída recebeu' : 'saídas receberam'} ficha${G.prev != null ? (G.prev === n ? ' — previsão certa' : ` — você previu ${G.prev}`) : ''}.</b> ${esc(g.regra)} ${esc(g.juncao)}</div></div>` : ''}</div>
+
+    <h3 style="margin-top:1.2rem">Reconheça o símbolo <span class="small muted num">(${certosSb} de ${SIMBOLOS.length})</span></h3>
+    <ol class="clean simbolos">${SIMBOLOS.map((sb, i) => { const r = G.simb[i]; const ok = r === sb.id; return `<li id="sb-${i}" tabindex="-1"><span class="ic-bpmn">${iconeBPMN(sb.id)}</span><div style="flex:1;min-width:0">
+      <div class="chips siglas simb-op">${SIMBOLOS.map((o) => `<button class="opt sigla" data-act="gwSimb" data-i="${i}" data-s="${o.id}" aria-pressed="${r === o.id}" style="--c:var(--accent)">${esc(o.nome.replace('Evento de ', '').replace('Evento ', '').replace('Gateway ', '').replace(' (tarefa)', ''))}</button>`).join('')}</div>
+      ${r ? `<p class="small ${ok ? 'ok-txt' : 'bad-txt'}" role="status" style="margin:.3rem 0 0">${ok ? '✓' : `✗ É: ${esc(sb.nome)}.`} ${esc(sb.desc)}</p>` : ''}</div></li>`; }).join('')}</ol>
+    <p class="small muted" style="margin:.7rem 0 0"><b>Relação com o conceito técnico:</b> o simulador aplica as regras das Tabelas 13.2 e 13.3 e da seção 10.6.4 da BPMN 2.0.2. Simplificação: aparecem só a divisão e os três gateways mais cobrados; a especificação também tem o gateway complexo e o baseado em eventos.</p>
+  </section>`;
+}
+
 let enc = { nivel: 0, modo: 'envio', resp: {} };
 function camadasHTML() {
   const E = enc; const n = E.nivel; // n = quantas camadas abaixo da aplicação já agiram (0..3)
@@ -910,7 +955,7 @@ let estadoAula = {}; // por aula: { expl, ex, pistas: {qid: n}, revelar: {i: tru
 function viewAula(id) {
   const a = aulaPorId(id);
   if (!a) return '<h1>Aula não encontrada</h1><a class="btn" href="#/trilha">Voltar</a>';
-  if (licaoAberta !== id) { st.abrirLicao(S, id, new Date().toISOString()); licaoAberta = id; salvar(); visualAula = { op: 'se', p: true, q: false, previsao: null, comparar: false }; remedio = { passo: 0, resultado: null, caminho: [], casos: {} }; labCrase = { resp: {}, teste: {} }; labChaves = { obj: 'sigilo', chave: null, acertos: {} }; cubo = cuboInicial(); labCobit = { dom: null, resp: {} }; exe = { prog: 0, passo: -1, prev: {} }; enc = { nivel: 0, modo: 'envio', resp: {} }; }
+  if (licaoAberta !== id) { st.abrirLicao(S, id, new Date().toISOString()); licaoAberta = id; salvar(); visualAula = { op: 'se', p: true, q: false, previsao: null, comparar: false }; remedio = { passo: 0, resultado: null, caminho: [], casos: {} }; labCrase = { resp: {}, teste: {} }; labChaves = { obj: 'sigilo', chave: null, acertos: {} }; cubo = cuboInicial(); labCobit = { dom: null, resp: {} }; exe = { prog: 0, passo: -1, prev: {} }; enc = { nivel: 0, modo: 'envio', resp: {} }; gw = { tipo: 'xor', v: { aud: true, doc: true, fis: false }, prev: null, res: null, simb: {} }; }
   const ea = (estadoAula[id] = estadoAula[id] || { expl: -1, ex: -1, pistas: {}, revelar: {}, camada: 'zero' });
   const reg = S.licoes[id];
   const rerender = (alvo) => { focarApos = alvo; render(); };
@@ -929,6 +974,11 @@ function viewAula(id) {
   ctl.triSim = () => { const t = TRIAGEM[remedio.passo]; remedio.caminho.push([remedio.passo, true]); remedio.resultado = t.sim; rerender('tri-t'); };
   ctl.triNao = () => { remedio.caminho.push([remedio.passo, false]); if (remedio.passo + 1 >= TRIAGEM.length) remedio.resultado = 'nenhum'; else remedio.passo += 1; rerender('tri-t'); };
   ctl.triReset = () => { remedio.passo = 0; remedio.resultado = null; remedio.caminho = []; rerender('tri-t'); };
+  ctl.gwTipo = (el) => { gw.tipo = el.dataset.t; gw.res = null; gw.prev = null; rerender('gw-t'); };
+  ctl.gwCond = (el) => { gw.v[el.dataset.c] = el.checked; gw.res = null; gw.prev = null; rerender(`gwc-${el.dataset.c}`); };
+  ctl.gwPrev = (el) => { gw.prev = Number(el.dataset.n); rerender('gw-prev'); };
+  ctl.gwEnviar = () => { gw.res = rotearGateway(gw.tipo, gw.v); rerender('gw-res'); };
+  ctl.gwSimb = (el) => { gw.simb[el.dataset.i] = el.dataset.s; rerender(`sb-${el.dataset.i}`); };
   ctl.encPasso = (el) => { const d = Number(el.dataset.d); enc.nivel = Math.max(0, Math.min(3, enc.nivel + d)); rerender('enc-nota'); };
   ctl.encModo = (el) => { enc.modo = el.dataset.m; enc.nivel = enc.modo === 'envio' ? 0 : 3; rerender('enc-t'); };
   ctl.encResp = (el) => { enc.resp[el.dataset.i] = el.dataset.c; rerender(`pr-${el.dataset.i}`); };
@@ -1010,7 +1060,7 @@ function viewAula(id) {
     <div class="limites"><b>Onde a comparação falha</b>${esc(a.analogia.limites)}</div>
   </section>
 
-  ${a.visual === 'qual-remedio' ? qualRemedioHTML() : a.visual === 'crase' ? craseHTML() : a.visual === 'chaves' ? chavesHTML() : a.visual === 'cubo' ? cuboHTML() : a.visual === 'cobit' ? cobitHTML() : a.visual === 'executor' ? executorHTML() : a.visual === 'camadas' ? camadasHTML() : tabelaVerdadeHTML()}
+  ${a.visual === 'qual-remedio' ? qualRemedioHTML() : a.visual === 'crase' ? craseHTML() : a.visual === 'chaves' ? chavesHTML() : a.visual === 'cubo' ? cuboHTML() : a.visual === 'cobit' ? cobitHTML() : a.visual === 'executor' ? executorHTML() : a.visual === 'camadas' ? camadasHTML() : a.visual === 'gateways' ? gatewaysHTML() : tabelaVerdadeHTML()}
 
   <section class="card concept"><span class="term">Termo de prova</span><h3>${esc(a.definicao.titulo)}</h3><ul>${a.definicao.itens.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
 

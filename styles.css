@@ -617,3 +617,15 @@ pre.console { background: #0f1a26; color: #9ff0c4; min-height: 3rem; margin: 0; 
 .camadas-op.chips.siglas { grid-template-columns: repeat(4, 1fr); }
 .camadas-op .sigla { font-size: .72rem; font-weight: 700; padding: .35rem .1rem; }
 @media (max-width: 480px) { .pilha { grid-template-columns: repeat(4, 1fr); gap: .25rem; } .pilha li { padding: .3rem .25rem; text-align: center; border-left-width: 2px; border-top: 5px solid var(--c); } .pilha li b { font-size: .72rem; } .pilha li span { display: none; } }
+
+/* simulador BPMN */
+.gw-conds { margin: .7rem 0; display: grid; gap: .3rem; }
+.gw-cond { display: flex; gap: .5rem; align-items: center; font-size: .92rem; min-height: 36px; }
+.gw-cond input { width: 20px; height: 20px; }
+svg.bpmn { width: 100%; max-width: 480px; display: block; margin: .3rem auto; color: var(--text); }
+#gw-prev .opt { width: auto; min-width: 2.8rem; min-height: 40px; padding: .3rem .6rem; justify-content: center; }
+#gw-prev .opt[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.simbolos li { display: flex; gap: .7rem; align-items: flex-start; padding: .55rem 0; border-bottom: 1px solid var(--line); }
+.ic-bpmn { flex: none; color: var(--text); }
+.simb-op.chips.siglas { grid-template-columns: repeat(4, 1fr); }
+.simb-op .sigla { font-size: .68rem; padding: .3rem .1rem; min-height: 38px; font-weight: 700; }
