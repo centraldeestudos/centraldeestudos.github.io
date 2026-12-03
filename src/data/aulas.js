@@ -1,3 +1,4 @@
+import { AULAS_EST_L, QUESTOES_EST_L } from './aulas-est-lote.js';
 import { AULAS_CONT_L, QUESTOES_CONT_L } from './aulas-cont-lote.js';
 import { AULAS_TRIB_L, QUESTOES_TRIB_L } from './aulas-trib-lote.js';
 import { AULAS_ADM_L, QUESTOES_ADM_L } from './aulas-adm-lote.js';
@@ -42,6 +43,7 @@ const SKILL = 'rlm-condicional';
 const base = { skill: SKILL, disciplina: 'RLM', topico: 'RLM-01', versao: 1, autoria: AUTORIA };
 
 export const QUESTOES_AULAS = [
+  ...QUESTOES_EST_L,
   ...QUESTOES_CONT_L,
   ...QUESTOES_TRIB_L,
   ...QUESTOES_ADM_L,
@@ -244,6 +246,7 @@ export const AULAS = [
   ...AULAS_ADM_L,
   ...AULAS_TRIB_L,
   ...AULAS_CONT_L,
+  ...AULAS_EST_L,
 ];
 
 export function aula(id) { return AULAS.find((a) => a.id === id); }
