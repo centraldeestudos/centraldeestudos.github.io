@@ -5,6 +5,7 @@ import { PROVAS } from './data/provas.js';
 import { COMERCIAL } from './data/planos.js';
 import { localDate, addDays, diffDays, fmtDate, relativeLabel } from './logic/dates.js';
 import * as pl from './logic/plano.js';
+import { labHTML, estadoLab, labClassificar, labSequenciar, labLimpar, labValor } from './logic/lab.js';
 import { AULAS, QUESTOES_AULAS, aula as aulaPorId, aulasDoTopico } from './data/aulas.js';
 import { REMEDIOS, TRIAGEM, CASOS } from './data/aula-const-02.js';
 import { FRASES_CRASE } from './data/aula-port-05.js';
@@ -618,6 +619,7 @@ const OPS = {
   se: { nome: 'SE… ENTÃO', simb: '→', f: (p, q) => !p || q, leitura: 'se p, então q' },
   sse: { nome: 'SE E SOMENTE SE', simb: '↔', f: (p, q) => p === q, leitura: 'p se e somente se q' },
 };
+let labEst = null;
 let visualAula = { op: 'se', p: true, q: false, previsao: null, comparar: false };
 const VF = (b) => (b ? 'V' : 'F');
 
@@ -1110,7 +1112,8 @@ let estadoAula = {}; // por aula: { expl, ex, pistas: {qid: n}, revelar: {i: tru
 function viewAula(id) {
   const a = aulaPorId(id);
   if (!a) return '<h1>Aula não encontrada</h1><a class="btn" href="#/trilha">Voltar</a>';
-  if (licaoAberta !== id) { st.abrirLicao(S, id, new Date().toISOString()); licaoAberta = id; salvar(); visualAula = { op: 'se', p: true, q: false, previsao: null, comparar: false }; remedio = { passo: 0, resultado: null, caminho: [], casos: {} }; labCrase = { resp: {}, teste: {} }; labChaves = { obj: 'sigilo', chave: null, acertos: {} }; cubo = cuboInicial(); labCobit = { dom: null, resp: {} }; exe = { prog: 0, passo: -1, prev: {} }; enc = { nivel: 0, modo: 'envio', resp: {} }; gw = { tipo: 'xor', v: { aud: true, doc: true, fis: false }, prev: null, res: null, simb: {} }; spr = { seq: [], resp: {} }; obr = { no: 'fg', resp: {}, cap: {} }; ant = { trib: 'icms', pub: '2026-12-20', prev: null, calc: false }; itc = { tipo: 'imovel', evento: 'heranca', ufBem: 'PE', ufFalecido: 'BA', ufInventario: 'SP', ufDoador: 'MG', exterior: false, prev: null, ver: false, cobra: {} }; perm = { bits: deOctal('777'), tipo: '-', feitos: {}, erro: '' }; }
+  if (licaoAberta !== id) { st.abrirLicao(S, id, new Date().toISOString()); licaoAberta = id; salvar(); visualAula = { op: 'se', p: true, q: false, previsao: null, comparar: false }; remedio = { passo: 0, resultado: null, caminho: [], casos: {} }; labCrase = { resp: {}, teste: {} }; labChaves = { obj: 'sigilo', chave: null, acertos: {} }; cubo = cuboInicial(); labCobit = { dom: null, resp: {} }; exe = { prog: 0, passo: -1, prev: {} }; enc = { nivel: 0, modo: 'envio', resp: {} }; gw = { tipo: 'xor', v: { aud: true, doc: true, fis: false }, prev: null, res: null, simb: {} }; spr = { seq: [], resp: {} }; obr = { no: 'fg', resp: {}, cap: {} }; ant = { trib: 'icms', pub: '2026-12-20', prev: null, calc: false }; itc = { tipo: 'imovel', evento: 'heranca', ufBem: 'PE', ufFalecido: 'BA', ufInventario: 'SP', ufDoador: 'MG', exterior: false, prev: null, ver: false, cobra: {} }; perm = { bits: deOctal('777'), tipo: '-', feitos: {}, erro: '' }; labEst = a.lab ? estadoLab(a.lab) : null; }
+  if (a.lab && !labEst) labEst = estadoLab(a.lab);
   const ea = (estadoAula[id] = estadoAula[id] || { expl: -1, ex: -1, pistas: {}, revelar: {}, camada: 'zero' });
   const reg = S.licoes[id];
   const rerender = (alvo) => { focarApos = alvo; render(); };
@@ -1166,6 +1169,10 @@ function viewAula(id) {
   ctl.hashReset = () => { const ta = document.getElementById('hash-txt'); ta.value = HASH_BASE; labChaves.texto = HASH_BASE; calcHash(HASH_BASE); };
   ctl.craseTeste = (el) => { labCrase.teste[el.dataset.i] = true; rerender(`fr-${el.dataset.i}`); };
   ctl.craseResp = (el) => { labCrase.resp[el.dataset.i] = el.dataset.v; rerender(`fr-${el.dataset.i}`); };
+  ctl.labClass = (el) => { labClassificar(labEst, +el.dataset.p, +el.dataset.j, el.dataset.k); rerender(`lab-${el.dataset.p}-${el.dataset.j}`); };
+  ctl.labSeq = (el) => { const i = +el.dataset.p; labSequenciar(labEst, i, +el.dataset.x, a.lab[i].passos.length); rerender(`lab-${i}-seq`); };
+  ctl.labSeqLimpar = (el) => { labLimpar(labEst, +el.dataset.p); rerender(`lab-${el.dataset.p}-seq`); };
+  ctl.labVal = (el) => { const i = +el.dataset.p; if (labValor(labEst, a.lab[i], i, el.dataset.k, el.type === 'checkbox' ? (el.checked ? 1 : 0) : el.value)) rerender(`lab-${i}-${el.dataset.k}`); };
   ctl.caso = (el) => { remedio.casos[el.dataset.i] = el.dataset.r; rerender(`caso-${el.dataset.i}`); };
   ctl.explicacao = (el) => { reg.explicacao = el.value; salvar(); };
   ctl.salvarNota = () => {
@@ -1232,7 +1239,7 @@ function viewAula(id) {
     <div class="limites"><b>Onde a comparação falha</b>${esc(a.analogia.limites)}</div>
   </section>
 
-  ${a.visual === 'qual-remedio' ? qualRemedioHTML() : a.visual === 'crase' ? craseHTML() : a.visual === 'chaves' ? chavesHTML() : a.visual === 'cubo' ? cuboHTML() : a.visual === 'cobit' ? cobitHTML() : a.visual === 'executor' ? executorHTML() : a.visual === 'camadas' ? camadasHTML() : a.visual === 'gateways' ? gatewaysHTML() : a.visual === 'sprint' ? sprintHTML() : a.visual === 'obrigacao' ? obrigacaoHTML() : a.visual === 'anterioridade' ? anterioridadeHTML() : a.visual === 'estados' ? estadosHTML() : a.visual === 'permissoes' ? permissoesHTML() : a.visual === 'tabela-verdade' ? tabelaVerdadeHTML() : '<p class="info-box small">Exercício interativo desta aula em produção. Por enquanto, use as questões com pistas e a revisão rápida abaixo.</p>'}
+  ${a.visual === 'lab' ? labHTML(a, labEst) : a.visual === 'qual-remedio' ? qualRemedioHTML() : a.visual === 'crase' ? craseHTML() : a.visual === 'chaves' ? chavesHTML() : a.visual === 'cubo' ? cuboHTML() : a.visual === 'cobit' ? cobitHTML() : a.visual === 'executor' ? executorHTML() : a.visual === 'camadas' ? camadasHTML() : a.visual === 'gateways' ? gatewaysHTML() : a.visual === 'sprint' ? sprintHTML() : a.visual === 'obrigacao' ? obrigacaoHTML() : a.visual === 'anterioridade' ? anterioridadeHTML() : a.visual === 'estados' ? estadosHTML() : a.visual === 'permissoes' ? permissoesHTML() : a.visual === 'tabela-verdade' ? tabelaVerdadeHTML() : '<p class="info-box small">Exercício interativo desta aula em produção. Por enquanto, use as questões com pistas e a revisão rápida abaixo.</p>'}
 
   <section class="card concept"><span class="term">Termo de prova</span><h3>${esc(a.definicao.titulo)}</h3><ul>${a.definicao.itens.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
 
