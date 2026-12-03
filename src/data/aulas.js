@@ -1,3 +1,4 @@
+import { AULA_GEST06, AULA_GEST04, QUESTOES_GEST06, QUESTOES_GEST04 } from './aulas-gest-lote.js';
 import { AULA_TI01, AULA_TI04, AULA_TI08, QUESTOES_TI01, QUESTOES_TI04, QUESTOES_TI08 } from './aulas-ti-lote.js';
 import { AULA_TI10, QUESTOES_TI10 } from './aula-ti-10.js';
 import { AULA_TRIB07, QUESTOES_TRIB07 } from './aula-trib-07.js';
@@ -34,6 +35,7 @@ const SKILL = 'rlm-condicional';
 const base = { skill: SKILL, disciplina: 'RLM', topico: 'RLM-01', versao: 1, autoria: AUTORIA };
 
 export const QUESTOES_AULAS = [
+  ...QUESTOES_GEST06, ...QUESTOES_GEST04,
   ...QUESTOES_TI01, ...QUESTOES_TI04, ...QUESTOES_TI08,
   ...QUESTOES_TI10,
   ...QUESTOES_TRIB07,
@@ -219,6 +221,8 @@ export const AULAS = [
   AULA_TI01,
   AULA_TI04,
   AULA_TI08,
+  AULA_GEST06,
+  AULA_GEST04,
 ];
 
 export function aula(id) { return AULAS.find((a) => a.id === id); }
