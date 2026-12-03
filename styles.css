@@ -700,3 +700,4 @@ svg.bpmn { width: 100%; max-width: 480px; display: block; margin: .3rem auto; co
 .pm-grade th small { font-weight: 400; color: var(--muted); }
 .pm-cel { min-width: 0; }
 #pm-oct { font-size: 1.1rem; padding: .45rem .6rem; }
+html, body { overflow-x: hidden; } .texto-licao, .limites, .coment { overflow-wrap: break-word; }
