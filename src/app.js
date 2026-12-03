@@ -14,6 +14,7 @@ import { PROGRAMAS } from './data/aula-ti-07.js';
 import { CAMADAS, PROTOCOLOS } from './data/aula-ti-11.js';
 import { ANATOMIA, CASOS_OBRIG, CASOS_CAPAC } from './data/aula-trib-04.js';
 import { TRIBUTOS_ANT, dataMinima, fmtBR } from './data/aula-trib-05.js';
+import { ESTADOS_UF, estadoITCMD, QUEM_COBRA, ENTES, TRANSICAO_ICMS } from './data/aula-trib-07.js';
 import { EVENTOS, ORDEM_EVENTOS, PAPEIS, RESPONSABILIDADES } from './data/aula-ti-05.js';
 import { SAIDAS_SIM, rotear as rotearGateway, GATEWAYS, SIMBOLOS } from './data/aula-ti-02.js';
 import { FATOS, MESES, TRIMESTRE_DO_MES, REGIOES, DESAFIOS_CUBO } from './data/aula-ti-12.js';
@@ -762,6 +763,38 @@ function chavesHTML() {
   </section>`;
 }
 
+let itc = { tipo: 'imovel', evento: 'heranca', ufBem: 'PE', ufFalecido: 'BA', ufInventario: 'SP', ufDoador: 'MG', exterior: false, prev: null, ver: false, cobra: {} };
+function estadosHTML() {
+  const I = itc; const r = estadoITCMD(I);
+  const sel = (k, rot) => `<label class="field" for="itc-${k}">${rot}</label><select id="itc-${k}" data-change="itcSet" data-k="${k}">${ESTADOS_UF.map((u) => `<option ${I[k] === u ? 'selected' : ''}>${u}</option>`).join('')}</select>`;
+  const acertos = QUEM_COBRA.filter((q, i) => I.cobra[i] === q.certo).length;
+  return `<section class="card visual" aria-labelledby="itc-t">
+    <div class="kicker">Recurso visual interativo</div>
+    <h2 id="itc-t" style="margin:.2rem 0 .4rem;font-size:1.35rem">Qual Estado cobra o ITCMD?</h2>
+    <p class="small"><b>O que está representado:</b> as regras do art. 155, § 1º (redação atual, EC 132/2023). <b>Onde começar:</b> monte o caso, preveja o Estado e toque em “Ver resposta”.</p>
+    <div class="itc-form">
+      <div><label class="field" for="itc-tipo">Bem</label><select id="itc-tipo" data-change="itcSet" data-k="tipo"><option value="imovel" ${I.tipo === 'imovel' ? 'selected' : ''}>Imóvel</option><option value="movel" ${I.tipo === 'movel' ? 'selected' : ''}>Móvel (dinheiro, ações, veículo)</option></select></div>
+      <div><label class="field" for="itc-evento">Transmissão</label><select id="itc-evento" data-change="itcSet" data-k="evento"><option value="heranca" ${I.evento === 'heranca' ? 'selected' : ''}>Herança</option><option value="doacao" ${I.evento === 'doacao' ? 'selected' : ''}>Doação</option></select></div>
+      <div>${sel('ufBem', 'Estado onde está o bem')}</div>
+      <div>${I.evento === 'heranca' ? sel('ufFalecido', 'Domicílio do falecido') : sel('ufDoador', 'Domicílio do doador')}</div>
+      ${I.evento === 'heranca' ? `<div>${sel('ufInventario', 'Estado do inventário')}</div>` : ''}
+      <label class="gw-cond"><input type="checkbox" data-change="itcSet" data-k="exterior" ${I.exterior ? 'checked' : ''}> Doador ou falecido com domicílio, residência, bens ou inventário no exterior</label>
+    </div>
+    <div id="itc-prev" tabindex="-1" class="row" style="gap:.35rem;flex-wrap:wrap;align-items:center;margin-top:.6rem"><b class="small">Preveja:</b>${[...ESTADOS_UF, 'LC'].map((u) => `<button class="opt" data-act="itcPrev" data-uf="${u}" aria-pressed="${I.prev === u}">${u === 'LC' ? 'Lei complementar' : u}</button>`).join('')}</div>
+    <button class="btn primary block" data-act="itcVer" style="margin-top:.6rem">Ver resposta</button>
+    <div id="itc-res" tabindex="-1">${I.ver ? (() => { const certo = r.uf || 'LC'; const ok = I.prev === certo; return `<div class="fb ${I.prev == null || ok ? 'ok' : 'bad'}" role="status">${ICO.info}<div><b>${r.uf ? `ITCMD devido a: ${r.uf}` : 'Competência definida por lei complementar'}${I.prev ? (ok ? ' — previsão certa' : ` — você previu ${I.prev === 'LC' ? 'lei complementar' : I.prev}`) : ''}.</b> ${esc(r.regra)}</div></div>`; })() : ''}</div>
+
+    <h3 style="margin-top:1.2rem">Quem cobra? <span class="small muted num">(${acertos} de ${QUEM_COBRA.length})</span></h3>
+    <ol class="clean casos">${QUEM_COBRA.map((q, i) => { const x = I.cobra[i]; const ok = x === q.certo; return `<li id="qc-${i}" tabindex="-1"><p style="margin:0 0 .35rem"><b>${esc(q.nome)}</b></p>
+      <div class="chips siglas papeis-op" role="group" aria-label="Ente competente: ${esc(q.nome)}">${Object.entries(ENTES).map(([k, n]) => `<button class="opt sigla" data-act="itcCobra" data-i="${i}" data-e="${k}" aria-pressed="${x === k}" style="--c:var(--accent)">${n}</button>`).join('')}</div>
+      ${x ? `<p class="small ${ok ? 'ok-txt' : 'bad-txt'}" role="status" style="margin:.35rem 0 0">${ok ? '✓ Certo.' : `✗ É ${ENTES[q.certo]}.`} CF, ${esc(q.base)}.</p>` : ''}</li>`; }).join('')}</ol>
+
+    <h3 style="margin-top:1.2rem">Transição do ICMS (EC 132/2023)</h3>
+    <div class="transicao" role="img" aria-label="Alíquota do ICMS em proporção da alíquota legal: 2029 nove décimos, 2030 oito décimos, 2031 sete décimos, 2032 seis décimos, extinto a partir de 2033">${TRANSICAO_ICMS.map((x) => `<div class="tr-col"><div class="tr-barra" style="height:${Math.round(x.fracao * 100)}%"></div><b>${x.ano}</b><span>${x.rotulo}</span></div>`).join('')}</div>
+    <p class="small muted" style="margin:.4rem 0 0">ADCT, arts. 128 e 129: proporção das alíquotas fixadas na legislação; o espaço passa ao IBS (art. 156-A), de competência compartilhada.</p>
+  </section>`;
+}
+
 let ant = { trib: 'icms', pub: '2026-12-20', prev: null, calc: false };
 function anterioridadeHTML() {
   const A = ant; const t = TRIBUTOS_ANT.find((x) => x.id === A.trib); const r = dataMinima(t, A.pub);
@@ -1044,7 +1077,7 @@ let estadoAula = {}; // por aula: { expl, ex, pistas: {qid: n}, revelar: {i: tru
 function viewAula(id) {
   const a = aulaPorId(id);
   if (!a) return '<h1>Aula não encontrada</h1><a class="btn" href="#/trilha">Voltar</a>';
-  if (licaoAberta !== id) { st.abrirLicao(S, id, new Date().toISOString()); licaoAberta = id; salvar(); visualAula = { op: 'se', p: true, q: false, previsao: null, comparar: false }; remedio = { passo: 0, resultado: null, caminho: [], casos: {} }; labCrase = { resp: {}, teste: {} }; labChaves = { obj: 'sigilo', chave: null, acertos: {} }; cubo = cuboInicial(); labCobit = { dom: null, resp: {} }; exe = { prog: 0, passo: -1, prev: {} }; enc = { nivel: 0, modo: 'envio', resp: {} }; gw = { tipo: 'xor', v: { aud: true, doc: true, fis: false }, prev: null, res: null, simb: {} }; spr = { seq: [], resp: {} }; obr = { no: 'fg', resp: {}, cap: {} }; ant = { trib: 'icms', pub: '2026-12-20', prev: null, calc: false }; }
+  if (licaoAberta !== id) { st.abrirLicao(S, id, new Date().toISOString()); licaoAberta = id; salvar(); visualAula = { op: 'se', p: true, q: false, previsao: null, comparar: false }; remedio = { passo: 0, resultado: null, caminho: [], casos: {} }; labCrase = { resp: {}, teste: {} }; labChaves = { obj: 'sigilo', chave: null, acertos: {} }; cubo = cuboInicial(); labCobit = { dom: null, resp: {} }; exe = { prog: 0, passo: -1, prev: {} }; enc = { nivel: 0, modo: 'envio', resp: {} }; gw = { tipo: 'xor', v: { aud: true, doc: true, fis: false }, prev: null, res: null, simb: {} }; spr = { seq: [], resp: {} }; obr = { no: 'fg', resp: {}, cap: {} }; ant = { trib: 'icms', pub: '2026-12-20', prev: null, calc: false }; itc = { tipo: 'imovel', evento: 'heranca', ufBem: 'PE', ufFalecido: 'BA', ufInventario: 'SP', ufDoador: 'MG', exterior: false, prev: null, ver: false, cobra: {} }; }
   const ea = (estadoAula[id] = estadoAula[id] || { expl: -1, ex: -1, pistas: {}, revelar: {}, camada: 'zero' });
   const reg = S.licoes[id];
   const rerender = (alvo) => { focarApos = alvo; render(); };
@@ -1063,6 +1096,10 @@ function viewAula(id) {
   ctl.triSim = () => { const t = TRIAGEM[remedio.passo]; remedio.caminho.push([remedio.passo, true]); remedio.resultado = t.sim; rerender('tri-t'); };
   ctl.triNao = () => { remedio.caminho.push([remedio.passo, false]); if (remedio.passo + 1 >= TRIAGEM.length) remedio.resultado = 'nenhum'; else remedio.passo += 1; rerender('tri-t'); };
   ctl.triReset = () => { remedio.passo = 0; remedio.resultado = null; remedio.caminho = []; rerender('tri-t'); };
+  ctl.itcSet = (el) => { const k = el.dataset.k; itc[k] = el.type === 'checkbox' ? el.checked : el.value; itc.ver = false; itc.prev = null; rerender('itc-res'); };
+  ctl.itcPrev = (el) => { itc.prev = el.dataset.uf; rerender('itc-prev'); };
+  ctl.itcVer = () => { itc.ver = true; rerender('itc-res'); };
+  ctl.itcCobra = (el) => { itc.cobra[el.dataset.i] = el.dataset.e; rerender(`qc-${el.dataset.i}`); };
   ctl.antTrib = (el) => { ant.trib = el.value; ant.calc = false; ant.prev = null; rerender('ant-res'); };
   ctl.antPub = (el) => { if (/^\d{4}-\d{2}-\d{2}$/.test(el.value)) { ant.pub = el.value; ant.calc = false; ant.prev = null; rerender('ant-res'); } };
   ctl.antPrev = (el) => { ant.prev = el.dataset.p; rerender('ant-prev'); };
@@ -1159,7 +1196,7 @@ function viewAula(id) {
     <div class="limites"><b>Onde a comparação falha</b>${esc(a.analogia.limites)}</div>
   </section>
 
-  ${a.visual === 'qual-remedio' ? qualRemedioHTML() : a.visual === 'crase' ? craseHTML() : a.visual === 'chaves' ? chavesHTML() : a.visual === 'cubo' ? cuboHTML() : a.visual === 'cobit' ? cobitHTML() : a.visual === 'executor' ? executorHTML() : a.visual === 'camadas' ? camadasHTML() : a.visual === 'gateways' ? gatewaysHTML() : a.visual === 'sprint' ? sprintHTML() : a.visual === 'obrigacao' ? obrigacaoHTML() : a.visual === 'anterioridade' ? anterioridadeHTML() : tabelaVerdadeHTML()}
+  ${a.visual === 'qual-remedio' ? qualRemedioHTML() : a.visual === 'crase' ? craseHTML() : a.visual === 'chaves' ? chavesHTML() : a.visual === 'cubo' ? cuboHTML() : a.visual === 'cobit' ? cobitHTML() : a.visual === 'executor' ? executorHTML() : a.visual === 'camadas' ? camadasHTML() : a.visual === 'gateways' ? gatewaysHTML() : a.visual === 'sprint' ? sprintHTML() : a.visual === 'obrigacao' ? obrigacaoHTML() : a.visual === 'anterioridade' ? anterioridadeHTML() : a.visual === 'estados' ? estadosHTML() : tabelaVerdadeHTML()}
 
   <section class="card concept"><span class="term">Termo de prova</span><h3>${esc(a.definicao.titulo)}</h3><ul>${a.definicao.itens.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
 

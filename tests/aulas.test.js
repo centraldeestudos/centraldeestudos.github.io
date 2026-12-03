@@ -10,6 +10,7 @@ import { PROGRAMAS } from '../src/data/aula-ti-07.js';
 import { CAMADAS, PROTOCOLOS } from '../src/data/aula-ti-11.js';
 import { rotear } from '../src/data/aula-ti-02.js';
 import { TRIBUTOS_ANT, dataMinima } from '../src/data/aula-trib-05.js';
+import { estadoITCMD, QUEM_COBRA } from '../src/data/aula-trib-07.js';
 import { CASOS_OBRIG, CASOS_CAPAC, ANATOMIA } from '../src/data/aula-trib-04.js';
 import { EVENTOS, ORDEM_EVENTOS, PAPEIS, RESPONSABILIDADES } from '../src/data/aula-ti-05.js';
 import { CHAVES, RESULTADO_CHAVE, OBJETIVOS_CRIPTO } from '../src/data/aula-ti-09.js';
@@ -21,7 +22,7 @@ test('aulas: estrutura completa do padrão (camadas, comparação, exercícios, 
     for (const k of ['zero', 'melhor', 'prova']) assert.ok(a.camadas[k].length >= 3, `${a.id}: camada ${k}`);
     assert.ok(a.explicacoesAlternativas.length >= 2 && a.exemplos.length >= 3);
     assert.ok(a.analogia.limites.length > 40 && a.analogia.correspondencias.length >= 3, `${a.id}: analogia sem limites ou correspondências`);
-    assert.ok(['tabela-verdade', 'qual-remedio', 'crase', 'chaves', 'cubo', 'cobit', 'executor', 'camadas', 'gateways', 'sprint', 'obrigacao', 'anterioridade'].includes(a.visual), `${a.id}: visual desconhecido`);
+    assert.ok(['tabela-verdade', 'qual-remedio', 'crase', 'chaves', 'cubo', 'cobit', 'executor', 'camadas', 'gateways', 'sprint', 'obrigacao', 'anterioridade', 'estados'].includes(a.visual), `${a.id}: visual desconhecido`);
     assert.ok(a.exemploResolvido.passos.length >= 4);
     assert.ok(a.errosFrequentes.length >= 3 && a.revisao.length >= 3);
     assert.equal(a.estado, 'em_revisao', 'nenhuma aula aparece como validada sem revisor humano');
@@ -144,4 +145,14 @@ test('anterioridade: exceções do art. 150, § 1º, e do art. 195, § 6º, apli
   assert.equal(r('ipva-aliq', '2026-12-30'), '2027-03-31', 'alíquota do IPVA: as duas');
   const de = (id) => TRIBUTOS_ANT.find((x) => x.id === id);
   for (const id of ['ii', 'iof', 'ec']) assert.ok(!de(id).anual && !de(id).noventena);
+});
+
+test('ITCMD: imóvel → situação do bem; móvel → domicílio do de cujus ou do doador; exterior → lei complementar', () => {
+  const b = { ufBem: 'PE', ufFalecido: 'BA', ufInventario: 'SP', ufDoador: 'MG', exterior: false };
+  assert.equal(estadoITCMD({ ...b, tipo: 'imovel', evento: 'heranca' }).uf, 'PE');
+  assert.equal(estadoITCMD({ ...b, tipo: 'movel', evento: 'heranca' }).uf, 'BA', 'não é o Estado do inventário (redação antiga)');
+  assert.equal(estadoITCMD({ ...b, tipo: 'movel', evento: 'doacao' }).uf, 'MG');
+  assert.equal(estadoITCMD({ ...b, tipo: 'movel', evento: 'heranca', exterior: true }).uf, null);
+  assert.equal(estadoITCMD({ ...b, tipo: 'imovel', evento: 'heranca', exterior: true }).uf, 'PE');
+  assert.equal(QUEM_COBRA.find((q) => q.nome.startsWith('ITBI')).certo, 'M');
 });
