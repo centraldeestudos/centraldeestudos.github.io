@@ -9,6 +9,7 @@ import { DOMINIOS, ATIVIDADES } from '../src/data/aula-ti-03.js';
 import { PROGRAMAS } from '../src/data/aula-ti-07.js';
 import { CAMADAS, PROTOCOLOS } from '../src/data/aula-ti-11.js';
 import { rotear } from '../src/data/aula-ti-02.js';
+import { CASOS_OBRIG, CASOS_CAPAC, ANATOMIA } from '../src/data/aula-trib-04.js';
 import { EVENTOS, ORDEM_EVENTOS, PAPEIS, RESPONSABILIDADES } from '../src/data/aula-ti-05.js';
 import { CHAVES, RESULTADO_CHAVE, OBJETIVOS_CRIPTO } from '../src/data/aula-ti-09.js';
 
@@ -19,7 +20,7 @@ test('aulas: estrutura completa do padrão (camadas, comparação, exercícios, 
     for (const k of ['zero', 'melhor', 'prova']) assert.ok(a.camadas[k].length >= 3, `${a.id}: camada ${k}`);
     assert.ok(a.explicacoesAlternativas.length >= 2 && a.exemplos.length >= 3);
     assert.ok(a.analogia.limites.length > 40 && a.analogia.correspondencias.length >= 3, `${a.id}: analogia sem limites ou correspondências`);
-    assert.ok(['tabela-verdade', 'qual-remedio', 'crase', 'chaves', 'cubo', 'cobit', 'executor', 'camadas', 'gateways', 'sprint'].includes(a.visual), `${a.id}: visual desconhecido`);
+    assert.ok(['tabela-verdade', 'qual-remedio', 'crase', 'chaves', 'cubo', 'cobit', 'executor', 'camadas', 'gateways', 'sprint', 'obrigacao'].includes(a.visual), `${a.id}: visual desconhecido`);
     assert.ok(a.exemploResolvido.passos.length >= 4);
     assert.ok(a.errosFrequentes.length >= 3 && a.revisao.length >= 3);
     assert.equal(a.estado, 'em_revisao', 'nenhuma aula aparece como validada sem revisor humano');
@@ -121,4 +122,11 @@ test('Scrum: ordem e timeboxes do Guia 2020; responsabilidades cobrindo os três
   assert.deepEqual(ORDEM_EVENTOS.map((id) => EVENTOS.find((e) => e.id === id).timebox), ['até 8 h', '15 min', 'até 4 h', 'até 3 h']);
   for (const r of RESPONSABILIDADES) assert.ok(PAPEIS[r.certo]);
   assert.equal(new Set(RESPONSABILIDADES.map((r) => r.certo)).size, 3);
+});
+
+test('obrigação tributária: casos citam o CTN; há principais e acessórias; multa é principal', () => {
+  assert.ok(CASOS_OBRIG.some((c) => c.certo === 'principal') && CASOS_OBRIG.some((c) => c.certo === 'acessoria'));
+  assert.equal(CASOS_OBRIG.find((c) => /multa/i.test(c.texto)).certo, 'principal');
+  for (const c of [...CASOS_OBRIG, ...CASOS_CAPAC]) assert.match(c.porque, /art\. \d+/);
+  for (const a of ANATOMIA) assert.match(a.art, /Arts?\. \d+/);
 });

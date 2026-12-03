@@ -647,3 +647,13 @@ svg.bpmn { width: 100%; max-width: 480px; display: block; margin: .3rem auto; co
 .papeis-op.chips.siglas { grid-template-columns: repeat(3, 1fr); }
 .papeis-op .sigla { font-size: .75rem; padding: .35rem .1rem; font-weight: 700; }
 .sprint-linha li b { overflow-wrap: anywhere; font-size: .72rem; }
+
+/* anatomia da obrigação */
+.anatomia { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; }
+.anatomia .seta { color: var(--primary); font-weight: 800; }
+.ana-no { display: inline-flex; align-items: center; gap: .35rem; min-height: 42px; padding: .35rem .6rem; border-radius: 999px; border: 2px solid var(--line); background: var(--surface); color: var(--text); font: inherit; font-weight: 700; font-size: .85rem; cursor: pointer; box-shadow: 0 3px 0 var(--line); }
+.ana-no .n { width: 20px; height: 20px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; font-size: .72rem; }
+.ana-no.sel { background: var(--accent); color: var(--on-accent); border-color: var(--accent); box-shadow: 0 3px 0 var(--accent-press); }
+.ana-no.sel .n { background: rgba(255,255,255,.25); }
+.duas-op.chips.siglas { grid-template-columns: 1fr 1fr; }
+.duas-op .sigla { font-size: .85rem; font-weight: 700; }

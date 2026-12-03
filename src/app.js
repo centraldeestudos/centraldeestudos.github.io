@@ -12,6 +12,7 @@ import { CHAVES, RESULTADO_CHAVE, OBJETIVOS_CRIPTO } from './data/aula-ti-09.js'
 import { DOMINIOS, ATIVIDADES } from './data/aula-ti-03.js';
 import { PROGRAMAS } from './data/aula-ti-07.js';
 import { CAMADAS, PROTOCOLOS } from './data/aula-ti-11.js';
+import { ANATOMIA, CASOS_OBRIG, CASOS_CAPAC } from './data/aula-trib-04.js';
 import { EVENTOS, ORDEM_EVENTOS, PAPEIS, RESPONSABILIDADES } from './data/aula-ti-05.js';
 import { SAIDAS_SIM, rotear as rotearGateway, GATEWAYS, SIMBOLOS } from './data/aula-ti-02.js';
 import { FATOS, MESES, TRIMESTRE_DO_MES, REGIOES, DESAFIOS_CUBO } from './data/aula-ti-12.js';
@@ -760,6 +761,32 @@ function chavesHTML() {
   </section>`;
 }
 
+let obr = { no: 'fg', resp: {}, cap: {} };
+function obrigacaoHTML() {
+  const O = obr; const no = ANATOMIA.find((x) => x.id === O.no);
+  const acertos = CASOS_OBRIG.filter((c, i) => O.resp[i] === c.certo).length;
+  return `<section class="card visual" aria-labelledby="ob-t">
+    <div class="kicker">Recurso visual interativo</div>
+    <h2 id="ob-t" style="margin:.2rem 0 .4rem;font-size:1.35rem">Anatomia da obrigação tributária</h2>
+    <p class="small"><b>O que está representado:</b> o caminho da obrigação, da lei até o seu objeto. <b>Onde começar:</b> toque em cada etapa para ver o que o CTN diz. Depois resolva os casos abaixo.</p>
+    <ol class="clean anatomia" aria-label="Elementos da obrigação">${ANATOMIA.map((x, i) => `<li><button class="ana-no ${O.no === x.id ? 'sel' : ''}" data-act="obNo" data-n="${x.id}" aria-pressed="${O.no === x.id}"><span class="n">${i + 1}</span>${esc(x.nome)}</button></li>`).join('<li class="seta" aria-hidden="true">→</li>')}</ol>
+    <div id="ob-det" tabindex="-1" class="card flat" style="margin-top:.6rem"><div class="kicker">${esc(no.nome)} · CTN, ${esc(no.art)}</div><p style="margin:.3rem 0 0">${esc(no.txt)}</p></div>
+
+    <h3 style="margin-top:1.2rem">Principal ou acessória? <span class="small muted num">(${acertos} de ${CASOS_OBRIG.length})</span></h3>
+    <p class="small muted">Preveja pelo verbo: pagar (tributo ou multa) ou fazer, não fazer e tolerar?</p>
+    <ol class="clean casos">${CASOS_OBRIG.map((c, i) => { const r = O.resp[i]; const ok = r === c.certo; return `<li id="ob-${i}" tabindex="-1"><p style="margin:0 0 .35rem">${esc(c.texto)}</p>
+      <div class="chips siglas duas-op" role="group" aria-label="Tipo da obrigação ${i + 1}">${[['principal', 'Principal'], ['acessoria', 'Acessória']].map(([k, n]) => `<button class="opt sigla" data-act="obResp" data-i="${i}" data-r="${k}" aria-pressed="${r === k}" style="--c:${k === 'principal' ? '#854d0e' : '#0f766e'}">${n}</button>`).join('')}</div>
+      ${r ? `<p class="small ${ok ? 'ok-txt' : 'bad-txt'}" role="status" style="margin:.35rem 0 0">${ok ? '✓ Certo.' : `✗ É ${c.certo === 'principal' ? 'principal' : 'acessória'}.`} ${esc(c.porque)}</p>` : ''}</li>`; }).join('')}</ol>
+
+    <h3 style="margin-top:1.2rem">Essa pessoa deve o tributo?</h3>
+    <p class="small muted">Capacidade tributária passiva (art. 126): preveja antes de tocar.</p>
+    <ol class="clean casos">${CASOS_CAPAC.map((c, i) => { const r = O.cap[i]; return `<li id="cp-${i}" tabindex="-1"><p style="margin:0 0 .35rem">${esc(c.texto)}</p>
+      <div class="chips siglas duas-op" role="group" aria-label="Deve o tributo? Caso ${i + 1}">${[['sim', 'Sim, deve'], ['nao', 'Não deve']].map(([k, n]) => `<button class="opt sigla" data-act="obCap" data-i="${i}" data-r="${k}" aria-pressed="${r === k}" style="--c:var(--accent)">${n}</button>`).join('')}</div>
+      ${r ? `<p class="small ${r === 'sim' ? 'ok-txt' : 'bad-txt'}" role="status" style="margin:.35rem 0 0">${r === 'sim' ? '✓ Certo: deve.' : '✗ Deve, sim.'} ${esc(c.porque)}</p>` : ''}</li>`; }).join('')}</ol>
+    <p class="small muted" style="margin:.7rem 0 0"><b>Relação com o conceito técnico:</b> cada etapa e cada caso remetem ao artigo do CTN correspondente (texto compilado do Planalto). Simplificação: o lançamento e o crédito tributário, que vêm depois da obrigação, não fazem parte desta aula.</p>
+  </section>`;
+}
+
 let spr = { seq: [], resp: {} };
 function sprintHTML() {
   const S8 = spr; const completa = S8.seq.length === 4; const certa = completa && S8.seq.every((e, i) => e === ORDEM_EVENTOS[i]);
@@ -985,7 +1012,7 @@ let estadoAula = {}; // por aula: { expl, ex, pistas: {qid: n}, revelar: {i: tru
 function viewAula(id) {
   const a = aulaPorId(id);
   if (!a) return '<h1>Aula não encontrada</h1><a class="btn" href="#/trilha">Voltar</a>';
-  if (licaoAberta !== id) { st.abrirLicao(S, id, new Date().toISOString()); licaoAberta = id; salvar(); visualAula = { op: 'se', p: true, q: false, previsao: null, comparar: false }; remedio = { passo: 0, resultado: null, caminho: [], casos: {} }; labCrase = { resp: {}, teste: {} }; labChaves = { obj: 'sigilo', chave: null, acertos: {} }; cubo = cuboInicial(); labCobit = { dom: null, resp: {} }; exe = { prog: 0, passo: -1, prev: {} }; enc = { nivel: 0, modo: 'envio', resp: {} }; gw = { tipo: 'xor', v: { aud: true, doc: true, fis: false }, prev: null, res: null, simb: {} }; spr = { seq: [], resp: {} }; }
+  if (licaoAberta !== id) { st.abrirLicao(S, id, new Date().toISOString()); licaoAberta = id; salvar(); visualAula = { op: 'se', p: true, q: false, previsao: null, comparar: false }; remedio = { passo: 0, resultado: null, caminho: [], casos: {} }; labCrase = { resp: {}, teste: {} }; labChaves = { obj: 'sigilo', chave: null, acertos: {} }; cubo = cuboInicial(); labCobit = { dom: null, resp: {} }; exe = { prog: 0, passo: -1, prev: {} }; enc = { nivel: 0, modo: 'envio', resp: {} }; gw = { tipo: 'xor', v: { aud: true, doc: true, fis: false }, prev: null, res: null, simb: {} }; spr = { seq: [], resp: {} }; obr = { no: 'fg', resp: {}, cap: {} }; }
   const ea = (estadoAula[id] = estadoAula[id] || { expl: -1, ex: -1, pistas: {}, revelar: {}, camada: 'zero' });
   const reg = S.licoes[id];
   const rerender = (alvo) => { focarApos = alvo; render(); };
@@ -1004,6 +1031,9 @@ function viewAula(id) {
   ctl.triSim = () => { const t = TRIAGEM[remedio.passo]; remedio.caminho.push([remedio.passo, true]); remedio.resultado = t.sim; rerender('tri-t'); };
   ctl.triNao = () => { remedio.caminho.push([remedio.passo, false]); if (remedio.passo + 1 >= TRIAGEM.length) remedio.resultado = 'nenhum'; else remedio.passo += 1; rerender('tri-t'); };
   ctl.triReset = () => { remedio.passo = 0; remedio.resultado = null; remedio.caminho = []; rerender('tri-t'); };
+  ctl.obNo = (el) => { obr.no = el.dataset.n; rerender('ob-det'); };
+  ctl.obResp = (el) => { obr.resp[el.dataset.i] = el.dataset.r; rerender(`ob-${el.dataset.i}`); };
+  ctl.obCap = (el) => { obr.cap[el.dataset.i] = el.dataset.r; rerender(`cp-${el.dataset.i}`); };
   ctl.sprAdd = (el) => { if (!spr.seq.includes(el.dataset.e) && spr.seq.length < 4) spr.seq.push(el.dataset.e); rerender('spr-linha'); };
   ctl.sprLimpar = () => { spr.seq = []; rerender('spr-linha'); };
   ctl.sprResp = (el) => { spr.resp[el.dataset.i] = el.dataset.p; rerender(`rs-${el.dataset.i}`); };
@@ -1093,7 +1123,7 @@ function viewAula(id) {
     <div class="limites"><b>Onde a comparação falha</b>${esc(a.analogia.limites)}</div>
   </section>
 
-  ${a.visual === 'qual-remedio' ? qualRemedioHTML() : a.visual === 'crase' ? craseHTML() : a.visual === 'chaves' ? chavesHTML() : a.visual === 'cubo' ? cuboHTML() : a.visual === 'cobit' ? cobitHTML() : a.visual === 'executor' ? executorHTML() : a.visual === 'camadas' ? camadasHTML() : a.visual === 'gateways' ? gatewaysHTML() : a.visual === 'sprint' ? sprintHTML() : tabelaVerdadeHTML()}
+  ${a.visual === 'qual-remedio' ? qualRemedioHTML() : a.visual === 'crase' ? craseHTML() : a.visual === 'chaves' ? chavesHTML() : a.visual === 'cubo' ? cuboHTML() : a.visual === 'cobit' ? cobitHTML() : a.visual === 'executor' ? executorHTML() : a.visual === 'camadas' ? camadasHTML() : a.visual === 'gateways' ? gatewaysHTML() : a.visual === 'sprint' ? sprintHTML() : a.visual === 'obrigacao' ? obrigacaoHTML() : tabelaVerdadeHTML()}
 
   <section class="card concept"><span class="term">Termo de prova</span><h3>${esc(a.definicao.titulo)}</h3><ul>${a.definicao.itens.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
 
