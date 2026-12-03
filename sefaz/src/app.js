@@ -23,10 +23,12 @@ import { FATOS, MESES, TRIMESTRE_DO_MES, REGIOES, DESAFIOS_CUBO } from './data/a
 import { INTERVALOS, vencidos, adiar } from './logic/srs.js';
 import { pontuar, maxObjetiva, totalQuestoes } from './logic/scoring.js';
 import { createStore, localStorageBackend } from './logic/store.js';
+import { migrarDoFragmento } from './logic/migrar.js';
 import * as st from './logic/state.js';
 import { recomendar } from './logic/recommend.js';
 
 // ---------- infraestrutura ----------
+const migrados = migrarDoFragmento(); // progresso trazido do endereço antigo, se houver
 const store = createStore(localStorageBackend());
 let P = null; // API do perfil atual
 let S = null; // estado do perfil atual
@@ -2144,3 +2146,5 @@ function viewSobre() {
 // ---------- início ----------
 if ('serviceWorker' in navigator && location.protocol !== 'file:' && !simulada) navigator.serviceWorker.register('sw.js').catch(() => {});
 render();
+if (migrados > 0) toast(migrados === 1 ? 'Seu progresso do endereço antigo foi trazido para cá.' : `${migrados} perfis do endereço antigo foram trazidos para cá.`);
+else if (migrados === -1) toast('Não foi possível trazer o progresso do endereço antigo. Use Backup e Importar, em Ajustes.');

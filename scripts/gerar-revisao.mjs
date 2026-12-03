@@ -9,7 +9,7 @@ import { LICOES, QUESTOES as QUESTOES_BD } from '../sefaz/src/data/licoes-bd.js'
 import { estadoLab } from '../sefaz/src/logic/lab.js';
 import { GERAIS, MUDANCAS_NORMAS, POR_MATERIA } from './auditoria-dados.mjs';
 
-const BASE = 'https://jrsezar.github.io/centraldeestudos/sefaz/';
+const BASE = 'https://centraldeestudos.github.io/sefaz/';
 const HOJE = '03/12/2026';
 const OUT = new URL('../revisao/', import.meta.url);
 mkdirSync(OUT, { recursive: true });

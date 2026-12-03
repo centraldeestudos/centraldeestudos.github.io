@@ -4,7 +4,7 @@ Plataforma de estudo para **Agente de Tributos Estaduais — TI (SEFAZ-BA)**, or
 
 ## Link público
 
-**https://jrsezar.github.io/centraldeestudos/sefaz/**: GitHub Pages, gratuito, publicado a partir da branch `main`. O app fica na pasta `sefaz/`; o `index.html` da raiz leva até ele, e cada novo curso pode ganhar a sua pasta. O endereço antigo (jrsezar.github.io/sefaz-ti-central) redireciona para cá.
+**https://centraldeestudos.github.io/sefaz/**: GitHub Pages, gratuito, publicado a partir da branch `main`. O app fica na pasta `sefaz/`; o `index.html` da raiz leva até ele, e cada novo curso pode ganhar a sua pasta. Os endereços antigos (jrsezar.github.io/sefaz-ti-central e jrsezar.github.io/centraldeestudos) redirecionam para cá e levam o progresso salvo no aparelho (sefaz/src/logic/migrar.js).
 
 - Cada pessoa que abre o link tem o próprio progresso, salvo só no aparelho dela.
 - “Dar opinião” (na capa, em Hoje e em Sobre): tipo de retorno (problema, sugestão, novo recurso, opinião), tela, nota e comentário. O texto é montado no aparelho e enviado pelo WhatsApp ou copiado; nada vai para servidor.
