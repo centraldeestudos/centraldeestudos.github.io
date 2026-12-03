@@ -1,0 +1,27 @@
+// Terceira rodada (complemento) para as aulas de Estatística, Raciocínio Lógico e Contabilidade que ainda estavam mais curtas.
+export const APROF3_EST_RLM_CONT = {
+  'est-02-frequencias': { prova: ['Se a questão der só as frequências relativas e o total, recupere as absolutas multiplicando: 15% de 60 = 9 observações.'] },
+  'est-03-posicao': { melhor: ['**Média de dados agrupados:** quando só temos a tabela de classes, usamos o ponto médio de cada classe como representante e fazemos a média ponderada pelas frequências. O resultado é uma aproximação da média verdadeira.'] },
+  'est-06-distribuicoes': { prova: ['Cuidado com “no máximo” e “pelo menos”: P(X ≤ 1) = P(X = 0) + P(X = 1); P(X ≥ 1) = 1 − P(X = 0).'] },
+  'est-07-inferencia': { melhor: ['**Estimativa pontual de proporção:** a proporção amostral estima a proporção da população. Se 120 de 400 contribuintes sorteados atrasaram o pagamento, a estimativa pontual é 120 ÷ 400 = 30%; o intervalo acrescenta a margem de erro em torno desse valor.'] },
+  'est-09-series': { prova: ['Média móvel maior (por exemplo, de 12 meses) suaviza mais, mas demora mais a mostrar uma virada da série.'] },
+  'rlm-02-conjuntos': { alternativas: ['Monte uma tabela de dupla entrada (fez Excel? sim/não × fez SQL? sim/não): as quatro casas são as quatro regiões do Venn, e a soma de tudo é o total.'] },
+  'rlm-03-numeros': { exemplos: ['Desconto de 10% e depois mais 10%: 0,9 × 0,9 = 0,81, desconto total de 19%.', 'Dízima 0,1212… = 12/99 = 4/33.'] },
+  'rlm-04-proporcoes': { exemplos: ['5 kg de café custam R$ 100; 8 kg custam 8 × (100 ÷ 5) = R$ 160.'] },
+  'rlm-05-deducoes': { exemplos: ['Fila de cinco pessoas com pistas de “à frente de” e “logo atrás de”: desenhe cinco casas e preencha primeiro as pistas “logo atrás”, que fixam pares.'] },
+  'rlm-06-sequencias': { prova: ['Em PA, termos equidistantes dos extremos somam o mesmo valor: a₁ + aₙ = a₂ + aₙ₋₁. É a base da fórmula da soma.'], exemplos: ['Dia 1º de março é sábado: 1º de abril (31 dias depois) cai 31 = 4 × 7 + 3 → 3 dias depois do sábado, terça-feira.', 'PG 5, 10, 20, 40: soma dos 6 primeiros termos = 5 × (2⁶ − 1) ÷ (2 − 1) = 315.'], erros: [['Esquecer que a soma da PG usa q − 1 no denominador.', 'Sₙ = a₁ · (qⁿ − 1) ÷ (q − 1), com q ≠ 1.']] },
+  'rlm-07-dados': { melhor: ['**Gráfico de linhas** mostra evolução no tempo: a inclinação de cada trecho indica a velocidade da mudança. Trecho mais inclinado = variação maior naquele período.'], exemplos: ['Gráfico com eixo vertical começando em 90: barras de 92 e 96 parecem uma ter o triplo da outra, mas a diferença é de cerca de 4%.'], erros: [['Comparar barras pelo tamanho desenhado.', 'Leia os valores; o eixo pode não começar no zero.']] },
+  'rlm-08-contagem': { exemplos: ['Probabilidade de tirar duas caras em duas moedas: 1/2 × 1/2 = 1/4; de pelo menos uma cara: 1 − 1/4 = 3/4.'] },
+  'rlm-09-geometria': {
+    zero: ['**Polígono regular** tem todos os lados e ângulos iguais (triângulo equilátero, quadrado, hexágono regular). A soma dos ângulos externos de qualquer polígono convexo é sempre 360°.'],
+    melhor: ['**Ângulo interno do polígono regular:** (n − 2) × 180° ÷ n. Hexágono: 720° ÷ 6 = 120°. **Ângulo externo:** 360° ÷ n; hexágono: 60°. Interno + externo = 180°.'],
+    exemplos: ['Octógono regular: soma dos internos (8 − 2) × 180° = 1.080°; cada ângulo interno 135°; cada externo 45°.'],
+    prova: ['Em questões de terreno, confira se pedem cerca (perímetro), piso ou grama (área) ou água (volume): a palavra do enunciado decide a fórmula.'],
+    erros: [['Esquecer de converter unidades de área ao trocar de unidade.', 'Converta antes: 1 m² = 10.000 cm².']] },
+  'rlm-10-estatistica': { exemplos: ['Média 8 de 5 números (soma 40). Trocando um 6 por 16, a soma vai a 50 e a média a 10.'] },
+  'cont-02-patrimonio': { exemplos: ['Compra de mercadorias a prazo de R$ 5.000: ativo e passivo sobem 5.000; PL não muda.'] },
+  'cont-04-contas': { melhor: ['**Natureza × saldo de uma conta específica:** a natureza diz de que lado a conta aumenta; o saldo, num dado momento, é o resultado de todos os débitos e créditos. Uma conta de ativo com saldo credor indica erro de registro ou conta retificadora.'], exemplos: ['Pagamento de salários já reconhecidos, R$ 3.000: D Salários a pagar (passivo diminui) / C Caixa (ativo diminui).'] },
+  'cont-06-operacoes': { exemplos: ['Juros simples de 2% ao mês sobre R$ 10.000 por 3 meses: R$ 600 de despesa financeira.'] },
+  'cont-07-balancete': { exemplos: ['Lançamento de 300 no débito de Despesas e no crédito de Caixa foi registrado como débito de Caixa e crédito de Despesas: o balancete fecha, mas os dois saldos ficam errados em 600.'] },
+  'cont-09-dre': { exemplos: ['Venda de máquina com ganho de R$ 2.000: entra em “outras receitas”, depois do resultado operacional, e não na receita bruta.'] },
+};

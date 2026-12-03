@@ -171,3 +171,15 @@ test('permissões Linux: exemplos do manual GNU (4751 e 664), ls -l e ida e volt
   assert.equal(deOctal('0755') && octal(deOctal('0755')), '755');
   assert.equal(deOctal('8'), null);
 });
+
+test('aprofundamento: entradas válidas, segundo exemplo resolvido e explicação no nível das aulas piloto', async () => {
+  const { APROFUNDAR } = await import('../sefaz/src/data/aprofundar/index.js');
+  for (const [id, x] of Object.entries(APROFUNDAR)) {
+    const a = AULAS.find((y) => y.id === id);
+    assert.ok(a, `${id}: aula inexistente`);
+    for (const k of ['zero', 'melhor', 'prova']) for (const t of x[k] || []) assert.ok(t.length > 60, `${id}: item curto em ${k}`);
+    assert.ok(x.resolvido2 && x.resolvido2.passos.length >= 4 && x.resolvido2.enunciado.length > 40, `${id}: segundo exemplo resolvido`);
+    const tam = JSON.stringify({ c: a.camadas, e: a.explicacoesAlternativas, x: a.exemplos, r: a.exemploResolvido, r2: a.exemploResolvido2 }).length;
+    assert.ok(tam >= 3600, `${id}: explicação abaixo do nível mínimo das aulas piloto (${tam} caracteres)`);
+  }
+});

@@ -76,6 +76,7 @@ function aulaHTML(a, n) {
   <p><b>Onde a comparação falha:</b> ${md(a.analogia.limites)}</p>
   <h3>8. Definição (termo de prova): ${esc(a.definicao.titulo)}</h3>${lista(a.definicao.itens)}
   <h3>9. Exemplo resolvido</h3><p>${md(a.exemploResolvido.enunciado)}</p><ol>${a.exemploResolvido.passos.map((p) => `<li>${md(p)}</li>`).join('')}</ol>
+  ${a.exemploResolvido2 ? `<h3>9b. Segundo exemplo resolvido</h3><p>${md(a.exemploResolvido2.enunciado)}</p><ol>${a.exemploResolvido2.passos.map((p) => `<li>${md(p)}</li>`).join('')}</ol>` : ''}
   <h3>10. Exercício interativo</h3>${labHTML(a)}
   <h3>11. Questões da aula</h3>${qs.map((q, i) => (q ? questaoHTML(q, i + 1) : '')).join('')}
   <h3>12. Erros frequentes</h3><table><tr><th>Erro</th><th>Correção</th></tr>${a.errosFrequentes.map(([e, c]) => `<tr><td>${md(e)}</td><td>${md(c)}</td></tr>`).join('')}</table>

@@ -1254,6 +1254,9 @@ function viewAula(id) {
   <details class="card" id="resolvido"><summary><b>Exemplo resolvido, passo a passo</b></summary>
     <pre class="text card" style="margin-top:.6rem">${esc(a.exemploResolvido.enunciado)}</pre>
     <ol class="passos">${a.exemploResolvido.passos.map((p) => `<li><p>${md(p)}</p></li>`).join('')}</ol></details>
+  ${a.exemploResolvido2 ? `<details class="card" id="resolvido2"><summary><b>Segundo exemplo resolvido</b></summary>
+    <pre class="text card" style="margin-top:.6rem">${esc(a.exemploResolvido2.enunciado)}</pre>
+    <ol class="passos">${a.exemploResolvido2.passos.map((p) => `<li><p>${md(p)}</p></li>`).join('')}</ol></details>` : ''}
 
   ${exercicio(a.exercicioAcompanhado, 'Exercício acompanhado', 'Tente com pistas, se precisar')}
   ${exercicio(a.exercicioIndependente, 'Exercício independente', 'Agora, outra situação')}

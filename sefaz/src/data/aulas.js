@@ -1,3 +1,4 @@
+import { aplicarAprofundamento } from './aprofundar/index.js';
 import { LABS } from './labs/index.js';
 import { AULAS_IGUAL_L, QUESTOES_IGUAL_L } from './aulas-igual-lote.js';
 import { AULAS_EST_L, QUESTOES_EST_L } from './aulas-est-lote.js';
@@ -254,6 +255,7 @@ export const AULAS = [
 ];
 
 // Liga os exercícios interativos genéricos às aulas que ainda não tinham visual próprio.
+aplicarAprofundamento(AULAS);
 for (const a of AULAS) if (!a.visual && LABS[a.id]) { a.visual = 'lab'; a.lab = LABS[a.id]; }
 
 export function aula(id) { return AULAS.find((a) => a.id === id); }
