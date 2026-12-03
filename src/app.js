@@ -13,6 +13,7 @@ import { DOMINIOS, ATIVIDADES } from './data/aula-ti-03.js';
 import { PROGRAMAS } from './data/aula-ti-07.js';
 import { CAMADAS, PROTOCOLOS } from './data/aula-ti-11.js';
 import { ANATOMIA, CASOS_OBRIG, CASOS_CAPAC } from './data/aula-trib-04.js';
+import { TRIBUTOS_ANT, dataMinima, fmtBR } from './data/aula-trib-05.js';
 import { EVENTOS, ORDEM_EVENTOS, PAPEIS, RESPONSABILIDADES } from './data/aula-ti-05.js';
 import { SAIDAS_SIM, rotear as rotearGateway, GATEWAYS, SIMBOLOS } from './data/aula-ti-02.js';
 import { FATOS, MESES, TRIMESTRE_DO_MES, REGIOES, DESAFIOS_CUBO } from './data/aula-ti-12.js';
@@ -761,6 +762,37 @@ function chavesHTML() {
   </section>`;
 }
 
+let ant = { trib: 'icms', pub: '2026-12-20', prev: null, calc: false };
+function anterioridadeHTML() {
+  const A = ant; const t = TRIBUTOS_ANT.find((x) => x.id === A.trib); const r = dataMinima(t, A.pub);
+  const anoSeg = `${Number(A.pub.slice(0, 4)) + 1}-01-01`;
+  const janOk = r.data <= anoSeg; // pode valer em 1º de janeiro?
+  const prevOk = A.prev && ((A.prev === 'sim') === janOk);
+  const linha = (rot, aplica, data, nota) => `<li class="${aplica ? '' : 'nao-aplica'}"><b>${rot}</b><span>${aplica ? `a partir de ${fmtBR(data)}` : 'não se aplica a este tributo'}</span><span class="small muted">${nota}</span></li>`;
+  return `<section class="card visual" aria-labelledby="ant-t">
+    <div class="kicker">Recurso visual interativo</div>
+    <h2 id="ant-t" style="margin:.2rem 0 .4rem;font-size:1.35rem">Calculadora de anterioridade</h2>
+    <p class="small"><b>O que está representado:</b> as duas “esperas” da Constituição (ano seguinte e 90 dias) aplicadas a uma lei que cria ou aumenta um tributo. <b>Onde começar:</b> escolha o tributo e a data de publicação, preveja a resposta e toque em “Calcular”.</p>
+    <div class="ant-form">
+      <label class="field" for="ant-trib">Tributo</label>
+      <select id="ant-trib" data-change="antTrib">${TRIBUTOS_ANT.map((x) => `<option value="${x.id}" ${x.id === A.trib ? 'selected' : ''}>${esc(x.nome)}</option>`).join('')}</select>
+      <label class="field" for="ant-pub" style="margin-top:.6rem">Data de publicação da lei</label>
+      <input id="ant-pub" type="date" value="${A.pub}" data-change="antPub">
+    </div>
+    <div id="ant-prev" tabindex="-1" style="margin-top:.7rem"><b class="small">Preveja: o aumento pode ser cobrado já em 1º de janeiro de ${anoSeg.slice(0, 4)}?</b>
+      <div class="row" style="gap:.4rem;margin-top:.35rem">${[['sim', 'Sim'], ['nao', 'Não']].map(([k, n]) => `<button class="opt" data-act="antPrev" data-p="${k}" aria-pressed="${A.prev === k}">${n}</button>`).join('')}</div></div>
+    <button class="btn primary block" data-act="antCalc" style="margin-top:.7rem">Calcular</button>
+    <div id="ant-res" tabindex="-1">${A.calc ? `
+      <ul class="clean ant-linhas">
+        ${linha('Anterioridade anual (art. 150, III, b)', t.anual, r.pelaAnual, 'Não pode no mesmo exercício da publicação.')}
+        ${linha('Noventena (art. 150, III, c)', t.noventena, r.pelaNoventena, 'Não pode antes de 90 dias da publicação.')}
+      </ul>
+      <div class="fb ${A.prev ? (prevOk ? 'ok' : 'bad') : 'ok'}" role="status">${ICO.info}<div><b>Cobrança permitida a partir de ${fmtBR(r.data)}${r.motivo === 'imediata' ? ' (imediata, desde a vigência da lei)' : ''}.</b> ${esc(t.base)}${A.prev ? (prevOk ? ' Sua previsão estava certa.' : ' Sua previsão não bateu: confira qual espera se aplica.') : ''}</div></div>
+      <div class="ant-barra" aria-hidden="true"><span class="m pub" style="left:0">publicação<br>${fmtBR(A.pub)}</span><span class="m ok" style="left:100%">cobrança<br>${fmtBR(r.data)}</span></div>` : ''}</div>
+    <p class="small muted" style="margin:.7rem 0 0"><b>Convenção da calculadora:</b> exclui-se o dia da publicação e a cobrança é possível no dia seguinte ao 90º dia. Critérios de contagem podem variar; nas provas, o que se cobra é a regra (qual espera se aplica). <b>Relação com o conceito técnico:</b> cada tributo traz a base legal do art. 150, § 1º, ou do art. 195, § 6º.</p>
+  </section>`;
+}
+
 let obr = { no: 'fg', resp: {}, cap: {} };
 function obrigacaoHTML() {
   const O = obr; const no = ANATOMIA.find((x) => x.id === O.no);
@@ -1012,7 +1044,7 @@ let estadoAula = {}; // por aula: { expl, ex, pistas: {qid: n}, revelar: {i: tru
 function viewAula(id) {
   const a = aulaPorId(id);
   if (!a) return '<h1>Aula não encontrada</h1><a class="btn" href="#/trilha">Voltar</a>';
-  if (licaoAberta !== id) { st.abrirLicao(S, id, new Date().toISOString()); licaoAberta = id; salvar(); visualAula = { op: 'se', p: true, q: false, previsao: null, comparar: false }; remedio = { passo: 0, resultado: null, caminho: [], casos: {} }; labCrase = { resp: {}, teste: {} }; labChaves = { obj: 'sigilo', chave: null, acertos: {} }; cubo = cuboInicial(); labCobit = { dom: null, resp: {} }; exe = { prog: 0, passo: -1, prev: {} }; enc = { nivel: 0, modo: 'envio', resp: {} }; gw = { tipo: 'xor', v: { aud: true, doc: true, fis: false }, prev: null, res: null, simb: {} }; spr = { seq: [], resp: {} }; obr = { no: 'fg', resp: {}, cap: {} }; }
+  if (licaoAberta !== id) { st.abrirLicao(S, id, new Date().toISOString()); licaoAberta = id; salvar(); visualAula = { op: 'se', p: true, q: false, previsao: null, comparar: false }; remedio = { passo: 0, resultado: null, caminho: [], casos: {} }; labCrase = { resp: {}, teste: {} }; labChaves = { obj: 'sigilo', chave: null, acertos: {} }; cubo = cuboInicial(); labCobit = { dom: null, resp: {} }; exe = { prog: 0, passo: -1, prev: {} }; enc = { nivel: 0, modo: 'envio', resp: {} }; gw = { tipo: 'xor', v: { aud: true, doc: true, fis: false }, prev: null, res: null, simb: {} }; spr = { seq: [], resp: {} }; obr = { no: 'fg', resp: {}, cap: {} }; ant = { trib: 'icms', pub: '2026-12-20', prev: null, calc: false }; }
   const ea = (estadoAula[id] = estadoAula[id] || { expl: -1, ex: -1, pistas: {}, revelar: {}, camada: 'zero' });
   const reg = S.licoes[id];
   const rerender = (alvo) => { focarApos = alvo; render(); };
@@ -1031,6 +1063,10 @@ function viewAula(id) {
   ctl.triSim = () => { const t = TRIAGEM[remedio.passo]; remedio.caminho.push([remedio.passo, true]); remedio.resultado = t.sim; rerender('tri-t'); };
   ctl.triNao = () => { remedio.caminho.push([remedio.passo, false]); if (remedio.passo + 1 >= TRIAGEM.length) remedio.resultado = 'nenhum'; else remedio.passo += 1; rerender('tri-t'); };
   ctl.triReset = () => { remedio.passo = 0; remedio.resultado = null; remedio.caminho = []; rerender('tri-t'); };
+  ctl.antTrib = (el) => { ant.trib = el.value; ant.calc = false; ant.prev = null; rerender('ant-res'); };
+  ctl.antPub = (el) => { if (/^\d{4}-\d{2}-\d{2}$/.test(el.value)) { ant.pub = el.value; ant.calc = false; ant.prev = null; rerender('ant-res'); } };
+  ctl.antPrev = (el) => { ant.prev = el.dataset.p; rerender('ant-prev'); };
+  ctl.antCalc = () => { ant.calc = true; rerender('ant-res'); };
   ctl.obNo = (el) => { obr.no = el.dataset.n; rerender('ob-det'); };
   ctl.obResp = (el) => { obr.resp[el.dataset.i] = el.dataset.r; rerender(`ob-${el.dataset.i}`); };
   ctl.obCap = (el) => { obr.cap[el.dataset.i] = el.dataset.r; rerender(`cp-${el.dataset.i}`); };
@@ -1123,7 +1159,7 @@ function viewAula(id) {
     <div class="limites"><b>Onde a comparação falha</b>${esc(a.analogia.limites)}</div>
   </section>
 
-  ${a.visual === 'qual-remedio' ? qualRemedioHTML() : a.visual === 'crase' ? craseHTML() : a.visual === 'chaves' ? chavesHTML() : a.visual === 'cubo' ? cuboHTML() : a.visual === 'cobit' ? cobitHTML() : a.visual === 'executor' ? executorHTML() : a.visual === 'camadas' ? camadasHTML() : a.visual === 'gateways' ? gatewaysHTML() : a.visual === 'sprint' ? sprintHTML() : a.visual === 'obrigacao' ? obrigacaoHTML() : tabelaVerdadeHTML()}
+  ${a.visual === 'qual-remedio' ? qualRemedioHTML() : a.visual === 'crase' ? craseHTML() : a.visual === 'chaves' ? chavesHTML() : a.visual === 'cubo' ? cuboHTML() : a.visual === 'cobit' ? cobitHTML() : a.visual === 'executor' ? executorHTML() : a.visual === 'camadas' ? camadasHTML() : a.visual === 'gateways' ? gatewaysHTML() : a.visual === 'sprint' ? sprintHTML() : a.visual === 'obrigacao' ? obrigacaoHTML() : a.visual === 'anterioridade' ? anterioridadeHTML() : tabelaVerdadeHTML()}
 
   <section class="card concept"><span class="term">Termo de prova</span><h3>${esc(a.definicao.titulo)}</h3><ul>${a.definicao.itens.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
 

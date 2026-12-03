@@ -657,3 +657,16 @@ svg.bpmn { width: 100%; max-width: 480px; display: block; margin: .3rem auto; co
 .ana-no.sel .n { background: rgba(255,255,255,.25); }
 .duas-op.chips.siglas { grid-template-columns: 1fr 1fr; }
 .duas-op .sigla { font-size: .85rem; font-weight: 700; }
+
+/* calculadora de anterioridade */
+.ant-form select, .ant-form input { width: 100%; }
+#ant-prev .opt { width: auto; min-width: 4rem; min-height: 40px; justify-content: center; }
+#ant-prev .opt[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.ant-linhas { margin: .8rem 0 .4rem; display: grid; gap: .4rem; }
+.ant-linhas li { border: 2px solid var(--brand-strong); border-radius: 10px; padding: .5rem .7rem; display: flex; flex-direction: column; }
+.ant-linhas li.nao-aplica { border-style: dashed; border-color: var(--line); opacity: .7; }
+.ant-barra { position: relative; height: 58px; margin: 1rem .8rem .2rem; border-top: 4px solid var(--brand-strong); }
+.ant-barra .m { position: absolute; top: .4rem; transform: translateX(-50%); font-size: .72rem; text-align: center; font-weight: 700; white-space: nowrap; }
+.ant-barra .m.pub { transform: none; }
+.ant-barra .m.ok { transform: translateX(-100%); color: var(--on-ok); }
+:root[data-tema="escuro"] .ant-barra .m.ok { color: var(--ok); }

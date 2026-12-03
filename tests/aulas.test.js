@@ -9,6 +9,7 @@ import { DOMINIOS, ATIVIDADES } from '../src/data/aula-ti-03.js';
 import { PROGRAMAS } from '../src/data/aula-ti-07.js';
 import { CAMADAS, PROTOCOLOS } from '../src/data/aula-ti-11.js';
 import { rotear } from '../src/data/aula-ti-02.js';
+import { TRIBUTOS_ANT, dataMinima } from '../src/data/aula-trib-05.js';
 import { CASOS_OBRIG, CASOS_CAPAC, ANATOMIA } from '../src/data/aula-trib-04.js';
 import { EVENTOS, ORDEM_EVENTOS, PAPEIS, RESPONSABILIDADES } from '../src/data/aula-ti-05.js';
 import { CHAVES, RESULTADO_CHAVE, OBJETIVOS_CRIPTO } from '../src/data/aula-ti-09.js';
@@ -20,7 +21,7 @@ test('aulas: estrutura completa do padrão (camadas, comparação, exercícios, 
     for (const k of ['zero', 'melhor', 'prova']) assert.ok(a.camadas[k].length >= 3, `${a.id}: camada ${k}`);
     assert.ok(a.explicacoesAlternativas.length >= 2 && a.exemplos.length >= 3);
     assert.ok(a.analogia.limites.length > 40 && a.analogia.correspondencias.length >= 3, `${a.id}: analogia sem limites ou correspondências`);
-    assert.ok(['tabela-verdade', 'qual-remedio', 'crase', 'chaves', 'cubo', 'cobit', 'executor', 'camadas', 'gateways', 'sprint', 'obrigacao'].includes(a.visual), `${a.id}: visual desconhecido`);
+    assert.ok(['tabela-verdade', 'qual-remedio', 'crase', 'chaves', 'cubo', 'cobit', 'executor', 'camadas', 'gateways', 'sprint', 'obrigacao', 'anterioridade'].includes(a.visual), `${a.id}: visual desconhecido`);
     assert.ok(a.exemploResolvido.passos.length >= 4);
     assert.ok(a.errosFrequentes.length >= 3 && a.revisao.length >= 3);
     assert.equal(a.estado, 'em_revisao', 'nenhuma aula aparece como validada sem revisor humano');
@@ -129,4 +130,18 @@ test('obrigação tributária: casos citam o CTN; há principais e acessórias; 
   assert.equal(CASOS_OBRIG.find((c) => /multa/i.test(c.texto)).certo, 'principal');
   for (const c of [...CASOS_OBRIG, ...CASOS_CAPAC]) assert.match(c.porque, /art\. \d+/);
   for (const a of ANATOMIA) assert.match(a.art, /Arts?\. \d+/);
+});
+
+test('anterioridade: exceções do art. 150, § 1º, e do art. 195, § 6º, aplicadas corretamente', () => {
+  const r = (id, d) => dataMinima(TRIBUTOS_ANT.find((x) => x.id === id), d).data;
+  assert.equal(r('icms', '2026-12-20'), '2027-03-21', 'regra geral: vale a data mais tardia (noventena)');
+  assert.equal(r('icms', '2026-03-10'), '2027-01-01', 'regra geral: vale a data mais tardia (anual)');
+  assert.equal(r('ir', '2026-12-30'), '2027-01-01', 'IR: só anual');
+  assert.equal(r('ipi', '2026-09-15'), '2026-12-15', 'IPI: só noventena');
+  assert.equal(r('cs', '2026-09-15'), '2026-12-15', 'contribuição social: só noventena');
+  assert.equal(r('iof', '2026-05-05'), '2026-05-05', 'IOF: imediata');
+  assert.equal(r('ipva-base', '2026-12-30'), '2027-01-01', 'base de cálculo do IPVA: só anual');
+  assert.equal(r('ipva-aliq', '2026-12-30'), '2027-03-31', 'alíquota do IPVA: as duas');
+  const de = (id) => TRIBUTOS_ANT.find((x) => x.id === id);
+  for (const id of ['ii', 'iof', 'ec']) assert.ok(!de(id).anual && !de(id).noventena);
 });
