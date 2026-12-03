@@ -5,6 +5,7 @@ import { PROVAS } from './data/provas.js';
 import { COMERCIAL } from './data/planos.js';
 import { localDate, addDays, diffDays, fmtDate, relativeLabel } from './logic/dates.js';
 import * as pl from './logic/plano.js';
+import { videoDaAula } from './data/videos.js';
 import { labHTML, estadoLab, labClassificar, labSequenciar, labLimpar, labValor } from './logic/lab.js';
 import { AULAS, QUESTOES_AULAS, aula as aulaPorId, aulasDoTopico } from './data/aulas.js';
 import { REMEDIOS, TRIAGEM, CASOS } from './data/aula-const-02.js';
@@ -374,7 +375,7 @@ function renderChrome(atual) {
 // Rodapé: Termos e Cancelamento ficam desligados até haver texto aprovado (o app não tem cobrança).
 function rodapeHTML() {
   const off = (t) => `<span class="link-off" aria-disabled="true" title="Em breve">${t}<span class="sr-only"> (em breve)</span></span>`;
-  return `<div class="rodape-in"><span class="empresa">Central de Estudos <b>by Klogan Labs</b></span>
+  return `<div class="rodape-in"><span class="empresa">© ${hoje().slice(0, 4)} <b>by Klogan Labs</b></span>
     <nav aria-label="Links institucionais">${off('Termos')}<span aria-hidden="true">·</span><a href="#/privacidade">Privacidade</a><span aria-hidden="true">·</span>${off('Cancelamento')}<span aria-hidden="true">·</span><a href="#/opiniao">Contato</a></nav></div>`;
 }
 
@@ -1120,6 +1121,8 @@ function viewAula(id) {
   const reg = S.licoes[id];
   const rerender = (alvo) => { focarApos = alvo; render(); };
 
+  const video = videoDaAula(a.id);
+  ctl.assistir = () => { ea.video = true; rerender('video-aula'); };
   ctl.camada = (el) => { ea.camada = el.dataset.c; rerender('camadas'); };
   ctl.outroJeito = () => { ea.expl = (ea.expl + 1) % a.explicacoesAlternativas.length; rerender('outro-jeito'); };
   ctl.exemplo = () => { ea.ex = (ea.ex + 1) % a.exemplos.length; rerender('exemplo-extra'); };
@@ -1220,6 +1223,9 @@ function viewAula(id) {
   <section class="card"><div class="eyebrow">Objetivo</div><p style="margin:.2rem 0 0;font-size:1.05rem">${esc(a.objetivo)}</p></section>
   <details class="card"><summary>Pré-requisito: ${esc(a.preRequisitos.map((x) => x.titulo).join(', '))}</summary>${a.preRequisitos.map((x) => `<p class="small" style="margin:.5rem 0 0">${esc(x.texto)}</p>`).join('')}</details>
   <section class="card destaque"><div class="eyebrow">Situação inicial</div><p style="margin:.2rem 0 0">${esc(a.situacao)}</p></section>
+  ${video ? `<section class="card" id="video-aula" tabindex="-1" aria-labelledby="video-t"><div class="eyebrow">Vídeo da aula${video.duracao ? ` · ${esc(video.duracao)}` : ''}</div><h2 id="video-t" class="bloco-t" style="margin-top:.2rem">${esc(video.titulo || a.titulo)}</h2>
+    ${ea.video ? (navigator.onLine === false ? '<p class="info-box small">Sem internet agora. O vídeo precisa de conexão; o resto da aula funciona normalmente.</p>' : `<div class="video-quadro"><iframe src="https://www.youtube-nocookie.com/embed/${video.youtube}?rel=0" title="${esc(video.titulo || a.titulo)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`)
+      : `<button class="btn primary" data-act="assistir">▶ Assistir ao vídeo</button><p class="small muted" style="margin:.4rem 0 0">O vídeo vem do YouTube e só carrega quando você toca. Precisa de internet.</p>`}</section>` : ''}
 
   <section class="bloco" id="camadas" tabindex="-1" aria-labelledby="cam-t"><h2 id="cam-t" class="bloco-t">Explicação em três camadas</h2>
     <div class="seg" role="tablist" aria-label="Camadas da explicação">${[['zero', 'Começando do zero'], ['melhor', 'Entendendo melhor'], ['prova', 'Como aparece na prova']].map(([k, t]) => `<button role="tab" data-act="camada" data-c="${k}" aria-selected="${ea.camada === k}" aria-pressed="${ea.camada === k}">${t}</button>`).join('')}</div>
