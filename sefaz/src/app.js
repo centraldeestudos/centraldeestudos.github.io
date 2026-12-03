@@ -6,6 +6,8 @@ import { COMERCIAL } from './data/planos.js';
 import { localDate, addDays, diffDays, fmtDate, relativeLabel } from './logic/dates.js';
 import * as pl from './logic/plano.js';
 import { videoDaAula } from './data/videos.js';
+import { configurarEfeitos, som, celebrar, explodir, ligarSonsDeInterface } from './logic/efeitos.js';
+import { criarLeitor, escolherVoz, vozesPortugues } from './logic/voz.js';
 import { labHTML, estadoLab, labClassificar, labSequenciar, labLimpar, labValor } from './logic/lab.js';
 import { AULAS, QUESTOES_AULAS, aula as aulaPorId, aulasDoTopico } from './data/aulas.js';
 import { REMEDIOS, TRIAGEM, CASOS } from './data/aula-const-02.js';
@@ -52,9 +54,10 @@ function carregar() {
   const id = store.atual();
   if (id && store.perfis().some((p) => p.id === id)) { P = store.perfil(id); S = st.migrar(P.get('estado')); }
   else { P = null; S = null; }
+  marcos = fotoMarcos();
 }
 function salvar(msg) {
-  try { P.set('estado', S); if (msg) toast(msg); return true; }
+  try { P.set('estado', S); if (msg) toast(msg); comemorarMarcos(); return true; }
   catch (e) { toast('Não foi possível salvar neste aparelho. Exporte um backup em Ajustes.'); console.error(e); return false; }
 }
 let toastT;
@@ -65,6 +68,28 @@ function aplicarAjustes() {
   document.documentElement.style.setProperty('--fs', `${a.fonte}px`);
   document.documentElement.dataset.tema = a.tema;
   document.documentElement.dataset.movimento = a.movimento;
+  configurarEfeitos({ sons: a.sons !== false, animacoes: a.comemoracoes !== false, reduzido: a.movimento === 'reduzido' || matchMedia('(prefers-reduced-motion: reduce)').matches });
+}
+
+// ---------- marcos de progresso: sons e comemorações ----------
+let marcos = null;
+function fotoMarcos() {
+  if (!S) return null;
+  const d = hoje();
+  const tent = S.tentativas || [];
+  return { tent: tent.length, ultima: tent[tent.length - 1]?.correta, licoes: Object.values(S.licoes || {}).filter((l) => l.concluidaEm).length,
+    conq: new Set(st.conquistas(S, d).filter((c) => c.ok).map((c) => c.nome)), meta: pl.metaDoDia(S, d).ok,
+    missoes: pl.missoes(S, d).every((m) => m.feito >= m.total) };
+}
+function comemorarMarcos() {
+  const antes = marcos; const agora = fotoMarcos(); marcos = agora;
+  if (!antes || !agora) return;
+  const novas = [...agora.conq].filter((c) => !antes.conq.has(c));
+  if (novas.length) { celebrar('conquista'); setTimeout(() => toast(`🏆 Conquista desbloqueada: ${novas.join(', ')}`), 150); return; }
+  if (agora.licoes > antes.licoes) { celebrar('nivel'); return; }
+  if (agora.missoes && !antes.missoes) { celebrar('nivel'); setTimeout(() => toast('Missões do dia completas!'), 150); return; }
+  if (agora.meta && !antes.meta) { celebrar('meta'); setTimeout(() => toast('Meta do dia batida!'), 150); return; }
+  if (agora.tent > antes.tent) celebrar(agora.ultima ? 'acerto' : 'erro');
 }
 
 const ICON = {
@@ -98,7 +123,7 @@ function rota() {
 }
 
 function render() {
-  window.speechSynthesis?.cancel();
+  leitor?.parar();
   carregar();
   aplicarAjustes();
   const { partes, query } = rota();
@@ -134,6 +159,9 @@ function render() {
     window.scrollTo(0, 0);
   }
   ctl.depois?.();
+  let explodirId = null; try { explodirId = sessionStorage.getItem('cde:explodir'); } catch { /* */ }
+  const noExplodir = explodirId && $main.querySelector(`.caminho a[href="#/aula/${explodirId}"] .no`);
+  if (noExplodir) { sessionStorage.removeItem('cde:explodir'); setTimeout(() => { noExplodir.scrollIntoView({ block: 'center' }); setTimeout(() => { som('estrela'); explodir(noExplodir, { quantidade: 90 }); }, 350); }, 200); }
 }
 
 function rotear(p, q) {
@@ -268,16 +296,21 @@ function lerResposta(form) {
   return { escolha, confianca, duracaoMs: Math.round(performance.now() - (inicioQuestao[chave] || performance.now())), chave, q: questao(form.dataset.q) };
 }
 
-// Leitura em voz alta (opcional). Todo áudio tem o texto na tela.
+// Leitura em voz alta (opcional). Todo áudio tem o texto na tela. Voz do professor: ver logic/voz.js.
+const leitor = 'speechSynthesis' in window ? criarLeitor() : null;
+let vozes = [];
+function carregarVozes() { vozes = window.speechSynthesis?.getVoices() || []; }
+if (leitor) { carregarVozes(); window.speechSynthesis.onvoiceschanged = () => { carregarVozes(); if (location.hash.startsWith('#/ajustes')) render(); }; }
+const vozAtual = () => escolherVoz(vozes, S?.ajustes?.voz);
 function ttsHTML() {
   if (!('speechSynthesis' in window)) return '';
-  return `<div class="tts" aria-label="Leitura em voz alta"><button class="btn small" data-act="ouvir">▶ Ouvir</button><button class="btn small" data-act="pausarVoz">Pausar</button><button class="btn small" data-act="continuarVoz">Retomar</button><button class="btn small" data-act="pararVoz">Parar</button></div>`;
+  return `<div class="tts" aria-label="Leitura em voz alta"><button class="btn small" data-act="ouvir">▶ Ouvir</button><button class="btn small" data-act="pausarVoz">Pausar</button><button class="btn small" data-act="continuarVoz">Retomar</button><button class="btn small" data-act="pararVoz">Parar</button>${vozAtual() ? `<span class="small muted voz-nome">Voz: ${esc(vozAtual().name.replace(/^Microsoft\s+/, '').replace(/\s*-\s*Portuguese.*$/i, ''))}</span>` : ''}</div>`;
 }
 function ligarTTS(textoFn) {
-  ctl.ouvir = () => { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(textoFn()); u.lang = 'pt-BR'; u.rate = S.ajustes.vozVelocidade || 1; speechSynthesis.speak(u); };
-  ctl.pausarVoz = () => speechSynthesis.pause();
-  ctl.continuarVoz = () => speechSynthesis.resume();
-  ctl.pararVoz = () => speechSynthesis.cancel();
+  ctl.ouvir = () => { const t = textoFn(); leitor.ler(Array.isArray(t) ? t : [t], { voz: vozAtual(), velocidade: S.ajustes.vozVelocidade || 1 }); };
+  ctl.pausarVoz = () => leitor.pausar();
+  ctl.continuarVoz = () => leitor.continuar();
+  ctl.pararVoz = () => leitor.parar();
 }
 
 // ---------- HOJE ----------
@@ -1174,10 +1207,10 @@ function viewAula(id) {
   ctl.hashReset = () => { const ta = document.getElementById('hash-txt'); ta.value = HASH_BASE; labChaves.texto = HASH_BASE; calcHash(HASH_BASE); };
   ctl.craseTeste = (el) => { labCrase.teste[el.dataset.i] = true; rerender(`fr-${el.dataset.i}`); };
   ctl.craseResp = (el) => { labCrase.resp[el.dataset.i] = el.dataset.v; rerender(`fr-${el.dataset.i}`); };
-  ctl.labClass = (el) => { labClassificar(labEst, +el.dataset.p, +el.dataset.j, el.dataset.k); rerender(`lab-${el.dataset.p}-${el.dataset.j}`); };
-  ctl.labSeq = (el) => { const i = +el.dataset.p; labSequenciar(labEst, i, +el.dataset.x, a.lab[i].passos.length); rerender(`lab-${i}-seq`); };
+  ctl.labClass = (el) => { const i = +el.dataset.p; const j = +el.dataset.j; labClassificar(labEst, i, j, el.dataset.k); const ok = a.lab[i].itens[j][1] === el.dataset.k; rerender(`lab-${i}-${j}`); celebrar(ok ? 'acerto' : 'erro', ok ? document.querySelector(`#lab-${i}-${j} [aria-pressed="true"]`) : null); };
+  ctl.labSeq = (el) => { const i = +el.dataset.p; labSequenciar(labEst, i, +el.dataset.x, a.lab[i].passos.length); rerender(`lab-${i}-seq`); const s = labEst.seq[i] || []; if (s.length === a.lab[i].passos.length) { if (s.every((x, k) => x === k)) { som('estrela'); explodir(document.getElementById(`lab-${i}-seq`), { quantidade: 60 }); } else som('erro'); } else som('clique'); };
   ctl.labSeqLimpar = (el) => { labLimpar(labEst, +el.dataset.p); rerender(`lab-${el.dataset.p}-seq`); };
-  ctl.labVal = (el) => { const i = +el.dataset.p; if (labValor(labEst, a.lab[i], i, el.dataset.k, el.type === 'checkbox' ? (el.checked ? 1 : 0) : el.value)) rerender(`lab-${i}-${el.dataset.k}`); };
+  ctl.labVal = (el) => { const i = +el.dataset.p; const des = a.lab[i].desafios || []; const antes = des.filter(([, f]) => f(labEst.vals[i])).length; if (labValor(labEst, a.lab[i], i, el.dataset.k, el.type === 'checkbox' ? (el.checked ? 1 : 0) : el.value)) { rerender(`lab-${i}-${el.dataset.k}`); const depois = des.filter(([, f]) => f(labEst.vals[i])).length; if (depois > antes) { som('estrela'); explodir(document.querySelector(`#lab-t-${i}`)?.closest('section')?.querySelector('.desafios-cubo'), { quantidade: 45 }); } } };
   ctl.caso = (el) => { remedio.casos[el.dataset.i] = el.dataset.r; rerender(`caso-${el.dataset.i}`); };
   ctl.explicacao = (el) => { reg.explicacao = el.value; salvar(); };
   ctl.salvarNota = () => {
@@ -1199,10 +1232,11 @@ function viewAula(id) {
   ctl.concluir = () => {
     if (feitas.length < obrig.length) return toast('Responda aos dois exercícios antes de concluir.');
     st.concluirLicao(S, { id, skill: a.skill }, hoje(), new Date().toISOString());
+    try { sessionStorage.setItem('cde:explodir', id); } catch { /* sem sessionStorage */ }
     salvar('Aula concluída. A primeira revisão fica para amanhã.'); rerender('concluida');
   };
   if (a.visual === 'chaves') ctl.depois = () => calcHash(document.getElementById('hash-txt')?.value ?? HASH_BASE);
-  ligarTTS(() => [a.situacao, ...a.camadas[ea.camada]].join(' ').replace(/\*\*/g, ''));
+  ligarTTS(() => [a.situacao, ...a.camadas[ea.camada]]);
 
   const exercicio = (qid, rotulo, sub) => {
     const q = questao(qid); const tid = reg.respostas?.[qid]; const t = tid && S.tentativas.find((x) => x.id === tid);
@@ -1402,7 +1436,7 @@ function viewLicao(id) {
       break;
     }
     case 'conceito': {
-      ligarTTS(() => (passo.texto || []).join(' ').replace(/\*\*/g, ''));
+      ligarTTS(() => passo.texto || []);
       corpo = `${eyebrow(passo.eyebrow || 'Conceito')}<h1 class="prompt">${esc(passo.titulo || 'Uma ideia de cada vez')}</h1>${ttsHTML()}
         ${passo.tabela ? tabelaHTML(passo.tabela, { destaque: passo.destaque || [] }) : ''}
         <div class="texto-licao">${(passo.texto || []).map((t) => `<p>${md(t)}</p>`).join('')}</div>
@@ -1411,7 +1445,7 @@ function viewLicao(id) {
       break;
     }
     case 'analogia': {
-      ligarTTS(() => `${l.analogia.texto} ${l.analogia.limites}`);
+      ligarTTS(() => [l.analogia.texto, l.analogia.limites]);
       corpo = `${eyebrow('Para lembrar')}<h1 class="prompt">Uma comparação do dia a dia</h1>${ttsHTML()}
         <div class="texto-licao"><p>${esc(l.analogia.texto)}</p></div>
         <div class="limites"><b>Onde a comparação falha</b>${esc(l.analogia.limites.replace(/^Limites da analogia:\s*/, ''))}</div>
@@ -1858,6 +1892,11 @@ function viewAjustes() {
   const a = S.ajustes;
   const opt = (name, val, lbl, atual) => `<label class="opt"><input type="radio" name="${name}" value="${val}" data-change="ajuste" ${String(atual) === String(val) ? 'checked' : ''}><span>${lbl}</span></label>`;
   ctl.ajuste = (el) => { S.ajustes[el.name] = el.name === 'fonte' || el.name === 'vozVelocidade' ? Number(el.value) : el.value; salvar('Ajuste salvo.'); aplicarAjustes(); };
+  ctl.efeito = (el) => { S.ajustes[el.name] = el.checked; salvar(el.checked ? 'Ligado.' : 'Desligado.'); aplicarAjustes(); if (el.checked && el.name === 'sons') som('conquista'); if (el.checked && el.name === 'comemoracoes') celebrar('meta'); render(); };
+  ctl.voz = (el) => { S.ajustes.voz = el.value || null; salvar('Voz salva.'); };
+  ctl.testarVoz = () => leitor?.ler(['Olá! Eu sou a voz das suas aulas.', 'Vou ler cada explicação com calma, fazendo pausas nas vírgulas e nos pontos, como um professor em sala.'], { voz: vozAtual(), velocidade: S.ajustes.vozVelocidade || 1 });
+  const lig = (name, rot, desc) => `<label class="cfg-linha cfg-on"><span><b>${rot}</b><span class="small muted">${desc}</span></span><input type="checkbox" role="switch" name="${name}" data-change="efeito" ${a[name] !== false ? 'checked' : ''}><span class="switch" aria-hidden="true"><i></i></span></label>`;
+  const listaVozes = vozesPortugues(vozes);
   ctl.meta = (el) => { S.plano.questoesDia = Number(el.value); salvar('Meta diária salva.'); };
   ctl.dia = (el) => { const d = Number(el.dataset.d); const ds = new Set(S.plano.dias); if (ds.has(d) && ds.size === 1) return toast('Mantenha pelo menos um dia planejado.'); ds.has(d) ? ds.delete(d) : ds.add(d); S.plano.dias = [...ds].sort(); salvar('Dias de estudo salvos.'); render(); };
   ctl.backup = () => baixar(`backup-estudos-${hoje()}.json`, JSON.stringify({ app: 'cde', versao: st.VERSAO_ESTADO, exportadoEm: new Date().toISOString(), estado: S }, null, 2), 'application/json');
@@ -1889,7 +1928,16 @@ function viewAjustes() {
     <fieldset><legend>Tamanho do texto</legend><div class="chips">${[16, 18, 20, 22, 24].map((v) => opt('fonte', v, `${v} px`, a.fonte)).join('')}</div></fieldset>
     <fieldset><legend>Tema</legend><div class="chips">${opt('tema', 'sistema', 'Do sistema', a.tema)}${opt('tema', 'claro', 'Claro', a.tema)}${opt('tema', 'escuro', 'Escuro', a.tema)}</div></fieldset>
     <fieldset><legend>Movimento</legend><div class="chips">${opt('movimento', 'sistema', 'Do sistema', a.movimento)}${opt('movimento', 'reduzido', 'Sempre reduzido', a.movimento)}</div></fieldset>
+    ${leitor ? `<label class="field" for="voz-sel">Voz do professor</label>
+    <select id="voz-sel" data-change="voz">${listaVozes.length ? listaVozes.map((v) => `<option value="${esc(v.name)}" ${vozAtual()?.name === v.name ? 'selected' : ''}>${esc(v.name)}</option>`).join('') : '<option value="">Voz padrão do aparelho</option>'}</select>
+    <p class="hint">A melhor voz masculina em português do seu aparelho já vem escolhida. Para uma voz bem natural, use o navegador Microsoft Edge (vozes “Natural”, como Antonio).</p>
+    <p><button class="btn small" data-act="testarVoz">▶ Ouvir exemplo</button></p>` : ''}
     <fieldset><legend>Velocidade da leitura em voz alta</legend><div class="chips">${opt('vozVelocidade', 0.8, 'Lenta', a.vozVelocidade)}${opt('vozVelocidade', 1, 'Normal', a.vozVelocidade)}${opt('vozVelocidade', 1.2, 'Rápida', a.vozVelocidade)}</div></fieldset>
+  </section>
+
+  <section class="card"><h2 style="margin-top:0">Sons e comemorações</h2>
+    ${lig('sons', 'Efeitos sonoros', 'Sons de acerto, conquista, fim de aula e o “whoosh” ao passar o cursor nos botões.')}
+    ${lig('comemoracoes', 'Animações de comemoração', 'Confetes, papel picado brilhante e estrelas que explodem ao avançar. Desligadas automaticamente se você escolher “Sempre reduzido” em Movimento.')}
   </section>
 
   <section class="card"><h2 style="margin-top:0">Seus dados</h2>
@@ -1902,7 +1950,7 @@ function viewAjustes() {
 
   <div class="section-t"><h2>Mais configurações</h2><span>em avaliação</span></div>
   <p class="small muted">Estas opções já estão desenhadas, mas ficam desligadas até serem aprovadas. Nenhuma delas funciona ainda.</p>
-  ${bloco('Experiência', sw('Efeitos sonoros') + sw('Animações de comemoração') + sw('Mensagens motivacionais') + sw('Exercícios de escuta', 'Questões lidas em voz alta'))}
+  ${bloco('Experiência', sw('Mensagens motivacionais') + sw('Exercícios de escuta', 'Questões lidas em voz alta'))}
   ${bloco('Notificações por e-mail', sw('Novidades e dicas de estudo') + sw('Progresso semanal') + sw('Lembrete para praticar') + '<label class="field" for="cfg-hora">Horário do lembrete</label><select id="cfg-hora"><option>19:00</option></select>')}
   ${bloco('Conta online', '<p class="small muted">Exige servidor e cadastro. Hoje, tudo fica só neste aparelho.</p><label class="field" for="cfg-mail">E-mail</label><input id="cfg-mail" type="email" placeholder="seu@email.com"><label class="field" for="cfg-senha" style="margin-top:.6rem">Senha</label><input id="cfg-senha" type="password">')}
   ${bloco('Contas em redes sociais', sw('Entrar com Google') + sw('Entrar com Facebook'))}
@@ -2153,6 +2201,7 @@ function viewSobre() {
 }
 
 // ---------- início ----------
+ligarSonsDeInterface(document);
 if ('serviceWorker' in navigator && location.protocol !== 'file:' && !simulada) navigator.serviceWorker.register('sw.js').catch(() => {});
 render();
 if (migrados > 0) toast(migrados === 1 ? 'Seu progresso do endereço antigo foi trazido para cá.' : `${migrados} perfis do endereço antigo foram trazidos para cá.`);
