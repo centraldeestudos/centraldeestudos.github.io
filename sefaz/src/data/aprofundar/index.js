@@ -10,6 +10,9 @@ import { APROF3_EST_RLM_CONT } from './extra2-est-rlm-cont.js';
 import { APROF_PORT } from './port.js';
 import { APROF_CONST } from './const.js';
 import { APROF_ADM } from './adm.js';
+import { APROF_TRIB } from './trib.js';
+import { APROF_IGUAL } from './igual.js';
+import { APROF_GEST } from './gest.js';
 
 // Junta várias rodadas de aprofundamento da mesma aula, somando as listas.
 export function juntarMapas(...mapas) {
@@ -21,7 +24,7 @@ export function juntarMapas(...mapas) {
   return out;
 }
 
-export const APROFUNDAR = juntarMapas(APROF_EST, APROF_RLM, APROF_CONT, APROF2_EST_RLM_CONT, APROF3_EST_RLM_CONT, APROF_PORT, APROF_CONST, APROF_ADM);
+export const APROFUNDAR = juntarMapas(APROF_EST, APROF_RLM, APROF_CONT, APROF2_EST_RLM_CONT, APROF3_EST_RLM_CONT, APROF_PORT, APROF_CONST, APROF_ADM, APROF_TRIB, APROF_IGUAL, APROF_GEST);
 
 export function aplicarAprofundamento(aulas, mapa = APROFUNDAR) {
   for (const a of aulas) {

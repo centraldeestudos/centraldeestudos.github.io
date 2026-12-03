@@ -18,6 +18,13 @@ export const GERAIS = [
     porque: 'É preciso garantir que nenhuma questão reproduz o texto da banca (direito autoral) e que o gabarito e os comentários estão certos.',
     fazer: 'Por amostragem (ou integralmente), comparar com a prova de origem e conferir gabarito e comentários.',
     fonte: 'Parte 2 de cada pacote de matéria.' },
+
+  { titulo: 'Aprofundamento de 03/12/2026: conferir os acréscimos', onde: 'sefaz/src/data/aprofundar/*.js (73 aulas: camadas maiores, novos exemplos, novos erros frequentes e segundo exemplo resolvido).',
+    oque: 'As aulas do modo econômico ganharam cerca do dobro de texto. Leis e artigos foram conferidos no Planalto e no LegislaBahia; contas foram refeitas. Algumas partes se apoiam em conhecimento tradicional da matéria sem trecho de fonte lido: gramática normativa em Português (regência, processos de formação, orações), classificações doutrinárias em Administrativo (atributos do poder de polícia, ciclo de polícia, motivos determinantes, teoria do risco, formas de extinção do ato) e terminologia contábil brasileira.',
+    porque: 'São pontos em que autores e bancas podem divergir.',
+    fazer: 'Na revisão de cada aula, ler com atenção as seções acrescentadas (no pacote, aparecem dentro das camadas, dos exemplos e no item 9b) e indicar fonte ou ajuste.',
+    fonte: 'Pacotes de revisão por matéria.' },
+
 ];
 
 export const MUDANCAS_NORMAS = [
