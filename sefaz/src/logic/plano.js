@@ -48,6 +48,7 @@ export function xpTotal(s) {
   for (const t of s.tentativas || []) xp += t.correta ? (t.nova ? XP.acertoNova : XP.acertoRepetida) : XP.tentativa;
   xp += Object.values(s.licoes || {}).filter((l) => l.concluidaEm).length * XP.licao;
   for (const r of Object.values(s.revisoes || {})) xp += (r.historico || []).filter((h) => h.tipo === 'revisao').length * XP.revisao;
+  for (const b of s.bonus || []) xp += b.xp || 0; // baús, perguntas relâmpago e desafios de pares
   return xp;
 }
 

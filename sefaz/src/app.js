@@ -9,6 +9,8 @@ import { videoDaAula } from './data/videos.js';
 import { configurarEfeitos, som, celebrar, explodir, ligarSonsDeInterface } from './logic/efeitos.js';
 import { criarLeitor, escolherVoz, vozesPortugues } from './logic/voz.js';
 import { audioDaCamada } from './logic/narracao.js';
+import { personagemSVG, personagemDaPosicao, TURMA } from './logic/turma.js';
+import * as jg from './logic/jogo.js';
 import { labHTML, estadoLab, labClassificar, labSequenciar, labLimpar, labValor } from './logic/lab.js';
 import { AULAS, QUESTOES_AULAS, aula as aulaPorId, aulasDoTopico } from './data/aulas.js';
 import { REMEDIOS, TRIAGEM, CASOS } from './data/aula-const-02.js';
@@ -103,7 +105,7 @@ const ICON = {
 };
 
 // ---------- sessões de estudo (tempo real medido) ----------
-const ROTAS_SESSAO = { licao: 'licao', aula: 'aula', revisao: 'revisao', 'simulados/mini': 'mini', 'simulados/espelho': 'espelho', 'simulados/discursiva': 'discursiva', 'questoes/praticar': 'banco' };
+const ROTAS_SESSAO = { licao: 'licao', aula: 'aula', revisao: 'revisao', 'simulados/mini': 'mini', 'simulados/espelho': 'espelho', 'simulados/discursiva': 'discursiva', 'questoes/praticar': 'banco', pares: 'pares' };
 function tipoSessao(partes) {
   const chave2 = partes.slice(0, 2).join('/');
   return ROTAS_SESSAO[chave2] || ROTAS_SESSAO[partes[0]] || null;
@@ -124,7 +126,7 @@ function rota() {
 }
 
 function render() {
-  leitor?.parar(); pararAudio();
+  leitor?.parar(); pararAudio(); fecharFolha(); pararRelogioPares();
   carregar();
   aplicarAjustes();
   const { partes, query } = rota();
@@ -161,7 +163,7 @@ function render() {
   }
   ctl.depois?.();
   let explodirId = null; try { explodirId = sessionStorage.getItem('cde:explodir'); } catch { /* */ }
-  const noExplodir = explodirId && $main.querySelector(`.caminho a[href="#/aula/${explodirId}"] .no`);
+  const noExplodir = explodirId && $main.querySelector('.caminho li.recem .no');
   if (noExplodir) { sessionStorage.removeItem('cde:explodir'); setTimeout(() => { noExplodir.scrollIntoView({ block: 'center' }); setTimeout(() => { som('estrela'); explodir(noExplodir, { quantidade: 90 }); }, 350); }, 200); }
 }
 
@@ -191,6 +193,7 @@ function rotear(p, q) {
     case 'encerrado': return viewEncerrado();
     case 'sobre': return viewSobre();
     case 'capa': return viewCapa();
+    case 'pares': return viewPares(p[1]);
     default: return viewHoje();
   }
 }
@@ -518,6 +521,7 @@ function viewHoje() {
 
   <section class="card missao" aria-labelledby="missao-t">
     <div class="kicker">Missão de hoje${prova !== null ? ` · ${prova === 0 ? 'a prova é hoje' : `faltam ${prova} dias para a prova`}` : ''}</div>
+    <span class="hoje-turma" aria-hidden="true">${personagemSVG(personagemDaPosicao(Number(d.slice(8, 10))), { tamanho: 64, rotulo: false })}</span>
     <h1 id="missao-t">${saudacao()}${nome ? `, <span class="destaque-nome">${esc(nome)}</span>` : ''}!</h1>
     <div class="stats">
       <a class="stat chama ${of.estudouHoje ? 'on' : ''}" href="#/perfil"><b class="num">${ICO.chama}${of.dias}</b><span>${of.dias === 1 ? 'dia de ofensiva' : 'dias de ofensiva'}${of.dias && !of.estudouHoje ? ' · estude hoje para manter' : ''}</span></a>
@@ -636,18 +640,43 @@ function viewDisciplina(id) {
   if (!d) return '<h1>Disciplina não encontrada</h1><a class="btn" href="#/trilha">Voltar à trilha</a>';
   const ZIG = [0, 1, 2, 1, 0, -1, -2, -1];
   const [bg, fg] = CORES_DISC[d.id];
+  const estados = d.topicos.map((t) => estadoTopico(t));
+  const aulasDisc = d.topicos.flatMap((t) => aulasDoTopico(t.id));
+  ctl.abrirNo = (el) => { noAberto = noAberto === Number(el.dataset.i) ? null : Number(el.dataset.i); som('clique'); render(); };
+  ctl.tocarPersonagem = (el) => tocarPersonagem(el, d, Number(el.dataset.pos), aulasDisc);
+  ctl.abrirBau = (el) => abrirBau(el, el.dataset.id, el.dataset.livre === '1');
+  const linhas = [];
+  let k = 0;
+  d.topicos.forEach((t, i) => {
+    const e = estados[i]; const x = ZIG[k % ZIG.length]; k += 1;
+    const aula = aulasDoTopico(t.id)[0];
+    const est = aula ? jg.estrelasAula(S, aula.id) : (e.cls === 'feito' ? 1 : 0);
+    const icone = e.cls === 'feito' ? ICO.check : e.cls === 'aula' ? ICO.estrela : e.cls === 'questoes' ? ICO.play : ICO.cadeado;
+    const estrelas = `<span class="estrelas-no" aria-label="${est} de 3 estrelas">${[0, 1, 2].map((n) => `<i class="${n < est ? 'on' : ''}">${ICO.estrela}</i>`).join('')}</span>`;
+    const no = `<span class="no ${e.cls}" style="--bg:${bg};--fg:${fg}" aria-hidden="true">${icone}</span>${estrelas}<span class="rot"><b>${esc(t.titulo)}</b><span>${esc(e.rot)}</span></span>`;
+    const aberto = noAberto === i;
+    const recem = aula && (() => { try { return sessionStorage.getItem('cde:explodir') === aula.id; } catch { return false; } })();
+    linhas.push(`<li style="--x:${x}" class="${aberto ? 'aberto' : ''}${recem ? ' recem' : ''}">${e.href ? `<button class="no-btn" data-act="abrirNo" data-i="${i}" aria-expanded="${aberto}">${no}</button>` : `<span class="sem-link">${no}</span>`}
+      ${aberto ? popoverNo(t, e, aula, est, fg) : ''}</li>`);
+    if (i % 3 === 1) { // um personagem da turma ao lado da trilha
+      const pid = personagemDaPosicao(i + d.id.length); const ganhou = jg.jaGanhou(S, 'personagem', `${d.id}-${i}`, hoje());
+      linhas.push(`<li class="turma-li" style="--x:${x > 0 ? -2 : x < 0 ? 2 : 2.7}"><button class="turma ${ganhou ? 'feito' : 'novo'}" data-act="tocarPersonagem" data-pos="${i}" aria-label="${TURMA[pid].nome}: pergunta relâmpago${ganhou ? ' (já respondida hoje)' : `, vale ${jg.XP_BONUS.personagem} XP`}">
+        ${ganhou ? '' : `<span class="balao-mini">+${jg.XP_BONUS.personagem} XP</span>`}${personagemSVG(pid, { tamanho: 58, rotulo: false })}</button></li>`);
+    }
+    if (i % 5 === 4) { // baú: abre quando as aulas anteriores estão concluídas
+      const bid = `${d.id}-bau-${i}`; const aberto2 = jg.jaGanhou(S, 'bau', bid); const livre = estados.slice(0, i + 1).every((x2) => x2.cls === 'feito');
+      linhas.push(`<li class="bau-li" style="--x:${ZIG[k % ZIG.length]}"><button class="bau ${aberto2 ? 'aberto' : livre ? 'livre' : 'trancado'}" data-act="abrirBau" data-id="${bid}" data-livre="${livre ? 1 : 0}" aria-label="Baú ${aberto2 ? 'já aberto' : livre ? `pronto para abrir: ${jg.XP_BONUS.bau} XP` : 'trancado: conclua as aulas anteriores'}">${bauSVG(aberto2)}</button></li>`);
+      k += 1;
+    }
+  });
   return `<p style="margin:0 0 .6rem"><a href="#/trilha" class="btn ghost small" style="padding-left:0">← Trilha</a></p>
   <section class="unidade" style="--u-bg:${fg}">
     <div><div class="kicker" style="color:#fff;opacity:.9">${d.grupo} · ${d.questoes} questões · peso ${d.peso}</div><h1 style="margin:.2rem 0 0;color:#fff">${esc(d.nome)}</h1></div>
     <a class="btn white-out" href="#/questoes/praticar?d=${d.id}">Praticar</a>
   </section>
-  <ol class="clean caminho" aria-label="Caminho de tópicos de ${esc(d.nome)}">${d.topicos.map((t, i) => {
-    const e = estadoTopico(t);
-    const icone = e.cls === 'feito' ? ICO.check : e.cls === 'aula' ? ICO.estrela : e.cls === 'questoes' ? ICO.play : ICO.cadeado;
-    const no = `<span class="no ${e.cls}" style="--bg:${bg};--fg:${fg}" aria-hidden="true">${icone}</span><span class="rot"><b>${esc(t.titulo)}</b><span>${esc(e.rot)}</span></span>`;
-    return `<li style="--x:${ZIG[i % ZIG.length]}">${e.href ? `<a href="${e.href}">${no}</a>` : `<span class="sem-link">${no}</span>`}</li>`;
-  }).join('')}</ol>
-  <p class="small muted" style="text-align:center">★ aula ou lição · ▶ só questões por enquanto · cadeado: aula em produção · ✓ concluído</p>
+  <div class="trilha-stats" aria-label="Seu progresso"><span>${ICO.chama}<b>${pl.ofensiva(S, hoje()).dias}</b></span><span>${ICO.raio}<b>${pl.xpTotal(S)}</b> XP</span><span>${ICO.estrela}<b>${aulasDisc.reduce((t, a) => t + jg.estrelasAula(S, a.id), 0)}</b>/${aulasDisc.length * 3}</span></div>
+  <ol class="clean caminho" aria-label="Caminho de tópicos de ${esc(d.nome)}">${linhas.join('')}</ol>
+  <p class="small muted" style="text-align:center">Toque nas bolinhas para começar · toque na turma para uma pergunta relâmpago · baús abrem quando você conclui as aulas antes deles</p>
   ${d.notas.length ? `<details class="card"><summary>Notas sobre o edital (${d.notas.length})</summary><ul class="small">${d.notas.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></details>` : ''}
   <details class="card"><summary>Detalhes dos tópicos</summary><ul class="clean">${d.topicos.map((t) => {
     const ls = licoesDoTopico(t.id); const as = aulasDoTopico(t.id);
@@ -660,6 +689,188 @@ function viewDisciplina(id) {
     </li>`;
   }).join('')}</ul></details>
   <p class="nota-rodape">${ICO.info}<span>“Disponível” = publicado, validação humana pendente. <a href="#/cobertura">Mapa de cobertura</a></span></p>`;
+}
+
+// ---------- CAMADA DE JOGO: popover do nó, turma, baús e “Combine os pares” ----------
+let noAberto = null;
+function popoverNo(t, e, aula, est, cor) {
+  const pares = aula && jg.temPares(aula);
+  const feita = aula && S.licoes[aula.id]?.concluidaEm;
+  return `<div class="pop-no" style="--pc:${cor}" role="dialog" aria-label="${esc(t.titulo)}">
+    <b>${esc(t.titulo)}</b><span class="small">${esc(e.rot)}${aula ? ` · ${est} de 3 estrelas` : ''}</span>
+    <a class="btn white block" href="${e.href}">${feita ? 'Rever a aula' : e.cls === 'questoes' ? 'Praticar questões' : 'Começar'}${feita ? '' : ` <small>+${pl.XP.licao} XP</small>`}</a>
+    ${pares ? `<a class="btn ouro block" href="#/pares/${aula.id}">Combine os pares <small>até +${jg.XP_BONUS.pares + jg.XP_BONUS.perfeito} XP</small></a>` : ''}
+    ${aula && !feita && pares ? '<span class="small">Estrela 1: concluir a aula · 2: vencer os pares no tempo · 3: sem errar</span>' : ''}
+  </div>`;
+}
+const bauSVG = (aberto) => `<svg viewBox="0 0 64 56" width="74" height="65" aria-hidden="true"><ellipse cx="32" cy="52" rx="24" ry="3" fill="#000" opacity=".25"/>
+  <rect x="8" y="24" width="48" height="26" rx="5" fill="#b45309"/><rect x="8" y="24" width="48" height="8" fill="#92400e"/><rect x="28" y="24" width="8" height="26" fill="#facc15"/>
+  ${aberto ? '<path d="M8 24 l6 -16 h36 l6 16z" fill="#78350f"/><circle cx="32" cy="22" r="7" fill="#fde047" opacity=".9"/><path d="M24 14 l3 4M40 14 l-3 4M32 9 v5" stroke="#fde047" stroke-width="2.4" stroke-linecap="round"/>'
+    : '<path d="M8 24 q24 -22 48 0z" fill="#d97706"/><path d="M28 6 h8 v18 h-8z" fill="#facc15"/><rect x="28.5" y="27" width="7" height="8" rx="2" fill="#78350f"/>'}</svg>`;
+
+// Folha (janela que sobe de baixo), usada pela turma, pelos baús e para sair do jogo.
+function folha(html, aoFechar) {
+  fecharFolha();
+  const f = document.createElement('div'); f.className = 'folha-fundo'; f.id = 'folha';
+  f.innerHTML = `<div class="folha" role="dialog" aria-modal="true">${html}</div>`;
+  f.addEventListener('click', (ev) => { if (ev.target === f || ev.target.closest('[data-fechar]')) { fecharFolha(); aoFechar?.(); } });
+  document.body.appendChild(f); requestAnimationFrame(() => f.classList.add('on'));
+  f.querySelector('button, a')?.focus({ preventScroll: true });
+  return f;
+}
+function fecharFolha() { document.getElementById('folha')?.remove(); }
+
+// “+5 XP” que sobe do ponto tocado.
+function ganhoXP(el, xp) {
+  const r = el.getBoundingClientRect(); const s2 = document.createElement('span');
+  s2.className = 'xp-voa'; s2.textContent = `+${xp} XP`;
+  s2.style.left = `${r.left + r.width / 2}px`; s2.style.top = `${r.top}px`;
+  document.body.appendChild(s2); setTimeout(() => s2.remove(), 1300);
+  som('estrela'); explodir(el, { quantidade: 45 });
+}
+
+function tocarPersonagem(el, d, pos, aulasDisc) {
+  const pid = personagemDaPosicao(pos + d.id.length); const p = TURMA[pid];
+  const id = `${d.id}-${pos}`; const ja = jg.jaGanhou(S, 'personagem', id, hoje());
+  const estudadas = aulasDisc.filter((a) => S.licoes[a.id]?.concluidaEm);
+  const perto = aulasDisc[Math.min(aulasDisc.length - 1, Math.floor(pos / 1))] || aulasDisc[0];
+  const base = estudadas.length ? estudadas[jg.sementeDe(id + hoje()) % estudadas.length] : perto;
+  const q = base && jg.perguntaRelampago(base, aulasDisc.filter((a) => a !== base), jg.sementeDe(id + hoje()));
+  som('clique');
+  el.querySelector('.personagem')?.classList.add('pula'); setTimeout(() => el.querySelector('.personagem')?.classList.remove('pula'), 600);
+  if (!q) { toast(`${p.nome}: ${p.fala}`); return; }
+  const intro = estudadas.length ? 'Pergunta relâmpago para fixar' : 'Vamos ver o que você já sabe? (vale mesmo antes da aula)';
+  const f = folha(`<button class="icon-btn folha-x" data-fechar aria-label="Fechar">✕</button>
+    <div class="fala-linha">${personagemSVG(pid, { tamanho: 74 })}<div class="balao">${esc(p.fala)} <span class="small muted">${esc(intro)} · ${esc(base.titulo)}</span></div></div>
+    <p class="prompt" style="font-size:1.1rem;margin:.6rem 0">${esc(q.pergunta)}</p>
+    <div class="relampago">${q.opcoes.map((o, n) => `<button class="opt" data-op="${n}">${esc(o)}</button>`).join('')}</div>
+    <p class="small muted" id="rel-fb" role="status">${ja ? 'Você já ganhou o XP desta pergunta hoje. Responder ainda ajuda a fixar.' : `Acerte e ganhe ${jg.XP_BONUS.personagem} XP.`}</p>`);
+  f.querySelectorAll('.relampago .opt').forEach((b) => b.addEventListener('click', () => {
+    const certa = q.opcoes[Number(b.dataset.op)] === q.certa;
+    f.querySelectorAll('.relampago .opt').forEach((x) => { x.disabled = true; if (q.opcoes[Number(x.dataset.op)] === q.certa) x.classList.add('certa'); });
+    if (!certa) { b.classList.add('errada', 'treme'); som('erro'); f.querySelector('#rel-fb').innerHTML = `Quase! A resposta é: <b>${esc(q.certa)}</b>. Na revisão da aula “${esc(base.titulo)}” isso aparece de novo.`; return; }
+    som('acerto'); f.querySelector('.fala-linha .personagem')?.classList.add('comemora');
+    if (!ja) { jg.registrarBonus(S, 'personagem', id, jg.XP_BONUS.personagem, hoje()); salvar(); ganhoXP(b, jg.XP_BONUS.personagem); }
+    f.querySelector('#rel-fb').innerHTML = `<b>Isso!</b> ${ja ? '' : `+${jg.XP_BONUS.personagem} XP. `}<button class="btn small" data-fechar>Continuar</button>`;
+  }));
+  // ao fechar, a trilha mostra que este personagem já foi respondido hoje
+  f.addEventListener('click', (ev) => { if (ev.target === f || ev.target.closest('[data-fechar]')) render(); });
+}
+
+function abrirBau(el, id, livre) {
+  if (jg.jaGanhou(S, 'bau', id)) { toast('Este baú já foi aberto. Siga a trilha: tem outro mais à frente!'); return; }
+  if (!livre) { som('erro'); el.classList.add('treme'); setTimeout(() => el.classList.remove('treme'), 500); toast('Conclua as aulas antes do baú para abrir.'); return; }
+  jg.registrarBonus(S, 'bau', id, jg.XP_BONUS.bau, hoje()); salvar();
+  el.innerHTML = bauSVG(true); el.classList.add('abrindo'); ganhoXP(el, jg.XP_BONUS.bau); celebrar('conquista', el);
+  setTimeout(() => folha(`<div style="text-align:center">${bauSVG(true)}<h2 style="margin:.4rem 0">Baú aberto!</h2><p>Você ganhou <b>${jg.XP_BONUS.bau} XP</b> por concluir esse trecho da trilha.</p><button class="btn primary block" data-fechar>Continuar</button></div>`, render), 700);
+}
+
+// “Combine os pares”: tempo, pares que somem e são trocados, estrelas no fim.
+let jogoPares = null; let relogioPares = null;
+function pararRelogioPares() { clearInterval(relogioPares); relogioPares = null; }
+const fmtTempo = (s2) => `${Math.floor(s2 / 60)}:${String(Math.max(0, s2) % 60).padStart(2, '0')}`;
+
+function viewPares(aulaId) {
+  const a = aulaPorId(aulaId);
+  if (!a || !jg.temPares(a)) return '<h1>Desafio não encontrado</h1><a class="btn" href="#/trilha">Voltar à trilha</a>';
+  const pid = personagemDaPosicao(jg.sementeDe(a.id)); const p = TURMA[pid];
+  if (!jogoPares || jogoPares.aula !== a.id) jogoPares = { aula: a.id, fase: 'intro' };
+  const est = jg.estrelasAula(S, a.id); const reg = S.pares?.[a.id];
+  const sair = () => folha(`<div style="text-align:center">${personagemSVG(pid, { tamanho: 90, classe: 'triste' })}<h2 style="margin:.4rem 0 1rem">Se você sair agora, vai perder o progresso desta partida!</h2>
+    <button class="btn primary block" data-fechar>Voltar ao jogo</button><button class="btn ghost block perigo" data-sair>Sair da partida</button></div>`)
+    .querySelector('[data-sair]').addEventListener('click', () => { jogoPares = null; pararRelogioPares(); location.hash = `#/trilha/${a.disciplina}`; });
+  ctl.sairPares = () => (jogoPares.fase === 'jogo' ? sair() : (jogoPares = null, location.hash = `#/trilha/${a.disciplina}`));
+  ctl.comecarPares = () => {
+    const todos = jg.embaralhar(jg.paresDaAula(a), jg.sementeDe(a.id + Date.now()));
+    const total = Math.min(todos.length, 10);
+    jogoPares = { aula: a.id, fase: 'jogo', fila: todos.slice(0, total), total, feitos: 0, erros: 0, inicio: Date.now(), sel: null, esq: [], dir: [] };
+    const ativos = jogoPares.fila.splice(0, jg.PARES_POR_TELA);
+    jogoPares.esq = jg.embaralhar(ativos, 3).map((x) => ({ par: x, t: x[0] }));
+    jogoPares.dir = jg.embaralhar(ativos, 11).map((x) => ({ par: x, t: x[1] }));
+    som('nivel'); render();
+  };
+  const cabeca = `<div class="pares-topo"><button class="icon-btn" data-act="sairPares" aria-label="Sair">✕</button>
+    <span class="bar grossa pares-prog" role="img" aria-label="Progresso"><i id="pares-barra" style="width:${jogoPares.fase === 'intro' ? 0 : Math.round(jogoPares.feitos / jogoPares.total * 100)}%"></i></span>
+    <span class="relogio" id="pares-tempo">⏱ ${fmtTempo(jogoPares.fase === 'jogo' ? jg.TEMPO_PARES - Math.floor((Date.now() - jogoPares.inicio) / 1000) : jogoPares.fase === 'fim' ? Math.max(0, jg.TEMPO_PARES - jogoPares.res.tempo) : jg.TEMPO_PARES)}</span></div>`;
+  const estrelasHTML = (n, grande) => `<div class="estrelas-grandes ${grande ? 'g' : ''}">${[0, 1, 2].map((i) => `<i class="${i < n ? 'on' : ''}">${ICO.estrela}</i>`).join('')}</div>`;
+
+  if (jogoPares.fase === 'intro') {
+    return `${cabeca}<section class="pares-intro">
+      ${estrelasHTML(est, true)}
+      ${personagemSVG(pid, { tamanho: 130 })}
+      <h1 class="prompt">Combine todos os pares antes que o tempo acabe para ganhar ${est >= 2 ? 'a terceira estrela' : est === 1 ? 'a segunda estrela' : 'estrelas'}!</h1>
+      <p class="muted">${esc(a.titulo)}</p>
+      <div class="pares-info"><span><small>NÍVEL</small><b>${Math.min(3, est + 1)} de 3</b></span><span><small>GANHE ATÉ</small><b>${(reg?.venceu ? 0 : jg.XP_BONUS.pares) + (reg?.perfeito ? 0 : jg.XP_BONUS.perfeito)} XP</b></span><span><small>TEMPO</small><b>${fmtTempo(jg.TEMPO_PARES)}</b></span></div>
+      ${!S.licoes[a.id]?.concluidaEm ? '<p class="small muted">Dica: a primeira estrela vem de concluir a aula. O desafio vale mesmo antes, como aquecimento.</p>' : ''}
+      <button class="btn primary block grande" data-act="comecarPares">Jogar</button></section>`;
+  }
+  if (jogoPares.fase === 'fim') {
+    const r = jogoPares.res; const novo = jg.estrelasAula(S, a.id);
+    return `${cabeca}<section class="pares-intro">
+      ${estrelasHTML(novo, true)}
+      ${personagemSVG(pid, { tamanho: 130, classe: r.venceu ? 'comemora' : 'triste' })}
+      <h1 class="prompt">${r.venceu ? (r.perfeito ? 'Perfeito! Nenhum erro.' : 'Você venceu o tempo!') : 'O tempo acabou!'}</h1>
+      <p>${r.venceu ? `Pares em ${fmtTempo(r.tempo)}${r.erros ? `, com ${r.erros} ${r.erros === 1 ? 'erro' : 'erros'}` : ''}.` : `Você fez ${jogoPares.feitos} de ${jogoPares.total} pares. Tente de novo: na segunda vez fica mais fácil.`}</p>
+      ${r.xp ? `<p class="ganho-xp">+${r.xp} XP</p>` : r.venceu ? '<p class="small muted">Você já tinha ganhado o XP deste desafio. Jogar de novo continua ajudando a fixar.</p>' : ''}
+      <button class="btn primary block grande" data-act="comecarPares">Jogar de novo</button>
+      <a class="btn ghost block" href="#/trilha/${a.disciplina}">Voltar à trilha</a></section>`;
+  }
+  // fase jogo
+  const g = jogoPares;
+  ctl.parTocar = (el) => {
+    const lado = el.dataset.lado; const i = Number(el.dataset.i);
+    const item = g[lado][i]; if (!item || item.ok) return;
+    if (!g.sel || g.sel.lado === lado) { g.sel = { lado, i }; som('clique'); desenharPares(); return; }
+    const outro = g[g.sel.lado][g.sel.i];
+    if (outro.par === item.par) {
+      outro.ok = item.ok = true; g.feitos += 1; g.sel = null; som('acerto'); desenharPares();
+      setTimeout(() => {
+        const prox = g.fila.shift();
+        [['esq', 0], ['dir', 1]].forEach(([l, n]) => { const j = g[l].findIndex((x) => x.par === item.par); if (j >= 0) g[l][j] = prox ? { par: prox, t: prox[n], novo: true } : { vazio: true }; });
+        if (g.feitos >= g.total) terminarPares(true); else desenharPares();
+      }, 380);
+    } else {
+      g.erros += 1; const a2 = g.sel; g.sel = null; som('erro');
+      desenharPares({ erro: [a2, { lado, i }] });
+    }
+  };
+  ctl.depois = () => {
+    const balao = document.getElementById('pares-balao');
+    setTimeout(() => balao?.remove(), 1900);
+    pararRelogioPares();
+    relogioPares = setInterval(() => {
+      if (!jogoPares || jogoPares.fase !== 'jogo') { pararRelogioPares(); return; }
+      const resta = jg.TEMPO_PARES - Math.floor((Date.now() - g.inicio) / 1000);
+      const t = document.getElementById('pares-tempo'); if (t) { t.textContent = `⏱ ${fmtTempo(resta)}`; t.classList.toggle('urgente', resta <= 15); }
+      if (resta <= 0) terminarPares(false);
+    }, 250);
+  };
+  return `${cabeca}<h1 class="prompt pares-t">Combine os pares:</h1>
+    <div class="pares-tabuleiro" id="pares-tab">${tabuleiroPares()}</div>
+    <div class="fala-linha flutua" id="pares-balao">${personagemSVG(pid, { tamanho: 64 })}<div class="balao">Você tem <b>${fmtTempo(jg.TEMPO_PARES)}</b>. Preparar, apontar, já!</div></div>`;
+}
+function tabuleiroPares(marcas = {}) {
+  const g = jogoPares; const errado = (l, i) => (marcas.erro || []).some((m) => m.lado === l && m.i === i);
+  const cel = (l, i) => { const x = g[l][i]; return !x || x.vazio ? '<span class="par vazio" aria-hidden="true"></span>'
+    : `<button class="par ${x.ok ? 'ok' : ''} ${g.sel?.lado === l && g.sel.i === i ? 'sel' : ''} ${errado(l, i) ? 'errado' : ''} ${x.novo ? 'novo' : ''}" data-act="parTocar" data-lado="${l}" data-i="${i}" ${x.ok ? 'disabled' : ''}>${esc(x.t)}</button>`; };
+  const html = g.esq.map((_, i) => cel('esq', i) + cel('dir', i)).join('');
+  g.esq.forEach((x) => { x.novo = false; }); g.dir.forEach((x) => { x.novo = false; });
+  return html;
+}
+function desenharPares(marcas) {
+  const tab = document.getElementById('pares-tab'); if (!tab) return;
+  tab.innerHTML = tabuleiroPares(marcas);
+  const b = document.getElementById('pares-barra'); if (b) b.style.width = `${Math.round(jogoPares.feitos / jogoPares.total * 100)}%`;
+}
+function terminarPares(completou) {
+  const g = jogoPares; if (!g || g.fase !== 'jogo') return;
+  pararRelogioPares();
+  const tempo = Math.round((Date.now() - g.inicio) / 1000);
+  const r = jg.registrarPares(S, g.aula, { tempo, erros: g.erros, completou }, hoje());
+  g.fase = 'fim'; g.res = { ...r, tempo, erros: g.erros };
+  salvar(); render();
+  if (r.venceu) setTimeout(() => { celebrar(r.perfeito ? 'conquista' : 'nivel'); const x = document.querySelector('.ganho-xp'); if (x && r.xp) ganhoXP(x, r.xp); }, 250);
+  else som('erro');
 }
 
 // ---------- AULA COMPLETA (três camadas + visual interativo) ----------

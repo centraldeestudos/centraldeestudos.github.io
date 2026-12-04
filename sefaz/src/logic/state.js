@@ -30,6 +30,8 @@ export function estadoInicial() {
     discursivas: [], // { id, discursiva, texto, enviadaEm, autoavaliacao, pontos }
     rascunhos: {},
     simulados: [], // { id, tipo, data, questoes, respostas, resultado }
+    bonus: [], // { tipo: personagem|bau|pares|perfeito, id, xp, data }
+    pares: {}, // aulaId → { venceu, perfeito, melhorTempo, jogadas }
   };
 }
 

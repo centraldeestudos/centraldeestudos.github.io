@@ -1,0 +1,58 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { AULAS } from '../sefaz/src/data/aulas.js';
+import { estadoInicial } from '../sefaz/src/logic/state.js';
+import { xpTotal } from '../sefaz/src/logic/plano.js';
+import * as jg from '../sefaz/src/logic/jogo.js';
+import { TURMA, personagemSVG } from '../sefaz/src/logic/turma.js';
+
+test('todas as aulas têm pares suficientes e curtos para o “Combine os pares”', () => {
+  for (const a of AULAS) {
+    const p = jg.paresDaAula(a);
+    assert.ok(p.length >= 4, `${a.id}: ${p.length} pares`);
+    assert.equal(new Set(p.map(([, d]) => d.toLowerCase())).size, p.length, `${a.id}: respostas repetidas`);
+    for (const [e, d] of p) assert.ok(e.length <= 95 && d.length <= 70, `${a.id}: par longo`);
+  }
+});
+
+test('pergunta relâmpago tem 3 alternativas distintas e a certa entre elas', () => {
+  let feitas = 0;
+  AULAS.forEach((a, i) => {
+    const q = jg.perguntaRelampago(a, AULAS.filter((x) => x.disciplina === a.disciplina && x !== a), 100 + i);
+    if (!q) return; feitas += 1;
+    assert.equal(q.opcoes.length, 3); assert.equal(new Set(q.opcoes).size, 3); assert.ok(q.opcoes.includes(q.certa));
+  });
+  assert.ok(feitas >= 80, `só ${feitas} aulas com pergunta relâmpago`);
+});
+
+test('bônus somam no XP; pares dão XP só na primeira vitória e estrelas sobem', () => {
+  const s = estadoInicial(); const id = AULAS[0].id;
+  const base = xpTotal(s);
+  jg.registrarBonus(s, 'bau', 'RLM-bau-4', jg.XP_BONUS.bau, '2026-12-04');
+  assert.equal(xpTotal(s), base + jg.XP_BONUS.bau);
+  assert.ok(jg.jaGanhou(s, 'bau', 'RLM-bau-4'));
+  assert.equal(jg.registrarPares(s, id, { tempo: 120, erros: 0, completou: true }, 'd').venceu, false, 'passou do tempo');
+  const r1 = jg.registrarPares(s, id, { tempo: 60, erros: 2, completou: true }, 'd');
+  assert.deepEqual([r1.venceu, r1.perfeito, r1.xp], [true, false, jg.XP_BONUS.pares]);
+  assert.equal(jg.estrelasAula(s, id), 1);
+  const r2 = jg.registrarPares(s, id, { tempo: 50, erros: 0, completou: true }, 'd');
+  assert.equal(r2.xp, jg.XP_BONUS.perfeito, 'só a estrela nova vale XP');
+  assert.equal(jg.registrarPares(s, id, { tempo: 40, erros: 0, completou: true }, 'd').xp, 0);
+  s.licoes[id] = { concluidaEm: '2026-12-04T10:00' };
+  assert.equal(jg.estrelasAula(s, id), 3);
+  assert.equal(s.pares[id].melhorTempo, 40);
+});
+
+test('embaralhar é estável e não perde itens', () => {
+  const l = [1, 2, 3, 4, 5, 6];
+  assert.deepEqual(jg.embaralhar(l, 7), jg.embaralhar(l, 7));
+  assert.deepEqual([...jg.embaralhar(l, 7)].sort(), l);
+});
+
+test('turma: cada personagem vira um SVG com nome acessível e volume 3D', () => {
+  for (const id of Object.keys(TURMA)) {
+    const svg = personagemSVG(id);
+    assert.match(svg, new RegExp(`aria-label="${TURMA[id].nome}"`));
+    assert.match(svg, /radialGradient/);
+  }
+});
