@@ -2,7 +2,7 @@
 // Cada um fica “vivo” na tela mesmo com a página parada: respira, balança, dá um pulinho de vez em quando
 // e faz a sua tarefa (fumaça, pena escrevendo, engrenagem girando…), sempre de frente para o aluno.
 
-import { POSES } from '../data/poses-turma.js';
+import { PROPORCAO } from '../data/poses-turma.js';
 
 export const TURMA = {
   draco: { nome: 'Draco', fala: 'Grrr… essa é das boas!', tarefa: 'fumaca', acc: [74, 22] },
@@ -14,9 +14,12 @@ export const TURMA = {
   maya: { nome: 'Maya', fala: 'Uau, olha isso!', tarefa: 'ideia', acc: [50, -12] },
   pingo: { nome: 'Pingo', fala: 'Bora que bora!', tarefa: 'brilho', acc: [70, 4] },
   lara: { nome: 'Lara', fala: 'Eu sabia que você conseguia!', tarefa: 'pena', acc: [90, 40] },
+  rafa: { nome: 'Rafa', fala: 'Calma, a gente resolve juntos!', tarefa: 'ideia', acc: [40, -10] },
+  nino: { nome: 'Nino', fala: 'De novo! De novo!', tarefa: 'brilho', acc: [50, -6] },
+  clara: { nome: 'Clara', fala: 'Que orgulho de você!', tarefa: 'brilho', acc: [60, -4] },
+  davi: { nome: 'Davi', fala: 'Partiu mais uma?', tarefa: 'ideia', acc: [50, -10] },
 };
-// largura ÷ altura da imagem de frente (sefaz/turma/<id>.webp)
-const PROPORCAO = { draco: 0.904, helena: 0.419, bolota: 0.917, pietra: 0.39, beto: 0.458, kai: 0.425 };
+
 export const NOMES_TURMA = Object.keys(TURMA);
 
 const TAREFAS = {
@@ -34,7 +37,7 @@ export function personagemSVG(id, { tamanho = 56, classe = '', rotulo = true } =
   if (!TURMA[id]) id = 'helena';
   const p = TURMA[id];
   const h = Math.round(tamanho * 1.45);
-  const w = Math.round(h * (PROPORCAO[id] || POSES[id]?.boca?.a || 0.45));
+  const w = Math.round(h * (PROPORCAO[id] || 0.45));
   return `<span class="personagem p-${id} ${classe}" data-id="${id}" style="height:${h}px;width:${w}px" ${rotulo ? `role="img" aria-label="${p.nome}"` : 'aria-hidden="true"'}>
     <span class="sombra"></span><span class="corpo"><img src="turma/${id}.webp" alt="" draggable="false" decoding="async"></span>
     <span class="acc acc-${p.tarefa}" style="left:${p.acc[0]}%;top:${p.acc[1]}%">${TAREFAS[p.tarefa]}</span></span>`;

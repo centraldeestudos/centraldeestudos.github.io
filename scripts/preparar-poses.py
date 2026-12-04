@@ -27,6 +27,10 @@ FOLHAS = {
     '12.jpg': ('kai', ['costas', 'lado', 'abaixado', 'correndo', 'boca', None]),
     '13.jpg': ('maya', ['costas']), '14.jpg': ('maya', ['lado']), '15.jpg': ('maya', ['abaixado']), '16.jpg': ('maya', ['correndo']), '17.jpg': ('maya', ['boca']),
     '18.jpg': ('pingo', ['costas']), '19.jpg': ('pingo', ['lado']), '20.jpg': ('pingo', ['abaixado']), '21.jpg': ('pingo', ['correndo']), '22.jpg': ('pingo', ['boca']),
+    '28.jpg': ('rafa', ['costas']), '29.jpg': ('rafa', ['lado']), '30.jpg': ('rafa', ['abaixado']), '31.jpg': ('rafa', ['correndo']), '32.jpg': ('rafa', ['boca']),
+    '33.jpg': ('nino', ['costas']), '34.jpg': ('nino', ['lado']), '35.jpg': ('nino', ['abaixado']), '36.jpg': ('nino', ['correndo']), '37.jpg': ('nino', ['boca']),
+    '38.jpg': ('clara', ['costas']), '39.jpg': ('clara', ['lado']), '40.jpg': ('clara', ['abaixado']), '41.jpg': ('clara', ['correndo']), '42.jpg': ('clara', ['boca']),
+    '43.jpg': ('davi', ['costas']), '44.jpg': ('davi', ['lado']), '45.jpg': ('davi', ['abaixado']), '46.jpg': ('davi', ['correndo']), '47.jpg': ('davi', ['boca']),
     '23.jpg': ('lara', ['costas']), '24.jpg': ('lara', ['lado']), '25.jpg': ('lara', ['abaixado']), '26.jpg': ('lara', ['correndo']), '27.jpg': ('lara', ['boca']),
 }
 OLHA = {
@@ -39,7 +43,36 @@ OLHA = {
     'maya': {'lado': 'e', 'abaixado': 'f', 'correndo': 'e', 'boca': 'f'},
     'pingo': {'costas': 'e', 'lado': 'e', 'abaixado': 'e', 'correndo': 'e', 'boca': 'f'},
     'lara': {'lado': 'd', 'abaixado': 'f', 'correndo': 'e', 'boca': 'f'},
+    'rafa': {'lado': 'd', 'abaixado': 'f', 'correndo': 'd', 'boca': 'd'},
+    'nino': {'lado': 'e', 'abaixado': 'f', 'correndo': 'e', 'boca': 'f'},
+    'clara': {'lado': 'e', 'abaixado': 'd', 'correndo': 'd', 'boca': 'f'},
+    'davi': {'lado': 'd', 'abaixado': 'e', 'correndo': 'd', 'boca': 'f'},
 }
+# fotos com a sala de fundo: recorte por um modelo local (rembg); a câmera muda de distância entre as fotos,
+# então a escala vem fixa por pose; foto com o personagem cortado na borda de baixo é descartada
+CENAS = {'nino', 'clara', 'davi'}
+CORTE = {'38.jpg': (0, 0, 1060, 768)}  # tira os quadros de detalhe à direita
+ESCALA_CENA = {'costas': 1, 'lado': 1, 'boca': 1, 'abaixado': 0.72, 'correndo': 0.95}
+# pose que faz o papel de “de frente, parado” enquanto essa foto não chega
+FRENTE = {'maya': 'boca', 'pingo': 'boca', 'lara': 'boca', 'rafa': 'boca', 'nino': 'abaixado', 'clara': 'lado', 'davi': 'boca'}
+_sessao = None
+
+
+def recortar_cena(im):
+    global _sessao
+    from rembg import remove, new_session
+    if _sessao is None: _sessao = new_session('isnet-general-use')
+    a = np.array(remove(im, session=_sessao, post_process_mask=True))
+    al = (a[:, :, 3] > 40).astype(np.uint8)
+    corpo = cv2.morphologyEx(al, cv2.MORPH_OPEN, np.ones((9, 9), np.uint8))  # tira fiapos (borda do tapete)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(corpo, 8)
+    if n > 1:
+        fica = (lab == 1 + st[1:, 4].argmax()).astype(np.uint8)
+        fica = cv2.dilate(fica, np.ones((11, 11), np.uint8))
+        a[:, :, 3] = np.where(fica > 0, a[:, :, 3], 0)
+    img = Image.fromarray(a, 'RGBA')
+    bb = img.getchannel('A').point(lambda v: 255 if v > 70 else 0).getbbox()
+    return img.crop(bb), bb[3] >= im.height - 2
 # perto do chão, cinza sem cor mais claro que este limite é sombra do estúdio (o pinguim tem pelo cinza-claro: sem limite)
 PISO = {'pingo': 200, 'kai': 110}
 
@@ -89,6 +122,12 @@ def main(pasta, previa=None):
     cortes = {}  # id -> pose -> (imagem RGBA, altura original em px)
     for arq, (pid, poses) in FOLHAS.items():
         im = Image.open(os.path.join(pasta, arq)).convert('RGB')
+        if arq in CORTE: im = im.crop(CORTE[arq])
+        if pid in CENAS:
+            rgba, cortado = recortar_cena(im)
+            if cortado: print(f'{pid} {poses[0]}: personagem cortado na borda da foto, pose descartada'); continue
+            cortes.setdefault(pid, {})[poses[0]] = (rgba, rgba.height)
+            continue
         bl = figuras(im)
         assert len(bl) >= len(poses), (arq, len(bl))
         for (x, y, w, h), pose in zip(bl, poses):
@@ -102,17 +141,24 @@ def main(pasta, previa=None):
         ref = poses['costas'][1]
         mapa[pid] = {}
         for pose, (rgba, h) in poses.items():
-            esc = h / ref
+            avulsas = all(len(v[1]) == 1 for v in FOLHAS.values() if v[0] == pid)  # uma foto por pose: a câmera muda
+            esc = ESCALA_CENA[pose] if pid in CENAS or avulsas else h / ref
             alt = round(ALT * esc)
             out = rgba.resize((round(rgba.width * alt / rgba.height), alt), Image.LANCZOS)
             out.save(os.path.join(SAIDA, f'{pid}-{pose}.webp'), 'WEBP', quality=82, method=6)
             mapa[pid][pose] = {'e': round(esc, 3), 'a': round(out.width / out.height, 3), 'o': OLHA.get(pid, {}).get(pose, 'f')}
     # os personagens novos ainda não têm a pose de frente com a boca fechada: a boca aberta faz esse papel por enquanto
-    for pid in ('maya', 'pingo', 'lara'):
-        shutil.copy(os.path.join(SAIDA, f'{pid}-boca.webp'), os.path.join(RAIZ, 'sefaz', 'turma', f'{pid}.webp'))
+    for pid, pose in FRENTE.items():
+        if pid in mapa: shutil.copy(os.path.join(SAIDA, f'{pid}-{pose}.webp'), os.path.join(RAIZ, 'sefaz', 'turma', f'{pid}.webp'))
     corpo = json.dumps(mapa, ensure_ascii=False, separators=(',', ':'))
+    prop = {}
+    for f in sorted(os.listdir(os.path.join(RAIZ, 'sefaz', 'turma'))):
+        if f.endswith('.webp') and '-rig' not in f:
+            i = Image.open(os.path.join(RAIZ, 'sefaz', 'turma', f)); prop[f[:-5]] = round(i.width / i.height, 3)
     open(MAPA, 'w', encoding='utf-8').write('// Gerado por scripts/preparar-poses.py. { id: { pose: { e: altura relativa ao personagem em pé, a: largura/altura, o: para onde olha (d, e, f) } } }\n'
-                                            f'export const POSES = {corpo};\n')
+                                            f'export const POSES = {corpo};\n'
+                                            '// largura ÷ altura da imagem de frente (sefaz/turma/<id>.webp)\n'
+                                            f'export const PROPORCAO = {json.dumps(prop, separators=(",", ":"))};\n')
     for pid, poses in mapa.items(): print(pid, ', '.join(f"{k} {v['e']}" for k, v in poses.items()))
     if previa:  # prancha para conferir os recortes
         linhas = []

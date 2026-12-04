@@ -793,7 +793,7 @@ html, body { overflow-x: hidden; } .texto-licao, .limites, .coment { overflow-wr
 .balao-mini { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: .68rem; font-weight: 800; background: var(--ouro); color: #4a3200; padding: .1rem .4rem; border-radius: 999px; box-shadow: 0 2px 0 #b88a00; animation: boia 1.8s ease-in-out infinite; }
 @keyframes boia { 0%,100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -4px); } }
 .bau { all: unset; cursor: pointer; display: grid; place-items: center; -webkit-tap-highlight-color: transparent; }
-.bau.trancado { filter: grayscale(.55) brightness(.85); }
+.bau.trancado { filter: grayscale(.45) brightness(.88); }
 .bau.livre svg { animation: chacoalha 1.6s ease-in-out infinite; transform-origin: 50% 90%; }
 .bau.abrindo svg { animation: pula .55s cubic-bezier(.3,1.6,.5,1) 2; }
 @keyframes chacoalha { 0%,70%,100% { transform: rotate(0); } 76% { transform: rotate(-8deg); } 84% { transform: rotate(8deg); } 92% { transform: rotate(-4deg); } }
@@ -946,3 +946,11 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 .personagem .corpo img { position: absolute; left: 50%; bottom: 0; translate: -50% 0; height: 100%; width: auto; max-width: none; transform-origin: 50% 100%; }
 .personagem.fora-frente .acc { opacity: 0; transition: opacity .15s; }
 .personagem .acc { transition: opacity .3s; }
+/* baú em alta definição */
+.bau-svg { overflow: visible; filter: drop-shadow(0 3px 0 rgba(0,0,0,.12)); }
+.bau.livre .bau-tranca { animation: brilhaTranca 1.6s ease-in-out infinite; }
+@keyframes brilhaTranca { 0%,100% { filter: none; } 50% { filter: drop-shadow(0 0 5px #ffe066) brightness(1.2); } }
+.bau-luz { animation: pulsaLuz 2.2s ease-in-out infinite; transform-origin: 60px 40px; }
+@keyframes pulsaLuz { 0%,100% { opacity: .75; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.04); } }
+.bau-raios { animation: raios 2.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .bau-luz, .bau-raios, .bau-tranca { animation: none !important; } }

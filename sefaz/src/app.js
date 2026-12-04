@@ -713,10 +713,40 @@ function popoverNo(t, e, aula, est, cor) {
     ${aula && !feita && pares ? '<span class="small">Estrela 1: concluir a aula · 2: vencer os pares no tempo · 3: sem errar</span>' : ''}
   </div>`;
 }
-const bauSVG = (aberto) => `<svg viewBox="0 0 64 56" width="74" height="65" aria-hidden="true"><ellipse cx="32" cy="52" rx="24" ry="3" fill="#000" opacity=".25"/>
-  <rect x="8" y="24" width="48" height="26" rx="5" fill="#b45309"/><rect x="8" y="24" width="48" height="8" fill="#92400e"/><rect x="28" y="24" width="8" height="26" fill="#facc15"/>
-  ${aberto ? '<path d="M8 24 l6 -16 h36 l6 16z" fill="#78350f"/><circle cx="32" cy="22" r="7" fill="#fde047" opacity=".9"/><path d="M24 14 l3 4M40 14 l-3 4M32 9 v5" stroke="#fde047" stroke-width="2.4" stroke-linecap="round"/>'
-    : '<path d="M8 24 q24 -22 48 0z" fill="#d97706"/><path d="M28 6 h8 v18 h-8z" fill="#facc15"/><rect x="28.5" y="27" width="7" height="8" rx="2" fill="#78350f"/>'}</svg>`;
+// Baú desenhado com volume (madeira com veios, ferragens douradas com rebites, fechadura e brilho).
+// Aberto: tampa para trás, luz dourada saindo, moedas e pedras preciosas.
+const bauSVG = (aberto, tam = 88) => `<svg viewBox="0 0 120 108" width="${tam}" height="${Math.round(tam * 0.9)}" aria-hidden="true" class="bau-svg">
+  <defs>
+    <linearGradient id="bz-mad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c26a2b"/><stop offset=".55" stop-color="#9a4d1c"/><stop offset="1" stop-color="#6e3311"/></linearGradient>
+    <linearGradient id="bz-mad2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a3a15"/><stop offset="1" stop-color="#4f230b"/></linearGradient>
+    <linearGradient id="bz-tampa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9823a"/><stop offset=".6" stop-color="#a9561f"/><stop offset="1" stop-color="#7c3a14"/></linearGradient>
+    <linearGradient id="bz-ouro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".35" stop-color="#ffd23f"/><stop offset=".7" stop-color="#e09a00"/><stop offset="1" stop-color="#a86a00"/></linearGradient>
+    <linearGradient id="bz-ourov" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b87700"/><stop offset=".3" stop-color="#ffe066"/><stop offset=".6" stop-color="#f2b300"/><stop offset="1" stop-color="#a86a00"/></linearGradient>
+    <radialGradient id="bz-luz" cx=".5" cy=".75" r=".7"><stop offset="0" stop-color="#fffbe0"/><stop offset=".35" stop-color="#ffe066" stop-opacity=".9"/><stop offset="1" stop-color="#ffc800" stop-opacity="0"/></radialGradient>
+    <radialGradient id="bz-moeda" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff6c2"/><stop offset=".5" stop-color="#ffcc1f"/><stop offset="1" stop-color="#c98a00"/></radialGradient>
+  </defs>
+  <ellipse cx="60" cy="101" rx="48" ry="5.5" fill="#000" opacity=".22"/>
+  ${aberto ? `<path d="M14 50 L22 12 Q60 2 98 12 L106 50 Z" fill="url(#bz-tampa)" stroke="#5a2a0c" stroke-width="1.5"/>
+    <path d="M24 46 L30 18 Q60 10 90 18 L96 46 Z" fill="#3b1a07"/>
+    <path d="M22 12 Q60 2 98 12" fill="none" stroke="url(#bz-ouro)" stroke-width="4"/>
+    <ellipse cx="60" cy="40" rx="62" ry="40" fill="url(#bz-luz)" class="bau-luz"/>
+    <g stroke="#fff3b0" stroke-width="2.4" stroke-linecap="round" opacity=".9" class="bau-raios"><path d="M60 4v10M34 10l5 8M86 10l-5 8M18 26l8 4M102 26l-8 4"/></g>` : ''}
+  <path d="M10 52 h100 v40 a8 8 0 0 1 -8 8 h-84 a8 8 0 0 1 -8 -8z" fill="url(#bz-mad)" stroke="#4a210a" stroke-width="1.6"/>
+  <g stroke="#5c2a0d" stroke-width="1" opacity=".55" fill="none"><path d="M10 65 h100M10 79 h100"/><path d="M18 58 q14 2 26 -1M66 71 q14 3 30 0M20 86 q18 2 30 -1M72 92 q12 1 22 -1" stroke="#e39a5a" opacity=".5"/></g>
+  ${aberto ? `<g class="bau-tesouro"><circle cx="40" cy="50" r="7" fill="url(#bz-moeda)" stroke="#a86a00"/><circle cx="54" cy="46" r="8" fill="url(#bz-moeda)" stroke="#a86a00"/><circle cx="70" cy="48" r="7.5" fill="url(#bz-moeda)" stroke="#a86a00"/><circle cx="83" cy="51" r="6.5" fill="url(#bz-moeda)" stroke="#a86a00"/><circle cx="62" cy="52" r="6" fill="url(#bz-moeda)" stroke="#a86a00"/>
+    <path d="M45 41 l5 -6 5 6 -5 7z" fill="#e0245e" stroke="#8c0f36"/><path d="M75 39 l4 -5 4 5 -4 6z" fill="#1e88e5" stroke="#0d47a1"/><path d="M49 37 l1.5 -2" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></g>
+    <path d="M10 52 h100" stroke="url(#bz-ouro)" stroke-width="6"/>`
+  : `<path d="M10 54 Q10 18 60 16 Q110 18 110 54 Z" fill="url(#bz-tampa)" stroke="#4a210a" stroke-width="1.6"/>
+    <g stroke="#5c2a0d" stroke-width="1" opacity=".5" fill="none"><path d="M14 40 Q60 26 106 40M12 48 Q60 36 108 48"/></g>
+    <path d="M24 26 Q42 19 58 19" stroke="#ffd9a8" stroke-width="3" stroke-linecap="round" opacity=".45" fill="none"/>
+    <path d="M10 54 h100" stroke="url(#bz-ouro)" stroke-width="7"/>
+    <path d="M26 54 V23 M94 54 V23" stroke="url(#bz-ourov)" stroke-width="8"/>`}
+  <path d="M26 52 V99 M94 52 V99" stroke="url(#bz-ourov)" stroke-width="8"/>
+  <g fill="#fff4c4" stroke="#9a6200" stroke-width=".8">${[60, 74, 88].map((y) => `<circle cx="26" cy="${y}" r="2"/><circle cx="94" cy="${y}" r="2"/>`).join('')}</g>
+  ${aberto ? '' : `<g class="bau-tranca"><path d="M50 50 h20 v16 q0 9 -10 12 q-10 -3 -10 -12z" fill="url(#bz-ouro)" stroke="#8a5800" stroke-width="1.4"/>
+    <circle cx="60" cy="60" r="3.2" fill="#3b1a07"/><path d="M58.6 61 h2.8 l1 7 h-4.8z" fill="#3b1a07"/><path d="M53 53 h6" stroke="#fffbe0" stroke-width="1.6" stroke-linecap="round" opacity=".8"/></g>`}
+  <path d="M16 58 q-2 14 0 30" stroke="#ffb877" stroke-width="2" stroke-linecap="round" opacity=".35" fill="none"/>
+</svg>`;
 
 // Folha (janela que sobe de baixo), usada pela turma, pelos baús e para sair do jogo.
 function folha(html, aoFechar) {
@@ -772,7 +802,7 @@ function abrirBau(el, id, livre) {
   if (!livre) { som('erro'); el.classList.add('treme'); setTimeout(() => el.classList.remove('treme'), 500); toast('Conclua as aulas antes do baú para abrir.'); return; }
   jg.registrarBonus(S, 'bau', id, jg.XP_BONUS.bau, hoje()); salvar();
   el.innerHTML = bauSVG(true); el.classList.add('abrindo'); ganhoXP(el, jg.XP_BONUS.bau); celebrar('conquista', el);
-  setTimeout(() => folha(`<div style="text-align:center">${bauSVG(true)}<h2 style="margin:.4rem 0">Baú aberto!</h2><p>Você ganhou <b>${jg.XP_BONUS.bau} XP</b> por concluir esse trecho da trilha.</p><button class="btn primary block" data-fechar>Continuar</button></div>`, render), 700);
+  setTimeout(() => folha(`<div style="text-align:center">${bauSVG(true, 150)}<h2 style="margin:.4rem 0">Baú aberto!</h2><p>Você ganhou <b>${jg.XP_BONUS.bau} XP</b> por concluir esse trecho da trilha.</p><button class="btn primary block" data-fechar>Continuar</button></div>`, render), 700);
 }
 
 // “Combine os pares”: tempo, pares que somem e são trocados, estrelas no fim.
