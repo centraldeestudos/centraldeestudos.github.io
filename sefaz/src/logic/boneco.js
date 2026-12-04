@@ -3,6 +3,7 @@
 // trocando entre as poses desenhadas (sefaz/turma/poses/) com uma transição de “mola”.
 // Respeita “menos movimento” (do sistema ou de Ajustes) e só anima o que está na tela.
 import { POSES } from '../data/poses-turma.js';
+import { ANIM } from '../data/animacoes-turma.js';
 
 const ESPERA = (ms) => new Promise((r) => setTimeout(r, ms));
 const sorteio = (a, b) => a + Math.random() * (b - a);
@@ -37,7 +38,34 @@ async function pose(b, nome, olhar = null) {
 
 const tem = (b, p) => !!POSES[b.id]?.[p];
 
+// Animação de verdade (vídeo da OpenArt sem fundo, em WebP): começa e termina na pose parada,
+// então a troca é invisível. Só baixa a animação na 1ª vez que o personagem a usa.
+const carregadas = new Map();
+function carregarAnim(url) {
+  if (!carregadas.has(url)) carregadas.set(url, new Promise((ok) => { const i = new Image(); i.onload = () => ok(true); i.onerror = () => ok(false); i.src = url; }));
+  return carregadas.get(url);
+}
+async function animar(b) {
+  const movs = Object.keys(ANIM[b.id] || {});
+  if (!movs.length) return;
+  const mov = movs[Math.floor(Math.random() * movs.length)];
+  const m = ANIM[b.id][mov];
+  const url = `turma/anim/${b.id}-${mov}.webp`;
+  if (!(await carregarAnim(url)) || !b.el.isConnected) return;
+  await pose(b, 'frente');
+  b.el.classList.add('animando');
+  b.img.style.height = `${m.e * 100}%`;
+  b.img.style.translate = `${-m.cx * 100}% ${m.b * 100}%`;
+  b.img.style.transform = '';
+  b.img.src = `${url}#${Date.now()}`; // o fragmento faz a animação recomeçar do 1º quadro
+  await ESPERA(m.ms - 60);
+  b.img.src = srcPose(b.id, 'frente');
+  b.img.style.height = '100%'; b.img.style.translate = '';
+  b.el.classList.remove('animando');
+}
+
 const ACOES = {
+  animar,
   async virar(b) { // de frente → de lado → de costas → do outro lado → de frente
     if (!tem(b, 'costas')) return;
     if (tem(b, 'lado')) { await pose(b, 'lado', 'd'); await ESPERA(260); }
@@ -86,9 +114,10 @@ const ACOES = {
       { duration: 700, easing: 'ease-out' }).finished.catch(() => {});
   },
 };
-const PESOS = [['virar', 3], ['olharLados', 3], ['olharCima', 2], ['abaixar', 2], ['correr', 2], ['falar', 3], ['pular', 1]];
+const PESOS = [['animar', 0], ['virar', 3], ['olharLados', 3], ['olharCima', 2], ['abaixar', 2], ['correr', 2], ['falar', 3], ['pular', 1]];
 function sortearAcao(b) {
-  const ok = PESOS.filter(([n]) => n !== b.ultima);
+  const pesos = ANIM[b.id] ? PESOS.map(([n, p]) => [n, n === 'animar' ? 9 : p]) : PESOS; // quem tem animação usa mais ela
+  const ok = pesos.filter(([n, p]) => p > 0 && n !== b.ultima);
   let t = Math.random() * ok.reduce((s, [, p]) => s + p, 0);
   for (const [n, p] of ok) { t -= p; if (t <= 0) return n; }
   return ok[0][0];
@@ -116,7 +145,7 @@ function tique() {
 }
 
 function ligar(el) {
-  if (el.dataset.vivo || !POSES[el.dataset.id]) return;
+  if (el.dataset.vivo || !(POSES[el.dataset.id] || ANIM[el.dataset.id])) return;
   el.dataset.vivo = '1';
   const b = { el, id: el.dataset.id, img: el.querySelector('.corpo img'), pose: 'frente', esp: 1, visivel: false, ocupado: false,
     proxima: performance.now() + sorteio(1200, 5000), ultima: null, carregando: null };

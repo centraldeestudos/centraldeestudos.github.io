@@ -71,3 +71,14 @@ test('poses da turma: cada pose do mapa tem arquivo, e todo personagem tem ao me
     }
   }
 });
+
+test('animações da turma: cada uma tem arquivo e dados de alinhamento coerentes', async () => {
+  const { ANIM } = await import('../sefaz/src/data/animacoes-turma.js');
+  for (const [id, movs] of Object.entries(ANIM)) {
+    assert.ok(TURMA[id], `${id} não está na turma`);
+    for (const [m, d] of Object.entries(movs)) {
+      assert.ok(existsSync(new URL(`../sefaz/turma/anim/${id}-${m}.webp`, import.meta.url)), `${id}-${m}.webp ausente`);
+      assert.ok(d.e >= 0.95 && d.e < 1.6 && d.cx > 0.15 && d.cx < 0.85 && d.ms >= 2000, `${id}-${m} com dados estranhos`);
+    }
+  }
+});
