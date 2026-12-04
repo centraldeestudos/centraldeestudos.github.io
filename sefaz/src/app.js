@@ -10,6 +10,7 @@ import { configurarEfeitos, som, celebrar, explodir, ligarSonsDeInterface } from
 import { criarLeitor, escolherVoz, vozesPortugues } from './logic/voz.js';
 import { audioDaCamada } from './logic/narracao.js';
 import { personagemSVG, personagemDaPosicao, TURMA } from './logic/turma.js';
+import { animarTurma } from './logic/boneco.js';
 import * as jg from './logic/jogo.js';
 import { labHTML, estadoLab, labClassificar, labSequenciar, labLimpar, labValor } from './logic/lab.js';
 import { AULAS, QUESTOES_AULAS, aula as aulaPorId, aulasDoTopico } from './data/aulas.js';
@@ -2439,6 +2440,7 @@ function viewSobre() {
 
 // ---------- início ----------
 ligarSonsDeInterface(document);
+animarTurma(document.body);
 if ('serviceWorker' in navigator && location.protocol !== 'file:' && !simulada) navigator.serviceWorker.register('sw.js').catch(() => {});
 render();
 if (migrados > 0) toast(migrados === 1 ? 'Seu progresso do endereço antigo foi trazido para cá.' : `${migrados} perfis do endereço antigo foram trazidos para cá.`);

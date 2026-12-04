@@ -2,6 +2,8 @@
 // Cada um fica “vivo” na tela mesmo com a página parada: respira, balança, dá um pulinho de vez em quando
 // e faz a sua tarefa (fumaça, pena escrevendo, engrenagem girando…), sempre de frente para o aluno.
 
+import { POSES } from '../data/poses-turma.js';
+
 export const TURMA = {
   draco: { nome: 'Draco', fala: 'Grrr… essa é das boas!', tarefa: 'fumaca', acc: [74, 22] },
   helena: { nome: 'Helena', fala: 'Bora revisar?', tarefa: 'pena', acc: [92, 36] },
@@ -9,7 +11,12 @@ export const TURMA = {
   pietra: { nome: 'Pietra', fala: 'Vamos consertar essa dúvida!', tarefa: 'engrenagem', acc: [8, 46] },
   beto: { nome: 'Prof. Beto', fala: 'Olha esse detalhe!', tarefa: 'ideia', acc: [50, -14] },
   kai: { nome: 'Kai', fala: 'Ajusta aqui comigo!', tarefa: 'faisca', acc: [92, 46] },
+  maya: { nome: 'Maya', fala: 'Uau, olha isso!', tarefa: 'ideia', acc: [50, -12] },
+  pingo: { nome: 'Pingo', fala: 'Bora que bora!', tarefa: 'brilho', acc: [70, 4] },
+  lara: { nome: 'Lara', fala: 'Eu sabia que você conseguia!', tarefa: 'pena', acc: [90, 40] },
 };
+// largura ÷ altura da imagem de frente (sefaz/turma/<id>.webp)
+const PROPORCAO = { draco: 0.904, helena: 0.419, bolota: 0.917, pietra: 0.39, beto: 0.458, kai: 0.425 };
 export const NOMES_TURMA = Object.keys(TURMA);
 
 const TAREFAS = {
@@ -24,9 +31,11 @@ const TAREFAS = {
 // Mantém o nome usado pelo app: devolve o personagem pronto (imagem + tarefa animada).
 // `tamanho` segue a escala antiga (largura do desenho); a altura final é tamanho × 1,45.
 export function personagemSVG(id, { tamanho = 56, classe = '', rotulo = true } = {}) {
-  const p = TURMA[id] || TURMA.helena;
+  if (!TURMA[id]) id = 'helena';
+  const p = TURMA[id];
   const h = Math.round(tamanho * 1.45);
-  return `<span class="personagem p-${id} ${classe}" style="height:${h}px" ${rotulo ? `role="img" aria-label="${p.nome}"` : 'aria-hidden="true"'}>
+  const w = Math.round(h * (PROPORCAO[id] || POSES[id]?.boca?.a || 0.45));
+  return `<span class="personagem p-${id} ${classe}" data-id="${id}" style="height:${h}px;width:${w}px" ${rotulo ? `role="img" aria-label="${p.nome}"` : 'aria-hidden="true"'}>
     <span class="sombra"></span><span class="corpo"><img src="turma/${id}.webp" alt="" draggable="false" decoding="async"></span>
     <span class="acc acc-${p.tarefa}" style="left:${p.acc[0]}%;top:${p.acc[1]}%">${TAREFAS[p.tarefa]}</span></span>`;
 }

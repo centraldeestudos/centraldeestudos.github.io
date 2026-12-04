@@ -10,9 +10,9 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAIDA = os.path.join(RAIZ, 'sefaz', 'turma')
 CLARO, BRANCO, ALTURA = 214, 249, 480
 
-def recortar(arq):
-    im = Image.open(arq).convert('RGB'); w, h = im.size; px = im.load()
-    piso = int(h * 0.82)  # perto do chão, sombras cinzas do estúdio também são fundo
+def recortar(arq, piso_solto=True, ajustar=True):
+    im = (Image.open(arq) if isinstance(arq, str) else arq).convert('RGB'); w, h = im.size; px = im.load()
+    piso = int(h * 0.82) if piso_solto else h + 1  # perto do chão, sombras cinzas do estúdio também são fundo
     lim = lambda y: 176 if y >= piso else CLARO
     claro = lambda x, y: min(px[x, y]) >= lim(y) and max(px[x, y]) - min(px[x, y]) < (22 if y >= piso else 28)
     fundo = bytearray(w * h); fila = deque()
@@ -53,11 +53,12 @@ def recortar(arq):
             op[x, y] = (un(r), un(g), un(b), int(a * 255 * 0.85))
     bb = out.getchannel('A').point(lambda v: 255 if v > 70 else 0).getbbox()
     out = out.crop(bb)
-    out = out.resize((round(out.width * ALTURA / out.height), ALTURA), Image.LANCZOS)
+    if ajustar: out = out.resize((round(out.width * ALTURA / out.height), ALTURA), Image.LANCZOS)
     return out
 
-os.makedirs(SAIDA, exist_ok=True)
-for i, nome in enumerate(NOMES, 1):
+if __name__ == '__main__':
+  os.makedirs(SAIDA, exist_ok=True)
+  for i, nome in enumerate(NOMES, 1):
     img = recortar(os.path.join(sys.argv[1], f'{i}.jpg'))
     destino = os.path.join(SAIDA, f'{nome}.webp')
     img.save(destino, 'WEBP', quality=84, method=6)

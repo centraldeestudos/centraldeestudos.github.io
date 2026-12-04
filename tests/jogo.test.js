@@ -59,3 +59,15 @@ test('turma: cada personagem tem nome acessível, imagem própria e uma tarefa a
     assert.match(html, /class="acc acc-/);
   }
 });
+
+test('poses da turma: cada pose do mapa tem arquivo, e todo personagem tem ao menos costas, lado e correndo', async () => {
+  const { POSES } = await import('../sefaz/src/data/poses-turma.js');
+  for (const id of Object.keys(TURMA)) {
+    assert.ok(POSES[id], `${id} sem poses`);
+    for (const p of ['costas', 'lado', 'correndo']) assert.ok(POSES[id][p], `${id} sem ${p}`);
+    for (const [p, d] of Object.entries(POSES[id])) {
+      assert.ok(existsSync(new URL(`../sefaz/turma/poses/${id}-${p}.webp`, import.meta.url)), `${id}-${p}.webp ausente`);
+      assert.ok(d.e > 0.5 && d.e < 1.3 && ['d', 'e', 'f'].includes(d.o), `${id}-${p} com dados estranhos`);
+    }
+  }
+});

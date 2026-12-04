@@ -940,3 +940,9 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 .turma-li .balao-mini { top: -16px; z-index: 2; }
 .caminho .turma-li { margin-top: -1.6rem; }
 .hoje-turma { top: .5rem; }
+
+/* ===== v0.9 — poses da turma (vira, fica de costas, abaixa, corre, fala) ===== */
+.personagem .corpo { position: relative; width: 100%; }
+.personagem .corpo img { position: absolute; left: 50%; bottom: 0; translate: -50% 0; height: 100%; width: auto; max-width: none; transform-origin: 50% 100%; }
+.personagem.fora-frente .acc { opacity: 0; transition: opacity .15s; }
+.personagem .acc { transition: opacity .3s; }
