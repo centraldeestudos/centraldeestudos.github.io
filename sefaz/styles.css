@@ -858,3 +858,85 @@ html, body { overflow-x: hidden; } .texto-licao, .limites, .coment { overflow-wr
 .pop-no .btn.ouro { color: #4a3200; }
 .pares-intro .btn.grande { justify-content: center; text-transform: uppercase; letter-spacing: .04em; font-weight: 800; }
 .missao { position: relative; } .hoje-turma { position: absolute; right: .8rem; top: .4rem; } .missao h1 { padding-right: 4.2rem; }
+
+/* ===== v0.8 — a turma do aluno (imagens próprias) com vida mesmo com a página parada ===== */
+.personagem { position: relative; display: inline-block; vertical-align: bottom; line-height: 0; }
+.personagem .corpo { display: block; height: 100%; transform-origin: 50% 100%; transform-box: border-box; animation: respira 2.8s ease-in-out infinite, olha 6.5s ease-in-out infinite; }
+.personagem .corpo img { height: 100%; width: auto; display: block; user-select: none; -webkit-user-drag: none; filter: drop-shadow(0 2px 2px rgba(0,0,0,.18)); }
+.personagem .sombra { position: absolute; left: 50%; bottom: -3px; width: 70%; height: 9%; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(rgba(0,0,0,.32), transparent 70%); animation: sombra 2.8s ease-in-out infinite; }
+.personagem .acc { position: absolute; line-height: 0; pointer-events: none; transform: translate(-50%, -50%) scale(var(--acc-esc, .9)); }
+.personagem.p-draco .corpo, .personagem.p-bolota .corpo { animation: respira 3.2s ease-in-out infinite, pulinho 9s ease-in-out infinite; }
+.p-helena .corpo { animation-delay: -.6s, -2s !important; } .p-pietra .corpo { animation-delay: -1.2s, -4s !important; }
+.p-beto .corpo { animation-delay: -1.8s, -1s !important; } .p-kai .corpo { animation-delay: -.3s, -3s !important; }
+.p-bolota .corpo { animation-delay: -1.5s, -5s !important; }
+.personagem.pula .corpo, .personagem.comemora .corpo { animation: pula .55s cubic-bezier(.3,1.6,.5,1) 3 !important; }
+.personagem.triste .corpo { animation: triste 2.4s ease-in-out infinite !important; }
+@keyframes olha { 0%,40%,100% { transform: rotate(0); } 48%,58% { transform: rotate(-3deg); } 66%,76% { transform: rotate(2.5deg); } }
+@keyframes pulinho { 0%,84%,100% { transform: translateY(0) scale(1); } 87% { transform: translateY(0) scale(1.05,.94); } 91% { transform: translateY(-10%) scale(.97,1.04); } 95% { transform: translateY(0) scale(1.03,.97); } }
+@keyframes sombra { 0%,100% { opacity: 1; } 50% { opacity: .75; } }
+/* tarefas */
+.acc-fumaca circle { transform-box: fill-box; transform-origin: center; animation: fumaca 2.6s ease-out infinite; opacity: 0; }
+.acc-fumaca .f2 { animation-delay: .85s; } .acc-fumaca .f3 { animation-delay: 1.7s; }
+@keyframes fumaca { 0% { opacity: 0; transform: translate(0,0) scale(.4); } 20% { opacity: .9; } 100% { opacity: 0; transform: translate(6px,-30px) scale(1.6); } }
+.acc-pena .quill { transform-box: fill-box; transform-origin: 0% 100%; animation: escreve 1.1s ease-in-out infinite; }
+.acc-pena .linha { stroke-dasharray: 20; stroke-dashoffset: 20; animation: traca 3.3s linear infinite; }
+.acc-pena .l2 { animation-delay: 1.1s; } .acc-pena .l3 { animation-delay: 2.2s; }
+@keyframes escreve { 0%,100% { transform: translate(0,0) rotate(0); } 25% { transform: translate(-3px,2px) rotate(-6deg); } 50% { transform: translate(-6px,0) rotate(3deg); } 75% { transform: translate(-3px,3px) rotate(-4deg); } }
+@keyframes traca { 0% { stroke-dashoffset: 20; } 30%,85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+.acc-brilho path { transform-box: fill-box; transform-origin: center; animation: cintila 1.8s ease-in-out infinite; }
+.acc-brilho .b2 { animation-delay: .6s; } .acc-brilho .b3 { animation-delay: 1.2s; }
+@keyframes cintila { 0%,100% { opacity: 0; transform: scale(.3) rotate(0); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+.acc-engrenagem .gira { transform-box: fill-box; transform-origin: center; animation: gira 3s linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
+.acc-ideia .lamp { animation: acende 3.2s ease-in-out infinite; } .acc-ideia .raios { animation: raios 3.2s ease-in-out infinite; }
+.acc-ideia svg { animation: boiaY 2.4s ease-in-out infinite; }
+@keyframes acende { 0%,55%,100% { fill: #e5e7eb; } 62%,90% { fill: #fde047; } }
+@keyframes raios { 0%,58%,100% { opacity: 0; } 64%,88% { opacity: 1; } }
+@keyframes boiaY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.acc-faisca path, .acc-faisca circle { animation: faisca 1.3s steps(2) infinite; }
+.acc-faisca .s2 { animation-delay: .2s; } .acc-faisca .s3 { animation-delay: .45s; } .acc-faisca .s4 { animation-delay: .7s; } .acc-faisca .s5 { animation-delay: .1s; }
+@keyframes faisca { 0%,100% { opacity: 0; } 30%,60% { opacity: 1; } }
+.turma-li .turma .personagem { margin-bottom: 2px; }
+.hoje-turma { top: -.6rem; right: .4rem; }
+@media (prefers-reduced-motion: reduce) { .personagem *, .personagem .acc * { animation: none !important; } }
+:root[data-movimento="reduzido"] .personagem *, :root[data-movimento="reduzido"] .personagem .acc * { animation: none !important; }
+
+/* ===== v0.8 — botões de estrela caprichados, balões e fundo de estudo ===== */
+.caminho .no-btn { position: relative; }
+.caminho .no { width: 78px; height: 72px; border-radius: 50%;
+  background: radial-gradient(circle at 34% 26%, color-mix(in srgb, var(--fg) 55%, #fff) 0%, var(--fg) 46%, color-mix(in srgb, var(--fg) 78%, #000) 100%);
+  border: 3px solid color-mix(in srgb, var(--fg) 70%, #fff);
+  box-shadow: 0 8px 0 color-mix(in srgb, var(--fg) 52%, #000), 0 13px 16px rgba(0,0,0,.22), inset 0 -7px 0 rgba(0,0,0,.14), inset 0 4px 0 rgba(255,255,255,.3); }
+.caminho .no::after { top: 8px; left: 15px; width: 26px; height: 11px; background: linear-gradient(180deg, rgba(255,255,255,.65), rgba(255,255,255,0)); }
+.caminho .no .ico-3d { width: 40px; height: 40px; filter: drop-shadow(0 1px 0 rgba(0,0,0,.15)); }
+.caminho .no.feito { background: radial-gradient(circle at 34% 26%, #fff2a8 0%, #ffd23a 40%, #f0a800 100%); border-color: #ffe27a; box-shadow: 0 8px 0 #b47f00, 0 13px 16px rgba(180,127,0,.3), inset 0 -7px 0 rgba(150,90,0,.18), inset 0 4px 0 rgba(255,255,255,.5); }
+.caminho .no.questoes { background: radial-gradient(circle at 34% 26%, #fff 0%, var(--surface) 60%, var(--surface-2) 100%); border: 3px solid var(--fg); }
+.caminho .no.vazio { background: radial-gradient(circle at 34% 26%, var(--surface) 0%, var(--surface-2) 70%); border: 3px solid var(--line); box-shadow: 0 8px 0 var(--line); }
+.caminho .no.vazio::after { opacity: .4; }
+.caminho .no.atual::before { content: ''; position: absolute; inset: -11px; border-radius: 50%; border: 6px solid color-mix(in srgb, var(--fg) 30%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--fg) 14%, transparent); animation: anel 2s ease-in-out infinite; }
+@keyframes anel { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.06); opacity: .65; } }
+.caminho .no-btn:active .no { box-shadow: 0 2px 0 color-mix(in srgb, var(--fg) 52%, #000), inset 0 -4px 0 rgba(0,0,0,.14); }
+.estrelas-no { gap: 3px; margin-top: .55rem; padding: 2px 6px 1px; border-radius: 999px; background: color-mix(in srgb, var(--surface) 85%, transparent); }
+.estrelas-no i { width: 18px; height: 18px; } .estrelas-no i:nth-child(2) { transform: translateY(-3px); }
+.estrelas-no .m-base { fill: var(--line); } .estrelas-no .m-luz { fill: none; stroke: none; }
+.estrelas-no i.on { filter: drop-shadow(0 1.5px 0 #b47f00); }
+.estrelas-no i.on .m-base { fill: url(#g-mini); stroke: #e08e00; stroke-width: .8; stroke-linejoin: round; }
+.estrelas-no i.on .m-luz { stroke: #fff; stroke-width: 1.6; stroke-linecap: round; opacity: .85; }
+/* balões “COMEÇAR AQUI” e “PULAR PRA CÁ?” */
+.caminho li.com-balao { margin-top: 2.6rem; }
+.balao-no { position: absolute; bottom: calc(100% - 4px); left: 50%; z-index: 4; white-space: nowrap; font-size: .8rem; font-weight: 900; letter-spacing: .04em; padding: .42rem .75rem; border-radius: 12px; background: #fff; color: var(--fg, #1A7DB0); border: 2px solid var(--line); box-shadow: 0 3px 0 var(--line); transform-origin: 50% 100%; animation: balaoNo 1.6s ease-in-out infinite; pointer-events: none; }
+.balao-no::after { content: ''; position: absolute; top: 100%; left: 50%; margin-left: -8px; border: 8px solid transparent; border-bottom: 0; border-top-color: #fff; filter: drop-shadow(0 2px 0 var(--line)); }
+.balao-no.comecar { color: #1A7DB0; }
+.balao-no.pular { background: #ce82ff; color: #fff; border-color: #a95fd8; box-shadow: 0 3px 0 #8e44c2; }
+.balao-no.pular::after { border-top-color: #ce82ff; filter: drop-shadow(0 2px 0 #8e44c2); }
+@keyframes balaoNo { 0%,100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -6px); } }
+/* fundo: desenho próprio de estudo e concurso (livro, gabarito, prédio público, balança, capelo…) */
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--brand); opacity: .075;
+  -webkit-mask: url(fundo-estudo.svg) 0 0 / 340px repeat; mask: url(fundo-estudo.svg) 0 0 / 340px repeat; }
+:root[data-tema="escuro"] body::before { background: #9ec9e8; opacity: .06; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) body::before { background: #9ec9e8; opacity: .06; } }
+@media (prefers-reduced-motion: reduce) { .balao-no, .caminho .no.atual::before { animation: none; } }
+:root[data-movimento="reduzido"] .balao-no, :root[data-movimento="reduzido"] .caminho .no.atual::before { animation: none; }
+.turma-li .balao-mini { top: -16px; z-index: 2; }
+.caminho .turma-li { margin-top: -1.6rem; }
+.hoje-turma { top: .5rem; }

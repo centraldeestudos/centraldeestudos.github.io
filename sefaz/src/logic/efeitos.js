@@ -2,7 +2,9 @@
 // Tudo é gerado no próprio navegador (Web Audio e canvas): funciona sem internet e não usa arquivos de terceiros.
 // Respeita os ajustes do aluno (sons e animações) e a preferência do sistema por menos movimento.
 
-const cfg = { sons: true, animacoes: true, reduzido: false };
+// sons: comemorações (passar de nível, conquista, estrela que explode, meta). sonsBotoes: cliques, whoosh, acerto/erro (desligados até o aluno ligar).
+const cfg = { sons: true, sonsBotoes: false, animacoes: true, reduzido: false };
+const SONS_DE_BOTAO = new Set(['hover', 'clique', 'acerto', 'erro']);
 export function configurarEfeitos(c) { Object.assign(cfg, c); }
 export const efeitosLigados = () => ({ ...cfg });
 
@@ -65,6 +67,7 @@ const SONS = {
 
 let ultimoSom = 0;
 export function som(nome) {
+  if (SONS_DE_BOTAO.has(nome) && !cfg.sonsBotoes) return;
   const a = audio();
   if (!a || !SONS[nome]) return;
   const agora = performance.now();

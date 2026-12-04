@@ -71,7 +71,7 @@ function aplicarAjustes() {
   document.documentElement.style.setProperty('--fs', `${a.fonte}px`);
   document.documentElement.dataset.tema = a.tema;
   document.documentElement.dataset.movimento = a.movimento;
-  configurarEfeitos({ sons: a.sons !== false, animacoes: a.comemoracoes !== false, reduzido: a.movimento === 'reduzido' || matchMedia('(prefers-reduced-motion: reduce)').matches });
+  configurarEfeitos({ sons: a.sons !== false, sonsBotoes: a.sonsBotoes === true, animacoes: a.comemoracoes !== false, reduzido: a.movimento === 'reduzido' || matchMedia('(prefers-reduced-motion: reduce)').matches });
 }
 
 // ---------- marcos de progresso: sons e comemorações ----------
@@ -635,6 +635,11 @@ function estadoTopico(t) {
   return { cls: 'vazio', href: null, rot: 'Aula em produção', nQ };
 }
 
+// Ícones dos botões da trilha, com volume (degradê, brilho e contorno).
+const ESTRELA_NO = '<svg viewBox="0 0 48 48" class="ico-3d" aria-hidden="true"><defs><linearGradient id="g-est" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#f3f7fb"/><stop offset="1" stop-color="#cfdbe6"/></linearGradient></defs><path d="M24 4.5l5.9 12 13.2 1.9-9.6 9.3 2.3 13.2L24 34.7l-11.8 6.2 2.3-13.2-9.6-9.3 13.2-1.9z" fill="rgba(0,0,0,.22)" transform="translate(0 2.2)"/><path d="M24 4.5l5.9 12 13.2 1.9-9.6 9.3 2.3 13.2L24 34.7l-11.8 6.2 2.3-13.2-9.6-9.3 13.2-1.9z" fill="url(#g-est)" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/><path d="M24 9.5l4.3 8.8 7.2 1.1" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".9"/></svg>';
+const CHECK_NO = '<svg viewBox="0 0 48 48" class="ico-3d" aria-hidden="true"><path d="M11 25l9 9 17-19" fill="none" stroke="rgba(120,80,0,.45)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 2.5)"/><path d="M11 25l9 9 17-19" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ESTRELA_MINI = '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="g-mini" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3a6"/><stop offset=".45" stop-color="#ffd02a"/><stop offset="1" stop-color="#f29d00"/></linearGradient></defs><path class="m-base" d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/><path class="m-luz" d="M12 5.2l1.9 4.2" /></svg>';
+
 function viewDisciplina(id) {
   const d = disciplina(id);
   if (!d) return '<h1>Disciplina não encontrada</h1><a class="btn" href="#/trilha">Voltar à trilha</a>';
@@ -651,17 +656,21 @@ function viewDisciplina(id) {
     const e = estados[i]; const x = ZIG[k % ZIG.length]; k += 1;
     const aula = aulasDoTopico(t.id)[0];
     const est = aula ? jg.estrelasAula(S, aula.id) : (e.cls === 'feito' ? 1 : 0);
-    const icone = e.cls === 'feito' ? ICO.check : e.cls === 'aula' ? ICO.estrela : e.cls === 'questoes' ? ICO.play : ICO.cadeado;
-    const estrelas = `<span class="estrelas-no" aria-label="${est} de 3 estrelas">${[0, 1, 2].map((n) => `<i class="${n < est ? 'on' : ''}">${ICO.estrela}</i>`).join('')}</span>`;
-    const no = `<span class="no ${e.cls}" style="--bg:${bg};--fg:${fg}" aria-hidden="true">${icone}</span>${estrelas}<span class="rot"><b>${esc(t.titulo)}</b><span>${esc(e.rot)}</span></span>`;
+    const icone = e.cls === 'feito' ? CHECK_NO : e.cls === 'aula' ? ESTRELA_NO : e.cls === 'questoes' ? ICO.play : ICO.cadeado;
+    const estrelas = `<span class="estrelas-no" aria-label="${est} de 3 estrelas">${[0, 1, 2].map((n) => `<i class="${n < est ? 'on' : ''}">${ESTRELA_MINI}</i>`).join('')}</span>`;
+    // Balões: “COMEÇAR AQUI” no primeiro botão da matéria; “PULAR PRA CÁ?” no primeiro botão depois de cada baú.
+    const depoisDoBau = i > 0 && (i - 1) % 5 === 4;
+    const balao = !e.href || e.cls === 'feito' ? '' : i === 0 ? 'COMEÇAR AQUI' : depoisDoBau && estados.slice(0, i).some((x2) => x2.cls !== 'feito') ? 'PULAR PRA CÁ?' : '';
+    const atual = i === estados.findIndex((x2) => x2.href && x2.cls !== 'feito');
+    const no = `${balao ? `<span class="balao-no ${i === 0 ? 'comecar' : 'pular'}">${balao}</span>` : ''}<span class="no ${e.cls}${atual ? ' atual' : ''}" style="--bg:${bg};--fg:${fg}" aria-hidden="true">${icone}</span>${estrelas}<span class="rot"><b>${esc(t.titulo)}</b><span>${esc(e.rot)}</span></span>`;
     const aberto = noAberto === i;
     const recem = aula && (() => { try { return sessionStorage.getItem('cde:explodir') === aula.id; } catch { return false; } })();
-    linhas.push(`<li style="--x:${x}" class="${aberto ? 'aberto' : ''}${recem ? ' recem' : ''}">${e.href ? `<button class="no-btn" data-act="abrirNo" data-i="${i}" aria-expanded="${aberto}">${no}</button>` : `<span class="sem-link">${no}</span>`}
+    linhas.push(`<li style="--x:${x}" class="${aberto ? 'aberto' : ''}${recem ? ' recem' : ''}${balao ? ' com-balao' : ''}">${e.href ? `<button class="no-btn" data-act="abrirNo" data-i="${i}" aria-expanded="${aberto}">${no}</button>` : `<span class="sem-link">${no}</span>`}
       ${aberto ? popoverNo(t, e, aula, est, fg) : ''}</li>`);
     if (i % 3 === 1) { // um personagem da turma ao lado da trilha
-      const pid = personagemDaPosicao(i + d.id.length); const ganhou = jg.jaGanhou(S, 'personagem', `${d.id}-${i}`, hoje());
+      const pid = personagemDaPosicao(Math.floor(i / 3) + d.id.length); const ganhou = jg.jaGanhou(S, 'personagem', `${d.id}-${i}`, hoje());
       linhas.push(`<li class="turma-li" style="--x:${x > 0 ? -2 : x < 0 ? 2 : 2.7}"><button class="turma ${ganhou ? 'feito' : 'novo'}" data-act="tocarPersonagem" data-pos="${i}" aria-label="${TURMA[pid].nome}: pergunta relâmpago${ganhou ? ' (já respondida hoje)' : `, vale ${jg.XP_BONUS.personagem} XP`}">
-        ${ganhou ? '' : `<span class="balao-mini">+${jg.XP_BONUS.personagem} XP</span>`}${personagemSVG(pid, { tamanho: 58, rotulo: false })}</button></li>`);
+        ${ganhou ? '' : `<span class="balao-mini">+${jg.XP_BONUS.personagem} XP</span>`}${personagemSVG(pid, { tamanho: 74, rotulo: false })}</button></li>`);
     }
     if (i % 5 === 4) { // baú: abre quando as aulas anteriores estão concluídas
       const bid = `${d.id}-bau-${i}`; const aberto2 = jg.jaGanhou(S, 'bau', bid); const livre = estados.slice(0, i + 1).every((x2) => x2.cls === 'feito');
@@ -730,7 +739,7 @@ function ganhoXP(el, xp) {
 }
 
 function tocarPersonagem(el, d, pos, aulasDisc) {
-  const pid = personagemDaPosicao(pos + d.id.length); const p = TURMA[pid];
+  const pid = personagemDaPosicao(Math.floor(pos / 3) + d.id.length); const p = TURMA[pid];
   const id = `${d.id}-${pos}`; const ja = jg.jaGanhou(S, 'personagem', id, hoje());
   const estudadas = aulasDisc.filter((a) => S.licoes[a.id]?.concluidaEm);
   const perto = aulasDisc[Math.min(aulasDisc.length - 1, Math.floor(pos / 1))] || aulasDisc[0];
@@ -2119,10 +2128,10 @@ function viewAjustes() {
   const a = S.ajustes;
   const opt = (name, val, lbl, atual) => `<label class="opt"><input type="radio" name="${name}" value="${val}" data-change="ajuste" ${String(atual) === String(val) ? 'checked' : ''}><span>${lbl}</span></label>`;
   ctl.ajuste = (el) => { S.ajustes[el.name] = el.name === 'fonte' || el.name === 'vozVelocidade' ? Number(el.value) : el.value; salvar('Ajuste salvo.'); aplicarAjustes(); };
-  ctl.efeito = (el) => { S.ajustes[el.name] = el.checked; salvar(el.checked ? 'Ligado.' : 'Desligado.'); aplicarAjustes(); if (el.checked && el.name === 'sons') som('conquista'); if (el.checked && el.name === 'comemoracoes') celebrar('meta'); render(); };
+  ctl.efeito = (el) => { S.ajustes[el.name] = el.checked; salvar(el.checked ? 'Ligado.' : 'Desligado.'); aplicarAjustes(); if (el.checked && el.name === 'sons') som('conquista'); if (el.checked && el.name === 'sonsBotoes') som('acerto'); if (el.checked && el.name === 'comemoracoes') celebrar('meta'); render(); };
   ctl.voz = (el) => { S.ajustes.voz = el.value || null; salvar('Voz salva.'); };
   ctl.testarVoz = () => leitor?.ler(['Olá! Eu sou a voz das suas aulas.', 'Vou ler cada explicação com calma, fazendo pausas nas vírgulas e nos pontos, como um professor em sala.'], { voz: vozAtual(), velocidade: S.ajustes.vozVelocidade || 1 });
-  const lig = (name, rot, desc) => `<label class="cfg-linha cfg-on"><span><b>${rot}</b><span class="small muted">${desc}</span></span><input type="checkbox" role="switch" name="${name}" data-change="efeito" ${a[name] !== false ? 'checked' : ''}><span class="switch" aria-hidden="true"><i></i></span></label>`;
+  const lig = (name, rot, desc, padrao = true) => `<label class="cfg-linha cfg-on"><span><b>${rot}</b><span class="small muted">${desc}</span></span><input type="checkbox" role="switch" name="${name}" data-change="efeito" ${(padrao ? a[name] !== false : a[name] === true) ? 'checked' : ''}><span class="switch" aria-hidden="true"><i></i></span></label>`;
   const listaVozes = vozesPortugues(vozes);
   ctl.meta = (el) => { S.plano.questoesDia = Number(el.value); salvar('Meta diária salva.'); };
   ctl.dia = (el) => { const d = Number(el.dataset.d); const ds = new Set(S.plano.dias); if (ds.has(d) && ds.size === 1) return toast('Mantenha pelo menos um dia planejado.'); ds.has(d) ? ds.delete(d) : ds.add(d); S.plano.dias = [...ds].sort(); salvar('Dias de estudo salvos.'); render(); };
@@ -2163,7 +2172,8 @@ function viewAjustes() {
   </section>
 
   <section class="card"><h2 style="margin-top:0">Sons e comemorações</h2>
-    ${lig('sons', 'Efeitos sonoros', 'Sons de acerto, conquista, fim de aula e o “whoosh” ao passar o cursor nos botões.')}
+    ${lig('sons', 'Sons de comemoração', 'Som ao passar de nível, ao ganhar conquistas e quando as estrelas e os confetes explodem.')}
+    ${lig('sonsBotoes', 'Sons dos botões', 'Clique, “whoosh” ao passar o cursor e o som de acerto ou erro nas respostas. Começam desligados: ligue se quiser.', false)}
     ${lig('comemoracoes', 'Animações de comemoração', 'Confetes, papel picado brilhante e estrelas que explodem ao avançar. Desligadas automaticamente se você escolher “Sempre reduzido” em Movimento.')}
   </section>
 

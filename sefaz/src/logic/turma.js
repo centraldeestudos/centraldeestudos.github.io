@@ -1,89 +1,35 @@
-// A turma da Central: personagens pequenos, desenhados em SVG (sem arquivos), que acompanham a trilha.
-// Respiram, piscam e mexem o objeto que seguram; tocados, fazem uma pergunta relâmpago para fixar o conteúdo.
-// Desenho próprio da Central de Estudos.
-
-const PELE = { clara: '#f6c9a0', media: '#d9a066', morena: '#9a5b34', escura: '#6b3a22' };
-
-const olhos = (cx = 32, cy = 25, dx = 6) => `<g class="olhos">
-  <ellipse cx="${cx - dx}" cy="${cy}" rx="3.6" ry="4.3" fill="#fff"/><ellipse cx="${cx + dx}" cy="${cy}" rx="3.6" ry="4.3" fill="#fff"/>
-  <g class="pupilas"><circle cx="${cx - dx + 0.8}" cy="${cy + 0.6}" r="2.1" fill="#1d2433"/><circle cx="${cx + dx + 0.8}" cy="${cy + 0.6}" r="2.1" fill="#1d2433"/>
-  <circle cx="${cx - dx + 1.6}" cy="${cy - 0.6}" r=".7" fill="#fff"/><circle cx="${cx + dx + 1.6}" cy="${cy - 0.6}" r=".7" fill="#fff"/></g></g>`;
-const boca = (cy = 33) => `<path class="boca" d="M28.5 ${cy} q3.5 3 7 0" fill="none" stroke="#7a2e1f" stroke-width="1.6" stroke-linecap="round"/>`;
-const bochechas = (cy = 30) => `<circle cx="22.5" cy="${cy}" r="2.2" fill="#ff8a80" opacity=".45"/><circle cx="41.5" cy="${cy}" r="2.2" fill="#ff8a80" opacity=".45"/>`;
-const pernas = (calca, tenis = '#f4f4f5') => `<rect x="24" y="60" width="6.5" height="13" rx="3" fill="${calca}"/><rect x="33.5" y="60" width="6.5" height="13" rx="3" fill="${calca}"/>
-  <ellipse cx="26.5" cy="74.5" rx="5" ry="2.6" fill="${tenis}"/><ellipse cx="37.5" cy="74.5" rx="5" ry="2.6" fill="${tenis}"/>`;
-const corpo = (cor, sombra) => `<path d="M20 47 q12 -7 24 0 l1 15 q-13 4 -26 0z" fill="${cor}"/><path d="M20 58 q12 4 25 0 l0 4 q-13 4 -26 0z" fill="${sombra}"/>`;
+// A turma da Central: os personagens do curso (imagens em sefaz/turma/*.webp, recortadas por scripts/preparar-turma.py).
+// Cada um fica “vivo” na tela mesmo com a página parada: respira, balança, dá um pulinho de vez em quando
+// e faz a sua tarefa (fumaça, pena escrevendo, engrenagem girando…), sempre de frente para o aluno.
 
 export const TURMA = {
-  lia: {
-    nome: 'Lia', fala: 'Bora revisar?', cor: '#22c55e',
-    svg: () => `${pernas('#2563eb')}${corpo('#22c55e', '#16a34a')}
-      <path d="M14 15 q2 -12 18 -12 q16 0 18 12 l0 8 q-18 -8 -36 0z" fill="#3b2314"/><circle cx="47" cy="10" r="6" fill="#3b2314"/>
-      <circle cx="32" cy="26" r="15" fill="${PELE.clara}"/><path d="M17 22 q6 -12 20 -9 q9 2 11 9 q-14 -6 -31 0z" fill="#3b2314"/>
-      <rect x="17" y="15" width="30" height="3.4" rx="1.7" fill="#facc15"/>
-      ${olhos()}${bochechas()}${boca()}
-      <g class="objeto"><path d="M19 47 l13 3 l13 -3 l0 11 l-13 3 l-13 -3z" fill="#fff"/><path d="M32 50 l0 11" stroke="#cbd5e1" stroke-width="1.2"/>
-      <path d="M22 51 h7M22 54 h7M35 51 h7M35 54 h7" stroke="#94a3b8" stroke-width="1"/><circle cx="18.5" cy="52" r="3" fill="${PELE.clara}"/><circle cx="45.5" cy="52" r="3" fill="${PELE.clara}"/></g>`,
-  },
-  teo: {
-    nome: 'Téo', fala: 'Faz a conta comigo!', cor: '#f97316',
-    svg: () => `${pernas('#334155', '#ef4444')}${corpo('#f97316', '#ea580c')}
-      <circle cx="32" cy="26" r="15" fill="${PELE.morena}"/>
-      <g fill="#111827"><circle cx="20" cy="15" r="6"/><circle cx="27" cy="11" r="6.5"/><circle cx="35" cy="10.5" r="6.5"/><circle cx="43" cy="14" r="6"/><circle cx="46" cy="20" r="4"/><circle cx="18" cy="21" r="4"/></g>
-      ${olhos()}${bochechas()}${boca()}
-      <g class="objeto"><rect x="38" y="44" width="12" height="16" rx="2.5" fill="#1f2937"/><rect x="40" y="46" width="8" height="4" rx="1" fill="#a7f3d0"/>
-      <g fill="#9ca3af"><circle cx="41.3" cy="53" r="1.1"/><circle cx="44" cy="53" r="1.1"/><circle cx="46.7" cy="53" r="1.1"/><circle cx="41.3" cy="56.5" r="1.1"/><circle cx="44" cy="56.5" r="1.1"/><circle cx="46.7" cy="56.5" r="1.1" fill="#f97316"/></g>
-      <circle cx="38.5" cy="55" r="3" fill="${PELE.morena}"/></g>`,
-  },
-  graca: {
-    nome: 'Dona Graça', fala: 'Olha esse detalhe!', cor: '#a855f7',
-    svg: () => `${pernas('#4c1d95', '#1f2937')}${corpo('#a855f7', '#9333ea')}
-      <circle cx="32" cy="8" r="7" fill="#d1d5db"/><path d="M16 22 q2 -14 16 -14 q14 0 16 14 q-16 -5 -32 0z" fill="#d1d5db"/>
-      <circle cx="32" cy="26" r="15" fill="${PELE.media}"/><path d="M17 21 q8 -9 30 0 q-15 -4 -30 0z" fill="#e5e7eb"/>
-      ${olhos()}<g fill="none" stroke="#7c3aed" stroke-width="1.5"><circle cx="26" cy="25" r="5"/><circle cx="38" cy="25" r="5"/><path d="M31 25 h2"/></g>${bochechas(31)}${boca(34)}
-      <g class="objeto"><circle cx="16" cy="46" r="6.5" fill="#bae6fd" opacity=".75" stroke="#78350f" stroke-width="2"/><path d="M20.5 50.5 l5 5" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="25.5" cy="55.5" r="3" fill="${PELE.media}"/></g>`,
-  },
-  bit: {
-    nome: 'Bit', fala: 'Bip! Pergunta nova!', cor: '#38bdf8',
-    svg: () => `<rect x="24" y="61" width="6" height="11" rx="3" fill="#64748b"/><rect x="34" y="61" width="6" height="11" rx="3" fill="#64748b"/>
-      <ellipse cx="27" cy="74" rx="5" ry="2.5" fill="#334155"/><ellipse cx="37" cy="74" rx="5" ry="2.5" fill="#334155"/>
-      <rect x="19" y="45" width="26" height="18" rx="6" fill="#38bdf8"/><rect x="19" y="57" width="26" height="6" rx="3" fill="#0ea5e9"/><circle cx="32" cy="52" r="3" fill="#facc15"/>
-      <path class="antena" d="M32 10 v-6" stroke="#64748b" stroke-width="2"/><circle class="antena" cx="32" cy="3.5" r="2.6" fill="#f43f5e"/>
-      <rect x="15" y="10" width="34" height="30" rx="10" fill="#e2e8f0"/><rect x="19" y="14" width="26" height="21" rx="7" fill="#0f172a"/>
-      <g class="olhos"><rect x="23.5" y="20" width="5" height="8" rx="2.5" fill="#22d3ee"/><rect x="35.5" y="20" width="5" height="8" rx="2.5" fill="#22d3ee"/></g>
-      <path class="boca" d="M28.5 31 q3.5 2.4 7 0" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round"/>
-      <g class="objeto"><circle cx="50" cy="44" r="5.5" fill="#fde047"/><rect x="47.8" y="49" width="4.4" height="4" rx="1" fill="#94a3b8"/><path d="M50 36 v-3M56 38 l2 -2M44 38 l-2 -2" stroke="#fde047" stroke-width="1.6" stroke-linecap="round"/>
-      <rect x="44" y="50" width="6" height="5" rx="2.5" fill="#e2e8f0"/></g>`,
-  },
+  draco: { nome: 'Draco', fala: 'Grrr… essa é das boas!', tarefa: 'fumaca', acc: [74, 22] },
+  helena: { nome: 'Helena', fala: 'Bora revisar?', tarefa: 'pena', acc: [92, 36] },
+  bolota: { nome: 'Bolota', fala: 'Hora da pergunta!', tarefa: 'brilho', acc: [26, 2] },
+  pietra: { nome: 'Pietra', fala: 'Vamos consertar essa dúvida!', tarefa: 'engrenagem', acc: [8, 46] },
+  beto: { nome: 'Prof. Beto', fala: 'Olha esse detalhe!', tarefa: 'ideia', acc: [50, -14] },
+  kai: { nome: 'Kai', fala: 'Ajusta aqui comigo!', tarefa: 'faisca', acc: [92, 46] },
 };
-
 export const NOMES_TURMA = Object.keys(TURMA);
 
-// Volume 3D: cada cor vira um gradiente com luz no alto à esquerda e sombra embaixo à direita.
-const SEM_VOLUME = new Set(['#fff', '#1d2433']);
-function tom(hex, f) {
-  const n = parseInt(hex.slice(1), 16); const c = [n >> 16, (n >> 8) & 255, n & 255];
-  return `#${c.map((x) => Math.round(f > 0 ? x + (255 - x) * f : x * (1 + f)).toString(16).padStart(2, '0')).join('')}`;
-}
-function comVolume(markup) {
-  const cores = new Set();
-  const corpo = markup.replace(/fill="(#[0-9a-f]{6}|#[0-9a-f]{3})"/gi, (m, c) => {
-    const hex = c.length === 4 ? `#${[...c.slice(1)].map((x) => x + x).join('')}` : c.toLowerCase();
-    if (SEM_VOLUME.has(c.toLowerCase()) || hex === '#000000') return m;
-    cores.add(hex); return `fill="url(#v${hex.slice(1)})"`;
-  });
-  const defs = [...cores].map((h) => `<radialGradient id="v${h.slice(1)}" cx="34%" cy="28%" r="80%"><stop offset="0" stop-color="${tom(h, 0.42)}"/><stop offset=".5" stop-color="${h}"/><stop offset="1" stop-color="${tom(h, -0.38)}"/></radialGradient>`).join('');
-  return `<defs>${defs}</defs>${corpo}`;
-}
+const TAREFAS = {
+  fumaca: '<svg viewBox="0 0 30 40" width="30" height="40"><circle class="f1" cx="12" cy="34" r="4" fill="#cbd5e1"/><circle class="f2" cx="16" cy="34" r="5" fill="#e2e8f0"/><circle class="f3" cx="10" cy="34" r="3.5" fill="#94a3b8"/></svg>',
+  pena: '<svg viewBox="0 0 40 40" width="40" height="40"><rect x="4" y="12" width="26" height="24" rx="3" fill="#fff" stroke="#cbd5e1"/><path class="linha l1" d="M8 19 h18" stroke="#1e3a8a" stroke-width="2" stroke-linecap="round"/><path class="linha l2" d="M8 25 h14" stroke="#1e3a8a" stroke-width="2" stroke-linecap="round"/><path class="linha l3" d="M8 31 h16" stroke="#1e3a8a" stroke-width="2" stroke-linecap="round"/><path class="quill" d="M30 4 q8 2 4 12 l-8 14 l-1 -2 l6 -14 z" fill="#f8fafc" stroke="#94a3b8"/></svg>',
+  brilho: '<svg viewBox="0 0 40 30" width="40" height="30"><path class="b1" d="M8 4 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#fde047"/><path class="b2" d="M28 2 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5z" fill="#fef08a"/><path class="b3" d="M22 18 l1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2 -3 -3 -1.2 3 -1.2z" fill="#facc15"/></svg>',
+  engrenagem: '<svg viewBox="0 0 30 30" width="28" height="28"><g class="gira"><path d="M15 3 l2.2 3.4 4-.9 .6 4 3.8 1.6 -1.6 3.8 2 3.5 -3.6 1.8 -.4 4.1 -4 -.3 -2.6 3.2 -2.8 -3 -4 .7 -.8 -4 -3.7 -1.9 1.8 -3.7 -1.7 -3.7 3.8 -1.6 .7 -4 4 .9z" fill="#d97706"/><circle cx="15" cy="15" r="4.5" fill="#78350f"/></g></svg>',
+  ideia: '<svg viewBox="0 0 40 40" width="38" height="38"><g class="raios" stroke="#fde047" stroke-width="2.4" stroke-linecap="round"><path d="M20 2 v4M6 8 l3 3M34 8 l-3 3M3 21 h4M33 21 h4"/></g><circle class="lamp" cx="20" cy="20" r="9" fill="#fde047"/><rect x="16" y="28" width="8" height="6" rx="1.5" fill="#94a3b8"/></svg>',
+  faisca: '<svg viewBox="0 0 34 34" width="32" height="32"><g stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round"><path class="s1" d="M17 4 v6"/><path class="s2" d="M28 9 l-4 4"/><path class="s3" d="M30 20 h-6"/><path class="s4" d="M6 9 l4 4"/></g><circle class="s5" cx="17" cy="18" r="3" fill="#fef3c7"/></svg>',
+};
 
-// SVG do personagem; `classe` escolhe a animação (parado, comemora, triste).
+// Mantém o nome usado pelo app: devolve o personagem pronto (imagem + tarefa animada).
+// `tamanho` segue a escala antiga (largura do desenho); a altura final é tamanho × 1,45.
 export function personagemSVG(id, { tamanho = 56, classe = '', rotulo = true } = {}) {
-  const p = TURMA[id] || TURMA.lia;
-  return `<svg class="personagem p-${id} ${classe}" viewBox="0 0 64 78" width="${tamanho}" height="${Math.round(tamanho * 78 / 64)}" ${rotulo ? `role="img" aria-label="${p.nome}"` : 'aria-hidden="true"'}>
-    <ellipse class="sombra" cx="32" cy="76" rx="17" ry="2.6" fill="#000" opacity=".28"/><g class="corpo">${comVolume(p.svg())}
-    <ellipse cx="26" cy="17" rx="5.5" ry="3" fill="#fff" opacity=".28" transform="rotate(-25 26 17)"/></g></svg>`;
+  const p = TURMA[id] || TURMA.helena;
+  const h = Math.round(tamanho * 1.45);
+  return `<span class="personagem p-${id} ${classe}" style="height:${h}px" ${rotulo ? `role="img" aria-label="${p.nome}"` : 'aria-hidden="true"'}>
+    <span class="sombra"></span><span class="corpo"><img src="turma/${id}.webp" alt="" draggable="false" decoding="async"></span>
+    <span class="acc acc-${p.tarefa}" style="left:${p.acc[0]}%;top:${p.acc[1]}%">${TAREFAS[p.tarefa]}</span></span>`;
 }
 
 // Escolhe o personagem de uma posição da trilha (sempre o mesmo para a mesma posição).
-export const personagemDaPosicao = (i) => NOMES_TURMA[i % NOMES_TURMA.length];
+export const personagemDaPosicao = (i) => NOMES_TURMA[((i % NOMES_TURMA.length) + NOMES_TURMA.length) % NOMES_TURMA.length];

@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { AULAS } from '../sefaz/src/data/aulas.js';
 import { estadoInicial } from '../sefaz/src/logic/state.js';
 import { xpTotal } from '../sefaz/src/logic/plano.js';
@@ -49,10 +50,12 @@ test('embaralhar é estável e não perde itens', () => {
   assert.deepEqual([...jg.embaralhar(l, 7)].sort(), l);
 });
 
-test('turma: cada personagem vira um SVG com nome acessível e volume 3D', () => {
+test('turma: cada personagem tem nome acessível, imagem própria e uma tarefa animada', () => {
   for (const id of Object.keys(TURMA)) {
-    const svg = personagemSVG(id);
-    assert.match(svg, new RegExp(`aria-label="${TURMA[id].nome}"`));
-    assert.match(svg, /radialGradient/);
+    const html = personagemSVG(id);
+    assert.match(html, new RegExp(`aria-label="${TURMA[id].nome}"`));
+    assert.match(html, new RegExp(`src="turma/${id}.webp"`));
+    assert.ok(existsSync(new URL(`../sefaz/turma/${id}.webp`, import.meta.url)), `${id}.webp ausente`);
+    assert.match(html, /class="acc acc-/);
   }
 });
