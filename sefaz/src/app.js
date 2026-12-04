@@ -202,6 +202,7 @@ function rotear(p, q) {
 // ---------- eventos delegados ----------
 document.addEventListener('click', (e) => {
   const el = e.target.closest('[data-act]');
+  if (el?.dataset.act === 'trocarTema' && S) { e.preventDefault(); trocarTema(); return; }
   if (!el || !ctl[el.dataset.act]) return;
   e.preventDefault();
   ctl[el.dataset.act](el, e);
@@ -417,11 +418,26 @@ function renderChrome(atual) {
     <div class="acts">
       <a class="pill-stat ${of.estudouHoje ? 'on' : ''}" href="#/perfil" title="Ofensiva: dias seguidos com estudo"><span aria-hidden="true">${ICO.chama}</span><b class="num">${of.dias}</b><span class="sr-only"> ${of.dias === 1 ? 'dia' : 'dias'} de ofensiva</span></a>
       <a class="pill-stat xp" href="#/perfil" title="XP: pontos de prática"><span aria-hidden="true">${ICO.raio}</span><b class="num">${xp}</b><span class="sr-only"> XP</span></a>
+      ${botaoTema()}
       <a class="icon-btn" href="#/ajustes" aria-label="Ajustes" ${atual === 'ajustes' ? 'aria-current="page"' : ''}>${ICON.ajustes}</a>
       <a class="avatar-link" href="#/perfil" aria-label="Seu perfil: ${esc(nomePerfil())}" ${atual === 'perfil' ? 'aria-current="page"' : ''}>${avatarHTML()}</a></div>`;
   const due = vencidos(S.revisoes, hoje()).length;
   const itens = [['hoje', 'Hoje'], ['trilha', 'Trilha'], ['revisoes', 'Revisões'], ['simulados', 'Simulados'], ['caderno', 'Caderno']];
   nav.innerHTML = itens.map(([id, n]) => `<a href="#/${id}" ${atual === id ? 'aria-current="page"' : ''}>${ICON[id]}<span>${n}</span>${id === 'revisoes' && due ? `<span class="count"><span class="sr-only">, </span>${due}<span class="sr-only"> para hoje</span></span>` : ''}</a>`).join('');
+}
+
+// Botão de tema no topo: alterna Automático (segue o aparelho) → Claro → Escuro.
+const TEMAS = { sistema: ['Automático', '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>'],
+  claro: ['Claro', '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>'],
+  escuro: ['Escuro', '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'] };
+const PROX_TEMA = { sistema: 'claro', claro: 'escuro', escuro: 'sistema' };
+function trocarTema() {
+  const t = PROX_TEMA[S.ajustes.tema] || 'claro'; S.ajustes.tema = t;
+  salvar(`Tema: ${TEMAS[t][0]}${t === 'sistema' ? ' (segue o aparelho)' : ''}.`); aplicarAjustes(); render();
+}
+function botaoTema() {
+  const t = TEMAS[S?.ajustes?.tema] ? S.ajustes.tema : 'sistema';
+  return `<button type="button" class="icon-btn btn-tema" data-act="trocarTema" aria-label="Tema: ${TEMAS[t][0]}. Tocar muda para ${TEMAS[PROX_TEMA[t]][0]}" title="Tema: ${TEMAS[t][0]}">${TEMAS[t][1]}</button>`;
 }
 
 // Rodapé: Termos e Cancelamento ficam desligados até haver texto aprovado (o app não tem cobrança).

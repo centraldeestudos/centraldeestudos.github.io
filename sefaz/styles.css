@@ -954,3 +954,5 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 @keyframes pulsaLuz { 0%,100% { opacity: .75; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.04); } }
 .bau-raios { animation: raios 2.2s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .bau-luz, .bau-raios, .bau-tranca { animation: none !important; } }
+/* v64: botão de tema no topo (Automático → Claro → Escuro) */
+@media (max-width: 420px) { .topbar .acts .icon-btn { min-width: 36px; padding: 0 .2rem; } .topbar .acts { gap: 0; } .brand-t { font-size: 1.02rem; } .topbar .pill-stat { padding-inline: .3rem; } }
