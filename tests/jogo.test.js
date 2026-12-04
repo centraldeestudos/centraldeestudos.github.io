@@ -54,7 +54,7 @@ test('turma: cada personagem tem nome acessível, imagem própria e uma tarefa a
   for (const id of Object.keys(TURMA)) {
     const html = personagemSVG(id);
     assert.match(html, new RegExp(`aria-label="${TURMA[id].nome}"`));
-    assert.match(html, new RegExp(`src="turma/${id}.webp"`));
+    assert.match(html, new RegExp(`src="turma/(${id}|anim/${id}-[a-z]+)\\.webp"`)); // animado mostra só a animação
     assert.ok(existsSync(new URL(`../sefaz/turma/${id}.webp`, import.meta.url)), `${id}.webp ausente`);
     assert.match(html, /class="acc acc-/);
   }

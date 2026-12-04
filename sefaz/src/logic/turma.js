@@ -3,6 +3,7 @@
 // e faz a sua tarefa (fumaça, pena escrevendo, engrenagem girando…), sempre de frente para o aluno.
 
 import { PROPORCAO } from '../data/poses-turma.js';
+import { ANIM } from '../data/animacoes-turma.js';
 
 export const TURMA = {
   draco: { nome: 'Draco', fala: 'Grrr… essa é das boas!', tarefa: 'fumaca', acc: [74, 22] },
@@ -38,8 +39,13 @@ export function personagemSVG(id, { tamanho = 56, classe = '', rotulo = true } =
   const p = TURMA[id];
   const h = Math.round(tamanho * 1.45);
   const w = Math.round(h * (PROPORCAO[id] || 0.45));
-  return `<span class="personagem p-${id} ${classe}" data-id="${id}" style="height:${h}px;width:${w}px" ${rotulo ? `role="img" aria-label="${p.nome}"` : 'aria-hidden="true"'}>
-    <span class="sombra"></span><span class="corpo"><img src="turma/${id}.webp" alt="" draggable="false" decoding="async"></span>
+  // Quem tem animação de verdade aparece só com ela (repete sem emenda); os outros usam a imagem parada + poses.
+  const mov = ANIM[id] && Object.keys(ANIM[id])[0];
+  const m = mov && ANIM[id][mov];
+  const img = m ? `<img src="turma/anim/${id}-${mov}.webp" style="height:${m.e * 100}%;translate:${-m.cx * 100}% ${m.b * 100}%" alt="" draggable="false" decoding="async">`
+    : `<img src="turma/${id}.webp" alt="" draggable="false" decoding="async">`;
+  return `<span class="personagem p-${id} ${m ? 'animado' : ''} ${classe}" data-id="${id}" style="height:${h}px;width:${w}px" ${rotulo ? `role="img" aria-label="${p.nome}"` : 'aria-hidden="true"'}>
+    <span class="sombra"></span><span class="corpo">${img}</span>
     <span class="acc acc-${p.tarefa}" style="left:${p.acc[0]}%;top:${p.acc[1]}%">${TAREFAS[p.tarefa]}</span></span>`;
 }
 

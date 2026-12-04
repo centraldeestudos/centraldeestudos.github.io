@@ -956,6 +956,7 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 @media (prefers-reduced-motion: reduce) { .bau-luz, .bau-raios, .bau-tranca { animation: none !important; } }
 /* v64: botão de tema no topo (Automático → Claro → Escuro) */
 @media (max-width: 420px) { .topbar .acts .icon-btn { min-width: 36px; padding: 0 .2rem; } .topbar .acts { gap: 0; } .brand-t { font-size: 1.02rem; } .topbar .pill-stat { padding-inline: .3rem; } }
-/* v65: animação de verdade da turma (turma/anim/*.webp): pausa o “respira/olha” e a tarefa enquanto anima */
-.personagem.animando .corpo { animation: none !important; }
-.personagem.animando .acc { opacity: 0; transition: opacity .2s; }
+/* v65: personagem com animação de verdade (turma/anim/*.webp): só a animação, sem o balanço da imagem parada nem a tarefa */
+.personagem.animado .corpo { animation: none !important; }
+.personagem.animado .acc { display: none; }
+.personagem.animado.pula .corpo, .personagem.animado.comemora .corpo { animation: pula .55s cubic-bezier(.3,1.6,.5,1) 3 !important; }

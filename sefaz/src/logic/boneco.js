@@ -38,34 +38,30 @@ async function pose(b, nome, olhar = null) {
 
 const tem = (b, p) => !!POSES[b.id]?.[p];
 
-// Animação de verdade (vídeo da OpenArt sem fundo, em WebP): começa e termina na pose parada,
-// então a troca é invisível. Só baixa a animação na 1ª vez que o personagem a usa.
-const carregadas = new Map();
-function carregarAnim(url) {
-  if (!carregadas.has(url)) carregadas.set(url, new Promise((ok) => { const i = new Image(); i.onload = () => ok(true); i.onerror = () => ok(false); i.src = url; }));
-  return carregadas.get(url);
-}
-async function animar(b) {
-  const movs = Object.keys(ANIM[b.id] || {});
-  if (!movs.length) return;
-  const mov = movs[Math.floor(Math.random() * movs.length)];
+// Animação de verdade (vídeo da OpenArt sem fundo, em WebP): o personagem animado mostra SÓ ela, repetindo.
+// Cada animação começa e termina na mesma pose, então a repetição não tem emenda; quando há mais de um
+// movimento, troca de movimento ao fim de cada volta.
+function aplicarMov(b, mov) {
   const m = ANIM[b.id][mov];
-  const url = `turma/anim/${b.id}-${mov}.webp`;
-  if (!(await carregarAnim(url)) || !b.el.isConnected) return;
-  await pose(b, 'frente');
-  b.el.classList.add('animando');
   b.img.style.height = `${m.e * 100}%`;
   b.img.style.translate = `${-m.cx * 100}% ${m.b * 100}%`;
-  b.img.style.transform = '';
-  b.img.src = `${url}#${Date.now()}`; // o fragmento faz a animação recomeçar do 1º quadro
-  await ESPERA(m.ms - 60);
-  b.img.src = srcPose(b.id, 'frente');
-  b.img.style.height = '100%'; b.img.style.translate = '';
-  b.el.classList.remove('animando');
+  b.img.src = `turma/anim/${b.id}-${mov}.webp#${Date.now()}`; // o fragmento faz recomeçar do 1º quadro
+  return m.ms;
+}
+function cicloAnim(b) {
+  clearTimeout(b.relogio);
+  if (!b.el.isConnected) return;
+  if (reduzido()) { b.img.src = srcPose(b.id, 'frente'); b.img.style.height = '100%'; b.img.style.translate = ''; b.parado = true; return; }
+  const movs = Object.keys(ANIM[b.id]);
+  if (movs.length < 2 && !b.parado) return; // um só movimento: o próprio WebP repete sozinho
+  b.parado = false;
+  const mov = movs.length < 2 ? movs[0] : movs.filter((x) => x !== b.mov)[Math.floor(Math.random() * (movs.length - 1))];
+  b.mov = mov;
+  const ms = aplicarMov(b, mov);
+  b.relogio = setTimeout(() => cicloAnim(b), ms * (Math.random() < 0.5 ? 1 : 2));
 }
 
 const ACOES = {
-  animar,
   async virar(b) { // de frente → de lado → de costas → do outro lado → de frente
     if (!tem(b, 'costas')) return;
     if (tem(b, 'lado')) { await pose(b, 'lado', 'd'); await ESPERA(260); }
@@ -114,10 +110,9 @@ const ACOES = {
       { duration: 700, easing: 'ease-out' }).finished.catch(() => {});
   },
 };
-const PESOS = [['animar', 0], ['virar', 3], ['olharLados', 3], ['olharCima', 2], ['abaixar', 2], ['correr', 2], ['falar', 3], ['pular', 1]];
+const PESOS = [['virar', 3], ['olharLados', 3], ['olharCima', 2], ['abaixar', 2], ['correr', 2], ['falar', 3], ['pular', 1]];
 function sortearAcao(b) {
-  const pesos = ANIM[b.id] ? PESOS.map(([n, p]) => [n, n === 'animar' ? 9 : p]) : PESOS; // quem tem animação usa mais ela
-  const ok = pesos.filter(([n, p]) => p > 0 && n !== b.ultima);
+  const ok = PESOS.filter(([n]) => n !== b.ultima);
   let t = Math.random() * ok.reduce((s, [, p]) => s + p, 0);
   for (const [n, p] of ok) { t -= p; if (t <= 0) return n; }
   return ok[0][0];
@@ -138,6 +133,7 @@ function tique() {
   const agora = performance.now();
   for (const b of vivos) {
     if (!b.el.isConnected) { vivos.delete(b); visiveis?.unobserve(b.el); continue; }
+    if (b.anim) continue; // animado: o ciclo próprio cuida dele
     if (!b.visivel || b.ocupado || agora < b.proxima) continue;
     if (b.el.classList.contains('comemora') || b.el.classList.contains('triste')) continue;
     agir(b);
@@ -151,6 +147,7 @@ function ligar(el) {
     proxima: performance.now() + sorteio(1200, 5000), ultima: null, carregando: null };
   if (!b.img) return;
   el._boneco = b; vivos.add(b); visiveis?.observe(el);
+  if (ANIM[b.id]) { b.anim = true; b.mov = Object.keys(ANIM[b.id])[0]; b.relogio = setTimeout(() => cicloAnim(b), ANIM[b.id][b.mov].ms); if (reduzido()) cicloAnim(b); }
 }
 
 // Liga todos os personagens que aparecerem na página (depois de cada render).
@@ -164,4 +161,4 @@ export function animarTurma(raiz = document.body) {
 }
 
 // Pede uma ação já (ex.: ao tocar no personagem).
-export function acaoJa(el, nome) { const b = el?._boneco; if (b && ACOES[nome]) agir(b, nome); }
+export function acaoJa(el, nome) { const b = el?._boneco; if (b && !b.anim && ACOES[nome]) agir(b, nome); }
