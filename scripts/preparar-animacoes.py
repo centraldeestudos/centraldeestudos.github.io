@@ -14,11 +14,13 @@ SAIDA = os.path.join(RAIZ, 'sefaz', 'turma', 'anim')
 META = os.path.join(RAIZ, 'scripts', 'animacoes-meta.json')
 MAPA = os.path.join(RAIZ, 'sefaz', 'src', 'data', 'animacoes-turma.js')
 FPS, ALT = 10, 300
+PULAR = {'clara-falar': 3}  # quadros do começo e do fim com defeito (ex.: reflexo no chão) que ficam de fora
 ses = None
 
 
 def mascara(im):
     m = np.array(remove(im, session=ses, only_mask=True))
+    m[m < 100] = 0  # tira sombras e reflexos meio transparentes (o “fantasma” no chão)
     m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
     n, lab, st, _ = cv2.connectedComponentsWithStats((m > 128).astype(np.uint8))
     if n > 1:  # fica só com a figura (e pedaços grandes dela), sem sujeira solta
@@ -36,6 +38,8 @@ def processar(video):
     quadros = []
     for f in sorted(glob.glob(f'{d}/f*.png')):
         im = Image.open(f).convert('RGB'); im.putalpha(mascara(im)); quadros.append(im)
+    k = PULAR.get(f'{pid}-{mov}', 0)
+    if k: quadros = quadros[k:-k]
     caixas = [q.getbbox() for q in quadros]
     x0 = min(b[0] for b in caixas); y0 = min(b[1] for b in caixas); x1 = max(b[2] for b in caixas); y1 = max(b[3] for b in caixas)
     b0 = caixas[0]  # o 1º quadro é a pose parada (a mesma imagem do app)
