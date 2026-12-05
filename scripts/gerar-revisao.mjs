@@ -96,7 +96,7 @@ DISCIPLINAS.forEach((d, idx) => {
   const pts = POR_MATERIA[d.id] || [];
   const bd = d.id === 'TI';
   let corpo = `<h1>Central de Estudos — Pacote de revisão</h1><p style="font-size:15pt"><b>${esc(d.nome)}</b></p>
-  <p class="meta">Gerado em ${HOJE} a partir do conteúdo publicado (versão v69). Curso baseado no edital SEFAZ-BA 2022 (SAEB nº 001/2022).</p>
+  <p class="meta">Gerado em ${HOJE} a partir do conteúdo publicado (versão v70). Curso baseado no edital SEFAZ-BA 2022 (SAEB nº 001/2022).</p>
   <div class="aviso"><p><b>Para o(a) revisor(a).</b> Este material foi escrito por um assistente de inteligência artificial e conferido contra as fontes citadas em cada aula, mas ainda não teve revisão humana. Pedimos que confira:</p>
   <ol><li>se o conteúdo está correto e atualizado (leis, números, prazos, fórmulas);</li><li>se as fontes citadas dizem o que a aula afirma;</li><li>se cada questão tem uma única alternativa correta e se os comentários de todas as alternativas estão certos;</li><li>se o exercício interativo ensina o certo;</li><li>se a linguagem está clara para estudantes do ensino médio ao concurso.</li></ol>
   <p>Anote as correções na ficha ao fim de cada aula (ou direto no arquivo Word, com controle de alterações). Ao terminar, preencha a ficha geral abaixo.</p></div>
@@ -126,7 +126,7 @@ DISCIPLINAS.forEach((d, idx) => {
 });
 
 // Auditoria completa
-const audit = `<h1>Central de Estudos — Auditoria do conteúdo</h1><p class="meta">Levantamento de ${HOJE}, versão v69. Tudo o que precisa ser conferido antes de o app ser considerado pronto.</p>
+const audit = `<h1>Central de Estudos — Auditoria do conteúdo</h1><p class="meta">Levantamento de ${HOJE}, versão v70. Tudo o que precisa ser conferido antes de o app ser considerado pronto.</p>
 <h2 class="semquebra">1. Pontos gerais</h2>${GERAIS.map(pontoHTML).join('')}
 <h2>2. Normas que mudaram depois do edital de 2022</h2>${tabelaMudancas()}
 <h2>3. Pontos por matéria</h2>${DISCIPLINAS.map((d) => `<h3>${esc(d.nome)}</h3>${(POR_MATERIA[d.id] || []).map(pontoHTML).join('') || '<p>Nenhum ponto específico.</p>'}`).join('')}
@@ -143,7 +143,7 @@ const audit = `<h1>Central de Estudos — Auditoria do conteúdo</h1><p class="m
 writeFileSync(new URL('AUDITORIA.html', OUT), pagina('Auditoria — Central de Estudos', audit));
 
 // Leia-me
-const leia = `<h1>Pacotes de revisão — Central de Estudos</h1><p class="meta">Gerado em ${HOJE} (versão v69).</p>
+const leia = `<h1>Pacotes de revisão — Central de Estudos</h1><p class="meta">Gerado em ${HOJE} (versão v70).</p>
 <h2 class="semquebra">O que levar a cada professor</h2><p>Cada matéria tem um arquivo próprio, em duas versões com o mesmo conteúdo: <b>.docx</b> (Word, para o professor anotar com controle de alterações) e <b>.html</b> (abre no navegador e imprime bem).</p>
 <table><tr><th>Arquivo</th><th>Matéria</th><th>Aulas</th><th>Questões espelho</th><th>Pontos de atenção</th></tr>${resumo.map(([f, n, a, e, p]) => `<tr><td>${esc(f)}</td><td>${esc(n)}</td><td>${a}</td><td>${e}</td><td>${p}</td></tr>`).join('')}</table>
 <h2 class="semquebra">Como cada pacote está organizado</h2><ol><li>Capa com instruções ao revisor, pontos de atenção da matéria, normas que mudaram e ficha geral para assinatura.</li><li>Parte 1: cada aula completa (objetivo, explicação em três camadas, comparação e seus limites, definição, exemplo resolvido, exercício interativo com respostas, as 3 questões com gabarito e comentário de todas as alternativas, erros frequentes, revisão rápida, fontes com links) e uma ficha de revisão.</li><li>Parte 2: questões espelho da matéria.</li><li>Informática tem ainda a Parte 3, com as microlições de Banco de dados.</li></ol>

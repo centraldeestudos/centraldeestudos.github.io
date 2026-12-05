@@ -42,13 +42,20 @@ export function maiorOfensiva(s) {
 }
 
 // XP premia prática e acerto demonstrado, não tempo de tela.
+const SO_ACERTO = ['personagem', 'bau'];
 export const XP = { acertoNova: 10, acertoRepetida: 5, tentativa: 1, licao: 20, revisao: 5 };
 export function xpTotal(s) {
+  // XP em dobro nos dias em que o aluno abriu um baú (s.xpDobro); vale só para o que foi ganho naquele dia.
+  const dobro = new Set(s.xpDobro || []);
+  const m = (d) => (d && dobro.has(String(d).slice(0, 10)) ? 2 : 1);
   let xp = 0;
-  for (const t of s.tentativas || []) xp += t.correta ? (t.nova ? XP.acertoNova : XP.acertoRepetida) : XP.tentativa;
-  xp += Object.values(s.licoes || {}).filter((l) => l.concluidaEm).length * XP.licao;
-  for (const r of Object.values(s.revisoes || {})) xp += (r.historico || []).filter((h) => h.tipo === 'revisao').length * XP.revisao;
-  for (const b of s.bonus || []) xp += b.xp || 0; // baús, perguntas relâmpago e desafios de pares
+  for (const t of s.tentativas || []) {
+    const so = SO_ACERTO.includes(t.contexto); // rodadas da turma e desafio do baú: XP só dos acertos
+    xp += (t.correta ? (t.nova ? XP.acertoNova : XP.acertoRepetida) : so ? 0 : XP.tentativa) * m(t.data);
+  }
+  for (const l of Object.values(s.licoes || {})) if (l.concluidaEm) xp += XP.licao * m(l.concluidaEm);
+  for (const r of Object.values(s.revisoes || {})) for (const h of r.historico || []) if (h.tipo === 'revisao') xp += XP.revisao * m(h.data);
+  for (const b of s.bonus || []) xp += (b.xp || 0) * m(b.data); // baús, desafios de pares
   return xp;
 }
 

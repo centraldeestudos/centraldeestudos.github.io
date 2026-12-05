@@ -12,6 +12,7 @@ import { audioDaCamada } from './logic/narracao.js';
 import { personagemSVG, personagemDaPosicao, TURMA } from './logic/turma.js';
 import { animarTurma } from './logic/boneco.js';
 import * as jg from './logic/jogo.js';
+import { marcarPegadinhas } from './data/pegadinhas.js';
 import { labHTML, estadoLab, labClassificar, labSequenciar, labLimpar, labValor } from './logic/lab.js';
 import { AULAS, QUESTOES_AULAS, aula as aulaPorId, aulasDoTopico } from './data/aulas.js';
 import { REMEDIOS, TRIAGEM, CASOS } from './data/aula-const-02.js';
@@ -52,6 +53,7 @@ const LETRAS = 'ABCDE';
 const ESPELHO_ID = new Map([...QUESTOES_ESPELHO, ...LOTES_EXTRA, ...QUESTOES_AULAS].map((q) => [q.id, q]));
 function questao(id) { return questaoLicao(id) || ESPELHO_ID.get(id); }
 function todasQuestoes() { return [...QUESTOES, ...QUESTOES_AULAS, ...QUESTOES_ESPELHO, ...LOTES_EXTRA]; }
+marcarPegadinhas(todasQuestoes());
 function rotuloProva(id) { const pp = PROVAS.find((x) => x.id === id); return pp ? (pp.rotulo || `${pp.orgao} ${pp.ano}`) : ''; }
 
 function carregar() {
@@ -106,7 +108,7 @@ const ICON = {
 };
 
 // ---------- sessões de estudo (tempo real medido) ----------
-const ROTAS_SESSAO = { licao: 'licao', aula: 'aula', revisao: 'revisao', 'simulados/mini': 'mini', 'simulados/espelho': 'espelho', 'simulados/discursiva': 'discursiva', 'questoes/praticar': 'banco', pares: 'pares' };
+const ROTAS_SESSAO = { licao: 'licao', aula: 'aula', revisao: 'revisao', 'simulados/mini': 'mini', 'simulados/espelho': 'espelho', 'simulados/pegadinha': 'pegadinha', 'simulados/discursiva': 'discursiva', 'questoes/praticar': 'banco', pares: 'pares' };
 function tipoSessao(partes) {
   const chave2 = partes.slice(0, 2).join('/');
   return ROTAS_SESSAO[chave2] || ROTAS_SESSAO[partes[0]] || null;
@@ -182,6 +184,7 @@ function rotear(p, q) {
     case 'simulados':
       if (p[1] === 'mini') return q.get('resultado') ? viewResultadoSimulado(q.get('resultado')) : viewSimulado('mini');
       if (p[1] === 'espelho') return viewSimulado('espelho');
+      if (p[1] === 'pegadinha') return viewSimulado('pegadinha');
       if (p[1] === 'resultado') return viewResultadoSimulado(p[2]);
       if (p[1] === 'historico') return viewHistorico();
       if (p[1] === 'discursiva') return viewDiscursiva(p[2]);
@@ -272,6 +275,7 @@ function feedbackHTML(q, t) {
   return `<section aria-label="Correção" id="correcao">
     <p class="small muted">${esc(q.enunciado)}</p>
     ${fb}${chute}
+    ${q.armadilha ? `<div class="info-box"><strong>A pegadinha:</strong> ${esc(q.armadilha)}</div>` : ''}
     ${q.simples ? `<div class="info-box"><strong>Jeito simples de entender:</strong> ${esc(q.simples)}</div>` : ''}
     <h3>Comentário de todas as alternativas</h3>
     <ol class="clean alts-review">${q.alternativas.map((a, i) => `<li class="${a.correta ? 'gab' : ''} ${i === t.escolha ? 'marcada' : ''}">
@@ -665,8 +669,8 @@ function viewDisciplina(id) {
   const estados = d.topicos.map((t) => estadoTopico(t));
   const aulasDisc = d.topicos.flatMap((t) => aulasDoTopico(t.id));
   ctl.abrirNo = (el) => { noAberto = noAberto === Number(el.dataset.i) ? null : Number(el.dataset.i); som('clique'); render(); };
-  ctl.tocarPersonagem = (el) => tocarPersonagem(el, d, Number(el.dataset.pos), aulasDisc);
-  ctl.abrirBau = (el) => abrirBau(el, el.dataset.id, el.dataset.livre === '1');
+  ctl.tocarPersonagem = (el) => tocarPersonagem(el, d, Number(el.dataset.pos));
+  ctl.abrirBau = (el) => abrirBau(el, el.dataset.id, el.dataset.livre === '1', d, Number(el.dataset.pos));
   const linhas = [];
   let k = 0;
   d.topicos.forEach((t, i) => {
@@ -685,13 +689,14 @@ function viewDisciplina(id) {
     linhas.push(`<li style="--x:${x}" class="${aberto ? 'aberto' : ''}${recem ? ' recem' : ''}${balao ? ' com-balao' : ''}">${e.href ? `<button class="no-btn" data-act="abrirNo" data-i="${i}" aria-expanded="${aberto}">${no}</button>` : `<span class="sem-link">${no}</span>`}
       ${aberto ? popoverNo(t, e, aula, est, fg) : ''}</li>`);
     if (i % 3 === 1) { // um personagem da turma ao lado da trilha
-      const pid = personagemDaPosicao(Math.floor(i / 3) + d.id.length); const ganhou = jg.jaGanhou(S, 'personagem', `${d.id}-${i}`, hoje());
-      linhas.push(`<li class="turma-li" style="--x:${x > 0 ? -2 : x < 0 ? 2 : 2.7}"><button class="turma ${ganhou ? 'feito' : 'novo'}" data-act="tocarPersonagem" data-pos="${i}" aria-label="${TURMA[pid].nome}: pergunta relâmpago${ganhou ? ' (já respondida hoje)' : `, vale ${jg.XP_BONUS.personagem} XP`}">
-        ${ganhou ? '' : `<span class="balao-mini">+${jg.XP_BONUS.personagem} XP</span>`}${personagemSVG(pid, { tamanho: 74, rotulo: false })}</button></li>`);
+      const pid = personagemDaPosicao(Math.floor(i / 3) + d.id.length); const rid = `${d.id}-${i}`; const feitaHoje = jg.rodadaFeitaHoje(S, rid, hoje());
+      const est5 = jg.estrelasPersonagem(S, rid); const nAc = est5.filter(Boolean).length;
+      linhas.push(`<li class="turma-li" style="--x:${x > 0 ? -2 : x < 0 ? 2 : 2.7}"><button class="turma ${feitaHoje ? 'feito' : 'novo'}" data-act="tocarPersonagem" data-pos="${i}" aria-label="${TURMA[pid].nome}: rodada de 5 questões${S.rodadas?.[rid] ? `, última rodada: ${nAc} de 5 acertos` : ''}">
+        ${feitaHoje ? '' : '<span class="balao-mini">5 questões</span>'}${personagemSVG(pid, { tamanho: 74, rotulo: false })}<span class="estrelas-turma" aria-hidden="true">${est5.map((on) => `<i class="${on ? 'on' : ''}">${ESTRELA_MINI}</i>`).join('')}</span></button></li>`);
     }
     if (i % 5 === 4) { // baú: abre quando as aulas anteriores estão concluídas
       const bid = `${d.id}-bau-${i}`; const aberto2 = jg.jaGanhou(S, 'bau', bid); const livre = estados.slice(0, i + 1).every((x2) => x2.cls === 'feito');
-      linhas.push(`<li class="bau-li" style="--x:${ZIG[k % ZIG.length]}"><button class="bau ${aberto2 ? 'aberto' : livre ? 'livre' : 'trancado'}" data-act="abrirBau" data-id="${bid}" data-livre="${livre ? 1 : 0}" aria-label="Baú ${aberto2 ? 'já aberto' : livre ? `pronto para abrir: ${jg.XP_BONUS.bau} XP` : 'trancado: conclua as aulas anteriores'}">${bauSVG(aberto2)}</button></li>`);
+      linhas.push(`<li class="bau-li" style="--x:${ZIG[k % ZIG.length]}"><button class="bau ${aberto2 ? 'aberto' : livre ? 'livre' : 'trancado'}" data-act="abrirBau" data-id="${bid}" data-pos="${i}" data-livre="${livre ? 1 : 0}" aria-label="Baú ${aberto2 ? 'já aberto' : livre ? `pronto para abrir: desafio de 3 questões, ${jg.XP_BONUS.bau} XP e XP em dobro hoje` : 'trancado: conclua as aulas anteriores'}">${bauSVG(aberto2)}</button></li>`);
       k += 1;
     }
   });
@@ -702,7 +707,7 @@ function viewDisciplina(id) {
   </section>
   <div class="trilha-stats" aria-label="Seu progresso"><span>${ICO.chama}<b>${pl.ofensiva(S, hoje()).dias}</b></span><span>${ICO.raio}<b>${pl.xpTotal(S)}</b> XP</span><span>${ICO.estrela}<b>${aulasDisc.reduce((t, a) => t + jg.estrelasAula(S, a.id), 0)}</b>/${aulasDisc.length * 3}</span></div>
   <ol class="clean caminho" aria-label="Caminho de tópicos de ${esc(d.nome)}">${linhas.join('')}</ol>
-  <p class="small muted" style="text-align:center">Toque nas bolinhas para começar · toque na turma para uma pergunta relâmpago · baús abrem quando você conclui as aulas antes deles</p>
+  <p class="small muted" style="text-align:center">Toque nas bolinhas para começar · toque na turma para 5 questões do trecho (estrela amarela = acerto) · baús abrem com um desafio de 3 questões e dão XP em dobro no dia</p>
   ${d.notas.length ? `<details class="card"><summary>Notas sobre o edital (${d.notas.length})</summary><ul class="small">${d.notas.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></details>` : ''}
   <details class="card"><summary>Detalhes dos tópicos</summary><ul class="clean">${d.topicos.map((t) => {
     const ls = licoesDoTopico(t.id); const as = aulasDoTopico(t.id);
@@ -785,40 +790,73 @@ function ganhoXP(el, xp) {
   som('estrela'); explodir(el, { quantidade: 45 });
 }
 
-function tocarPersonagem(el, d, pos, aulasDisc) {
+// Quiz curto numa folha (rodada da turma e desafio do baú). Cada resposta vira tentativa real.
+function quizFolha({ pid, cabeca, ids, contexto, aoTerminar }) {
+  const p = TURMA[pid]; const res = []; let i = 0;
+  const f = folha('<div id="quiz"></div>');
+  const caixa = f.querySelector('#quiz');
+  const estrelas = () => `<span class="estrelas-turma grande" aria-label="${res.filter(Boolean).length} acertos">${ids.map((_, n) => `<i class="${res[n] ? 'on' : ''}">${ESTRELA_MINI}</i>`).join('')}</span>`;
+  const passo = () => {
+    if (i >= ids.length) { caixa.innerHTML = aoTerminar(res, estrelas()); return; }
+    const q = questao(ids[i]);
+    caixa.innerHTML = `<button class="icon-btn folha-x" data-fechar aria-label="Fechar">✕</button>
+      <div class="fala-linha">${personagemSVG(pid, { tamanho: 64 })}<div class="balao">${esc(p.fala)} <span class="small muted">${cabeca}</span></div></div>
+      <div class="split" style="margin:.5rem 0"><span class="kicker">Questão ${i + 1} de ${ids.length} · ${esc(q.topico)}</span>${estrelas()}</div>
+      <p class="prompt" style="font-size:1.05rem;margin:.3rem 0 .6rem">${esc(q.enunciado)}</p>
+      <div class="relampago">${q.alternativas.map((o, n) => `<button class="opt" data-op="${n}"><b>${LETRAS[n]})</b> ${esc(o.texto)}</button>`).join('')}</div>
+      <div id="quiz-fb" role="status"></div>`;
+    caixa.querySelectorAll('.relampago .opt').forEach((btn) => btn.addEventListener('click', () => {
+      const escolha = Number(btn.dataset.op); const t = st.registrarTentativa(S, q, { escolha, confianca: 'duvida', duracaoMs: 0, data: hoje(), quando: new Date().toISOString(), contexto });
+      res[i] = t.correta; salvar();
+      caixa.querySelectorAll('.relampago .opt').forEach((x) => { x.disabled = true; if (q.alternativas[Number(x.dataset.op)].correta) x.classList.add('certa'); });
+      if (t.correta) { som('acerto'); caixa.querySelector('.fala-linha .personagem')?.classList.add('comemora'); } else { btn.classList.add('errada', 'treme'); som('erro'); }
+      const gab = q.alternativas.find((x) => x.correta);
+      caixa.querySelector('#quiz-fb').innerHTML = `<div class="fb ${t.correta ? 'ok' : 'bad'}"><span aria-hidden="true">${t.correta ? '✓' : '✗'}</span><span>${t.correta ? 'Isso!' : `A resposta é ${LETRAS[q.alternativas.indexOf(gab)]}.`} ${esc(q.alternativas[escolha].comentario || '')}</span></div>
+        ${q.armadilha ? `<p class="info-box"><b>A pegadinha:</b> ${esc(q.armadilha)}</p>` : ''}
+        <button class="btn primary block" id="quiz-prox">${i + 1 < ids.length ? 'Próxima' : 'Ver resultado'}</button>`;
+      caixa.querySelector('#quiz-prox').addEventListener('click', () => { i += 1; passo(); });
+    }));
+  };
+  passo();
+  return f;
+}
+const questoesFeitas = () => new Set(S.tentativas.map((t) => t.questao));
+
+function tocarPersonagem(el, d, pos) {
   const pid = personagemDaPosicao(Math.floor(pos / 3) + d.id.length); const p = TURMA[pid];
-  const id = `${d.id}-${pos}`; const ja = jg.jaGanhou(S, 'personagem', id, hoje());
-  const estudadas = aulasDisc.filter((a) => S.licoes[a.id]?.concluidaEm);
-  const perto = aulasDisc[Math.min(aulasDisc.length - 1, Math.floor(pos / 1))] || aulasDisc[0];
-  const base = estudadas.length ? estudadas[jg.sementeDe(id + hoje()) % estudadas.length] : perto;
-  const q = base && jg.perguntaRelampago(base, aulasDisc.filter((a) => a !== base), jg.sementeDe(id + hoje()));
+  const id = `${d.id}-${pos}`;
+  const trecho = jg.topicosDoTrecho(d.topicos, pos - 1, pos + 1);
+  const ids = jg.escolherQuestoes(todasQuestoes(), trecho, { semente: jg.sementeDe(id + hoje()), feitas: questoesFeitas(), disciplina: d.id });
   som('clique');
   el.querySelector('.personagem')?.classList.add('pula'); setTimeout(() => el.querySelector('.personagem')?.classList.remove('pula'), 600);
-  if (!q) { toast(`${p.nome}: ${p.fala}`); return; }
-  const intro = estudadas.length ? 'Pergunta relâmpago para fixar' : 'Vamos ver o que você já sabe? (vale mesmo antes da aula)';
-  const f = folha(`<button class="icon-btn folha-x" data-fechar aria-label="Fechar">✕</button>
-    <div class="fala-linha">${personagemSVG(pid, { tamanho: 74 })}<div class="balao">${esc(p.fala)} <span class="small muted">${esc(intro)} · ${esc(base.titulo)}</span></div></div>
-    <p class="prompt" style="font-size:1.1rem;margin:.6rem 0">${esc(q.pergunta)}</p>
-    <div class="relampago">${q.opcoes.map((o, n) => `<button class="opt" data-op="${n}">${esc(o)}</button>`).join('')}</div>
-    <p class="small muted" id="rel-fb" role="status">${ja ? 'Você já ganhou o XP desta pergunta hoje. Responder ainda ajuda a fixar.' : `Acerte e ganhe ${jg.XP_BONUS.personagem} XP.`}</p>`);
-  f.querySelectorAll('.relampago .opt').forEach((b) => b.addEventListener('click', () => {
-    const certa = q.opcoes[Number(b.dataset.op)] === q.certa;
-    f.querySelectorAll('.relampago .opt').forEach((x) => { x.disabled = true; if (q.opcoes[Number(x.dataset.op)] === q.certa) x.classList.add('certa'); });
-    if (!certa) { b.classList.add('errada', 'treme'); som('erro'); f.querySelector('#rel-fb').innerHTML = `Quase! A resposta é: <b>${esc(q.certa)}</b>. Na revisão da aula “${esc(base.titulo)}” isso aparece de novo.`; return; }
-    som('acerto'); f.querySelector('.fala-linha .personagem')?.classList.add('comemora');
-    if (!ja) { jg.registrarBonus(S, 'personagem', id, jg.XP_BONUS.personagem, hoje()); salvar(); ganhoXP(b, jg.XP_BONUS.personagem); }
-    f.querySelector('#rel-fb').innerHTML = `<b>Isso!</b> ${ja ? '' : `+${jg.XP_BONUS.personagem} XP. `}<button class="btn small" data-fechar>Continuar</button>`;
-  }));
-  // ao fechar, a trilha mostra que este personagem já foi respondido hoje
+  if (ids.length < jg.QUESTOES_RODADA) { toast(`${p.nome}: ${p.fala}`); return; }
+  const f = quizFolha({ pid, ids, contexto: 'personagem', cabeca: `5 questões deste trecho da trilha. Cada acerto vale XP e acende uma estrela.`,
+    aoTerminar: (res, estrelas) => {
+      const ac = jg.registrarRodada(S, id, res, hoje()); salvar();
+      if (ac) celebrar(ac === jg.QUESTOES_RODADA ? 'conquista' : 'acerto', f.querySelector('#quiz'));
+      return `<div style="text-align:center">${personagemSVG(pid, { tamanho: 90 })}<h2 style="margin:.4rem 0">${ac} de ${jg.QUESTOES_RODADA} acertos</h2>${estrelas}
+        <p>${ac === jg.QUESTOES_RODADA ? 'Rodada perfeita!' : ac ? 'As estrelas brancas mostram o que vale rever.' : 'Sem acertos desta vez: a aula do trecho ajuda, e você pode tentar de novo.'} O XP veio só dos acertos.</p>
+        <button class="btn primary block" data-fechar>Continuar</button></div>`;
+    } });
   f.addEventListener('click', (ev) => { if (ev.target === f || ev.target.closest('[data-fechar]')) render(); });
 }
 
-function abrirBau(el, id, livre) {
+function abrirBau(el, id, livre, d, pos) {
   if (jg.jaGanhou(S, 'bau', id)) { toast('Este baú já foi aberto. Siga a trilha: tem outro mais à frente!'); return; }
   if (!livre) { som('erro'); el.classList.add('treme'); setTimeout(() => el.classList.remove('treme'), 500); toast('Conclua as aulas antes do baú para abrir.'); return; }
-  jg.registrarBonus(S, 'bau', id, jg.XP_BONUS.bau, hoje()); salvar();
-  el.innerHTML = bauSVG(true); el.classList.add('abrindo'); ganhoXP(el, jg.XP_BONUS.bau); celebrar('conquista', el);
-  setTimeout(() => folha(`<div style="text-align:center">${bauSVG(true, 150)}<h2 style="margin:.4rem 0">Baú aberto!</h2><p>Você ganhou <b>${jg.XP_BONUS.bau} XP</b> por concluir esse trecho da trilha.</p><button class="btn primary block" data-fechar>Continuar</button></div>`, render), 700);
+  const trecho = jg.topicosDoTrecho(d.topicos, pos - 4, pos);
+  const ids = jg.escolherQuestoes(todasQuestoes(), trecho, { n: jg.QUESTOES_BAU, semente: jg.sementeDe(id + hoje()), feitas: questoesFeitas(), disciplina: d.id });
+  const pid = personagemDaPosicao(jg.sementeDe(id));
+  const abrir = () => {
+    jg.registrarBonus(S, 'bau', id, jg.XP_BONUS.bau, hoje()); jg.ativarXPDobro(S, hoje()); salvar();
+    celebrar('conquista');
+    return `<div style="text-align:center">${bauSVG(true, 150)}<h2 style="margin:.4rem 0">Baú aberto!</h2><p>Você ganhou <b>${jg.XP_BONUS.bau} XP</b> por concluir esse trecho da trilha e o desafio.</p>
+      <p class="info-box"><b>XP em dobro hoje!</b> Tudo o que você ganhar até o fim do dia conta duas vezes.</p><button class="btn primary block" data-fechar>Continuar</button></div>`;
+  };
+  if (ids.length < jg.QUESTOES_BAU) { folha(abrir(), render); return; }
+  const f = quizFolha({ pid, ids, contexto: 'bau', cabeca: 'Desafio do baú: responda 3 questões do trecho e ele abre, com XP em dobro hoje.',
+    aoTerminar: (res, estrelas) => `${estrelas}<p style="text-align:center;margin:.3rem 0 0">${res.filter(Boolean).length} de ${jg.QUESTOES_BAU} acertos no desafio.</p>${abrir()}` });
+  f.addEventListener('click', (ev) => { if (ev.target === f || ev.target.closest('[data-fechar]')) render(); });
 }
 
 // “Combine os pares”: tempo, pares que somem e são trocados, estrelas no fim.
@@ -1886,6 +1924,11 @@ function viewSimulados() {
     <a class="btn" href="#/simulados/mini">${andamento('mini') ? 'Continuar minissimulado' : 'Começar minissimulado'}</a>
     ${res('mini').length ? `<ul class="clean list" style="margin-top:.8rem">${res('mini').slice(-3).reverse().map(linhaRes).join('')}</ul>` : ''}
   </section>
+  <section class="card"><h2 style="margin-top:0">Modo Pegadinha · ${jg.questoesPegadinha(todasQuestoes()).length} questões</h2>
+    <p>Questões com as armadilhas que as bancas mais usam. O comentário mostra onde estava a pegadinha.</p>
+    <a class="btn" href="#/simulados/pegadinha">${andamento('pegadinha') ? 'Continuar o Modo Pegadinha' : 'Começar o Modo Pegadinha'}</a>
+    ${res('pegadinha').length ? `<ul class="clean list" style="margin-top:.8rem">${res('pegadinha').slice(-3).reverse().map(linhaRes).join('')}</ul>` : ''}
+  </section>
   <section class="card"><h2 style="margin-top:0">Banco de questões</h2>
     <p>${todasQuestoes().length} questões com comentário logo após cada resposta. Escolha a matéria e pratique no seu ritmo.</p>
     <a class="btn" href="#/questoes">Praticar por matéria</a></section>
@@ -1898,7 +1941,7 @@ function viewSimulados() {
 }
 
 // Simulado em andamento (mini = 10 variadas; espelho = 70 na ordem da prova)
-const ROTULO_SIM = { mini: 'Minissimulado', espelho: 'Simulado espelho SEFAZ-BA' };
+const ROTULO_SIM = { pegadinha: 'Modo Pegadinha', mini: 'Minissimulado', espelho: 'Simulado espelho SEFAZ-BA' };
 function viewSimulado(tipo) {
   const d = hoje();
   const sim = S.simulados.find((x) => x.tipo === tipo && !x.resultado);
@@ -1907,6 +1950,7 @@ function viewSimulado(tipo) {
     ctl.iniciar = () => {
       let ordem;
       if (tipo === 'espelho') ordem = QUESTOES_ESPELHO.map((q) => q.id);
+      else if (tipo === 'pegadinha') ordem = jg.embaralhar(jg.questoesPegadinha(todasQuestoes()), jg.sementeDe(String(Date.now()))).slice(0, 10).map((q) => q.id);
       else {
         const cont = (id) => S.tentativas.filter((t) => t.questao === id).length;
         ordem = todasQuestoes().map((q) => ({ q, r: Math.random() })).sort((a, b) => (cont(a.q.id) - cont(b.q.id)) || (a.r - b.r)).slice(0, 10).map((x) => x.q.id);
@@ -1917,6 +1961,7 @@ function viewSimulado(tipo) {
     const info = tipo === 'espelho'
       ? `<ul><li>70 questões, na ordem da prova anterior: Português, Constitucional, Administrativo, Tributário, Contabilidade, Estatística, Igualdade, Informática, Gestão e Raciocínio Lógico.</li><li>Comentários de todas as alternativas no fim.</li><li>Pontuação com os pesos do edital: gerais valem 2, específicas valem 3 (máximo ${maxObjetiva(DISCIPLINAS)}).</li><li>A prova real teve 6 horas, incluindo a discursiva. Pode pausar e continuar quando quiser.</li></ul>
          <p class="small muted">Questões autorais “espelho”: mesmo assunto da questão original, com texto e situação próprios. A prova original não é reproduzida.</p>`
+      : tipo === 'pegadinha' ? `<ul><li>${Math.min(10, jg.questoesPegadinha(todasQuestoes()).length)} questões com armadilhas clássicas de banca, uma por tela.</li><li>No fim, cada comentário explica qual era a pegadinha.</li><li>Pode pausar e continuar depois.</li></ul><p class="small muted">Questões autorais, em revisão.</p>`
       : '<ul><li>10 questões variadas, uma por tela.</li><li>Comentários no fim.</li><li>Pontuação pelo peso de cada disciplina.</li><li>Pode pausar e continuar depois.</li></ul>';
     return `<p><a href="#/simulados">← Simulados</a></p><h1>${ROTULO_SIM[tipo]}</h1>${info}
       <button class="btn primary block" data-act="iniciar">Começar</button>`;
