@@ -112,7 +112,7 @@ export const DISCIPLINAS = [
     ['TRIB-09', 'Receitas', 'Repartição das receitas tributárias.', 'normativo'],
   ], notas: [
     'A reforma tributária e alterações posteriores exigem conferência normativa e marco temporal nas aulas novas.',
-    '“Legislação Tributária do Estado da Bahia” pertencia a outra área em 2022 e não integra a matriz de TI.',
+    '“Legislação Tributária do Estado da Bahia” pertence a outra área do edital e não integra a matriz de TI.',
   ] },
   { id: 'CONT', nome: 'Contabilidade Geral', grupo: 'Gerais', questoes: 5, peso: 2, topicos: [
     ['CONT-01', 'Fundamentos', 'Conceitos, objetivos e finalidades da contabilidade.'],
@@ -150,7 +150,7 @@ export const DISCIPLINAS = [
     ['IGUAL-10', 'Organização federal histórica', 'Lei nº 10.678/2003, com alterações da Lei nº 13.341/2016 (SEPPIR).', 'normativo'],
   ], notas: [
     'A tabela de provas usa “Noções de Igualdade Racial”; o título do programa é “Noções de Igualdade Racial e de Gênero”. O conteúdo de gênero integra a trilha.',
-    'Referências de 2022. Aulas atuais devem conferir redação vigente e alterações posteriores.',
+    'As aulas devem conferir redação vigente e alterações posteriores.',
   ] },
 ].map((d) => ({
   ...d,

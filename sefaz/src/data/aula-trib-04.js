@@ -125,7 +125,7 @@ export const AULA_TRIB04 = {
       '**Lei × legislação:** a principal decorre de **lei**; a acessória, da **legislação tributária** (que inclui decretos e normas complementares). A banca troca essas palavras.',
       '**Conversão:** a acessória não “vira” principal por inteiro. Converte-se em principal **relativamente à penalidade pecuniária** (art. 113, § 3º).',
       '**Solidariedade:** “sem benefício de ordem” significa que o Fisco escolhe de quem cobrar. A isenção **pessoal** de um não libera os outros, que continuam obrigados pelo saldo.',
-      '**Atualização normativa (LC nº 236/2026, posterior ao edital de 2022):** o art. 113-A exige razoabilidade e proporcionalidade nas multas, com tetos sobre o valor do tributo ou crédito (75%; 100% em fraude, sonegação ou conluio dolosos; 150% em reincidência), exceto multas isoladas desvinculadas de valor de tributo. O art. 127-A prevê intimação por **Domicílio Tributário Eletrônico (DTE)**. Confira o edital do novo concurso antes de estudar esses pontos.',
+      '**Atualização normativa (LC nº 236/2026, posterior ao edital):** o art. 113-A exige razoabilidade e proporcionalidade nas multas, com tetos sobre o valor do tributo ou crédito (75%; 100% em fraude, sonegação ou conluio dolosos; 150% em reincidência), exceto multas isoladas desvinculadas de valor de tributo. O art. 127-A prevê intimação por **Domicílio Tributário Eletrônico (DTE)**. Confira o edital do novo concurso antes de estudar esses pontos.',
     ],
   },
   explicacoesAlternativas: [

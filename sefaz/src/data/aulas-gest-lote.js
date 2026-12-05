@@ -45,7 +45,7 @@ export const AULA_GEST06 = {
   titulo: 'Licitações: o essencial da Lei nº 14.133/2021', subtitulo: 'Modalidades, fases, critérios de julgamento e contratação direta', duracaoMin: 16, estado: 'em_revisao', autoria: autoria('GEST-06'),
   desafioTitulo: 'Qual modalidade usar?',
   objetivo: 'Identificar as modalidades, as fases e os critérios de julgamento da Lei nº 14.133/2021, distinguindo-os do regime antigo da Lei nº 8.666/1993, e reconhecer a inexigibilidade.',
-  preRequisitos: [{ titulo: 'Por que licitar', texto: 'A Administração Pública não escolhe fornecedores livremente: precisa de um procedimento que garanta igualdade entre os interessados e a melhor contratação. Esse procedimento é a licitação. A lei geral atual é a Lei nº 14.133/2021; as Leis nº 8.666/1993 e nº 10.520/2002 (pregão) foram revogadas em 30/12/2023. O edital de 2022 citava as três leis, por estar na transição.' }],
+  preRequisitos: [{ titulo: 'Por que licitar', texto: 'A Administração Pública não escolhe fornecedores livremente: precisa de um procedimento que garanta igualdade entre os interessados e a melhor contratação. Esse procedimento é a licitação. A lei geral atual é a Lei nº 14.133/2021; as Leis nº 8.666/1993 e nº 10.520/2002 (pregão) foram revogadas em 30/12/2023. O edital citava as três leis, por estar na transição.' }],
   situacao: 'A Secretaria precisa (1) comprar 200 computadores comuns, (2) vender veículos velhos e (3) escolher o melhor projeto arquitetônico para a nova sede, com prêmio ao vencedor. É a mesma licitação para tudo? Ao fim da aula, você vai indicar a modalidade de cada caso.',
   camadas: {
     zero: [

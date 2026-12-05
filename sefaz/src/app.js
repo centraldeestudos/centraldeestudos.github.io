@@ -460,7 +460,7 @@ function capaHTML({ comBotao = true } = {}) {
       <span class="chip"><b>${nQ}</b>&nbsp;questões comentadas</span><span class="chip">Revisão espaçada</span><span class="chip">Caderno de erros</span>
     </div>
     <div class="row" style="gap:.5rem">${comBotao ? '<a class="btn primary" href="#/hoje">Entrar na Central →</a>' : ''}<a class="btn" href="#/opiniao" style="background:transparent;color:#ffffff;border-color:rgba(255,255,255,.6)">Dar opinião</a></div>
-    <div class="rodape">Matriz histórica · Edital 2022 · ${nLic} lições disponíveis</div>
+    <div class="rodape">Matriz do edital · ${nLic} lições disponíveis</div>
     <div class="rodape" style="margin-top:.3rem;text-transform:none;letter-spacing:0;font-family:var(--body)">Serve para concurseiros, estudantes do ensino médio e superior e professores. Projeto independente, sem vínculo com a SEFAZ-BA.</div>
   </section>
   <section class="card">
@@ -597,7 +597,7 @@ function viewHoje() {
 
   <details class="card dobra"><summary><span>Progresso por disciplina</span></summary>${progressoDiscHTML()}</details>
   <details class="card dobra" open><summary><span>Conquistas: ${conq.filter((c) => c.ok).length} de ${conq.length}</span></summary>${conquistasHTML()}</details>
-  <p class="nota-rodape">${ICO.info}<span>Curso com a matriz do edital SEFAZ-BA 2022 · conteúdo autoral em validação · <a href="#/sobre">sobre</a> · <a href="#/cobertura">mapa de cobertura</a></span></p>`;
+  <p class="nota-rodape">${ICO.info}<span>Curso com a matriz do edital SEFAZ-BA · conteúdo autoral em validação · <a href="#/sobre">sobre</a> · <a href="#/cobertura">mapa de cobertura</a></span></p>`;
 }
 
 // ---------- TRILHA ----------
@@ -1875,9 +1875,9 @@ function viewSimulados() {
   const linhaRes = (m) => `<li>${fmtDate(m.data)} · ${m.resultado.pontos}/${m.resultado.max} pontos · ${m.resultado.acertos} de ${m.questoes.length} corretas · <a href="#/simulados/resultado/${m.id}">ver correção</a></li>`;
   const esp = andamento('espelho');
   return `<h1>Simulados</h1>
-  <section class="card destaque"><div class="kicker">FGV · 2022 · formato da prova real</div>
-    <h2 style="margin:.3rem 0 .4rem">Simulado espelho SEFAZ-BA 2022</h2>
-    <p>70 questões autorais, uma para cada questão da prova de TI de 2022, no mesmo assunto e na mesma ordem. Pontuação com os pesos do edital: até ${maxObjetiva(DISCIPLINAS)} pontos.</p>
+  <section class="card destaque"><div class="kicker">FGV · formato da prova real</div>
+    <h2 style="margin:.3rem 0 .4rem">Simulado espelho SEFAZ-BA</h2>
+    <p>70 questões autorais, uma para cada questão da prova anterior de TI, no mesmo assunto e na mesma ordem. Pontuação com os pesos do edital: até ${maxObjetiva(DISCIPLINAS)} pontos.</p>
     <a class="btn primary" href="#/simulados/espelho">${esp ? `Continuar (questão ${esp.idx + 1} de 70)` : 'Começar simulado completo'}</a>
     ${res('espelho').length ? `<ul class="clean list" style="margin-top:.8rem">${res('espelho').slice(-3).reverse().map(linhaRes).join('')}</ul>` : ''}
   </section>
@@ -1898,7 +1898,7 @@ function viewSimulados() {
 }
 
 // Simulado em andamento (mini = 10 variadas; espelho = 70 na ordem da prova)
-const ROTULO_SIM = { mini: 'Minissimulado', espelho: 'Simulado espelho SEFAZ-BA 2022' };
+const ROTULO_SIM = { mini: 'Minissimulado', espelho: 'Simulado espelho SEFAZ-BA' };
 function viewSimulado(tipo) {
   const d = hoje();
   const sim = S.simulados.find((x) => x.tipo === tipo && !x.resultado);
@@ -1915,7 +1915,7 @@ function viewSimulado(tipo) {
       salvar(); render();
     };
     const info = tipo === 'espelho'
-      ? `<ul><li>70 questões, na ordem da prova de 2022: Português, Constitucional, Administrativo, Tributário, Contabilidade, Estatística, Igualdade, Informática, Gestão e Raciocínio Lógico.</li><li>Comentários de todas as alternativas no fim.</li><li>Pontuação com os pesos do edital: gerais valem 2, específicas valem 3 (máximo ${maxObjetiva(DISCIPLINAS)}).</li><li>A prova real teve 6 horas, incluindo a discursiva. Pode pausar e continuar quando quiser.</li></ul>
+      ? `<ul><li>70 questões, na ordem da prova anterior: Português, Constitucional, Administrativo, Tributário, Contabilidade, Estatística, Igualdade, Informática, Gestão e Raciocínio Lógico.</li><li>Comentários de todas as alternativas no fim.</li><li>Pontuação com os pesos do edital: gerais valem 2, específicas valem 3 (máximo ${maxObjetiva(DISCIPLINAS)}).</li><li>A prova real teve 6 horas, incluindo a discursiva. Pode pausar e continuar quando quiser.</li></ul>
          <p class="small muted">Questões autorais “espelho”: mesmo assunto da questão original, com texto e situação próprios. A prova original não é reproduzida.</p>`
       : '<ul><li>10 questões variadas, uma por tela.</li><li>Comentários no fim.</li><li>Pontuação pelo peso de cada disciplina.</li><li>Pode pausar e continuar depois.</li></ul>';
     return `<p><a href="#/simulados">← Simulados</a></p><h1>${ROTULO_SIM[tipo]}</h1>${info}
@@ -1964,7 +1964,7 @@ function viewResultadoSimulado(id) {
     <div class="kicker">${ROTULO_SIM[sim.tipo] || 'Simulado'}</div><h1>Resultado</h1>
     <div class="card destaque"><div class="display" style="font-size:2.4rem;margin:0">${r.pontos} <span class="muted" style="font-size:1.2rem">de ${r.max} pontos</span></div>
     <p style="margin:.3rem 0 0">${r.acertos} de ${sim.questoes.length} corretas · ${r.novas} questões eram novas para você.</p>
-    <p class="small muted" style="margin:.4rem 0 0">${sim.tipo === 'espelho' ? 'Estimativa com questões autorais no formato da prova de 2022. Não é previsão de nota nem de aprovação.' : `Amostra de ${sim.questoes.length} questões: orienta o estudo, mas não estima a nota da prova.`}</p></div>
+    <p class="small muted" style="margin:.4rem 0 0">${sim.tipo === 'espelho' ? 'Estimativa com questões autorais no formato da prova anterior. Não é previsão de nota nem de aprovação.' : `Amostra de ${sim.questoes.length} questões: orienta o estudo, mas não estima a nota da prova.`}</p></div>
     <h2>Por disciplina</h2>
     <div class="card table-wrap"><table><thead><tr><th>Disciplina</th><th class="num">Acertos</th><th class="num">Pontos</th></tr></thead><tbody>${linhas}</tbody></table></div>
     <h2>Correção comentada</h2>
@@ -2332,7 +2332,7 @@ function viewBoasVindas(passo) {
         <li><span class="ic" aria-hidden="true">${ICO.livro}</span><div><b>Entenda</b><span class="small muted">Explicações curtas, do zero ao nível da prova, com exemplos do dia a dia.</span></div></li>
         <li><span class="ic" aria-hidden="true">${ICO.alvo}</span><div><b>Pratique</b><span class="small muted">Questões com comentário de todas as alternativas.</span></div></li>
         <li><span class="ic" aria-hidden="true">${ICO.cerebro}</span><div><b>Relembre</b><span class="small muted">Revisões no dia certo para o conteúdo não se perder.</span></div></li></ul>
-      <p class="info-box small">O curso disponível agora segue o edital de 2022 da SEFAZ-BA (Agente de Tributos). Português, Raciocínio Lógico, Direito e Informática servem também para ENEM, faculdade e outros concursos.</p>${cta()}`; break;
+      <p class="info-box small">O curso disponível agora segue o edital da SEFAZ-BA (Agente de Tributos). Português, Raciocínio Lógico, Direito e Informática servem também para ENEM, faculdade e outros concursos.</p>${cta()}`; break;
     case 1: corpo = `<h1 class="prompt">Quem é você?</h1><p class="sub">Isso ajuda a falar a sua língua. Dá para mudar depois no perfil.</p>${opcoes('tipo', TIPOS_ALUNO)}${cta(Boolean(pf.tipo))}`; break;
     case 2: corpo = `<h1 class="prompt">Qual é o seu objetivo?</h1>${opcoes('objetivo', OBJETIVOS)}${cta(Boolean(pf.objetivo))}`; break;
     case 3: corpo = `<h1 class="prompt">Qual é a sua meta diária?</h1><p class="sub">Comece pequeno: constância vale mais que maratona.</p>
@@ -2361,7 +2361,7 @@ function viewCobertura() {
   const tot = linhas.reduce((a, l) => ({ t: a.t + l.tops.length, aula: a.aula + l.comAula, q: a.q + l.comQ }), { t: 0, aula: 0, q: 0 });
   return `<p style="margin:0 0 .6rem"><a href="#/trilha" class="btn ghost small" style="padding-left:0">← Trilha</a></p>
   <h1>Mapa de cobertura</h1>
-  <p class="muted">O que já existe para cada assunto do edital SEFAZ-BA 2022 (referência histórica). Ter questões não significa ter aula: as duas coisas aparecem separadas.</p>
+  <p class="muted">O que já existe para cada assunto do edital SEFAZ-BA. Ter questões não significa ter aula: as duas coisas aparecem separadas.</p>
   <div class="stats"><div class="stat"><b class="num">${tot.t}</b><span>assuntos no edital</span></div><div class="stat"><b class="num">${tot.aula}</b><span>com aula ou microlição</span></div><div class="stat"><b class="num">${tot.q}</b><span>com questões comentadas</span></div></div>
   ${linhas.map((l) => `<details class="card"><summary style="display:block"><b>${esc(l.d.nome)}</b><br><span class="small muted">${l.comAula}/${l.tops.length} com aula · ${l.comQ}/${l.tops.length} com questões${l.vazios ? ` · ${l.vazios} sem conteúdo` : ''}</span></summary>
     <div class="table-wrap"><table><thead><tr><th scope="col">Assunto</th><th scope="col" class="num">Aulas</th><th scope="col" class="num">Questões</th><th scope="col">Situação</th></tr></thead>
@@ -2469,7 +2469,7 @@ function viewSobre() {
   return `<h1>Sobre e fontes</h1>
   <section class="card"><h2 style="margin-top:0">Versão do edital em uso</h2>
     <p><strong>${esc(EDITAL.titulo)}</strong></p>
-    <p class="small">Publicado em ${fmtDate(EDITAL.publicacao)}; consolidado em ${fmtDate(EDITAL.consolidacao)}; banca ${esc(EDITAL.banca)}. Estado: <span class="tag warn">Histórico 2022</span></p>
+    <p class="small">Publicado em ${fmtDate(EDITAL.publicacao)}; consolidado em ${fmtDate(EDITAL.consolidacao)}; banca ${esc(EDITAL.banca)}. Estado: <span class="tag info">Em uso</span></p>
     <ul>${EDITAL.fontes.map((f) => `<li><a href="${f.url}" rel="noopener" target="_blank">${esc(f.titulo)}</a>${f.local ? ` — ${esc(f.local)}` : ''}</li>`).join('')}</ul>
     <p class="small muted">O próximo concurso pode ter outra banca, outros pesos e outro programa. Quando sair novo edital, as diferenças serão apresentadas para revisão, preservando suas notas e tentativas.</p></section>
   <section class="card"><h2 style="margin-top:0">Verificação de atualização</h2>

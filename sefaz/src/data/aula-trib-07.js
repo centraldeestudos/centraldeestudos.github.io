@@ -132,7 +132,7 @@ export const AULA_TRIB07 = {
       '**Senado e alíquotas:** ITCMD → **máximas**; IPVA → **mínimas**. É a troca mais cobrada.',
       '**ITCMD de bem móvel:** a redação antiga dizia “Estado onde se processar o inventário”. A atual (EC 132/2023) diz “Estado onde era domiciliado o *de cujus*”. Leia com atenção qual redação a questão usa.',
       '**ITCMD × ITBI:** herança e doação (gratuitas) → ITCMD, estadual. Compra e venda de imóvel (onerosa, inter vivos) → ITBI, municipal.',
-      '**Marco temporal:** o edital de 2022 é anterior à EC 132/2023. Um edital novo pode cobrar a redação atual; questões antigas usam a anterior. Esta aula indica sempre de qual redação se trata.',
+      '**Marco temporal:** o edital usado é anterior à EC 132/2023. Um edital novo pode cobrar a redação atual; questões antigas usam a anterior. Esta aula indica sempre de qual redação se trata.',
     ],
   },
   explicacoesAlternativas: [

@@ -3,7 +3,7 @@ import { mk, alt, juntar, CONSULTA_LOTE as C } from './lote-helper.js';
 const D = 'TRIB';
 const CF = (trechos) => ({ titulo: 'Constituição Federal de 1988 (texto compilado, com a EC 132/2023)', autor: 'Presidência da República — Planalto', url: 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm', publicacao: 'texto compilado', consulta: C, trechos });
 const CTN = (trechos) => ({ titulo: 'Código Tributário Nacional (Lei nº 5.172/1966)', autor: 'Presidência da República — Planalto', url: 'https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm', publicacao: '1966, texto compilado', consulta: C, trechos });
-const REFORMA = 'Atenção: a EC 132/2023 (reforma tributária) criou o IBS (art. 156-A), a CBS (art. 195, V) e o imposto seletivo (art. 153, VIII), com transição até 2033, quando ICMS e ISS deixam de existir. O edital de 2022 é anterior à reforma.';
+const REFORMA = 'Atenção: a EC 132/2023 (reforma tributária) criou o IBS (art. 156-A), a CBS (art. 195, V) e o imposto seletivo (art. 153, VIII), com transição até 2033, quando ICMS e ISS deixam de existir. O edital usado é anterior à reforma.';
 
 const t01 = mk({ id: 'trib-01-tributo', disciplina: D, topico: 'TRIB-01', skill: 'trib-tributo',
   aula: { titulo: 'Tributo: conceito e espécies', subtitulo: 'Art. 3º do CTN e a classificação das espécies', duracaoMin: 12, desafioTitulo: 'Multa é tributo?',

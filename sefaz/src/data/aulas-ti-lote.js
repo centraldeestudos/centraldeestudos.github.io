@@ -66,7 +66,7 @@ export const AULA_TI01 = {
     prova: [
       '**Índice < 1 é ruim; > 1 é bom.** CPI < 1: gastando mais do que o valor entregue. SPI < 1: entregando menos do que o planejado até a data.',
       '**Variações:** CV = EV − AC (negativa = acima do orçamento). A convenção usual de prazo é **SV = EV − PV** (negativa = atraso); essa fórmula não aparece literalmente nas fontes consultadas, mas segue a mesma lógica.',
-      '**Edições:** 47 processos eram da 5ª edição; 9 áreas, da 4ª; a 7ª (2021) trocou as áreas por 12 princípios. O edital de 2022 pede a 6ª.',
+      '**Edições:** 47 processos eram da 5ª edição; 9 áreas, da 4ª; a 7ª (2021) trocou as áreas por 12 princípios. O edital pede a 6ª.',
       'O EV sempre está no numerador dos índices. Inverter a fração (AC ÷ EV) é a pegadinha mais comum.',
     ],
   },

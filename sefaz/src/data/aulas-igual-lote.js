@@ -90,7 +90,7 @@ const i03 = mk({ id: 'igual-03-estatuto', disciplina: D, topico: 'IGUAL-03', ski
 const i04 = mk({ id: 'igual-04-crimes', disciplina: D, topico: 'IGUAL-04', skill: 'igual-crimes',
   aula: { titulo: 'Crimes de discriminação racial (Lei 7.716/1989)', subtitulo: 'Racismo, injúria racial e as mudanças das Leis 9.459/1997 e 14.532/2023', duracaoMin: 12, desafioTitulo: 'Racismo ou injúria racial?',
     objetivo: 'Identificar os crimes resultantes de discriminação ou preconceito (Lei 7.716), o tipo do art. 20 e a injúria racial do art. 2º-A, incluído pela Lei 14.532/2023.',
-    preRequisitos: [{ titulo: 'Atualização', texto: 'O edital de 2022 cita a Lei 9.459/1997, que incluiu a injúria racial no § 3º do art. 140 do Código Penal. A Lei 14.532/2023 levou a injúria por raça, cor, etnia ou procedência nacional para a Lei 7.716 (art. 2º-A).' }],
+    preRequisitos: [{ titulo: 'Atualização', texto: 'O edital cita a Lei 9.459/1997, que incluiu a injúria racial no § 3º do art. 140 do Código Penal. A Lei 14.532/2023 levou a injúria por raça, cor, etnia ou procedência nacional para a Lei 7.716 (art. 2º-A).' }],
     situacao: 'Uma pessoa ofende diretamente um colega com xingamentos referentes à sua cor. Pela lei atual, qual dispositivo se aplica?',
     camadas: {
       zero: ['A **Lei 7.716/1989** pune crimes resultantes de discriminação ou preconceito de **raça, cor, etnia, religião ou procedência nacional** (art. 1º, com redação da Lei 9.459/1997).', '**Art. 20:** praticar, induzir ou incitar a discriminação ou o preconceito — reclusão de 1 a 3 anos e multa.', '**Injúria racial (art. 2º-A):** ofender a dignidade ou o decoro de alguém em razão de raça, cor, etnia ou procedência nacional — reclusão de 2 a 5 anos e multa.'],

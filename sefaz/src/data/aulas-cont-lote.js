@@ -252,7 +252,7 @@ const k09 = mk({ id: 'cont-09-dre', disciplina: D, topico: 'CONT-09', skill: 'co
 const k10 = mk({ id: 'cont-10-normas', disciplina: D, topico: 'CONT-10', skill: 'cont-normas',
   aula: { titulo: 'Referências normativas: Lei 6.404, CPC e NBC TSP', subtitulo: 'Demonstrações obrigatórias e estruturas conceituais', duracaoMin: 12, desafioTitulo: 'Quem deve publicar a DVA',
     objetivo: 'Listar as demonstrações obrigatórias da Lei 6.404 (art. 176), relacionar o CPC 00 (R2) e a NBC TSP Estrutura Conceitual com seus objetivos e características qualitativas.',
-    preRequisitos: [{ titulo: 'Atualização normativa', texto: 'O edital de 2022 cita a NBC TSP Estrutura Conceitual de 23/09/2016. Ela foi revogada pela NBC TSP Estrutura Conceitual (R1), publicada no DOU de 07/04/2026. Confira qual versão o novo edital exigir.' }],
+    preRequisitos: [{ titulo: 'Atualização normativa', texto: 'O edital cita a NBC TSP Estrutura Conceitual de 23/09/2016. Ela foi revogada pela NBC TSP Estrutura Conceitual (R1), publicada no DOU de 07/04/2026. Confira qual versão o novo edital exigir.' }],
     situacao: 'Uma sociedade anônima de capital fechado precisa elaborar a Demonstração do Valor Adicionado (DVA)?',
     camadas: {
       zero: ['A **Lei 6.404/1976** (Lei das S.A.) define as demonstrações financeiras obrigatórias.', 'O **CPC** emite pronunciamentos para o setor privado; o **CFC** aprova as **NBC TSP** para o setor público.', 'Cada um tem uma **estrutura conceitual**: base para as demais normas.'],

@@ -8,7 +8,7 @@ export const PROVAS = [
     formato: '70 questões objetivas (5 alternativas) + 1 discursiva', anuladas: [9, 20, 50],
     espelho: 'disponivel', prioridade: 1,
     fonte: 'https://conhecimento.fgv.br/concursos/saebba22',
-    nota: 'Prova da área de TI do edital de 2022, a matriz que a Central segue.',
+    nota: 'Prova da área de TI do edital que a Central segue.',
   },
   {
     id: 'sefaz-ba-2022-at', estado: 'BA', orgao: 'SEFAZ-BA', banca: 'FGV', ano: 2022,
