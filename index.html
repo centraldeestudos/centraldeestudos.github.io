@@ -3,13 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Central de Estudos</title>
-  <meta http-equiv="refresh" content="0; url=./sefaz/">
-  <style>body{font-family:system-ui,sans-serif;max-width:32rem;margin:3rem auto;padding:0 1rem;line-height:1.5}</style>
+  <title>Central de Estudos · Klogan Labs</title>
+  <meta name="description" content="Centrais de Estudos by Klogan Labs: lições curtas, questões comentadas, revisão espaçada e simulados para concursos.">
+  <meta name="theme-color" content="#084880">
+  <link rel="icon" href="sefaz/icones/favicon-32.png" type="image/png" sizes="32x32">
+  <style>
+    :root { color-scheme: light dark; --fundo: #f4f6fa; --cartao: #fff; --texto: #1d2433; --suave: #4b5568; --azul: #0a5a94; --borda: #dbe1ea; }
+    @media (prefers-color-scheme: dark) { :root { --fundo: #0f1620; --cartao: #182230; --texto: #e8edf4; --suave: #a9b4c4; --azul: #6cb6ec; --borda: #2a3646; } }
+    body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 0; background: var(--fundo); color: var(--texto); line-height: 1.5; }
+    main { max-width: 46rem; margin: 0 auto; padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.9rem; margin: 0 0 .3rem; } .sub { color: var(--suave); margin: 0 0 1.6rem; }
+    .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .9rem; }
+    .cartao { background: var(--cartao); border: 1px solid var(--borda); border-radius: 16px; padding: 1rem; display: flex; gap: .8rem; align-items: center; text-decoration: none; color: inherit; }
+    a.cartao:hover, a.cartao:focus-visible { border-color: var(--azul); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--azul) 25%, transparent); }
+    .cartao img { width: 56px; height: 56px; border-radius: 12px; flex: none; }
+    .cartao b { display: block; font-size: 1.1rem; } .cartao span { color: var(--suave); font-size: .9rem; }
+    .tag { display: inline-block; font-size: .75rem; font-weight: 600; padding: .1rem .5rem; border-radius: 99px; margin-top: .25rem; }
+    .ativo { background: #d9f2e3; color: #11643a; } .construcao { background: #fff1cc; color: #7a5300; }
+    .vaga { border-style: dashed; color: var(--suave); justify-content: center; min-height: 56px; font-size: .9rem; }
+    footer { color: var(--suave); font-size: .85rem; margin-top: 2rem; }
+  </style>
 </head>
 <body>
+<main>
   <h1>Central de Estudos</h1>
-  <p>Central de Estudos by Klogan Labs. Projeto independente, sem vínculo com órgãos públicos.</p>
-  <p>Curso disponível: <a href="./sefaz/">SEFAZ-BA (matriz do edital 2022)</a>.</p>
+  <p class="sub">Lições curtas, questões comentadas, revisão no dia certo e simulados. Escolha o seu concurso.</p>
+  <div class="grade" id="lista"></div>
+  <footer>
+    <p>Central de Estudos by Klogan Labs. Projetos independentes, sem vínculo com órgãos públicos ou bancas. O progresso fica salvo só no seu aparelho.</p>
+  </footer>
+</main>
+<script>
+  // Lista das centrais. Para uma central nova: crie o repositório centraldeestudos/<id> (ver ENDERECOS.md na pasta
+  // CENTRAL DE ESTUDOS GERAL) e acrescente uma linha aqui. estado: 'ativo' | 'construcao'.
+  const CENTRAIS = [
+    { id: 'sefaz', sigla: 'SEFAZ-BA', cargo: 'Agente de Tributos Estaduais (TI)', estado: 'ativo' },
+    { id: 'inss', sigla: 'INSS', cargo: 'Técnico do Seguro Social', estado: 'construcao' },
+    { id: 'pmba', sigla: 'PMBA', cargo: 'Soldado', estado: 'construcao' },
+  ];
+  const VAGAS = 1; // espaços "em breve" mostrados depois da lista
+  const ROTULO = { ativo: ['Disponível', 'ativo'], construcao: ['Em construção', 'construcao'] };
+  const el = document.getElementById('lista');
+  el.innerHTML = CENTRAIS.map((c) => `<a class="cartao" href="./${c.id}/"><img src="./${c.id}/icones/icone-192.png" alt=""><div><b>${c.sigla}</b><span>${c.cargo}</span><br><span class="tag ${ROTULO[c.estado][1]}">${ROTULO[c.estado][0]}</span></div></a>`).join('')
+    + '<div class="cartao vaga">Próximo concurso: em breve</div>'.repeat(VAGAS);
+</script>
+<noscript><p><a href="./sefaz/">SEFAZ-BA</a> · <a href="./inss/">INSS</a> · <a href="./pmba/">PMBA</a></p></noscript>
 </body>
 </html>
