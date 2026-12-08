@@ -458,7 +458,7 @@ function botaoTema() {
 // Rodapé: Termos e Cancelamento ficam desligados até haver texto aprovado (o app não tem cobrança).
 function rodapeHTML() {
   const off = (t) => `<span class="link-off" aria-disabled="true" title="Em breve">${t}<span class="sr-only"> (em breve)</span></span>`;
-  return `<div class="rodape-in"><span class="empresa">Copyright © ${hoje().slice(0, 4)}. Klogan Labs.</span>
+  return `<div class="rodape-in"><span class="empresa">Copyright © ${hoje().slice(0, 4)}. by Klogan Labs.</span>
     <nav aria-label="Links institucionais">${off('Termos')}<span aria-hidden="true">·</span><a href="#/privacidade">Privacidade</a><span aria-hidden="true">·</span>${off('Cancelamento')}<span aria-hidden="true">·</span><a href="#/opiniao">Contato</a></nav></div>`;
 }
 
@@ -2547,7 +2547,7 @@ function viewSobre() {
 
 // ---------- PARTE 2: contagem de visitas, lembretes e botão "Avaliar" ----------
 // GoatCounter: sem cookies; só a primeira parte da rota é contada (ver p2.caminhoContagem). Em localhost ele não conta.
-const VERSAO_APP = 'v73';
+const VERSAO_APP = 'v74';
 let ultimaContada = null;
 function contarVisita() {
   const caminho = p2.caminhoContagem(location.hash);
