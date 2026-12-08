@@ -34,6 +34,7 @@ import { createStore, localStorageBackend } from './logic/store.js';
 import { migrarDoFragmento } from './logic/migrar.js';
 import * as st from './logic/state.js';
 import { recomendar } from './logic/recommend.js';
+import * as p2 from './logic/parte2.js';
 
 // ---------- infraestrutura ----------
 const migrados = migrarDoFragmento(); // progresso trazido do endereço antigo, se houver
@@ -153,6 +154,7 @@ function render() {
   const foco = Boolean(tipo) || partes[0] === 'boas-vindas';
   document.querySelector('.app').classList.toggle('foco', foco);
   renderChrome(partes[0]);
+  contarVisita();
   $main.innerHTML = (simulada ? `<p class="aviso">Data simulada para teste: ${fmtDate(hoje())}. Remova “?hoje=” do endereço para usar a data real.</p>` : '') + html;
   const alvo = focarApos && document.getElementById(focarApos);
   focarApos = null;
@@ -2269,8 +2271,10 @@ function viewAjustes() {
     ${lig('comemoracoes', 'Animações de comemoração', 'Confetes, papel picado brilhante e estrelas que explodem ao avançar. Desligadas automaticamente se você escolher “Sempre reduzido” em Movimento.')}
   </section>
 
+  ${cardLembretes()}
+
   <section class="card"><h2 style="margin-top:0">Seus dados</h2>
-    <p class="small muted">Tudo fica salvo neste aparelho, no navegador, separado por perfil. Nada é enviado para servidores.</p>
+    <p class="small muted">Tudo fica salvo neste aparelho, no navegador, separado por perfil. Seu progresso não é enviado para servidores (veja a Privacidade).</p>
     <div class="stack"><button class="btn block" data-act="backup">Exportar backup completo (.json)</button>
     <label class="btn block" for="imp">Importar backup<input id="imp" type="file" accept="application/json" class="sr-only" data-change="importar"></label>
     <a class="btn block" href="#/perfil">Editar perfil e foto</a>
@@ -2422,8 +2426,11 @@ function viewPrivacidade() {
   <section class="card"><h2 style="margin-top:0">O que fica no seu aparelho</h2><ul>
     <li>Perfil (nome, foto, objetivo, data da prova), respostas, notas, revisões e simulados ficam no armazenamento do navegador deste aparelho, separados por perfil.</li>
     <li>A foto é reduzida no próprio aparelho antes de ser guardada.</li>
-    <li>A Central não tem servidor próprio, contas online, anúncios nem rastreamento de uso.</li></ul></section>
+    <li>A Central não tem servidor próprio, contas online nem anúncios.</li>
+    <li><b>Lembretes:</b> começam desligados. Se você ligar em Ajustes, o horário fica salvo aqui e o navegador pede permissão para notificar. Nada é enviado.</li></ul></section>
   <section class="card"><h2 style="margin-top:0">O que sai do aparelho</h2><ul>
+    <li><b>Contagem de visitas (GoatCounter):</b> conta quantas pessoas abrem o app e quais telas (só o nome da tela, como “aula” ou “simulados”; nunca respostas, notas ou progresso). Não usa cookies nem identifica você; o GoatCounter recebe dados técnicos da conexão (endereço IP, navegador, tamanho da tela, país) e não guarda o IP. O painel é privado, visto só pelo responsável pela Central.</li>
+    <li><b>Botão Avaliar:</b> só quando você envia. Vão a nota (1 a 5), como podemos te chamar (pode ser apelido), o e-mail e o comentário, se você preencher, e a tela e a versão do app. As respostas ficam num Formulário Google do responsável pela Central (Google, conforme a política dele) e servem só para melhorar o app. Para pedir a exclusão de uma avaliação, use o mesmo botão e informe o nome usado.</li>
     <li><b>Opinião:</b> só quando você escolhe enviar pelo WhatsApp ou copiar o texto.</li>
     <li><b>Hospedagem e fontes:</b> o app é servido pelo GitHub Pages e carrega as fontes do Google Fonts. Esses serviços recebem dados técnicos da conexão (como o endereço IP), conforme as políticas deles.</li></ul></section>
   <section class="card"><h2 style="margin-top:0">Seu controle</h2><p style="margin:0">Em Ajustes, você exporta um backup, importa e apaga os dados do perfil. Limpar os dados do navegador também apaga tudo.</p></section>`;
@@ -2529,10 +2536,99 @@ function viewSobre() {
     <p class="small">${COMERCIAL.cobrancaAtiva ? '' : 'Sem cobrança, sem publicidade e sem conta remota. '}${esc(COMERCIAL.observacao)}</p></section>`;
 }
 
+// ---------- PARTE 2: contagem de visitas, lembretes e botão "Avaliar" ----------
+// GoatCounter: sem cookies; só a primeira parte da rota é contada (ver p2.caminhoContagem). Em localhost ele não conta.
+const VERSAO_APP = 'v71';
+let ultimaContada = null;
+function contarVisita() {
+  const caminho = p2.caminhoContagem(location.hash);
+  if (caminho === ultimaContada || !window.goatcounter?.count) return;
+  ultimaContada = caminho;
+  try { window.goatcounter.count({ path: caminho, title: caminho.replace('/sefaz/', 'SEFAZ ') }); } catch { /* bloqueado: tudo bem */ }
+}
+window.addEventListener('gc-pronto', () => { ultimaContada = null; contarVisita(); });
+
+// Lembretes: notificação do navegador no horário escolhido. Sem servidor, só dispara com o app aberto (mesmo em segundo plano).
+const temNotificacao = 'Notification' in window;
+let lembreteT = null;
+function lembreteCfg() { return { ...p2.LEMBRETE_PADRAO, ...(S?.ajustes?.lembrete || {}) }; }
+function agendarLembrete() {
+  clearTimeout(lembreteT); lembreteT = null;
+  const c = lembreteCfg();
+  if (!S || !c.ligado || !temNotificacao || Notification.permission !== 'granted') return;
+  lembreteT = setTimeout(dispararLembrete, Math.min(p2.msAteProximo(c.hora), 2 ** 31 - 1));
+}
+async function dispararLembrete() {
+  carregar();
+  const c = lembreteCfg();
+  if (S && c.ligado && c.ultimo !== hoje()) {
+    const m = p2.mensagemLembrete({ revisoes: vencidos(S.revisoes, hoje()).length, estudouHoje: pl.ofensiva(S, hoje()).estudouHoje });
+    if (m) {
+      const op = { body: m.corpo, icon: 'icones/icone-192.png', badge: 'icones/favicon-32.png', tag: 'cde-lembrete', data: { url: './#/hoje' } };
+      try { const reg = await navigator.serviceWorker?.getRegistration(); if (reg) await reg.showNotification(m.titulo, op); else new Notification(m.titulo, op); } catch { try { new Notification(m.titulo, op); } catch { /* sem suporte */ } }
+    }
+    S.ajustes.lembrete = { ...c, ultimo: hoje() }; P.set('estado', S);
+  }
+  agendarLembrete();
+}
+function cardLembretes() {
+  const c = lembreteCfg();
+  const negado = temNotificacao && Notification.permission === 'denied';
+  ctl.lembreteLiga = async (el) => {
+    if (el.checked) {
+      if (!temNotificacao) { el.checked = false; return toast('Este navegador não mostra notificações.'); }
+      const perm = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
+      if (perm !== 'granted') { el.checked = false; render(); return toast('Sem permissão para notificar. Libere nas configurações do navegador.'); }
+    }
+    S.ajustes.lembrete = { ...lembreteCfg(), ligado: el.checked }; salvar(el.checked ? `Lembrete ligado às ${lembreteCfg().hora}.` : 'Lembrete desligado.'); agendarLembrete(); render();
+  };
+  ctl.lembreteHora = (el) => { if (!p2.horaValida(el.value)) return; S.ajustes.lembrete = { ...lembreteCfg(), hora: el.value, ultimo: null }; salvar(`Lembrete às ${el.value}.`); agendarLembrete(); };
+  return `<section class="card" id="lembretes"><h2 style="margin-top:0">Lembretes</h2>
+    <label class="cfg-linha cfg-on"><span><b>Lembrete de estudo</b><span class="small muted">Uma notificação por dia: “hora de estudar” ou quantas revisões vencem hoje. Se você já estudou e não há revisão, ele não aparece.</span></span><input type="checkbox" role="switch" data-change="lembreteLiga" ${c.ligado ? 'checked' : ''} ${temNotificacao ? '' : 'disabled'}><span class="switch" aria-hidden="true"><i></i></span></label>
+    <label class="field" for="lembrete-hora">Horário</label><input id="lembrete-hora" type="time" value="${esc(c.hora)}" data-change="lembreteHora" style="max-width:10rem">
+    <p class="hint">${!temNotificacao ? 'Este navegador não mostra notificações.' : negado ? 'As notificações estão bloqueadas para este site. Libere nas configurações do navegador e ligue de novo.' : 'Começa desligado. Sem servidor, o aviso só aparece com o app aberto (pode ser em outra aba ou minimizado). No celular, instale o app na tela inicial.'}</p></section>`;
+}
+
+// Botão "Avaliar": fixo em todas as telas; envia ao Formulário Google do responsável (ver Privacidade).
+function abrirAvaliar() {
+  let nota = 0;
+  const estrelas = () => [1, 2, 3, 4, 5].map((n) => `<button type="button" class="av-estrela" data-n="${n}" role="radio" aria-checked="${n === nota}" aria-label="${n} ${n === 1 ? 'estrela' : 'estrelas'}">${n <= nota ? '★' : '☆'}</button>`).join('');
+  const f = folha(`<form class="av-form" novalidate>
+    <div class="split"><h2 style="margin:0">Avaliar a Central</h2><button type="button" class="btn ghost small" data-fechar aria-label="Fechar">✕</button></div>
+    <p class="small muted" style="margin:.3rem 0 .8rem">Sua opinião ajuda a melhorar. Os campos com * são obrigatórios.</p>
+    <fieldset><legend>Sua nota *</legend><div class="av-estrelas" role="radiogroup" aria-label="Nota de 1 a 5">${estrelas()}</div><p class="av-erro" data-erro="nota"></p></fieldset>
+    <label class="field" for="av-nome">Como podemos te chamar? *</label><input id="av-nome" name="nome" type="text" maxlength="60" autocomplete="nickname" placeholder="Pode ser apelido"><p class="av-erro" data-erro="nome"></p>
+    <label class="field" for="av-email">E-mail (opcional)</label><input id="av-email" name="email" type="email" maxlength="120" autocomplete="email" placeholder="Só se quiser resposta"><p class="av-erro" data-erro="email"></p>
+    <label class="field" for="av-com">Comentário (opcional)</label><textarea id="av-com" name="comentario" rows="3" maxlength="2000" placeholder="O que está bom? O que podemos melhorar?"></textarea>
+    <p class="small muted">Vai para um formulário do Google do responsável pela Central. <a href="#/privacidade">Privacidade</a></p>
+    <button class="btn primary block" type="submit">Enviar avaliação</button></form>`);
+  const form = f.querySelector('form');
+  if (P) form.nome.value = nomePerfil() || '';
+  form.querySelector('.av-estrelas').addEventListener('click', (ev) => { const b = ev.target.closest('.av-estrela'); if (!b) return; nota = Number(b.dataset.n); form.querySelector('.av-estrelas').innerHTML = estrelas(); form.querySelector(`[data-n="${nota}"]`).focus(); });
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const v = p2.validarAvaliacao({ nota, nome: form.nome.value, email: form.email.value, comentario: form.comentario.value });
+    form.querySelectorAll('[data-erro]').forEach((p) => { p.textContent = v.erros[p.dataset.erro] || ''; });
+    if (!v.ok) return form.querySelector(v.erros.nota ? '.av-estrela' : v.erros.nome ? '#av-nome' : '#av-email').focus();
+    const btn = form.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = 'Enviando…';
+    try {
+      await p2.enviarAvaliacao(v.dados, `SEFAZ ${location.hash.split('/')[1] || 'inicio'} · ${VERSAO_APP}`);
+      f.querySelector('.folha').innerHTML = `<div style="text-align:center;padding:1rem 0"><p style="font-size:3rem;margin:0" aria-hidden="true">💙</p><h2>Obrigado, ${esc(v.dados.nome)}!</h2><p>Sua avaliação foi enviada. Ela ajuda a deixar a Central melhor para todo mundo.</p><button class="btn primary block" data-fechar>Fechar</button></div>`;
+      f.querySelector('[data-fechar]').focus();
+    } catch { btn.disabled = false; btn.textContent = 'Tentar de novo'; toast('Sem conexão agora. Tente de novo em instantes.'); }
+  });
+}
+const btnAvaliar = document.createElement('button');
+btnAvaliar.type = 'button'; btnAvaliar.className = 'btn-avaliar'; btnAvaliar.innerHTML = '<span aria-hidden="true">★</span><span class="t">Avaliar</span>';
+btnAvaliar.setAttribute('aria-label', 'Avaliar a Central de Estudos');
+btnAvaliar.addEventListener('click', abrirAvaliar);
+document.body.appendChild(btnAvaliar);
+
 // ---------- início ----------
 ligarSonsDeInterface(document);
 animarTurma(document.body);
 if ('serviceWorker' in navigator && location.protocol !== 'file:' && !simulada) navigator.serviceWorker.register('sw.js').catch(() => {});
 render();
+agendarLembrete();
 if (migrados > 0) toast(migrados === 1 ? 'Seu progresso do endereço antigo foi trazido para cá.' : `${migrados} perfis do endereço antigo foram trazidos para cá.`);
 else if (migrados === -1) toast('Não foi possível trazer o progresso do endereço antigo. Use Backup e Importar, em Ajustes.');
