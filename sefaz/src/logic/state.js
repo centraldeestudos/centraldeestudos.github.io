@@ -17,7 +17,7 @@ export function estadoInicial() {
   return {
     versao: VERSAO_ESTADO,
     editalSelecionado: 'saeb-001-2022-ti',
-    ajustes: { fonte: 18, tema: 'sistema', movimento: 'sistema', vozVelocidade: 1 },
+    ajustes: { fonte: 18, tema: 'horario', movimento: 'sistema', vozVelocidade: 1 },
     perfil: { tipo: null, objetivo: null, dataProva: null, foto: null, cidade: '', bio: '' },
     plano: planoPadrao(),
     onboarding: { concluidoEm: null },

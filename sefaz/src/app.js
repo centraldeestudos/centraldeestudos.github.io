@@ -71,9 +71,9 @@ let toastT;
 function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 3200); }
 
 function aplicarAjustes() {
-  const a = S?.ajustes || { fonte: 18, tema: 'sistema', movimento: 'sistema' };
+  const a = S?.ajustes || { fonte: 18, tema: 'horario', movimento: 'sistema' };
   document.documentElement.style.setProperty('--fs', `${a.fonte}px`);
-  document.documentElement.dataset.tema = a.tema;
+  document.documentElement.dataset.tema = temaEfetivo(a.tema);
   document.documentElement.dataset.movimento = a.movimento;
   configurarEfeitos({ sons: a.sons !== false, sonsBotoes: a.sonsBotoes === true, animacoes: a.comemoracoes !== false, reduzido: a.movimento === 'reduzido' || matchMedia('(prefers-reduced-motion: reduce)').matches });
 }
@@ -432,24 +432,33 @@ function renderChrome(atual) {
   nav.innerHTML = itens.map(([id, n]) => `<a href="#/${id}" ${atual === id ? 'aria-current="page"' : ''}>${ICON[id]}<span>${n}</span>${id === 'revisoes' && due ? `<span class="count"><span class="sr-only">, </span>${due}<span class="sr-only"> para hoje</span></span>` : ''}</a>`).join('');
 }
 
-// Botão de tema no topo: alterna Automático (segue o aparelho) → Claro → Escuro.
-const TEMAS = { sistema: ['Automático', '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>'],
+// Tema "horario" (padrão): escuro das 18h às 6h pelo relógio do aparelho, claro no resto do dia.
+function temaEfetivo(t) {
+  if (t !== 'horario') return t || 'horario';
+  const h = new Date().getHours(); return h >= 18 || h < 6 ? 'escuro' : 'claro';
+}
+setInterval(() => { if ((S?.ajustes?.tema || 'horario') === 'horario') aplicarAjustes(); }, 5 * 60 * 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) aplicarAjustes(); });
+
+// Botão de tema no topo: alterna Automático (pelo horário) → Claro → Escuro.
+const ICONE_AUTO = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>';
+const TEMAS = { horario: ['Automático', ICONE_AUTO], sistema: ['Do aparelho', '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>'],
   claro: ['Claro', '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>'],
   escuro: ['Escuro', '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'] };
-const PROX_TEMA = { sistema: 'claro', claro: 'escuro', escuro: 'sistema' };
+const PROX_TEMA = { horario: 'claro', claro: 'escuro', escuro: 'horario', sistema: 'horario' };
 function trocarTema() {
   const t = PROX_TEMA[S.ajustes.tema] || 'claro'; S.ajustes.tema = t;
-  salvar(`Tema: ${TEMAS[t][0]}${t === 'sistema' ? ' (segue o aparelho)' : ''}.`); aplicarAjustes(); render();
+  salvar(`Tema: ${TEMAS[t][0]}${t === 'horario' ? ' (escuro das 18h às 6h)' : ''}.`); aplicarAjustes(); render();
 }
 function botaoTema() {
-  const t = TEMAS[S?.ajustes?.tema] ? S.ajustes.tema : 'sistema';
+  const t = TEMAS[S?.ajustes?.tema] ? S.ajustes.tema : 'horario';
   return `<button type="button" class="icon-btn btn-tema" data-act="trocarTema" aria-label="Tema: ${TEMAS[t][0]}. Tocar muda para ${TEMAS[PROX_TEMA[t]][0]}" title="Tema: ${TEMAS[t][0]}">${TEMAS[t][1]}</button>`;
 }
 
 // Rodapé: Termos e Cancelamento ficam desligados até haver texto aprovado (o app não tem cobrança).
 function rodapeHTML() {
   const off = (t) => `<span class="link-off" aria-disabled="true" title="Em breve">${t}<span class="sr-only"> (em breve)</span></span>`;
-  return `<div class="rodape-in"><span class="empresa">© ${hoje().slice(0, 4)} <b>by Klogan Labs</b></span>
+  return `<div class="rodape-in"><span class="empresa">Copyright © ${hoje().slice(0, 4)}. Klogan Labs.</span>
     <nav aria-label="Links institucionais">${off('Termos')}<span aria-hidden="true">·</span><a href="#/privacidade">Privacidade</a><span aria-hidden="true">·</span>${off('Cancelamento')}<span aria-hidden="true">·</span><a href="#/opiniao">Contato</a></nav></div>`;
 }
 
@@ -2256,7 +2265,7 @@ function viewAjustes() {
 
   <section class="card"><h2 style="margin-top:0">Leitura</h2>
     <fieldset><legend>Tamanho do texto</legend><div class="chips">${[16, 18, 20, 22, 24].map((v) => opt('fonte', v, `${v} px`, a.fonte)).join('')}</div></fieldset>
-    <fieldset><legend>Tema</legend><div class="chips">${opt('tema', 'sistema', 'Do sistema', a.tema)}${opt('tema', 'claro', 'Claro', a.tema)}${opt('tema', 'escuro', 'Escuro', a.tema)}</div></fieldset>
+    <fieldset><legend>Tema</legend><div class="chips">${opt('tema', 'horario', 'Automático (escuro das 18h às 6h)', a.tema)}${opt('tema', 'sistema', 'Do aparelho', a.tema)}${opt('tema', 'claro', 'Claro', a.tema)}${opt('tema', 'escuro', 'Escuro', a.tema)}</div></fieldset>
     <fieldset><legend>Movimento</legend><div class="chips">${opt('movimento', 'sistema', 'Do sistema', a.movimento)}${opt('movimento', 'reduzido', 'Sempre reduzido', a.movimento)}</div></fieldset>
     ${leitor ? `<label class="field" for="voz-sel">Voz do professor</label>
     <select id="voz-sel" data-change="voz">${listaVozes.length ? listaVozes.map((v) => `<option value="${esc(v.name)}" ${vozAtual()?.name === v.name ? 'selected' : ''}>${esc(v.name)}</option>`).join('') : '<option value="">Voz padrão do aparelho</option>'}</select>
@@ -2495,7 +2504,7 @@ function viewOpiniao() {
     catch { const ta = document.getElementById('op-texto'); ta.hidden = false; ta.value = t; ta.select(); toast('Selecione e copie o texto abaixo.'); }
   };
   return `<p style="margin:0 0 .6rem"><a href="${P ? '#/hoje' : '#/'}" class="btn ghost small" style="padding-left:0">← Voltar</a></p>
-  <div class="kicker">Central de Estudos by Klogan Labs</div>
+  <div class="kicker">Central de Estudos</div>
   <h1>Sua opinião</h1>
   <p class="muted">Leva um minuto. Nada é enviado sozinho: no fim, você escolhe mandar pelo WhatsApp ou copiar o texto.</p>
   <form class="card" onsubmit="return false">
@@ -2538,7 +2547,7 @@ function viewSobre() {
 
 // ---------- PARTE 2: contagem de visitas, lembretes e botão "Avaliar" ----------
 // GoatCounter: sem cookies; só a primeira parte da rota é contada (ver p2.caminhoContagem). Em localhost ele não conta.
-const VERSAO_APP = 'v71';
+const VERSAO_APP = 'v72';
 let ultimaContada = null;
 function contarVisita() {
   const caminho = p2.caminhoContagem(location.hash);
