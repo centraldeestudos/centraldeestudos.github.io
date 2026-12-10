@@ -601,12 +601,12 @@ export const NARRACAO = {
   "d": 60.2
  },
  "igual-07-maria-da-penha-melhor": {
-  "h": "12ed9941",
-  "d": 124.5
+  "h": "c35c60d7",
+  "d": 240.2
  },
  "igual-07-maria-da-penha-prova": {
-  "h": "a802c1f0",
-  "d": 35.4
+  "h": "9b93a7a1",
+  "d": 65.0
  },
  "igual-07-maria-da-penha-zero": {
   "h": "6dbaa9f4",

@@ -20,6 +20,9 @@ test('aulas trazem a redação vigente das normas novas', () => {
   assert.match(txt('IGUAL-07'), /vicária/i);               // Lei 15.384/2026
   assert.match(txt('IGUAL-08'), /15\.410/);                // Lei 9.455, art. 1º, III
   assert.match(txt('CONT-10'), /\(R1\)/);                  // NBC TSP EC (R1) 2026
+  assert.doesNotMatch(txt('CONT-10'), /3\.2, 3\.3, 5\.6/);  // itens não confirmados no texto do CFC
+  assert.match(txt('IGUAL-07'), /12-D/);                   // monitoração eletrônica (Lei 15.383/2026)
+  assert.match(txt('IGUAL-07'), /16-A/);                   // decadência de 12 meses (Lei 15.438/2026)
 });
 
 test('nada foi marcado como validado', () => {
