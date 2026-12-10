@@ -185,7 +185,7 @@ export const LOTE_RJ11_DIR_PORT = [
     'Sobre a responsabilidade do servidor público federal (Lei nº 8.112/1990), assinale a afirmativa correta.',
     'Um mesmo erro pode gerar três “contas” diferentes: pagar o prejuízo (civil), responder a processo criminal (penal) e sofrer punição no serviço (administrativa). Elas andam separadas, mas, se o juiz criminal disser que o fato nem existiu ou que não foi ele, isso vale para todas.',
     [
-      ['As sanções civis, penais e administrativas podem se acumular e são independentes entre si.', 'Correta. É o art. 125 da Lei 8.112. Pelo art. 126, a responsabilidade administrativa é afastada se houver absolvição criminal que negue o fato ou a autoria.', true],
+      ['As sanções civis, penais e administrativas podem se acumular e são independentes entre si.', 'Correta. É o art. 125 da Lei 8.112. Pelo art. 126, a responsabilidade administrativa é afastada se houver absolvição criminal que negue o fato ou a autoria. Na Bahia a regra é a mesma: arts. 185 e 186 da Lei estadual 6.677/1994.', true],
       ['Quem for punido administrativamente não pode responder civilmente pelo mesmo fato.', 'Incorreta. As esferas se acumulam.'],
       ['Qualquer absolvição criminal, inclusive por falta de provas, afasta a punição administrativa.', 'Incorreta. Só a absolvição por inexistência do fato ou negativa de autoria afasta a esfera administrativa.'],
       ['A responsabilidade civil do servidor dispensa culpa ou dolo.', 'Incorreta. Perante a Administração, o servidor responde por ato doloso ou culposo.'],

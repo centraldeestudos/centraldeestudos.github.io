@@ -124,9 +124,9 @@ export const LOTE_RS19_B2_CONT_DIR = [
     'Pela Lei nº 8.112/1990, o deslocamento de um servidor, no âmbito do mesmo quadro, por interesse da Administração, para nova sede, com mudança de domicílio em caráter permanente, configura',
     'Remoção é mudar de lugar sem mudar de cargo. Quando a Administração manda mudar de cidade, ela paga a ajuda de custo para as despesas da mudança.',
     [
-      ['remoção de ofício, com direito a ajuda de custo.', 'Correta. A ajuda de custo compensa as despesas de instalação do servidor removido no interesse do serviço (art. 53).', true],
+      ['remoção de ofício, com direito a ajuda de custo.', 'Correta. A ajuda de custo compensa as despesas de instalação do servidor removido no interesse do serviço (art. 53 da 8.112). Na Bahia é igual: remoção no art. 50 e ajuda de custo no art. 64 da Lei estadual 6.677/1994.', true],
       ['remoção de ofício, sem direito a ajuda de custo.', 'Incorreta. Há direito à ajuda de custo.'],
-      ['redistribuição, com direito a diárias.', 'Incorreta. Redistribuição é deslocamento do CARGO para outro órgão.'],
+      ['redistribuição, com direito a diárias.', 'Incorreta. Redistribuição é deslocamento do CARGO para outro órgão (na Bahia, o estatuto fala em relotação: o servidor vai com o cargo, art. 49 da Lei 6.677).'],
       ['readaptação, com direito a ajuda de custo.', 'Incorreta. Readaptação decorre de limitação física ou mental.'],
       ['recondução, sem direito a ajuda de custo.', 'Incorreta. Recondução é o retorno ao cargo anterior.'],
     ]),
