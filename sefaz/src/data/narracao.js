@@ -317,8 +317,8 @@ export const NARRACAO = {
   "d": 130.1
  },
  "cont-10-normas-prova": {
-  "h": "b7ece653",
-  "d": 36.7
+  "h": "f196c944",
+  "d": 35.7
  },
  "cont-10-normas-zero": {
   "h": "37b1d1d6",
@@ -513,8 +513,8 @@ export const NARRACAO = {
   "d": 65.9
  },
  "gest-07-licitacoes-ba-zero": {
-  "h": "aacc3597",
-  "d": 99.8
+  "h": "c2b92255",
+  "d": 97.7
  },
  "gest-08-ti-bahia-melhor": {
   "h": "c68c9479",
@@ -845,8 +845,8 @@ export const NARRACAO = {
   "d": 79.3
  },
  "ti-01-projetos-prova": {
-  "h": "f37b899b",
-  "d": 58.1
+  "h": "36576d88",
+  "d": 57.0
  },
  "ti-01-projetos-zero": {
   "h": "6d719bf6",
@@ -1013,8 +1013,8 @@ export const NARRACAO = {
   "d": 125.4
  },
  "trib-04-obrigacao-prova": {
-  "h": "ab0f2986",
-  "d": 77.0
+  "h": "72bb8a33",
+  "d": 76.0
  },
  "trib-04-obrigacao-zero": {
   "h": "5312bc5b",
@@ -1025,8 +1025,8 @@ export const NARRACAO = {
   "d": 74.4
  },
  "trib-05-anterioridade-prova": {
-  "h": "7c84c5df",
-  "d": 78.6
+  "h": "abc43f8c",
+  "d": 101.1
  },
  "trib-05-anterioridade-zero": {
   "h": "15c47f3f",
@@ -1037,8 +1037,8 @@ export const NARRACAO = {
   "d": 109.7
  },
  "trib-06-uniao-prova": {
-  "h": "b476f6ac",
-  "d": 60.5
+  "h": "2a35081a",
+  "d": 84.7
  },
  "trib-06-uniao-zero": {
   "h": "d8767972",
@@ -1049,8 +1049,8 @@ export const NARRACAO = {
   "d": 112.0
  },
  "trib-07-estados-prova": {
-  "h": "402eda77",
-  "d": 61.4
+  "h": "ff13bf2a",
+  "d": 60.9
  },
  "trib-07-estados-zero": {
   "h": "5eede19d",
@@ -1061,8 +1061,8 @@ export const NARRACAO = {
   "d": 121.7
  },
  "trib-08-municipios-prova": {
-  "h": "5004ca65",
-  "d": 53.7
+  "h": "477daaf",
+  "d": 77.9
  },
  "trib-08-municipios-zero": {
   "h": "9301d2e7",

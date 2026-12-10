@@ -52,7 +52,7 @@ export const DISCIPLINAS = [
     ['GEST-03', 'Pessoas e equipes', 'Descentralização; delegação; indivíduo e grupo nas organizações; trabalho em equipe.'],
     ['GEST-04', 'Processos e resultados', 'Mapeamento e gestão de processos de trabalho; eficiência, eficácia e efetividade.'],
     ['GEST-05', 'Qualidade e ambiente', 'Gestão da qualidade; excelência na Administração Pública; ênfase no cliente; impacto do ambiente nas organizações.'],
-    ['GEST-06', 'Licitações federais (referências históricas)', 'Lei nº 8.666/1993; Lei nº 10.520/2002 (pregão); Lei nº 14.133/2021, com as alterações pertinentes ao marco do edital.', 'normativo'],
+    ['GEST-06', 'Licitações federais (referências históricas)', 'Lei nº 8.666/1993; Lei nº 10.520/2002 (pregão); Lei nº 14.133/2021, com as alterações pertinentes ao marco do edital.', 'atualizado'],
     ['GEST-07', 'Licitações estaduais (referências históricas)', 'Leis baianas nº 9.433/2005 e nº 12.949/2014, e respectivas alterações.', 'normativo'],
     ['GEST-08', 'Gestão e contratação de TI na Bahia', 'Decreto estadual nº 15.404/2014; Resoluções CONQUALI nº 001/2018 e nº 002/2018.', 'normativo'],
   ], notas: [
@@ -105,11 +105,11 @@ export const DISCIPLINAS = [
     ['TRIB-02', 'Normas e fontes', 'Normas gerais; Constituição e emendas; leis complementares e ordinárias; medidas provisórias; leis delegadas; decretos legislativos; resoluções do Senado; decretos; normas complementares.'],
     ['TRIB-03', 'Legislação tributária', 'Vigência; aplicação; interpretação; integração.'],
     ['TRIB-04', 'Obrigação tributária', 'Obrigação principal e acessória; hipótese de incidência; fato gerador; sujeição ativa e passiva; solidariedade; capacidade tributária; domicílio tributário.'],
-    ['TRIB-05', 'Sistema Tributário Nacional', 'Princípios gerais; limitações ao poder de tributar.', 'normativo'],
-    ['TRIB-06', 'União', 'Competência para impostos, taxas, contribuições de melhoria, empréstimos compulsórios e contribuições diversas.', 'normativo'],
-    ['TRIB-07', 'Estados e Distrito Federal', 'Competência para impostos, taxas, contribuições de melhoria e contribuições para custeio do regime previdenciário.', 'normativo'],
-    ['TRIB-08', 'Municípios e Distrito Federal', 'Competência para impostos, taxas, contribuições de melhoria, custeio do regime previdenciário e contribuição para custeio da iluminação pública.', 'normativo'],
-    ['TRIB-09', 'Receitas', 'Repartição das receitas tributárias.', 'normativo'],
+    ['TRIB-05', 'Sistema Tributário Nacional', 'Princípios gerais; limitações ao poder de tributar.', 'atualizado'],
+    ['TRIB-06', 'União', 'Competência para impostos, taxas, contribuições de melhoria, empréstimos compulsórios e contribuições diversas.', 'atualizado'],
+    ['TRIB-07', 'Estados e Distrito Federal', 'Competência para impostos, taxas, contribuições de melhoria e contribuições para custeio do regime previdenciário.', 'atualizado'],
+    ['TRIB-08', 'Municípios e Distrito Federal', 'Competência para impostos, taxas, contribuições de melhoria, custeio do regime previdenciário e contribuição para custeio da iluminação pública.', 'atualizado'],
+    ['TRIB-09', 'Receitas', 'Repartição das receitas tributárias.', 'atualizado'],
   ], notas: [
     'A reforma tributária e alterações posteriores exigem conferência normativa e marco temporal nas aulas novas.',
     '“Legislação Tributária do Estado da Bahia” pertence a outra área do edital e não integra a matriz de TI.',
@@ -124,7 +124,7 @@ export const DISCIPLINAS = [
     ['CONT-07', 'Balancete de verificação', 'Conceitos, modelos e técnicas de elaboração.'],
     ['CONT-08', 'Balanço patrimonial', 'Conceito, objetivo e composição.'],
     ['CONT-09', 'Demonstração do resultado do exercício', 'Conceito, objetivo e composição.'],
-    ['CONT-10', 'Referências normativas', 'Lei nº 6.404/1976 e alterações; legislação complementar; pronunciamentos do CPC; NBC TSP Estrutura Conceitual (23/09/2016).', 'normativo'],
+    ['CONT-10', 'Referências normativas', 'Lei nº 6.404/1976 e alterações; legislação complementar; pronunciamentos do CPC; NBC TSP Estrutura Conceitual (23/09/2016).', 'atualizado'],
   ], notas: ['O PDF contém “funcionamento das 51 contas” sem listar 51 contas. Nenhum elenco foi inventado.'] },
   { id: 'EST', nome: 'Estatística', grupo: 'Gerais', questoes: 5, peso: 2, topicos: [
     ['EST-01', 'Dados', 'Variáveis quantitativas e qualitativas; séries estatísticas; organização e representação de dados.'],
@@ -141,11 +141,11 @@ export const DISCIPLINAS = [
     ['IGUAL-01', 'Constituição Federal', 'Artigos 1º, 3º, 4º e 5º.', 'normativo'],
     ['IGUAL-02', 'Constituição da Bahia', 'Capítulo XXIII, “Do Negro”.', 'normativo'],
     ['IGUAL-03', 'Estatuto da Igualdade Racial', 'Lei nº 12.288/2010.', 'normativo'],
-    ['IGUAL-04', 'Discriminação racial', 'Lei nº 7.716/1989; Lei nº 9.459/1997 (crimes resultantes de preconceito de raça ou cor).', 'normativo'],
+    ['IGUAL-04', 'Discriminação racial', 'Lei nº 7.716/1989; Lei nº 9.459/1997 (crimes resultantes de preconceito de raça ou cor).', 'atualizado'],
     ['IGUAL-05', 'Convenção racial', 'Decreto nº 65.810/1969 — Convenção Internacional sobre a Eliminação de Todas as Formas de Discriminação Racial.', 'normativo'],
     ['IGUAL-06', 'Convenção sobre mulheres', 'Decreto nº 4.377/2002 — Convenção sobre a Eliminação de Todas as Formas de Discriminação contra a Mulher.', 'normativo'],
-    ['IGUAL-07', 'Violência contra a mulher', 'Lei nº 11.340/2006 — Lei Maria da Penha.', 'normativo'],
-    ['IGUAL-08', 'Outros dispositivos penais', 'Art. 140 do Código Penal; Lei nº 9.455/1997 (tortura); Lei nº 2.889/1956 (genocídio); Lei nº 7.437/1985 (Lei Caó).', 'normativo'],
+    ['IGUAL-07', 'Violência contra a mulher', 'Lei nº 11.340/2006 — Lei Maria da Penha.', 'atualizado'],
+    ['IGUAL-08', 'Outros dispositivos penais', 'Art. 140 do Código Penal; Lei nº 9.455/1997 (tortura); Lei nº 2.889/1956 (genocídio); Lei nº 7.437/1985 (Lei Caó).', 'atualizado'],
     ['IGUAL-09', 'Organização estadual', 'Lei baiana nº 10.549/2006, alterada pela Lei nº 12.212/2011 (Secretaria de Promoção da Igualdade Racial).', 'normativo'],
     ['IGUAL-10', 'Organização federal histórica', 'Lei nº 10.678/2003, com alterações da Lei nº 13.341/2016 (SEPPIR).', 'normativo'],
   ], notas: [
@@ -157,6 +157,7 @@ export const DISCIPLINAS = [
   topicos: d.topicos.map(([id, titulo, escopo, flag]) => ({
     id, titulo, escopo,
     // Tópicos com forte dependência normativa ficam "aguardando conferência" para uso no novo certame.
+    // 'atualizado' = normas posteriores ao edital já incorporadas e conferidas no Planalto/CFC (10/12/2026); segue em revisão humana.
     alertaNormativo: flag === 'normativo',
   })),
 }));

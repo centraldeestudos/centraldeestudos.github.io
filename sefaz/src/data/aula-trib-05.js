@@ -132,6 +132,7 @@ export const AULA_TRIB05 = {
       '**Pegadinha do IPVA:** a exceção à noventena é só a **fixação da base de cálculo** (o valor venal). Aumento de **alíquota** de IPVA segue as duas anterioridades.',
       '**Os 90 dias contam da publicação**, não de 1º de janeiro. Lei publicada em dezembro empurra a cobrança para março ou abril do ano seguinte.',
       '**Outras limitações do art. 150:** isonomia (inciso II), vedação ao confisco (inciso IV), não limitar o tráfego por tributos interestaduais ou intermunicipais, ressalvado o pedágio (inciso V), e as imunidades (inciso VI), estas com redação alterada pela EC 132/2023 nas alíneas sobre templos e entidades religiosas.',
+      '**Princípios novos (art. 145, §§ 3º e 4º, EC 132/2023):** o Sistema Tributário Nacional deve observar a **simplicidade**, a **transparência**, a **justiça tributária**, a **cooperação** e a **defesa do meio ambiente**; e as alterações na legislação tributária buscarão **atenuar efeitos regressivos**.',
     ],
   },
   explicacoesAlternativas: [
