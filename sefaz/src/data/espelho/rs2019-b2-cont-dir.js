@@ -121,8 +121,8 @@ export const LOTE_RS19_B2_CONT_DIR = [
 
   // ---------- DIREITO ADMINISTRATIVO ----------
   q('rs19b2-adm-01', 'ADM', 'ADM-04', 31, 'Remoção de ofício e ajuda de custo',
-    'Pela Lei nº 8.112/1990, o deslocamento de um servidor, no âmbito do mesmo quadro, por interesse da Administração, para nova sede, com mudança de domicílio em caráter permanente, configura',
-    'Remoção é mudar de lugar sem mudar de cargo. Quando a Administração manda mudar de cidade, ela paga a ajuda de custo para as despesas da mudança.',
+    'Pela Lei nº 8.112/1990 (estatuto dos servidores federais), o deslocamento de um servidor, no âmbito do mesmo quadro, por interesse da Administração, para nova sede, com mudança de domicílio em caráter permanente, configura',
+    'Remoção é mudar de lugar sem mudar de cargo. Quando a Administração manda mudar de cidade, ela paga a ajuda de custo para as despesas da mudança. Atenção: a questão é do estatuto federal; para o servidor da Bahia vale a Lei 6.677/1994, que trata da remoção no art. 50.',
     [
       ['remoção de ofício, com direito a ajuda de custo.', 'Correta. A ajuda de custo compensa as despesas de instalação do servidor removido no interesse do serviço (art. 53 da 8.112). Na Bahia é igual: remoção no art. 50 e ajuda de custo no art. 64 da Lei estadual 6.677/1994.', true],
       ['remoção de ofício, sem direito a ajuda de custo.', 'Incorreta. Há direito à ajuda de custo.'],
