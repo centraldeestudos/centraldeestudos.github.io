@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { QUESTOES_ESPELHO, LOTES_EXTRA } from '../sefaz/src/data/espelho/index.js';
+import { QUESTOES_TREINO } from '../sefaz/src/data/treino/index.js';
 import { QUESTOES } from '../sefaz/src/data/licoes-bd.js';
 import { PROVAS } from '../sefaz/src/data/provas.js';
 import { DISCIPLINAS, topico } from '../sefaz/src/data/edital-2022.js';
@@ -44,7 +45,7 @@ test('espelho: 5 alternativas, 1 correta, comentário em todas e explicação si
 });
 
 test('espelho: ids únicos e sem colisão com as questões das lições', () => {
-  const ids = [...QUESTOES, ...QUESTOES_ESPELHO, ...LOTES_EXTRA].map((q) => q.id);
+  const ids = [...QUESTOES, ...QUESTOES_ESPELHO, ...LOTES_EXTRA, ...QUESTOES_TREINO].map((q) => q.id);
   assert.equal(new Set(ids).size, ids.length);
 });
 

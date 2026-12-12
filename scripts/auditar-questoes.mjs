@@ -8,6 +8,7 @@ import { QUESTOES_ESPELHO, LOTES_EXTRA } from '../sefaz/src/data/espelho/index.j
 import { QUESTOES as QUESTOES_BD, LICOES, etapasDa } from '../sefaz/src/data/licoes-bd.js';
 import { PEGADINHAS } from '../sefaz/src/data/pegadinhas.js';
 import { LABS } from '../sefaz/src/data/labs/index.js';
+import { QUESTOES_TREINO } from '../sefaz/src/data/treino/index.js';
 import { fileURLToPath } from 'node:url';
 
 export const norm = (s) => String(s ?? '').toLowerCase()
@@ -58,6 +59,7 @@ export function coletar() {
   const mc = [
     ...QUESTOES_AULAS.map((q) => ({ q, fonte: 'aula' })),
     ...QUESTOES_BD.map((q) => ({ q, fonte: 'bd' })),
+    ...QUESTOES_TREINO.map((q) => ({ q, fonte: 'treino' })),
     ...QUESTOES_ESPELHO.map((q) => ({ q, fonte: 'espelho' })),
     ...LOTES_EXTRA.map((q) => ({ q, fonte: 'lote' })),
   ];

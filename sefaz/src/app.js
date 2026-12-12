@@ -1,6 +1,7 @@
 import { EDITAL, DISCIPLINAS, disciplina, topico } from './data/edital-2022.js';
 import { LICOES, QUESTOES, DISCURSIVAS, licao, questao as questaoLicao, questoesDaSkill, discursiva, etapasDa } from './data/licoes-bd.js';
 import { QUESTOES_ESPELHO, LOTES_EXTRA } from './data/espelho/index.js';
+import { QUESTOES_TREINO } from './data/treino/index.js';
 import { PROVAS } from './data/provas.js';
 import { COMERCIAL } from './data/planos.js';
 import { localDate, addDays, diffDays, fmtDate, relativeLabel } from './logic/dates.js';
@@ -51,9 +52,9 @@ const $main = document.getElementById('main');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>');
 const LETRAS = 'ABCDE';
-const ESPELHO_ID = new Map([...QUESTOES_ESPELHO, ...LOTES_EXTRA, ...QUESTOES_AULAS].map((q) => [q.id, q]));
+const ESPELHO_ID = new Map([...QUESTOES_ESPELHO, ...LOTES_EXTRA, ...QUESTOES_AULAS, ...QUESTOES_TREINO].map((q) => [q.id, q]));
 function questao(id) { return questaoLicao(id) || ESPELHO_ID.get(id); }
-function todasQuestoes() { return [...QUESTOES, ...QUESTOES_AULAS, ...QUESTOES_ESPELHO, ...LOTES_EXTRA]; }
+function todasQuestoes() { return [...QUESTOES, ...QUESTOES_AULAS, ...QUESTOES_ESPELHO, ...LOTES_EXTRA, ...QUESTOES_TREINO]; }
 marcarPegadinhas(todasQuestoes());
 function rotuloProva(id) { const pp = PROVAS.find((x) => x.id === id); return pp ? (pp.rotulo || `${pp.orgao} ${pp.ano}`) : ''; }
 
@@ -2548,7 +2549,7 @@ function viewSobre() {
 
 // ---------- PARTE 2: contagem de visitas, lembretes e botão "Avaliar" ----------
 // GoatCounter: sem cookies; só a primeira parte da rota é contada (ver p2.caminhoContagem). Em localhost ele não conta.
-const VERSAO_APP = 'v83';
+const VERSAO_APP = 'v84';
 let ultimaContada = null;
 function contarVisita() {
   const caminho = p2.caminhoContagem(location.hash);
