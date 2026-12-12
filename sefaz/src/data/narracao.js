@@ -648,6 +648,42 @@ export const NARRACAO = {
   "h": "81366714",
   "d": 67.0
  },
+ "ltba-02-icms-incidencia-melhor": {
+  "h": "aa03b591",
+  "d": 210.9
+ },
+ "ltba-02-icms-incidencia-prova": {
+  "h": "3f8f7f77",
+  "d": 65.3
+ },
+ "ltba-02-icms-incidencia-zero": {
+  "h": "ca037b16",
+  "d": 82.7
+ },
+ "ltba-03-icms-sujeicao-melhor": {
+  "h": "3ddff5bd",
+  "d": 181.8
+ },
+ "ltba-03-icms-sujeicao-prova": {
+  "h": "ac897eee",
+  "d": 61.1
+ },
+ "ltba-03-icms-sujeicao-zero": {
+  "h": "8bb8c4f0",
+  "d": 71.5
+ },
+ "ltba-04-icms-calculo-melhor": {
+  "h": "b29e60c7",
+  "d": 188.7
+ },
+ "ltba-04-icms-calculo-prova": {
+  "h": "d68e807f",
+  "d": 86.6
+ },
+ "ltba-04-icms-calculo-zero": {
+  "h": "9c794f63",
+  "d": 86.4
+ },
  "port-01-texto-melhor": {
   "h": "f19201aa",
   "d": 86.1

@@ -619,8 +619,9 @@ function viewHoje() {
 const CORES_DISC = {
   TI: ['#e8efff', '#1e3a8a'], GEST: ['#f1ecff', '#5b21b6'], RLM: ['#e6f7f3', '#0f766e'], PORT: ['#fff1e6', '#9a3412'], CONST: ['#fdeef3', '#9d174d'],
   ADM: ['#eef2f7', '#334155'], TRIB: ['#fef3c7', '#854d0e'], CONT: ['#ecfdf5', '#065f46'], EST: ['#eff6ff', '#1d4ed8'], IGUAL: ['#fdf2f8', '#86198f'],
+  LTBA: ['#e0f2fe', '#075985'],
 };
-const SIGLA = { TI: 'TI', GEST: 'GO', RLM: 'RL', PORT: 'PT', CONST: 'DC', ADM: 'DA', TRIB: 'DT', CONT: 'CG', EST: 'ES', IGUAL: 'IG' };
+const SIGLA = { TI: 'TI', GEST: 'GO', RLM: 'RL', PORT: 'PT', CONST: 'DC', ADM: 'DA', TRIB: 'DT', CONT: 'CG', EST: 'ES', IGUAL: 'IG', LTBA: 'BA' };
 let filtroTrilha = 'todas';
 function licoesDoTopico(tid) { return LICOES.filter((l) => l.topico === tid); }
 function progressoDisc(d) {
@@ -644,11 +645,11 @@ function viewTrilha() {
     const pr = progressoDisc(d);
     const due = Object.values(S.revisoes).filter((r) => r.vence <= hoje() && LICOES.find((l) => l.skill === r.skill && d.topicos.some((t) => t.id === l.topico))).length;
     return `<a class="card materia ${nLic ? 'destaque' : ''}" href="#/trilha/${d.id}">
-      <span class="topo"><span class="kicker">Disciplina · ${d.grupo === 'Específicos' ? 'específica' : 'geral'} · peso ${d.peso}</span><span class="pct num">${Math.round(pr.retido)}% retido</span></span>
+      <span class="topo"><span class="kicker">Disciplina · ${d.complementar ? 'complementar · fora da matriz de TI' : `${d.grupo === 'Específicos' ? 'específica' : 'geral'} · peso ${d.peso}`}</span><span class="pct num">${Math.round(pr.retido)}% retido</span></span>
       <span class="nome">${esc(d.nome)}</span>
       <span class="bar" role="img" aria-label="Retido ${Math.round(pr.retido)}%, praticado ${Math.round(pr.praticado)}% dos tópicos"><i style="width:${pr.retido}%;background:var(--ok)"></i><i style="width:${pr.praticado}%;background:var(--brand)"></i></span>
       <span class="chips-row">
-        <span class="chip">${due} para revisar</span><span class="chip">${d.questoes} questões · ${d.questoes * d.peso} pts</span><span class="chip">${d.topicos.length} tópicos</span>
+        <span class="chip">${due} para revisar</span>${d.complementar ? '<span class="chip">não conta pontos</span>' : `<span class="chip">${d.questoes} questões · ${d.questoes * d.peso} pts</span>`}<span class="chip">${d.topicos.length} tópicos</span>
         <span class="chip">${nLic ? `${nLic} ${nLic === 1 ? 'lição' : 'lições'}` : 'Lições em produção'}</span>
         <span class="chip">${todasQuestoes().filter((qq) => qq.disciplina === d.id).length} no banco</span>
       </span></a>`;
@@ -713,7 +714,7 @@ function viewDisciplina(id) {
   });
   return `<p style="margin:0 0 .6rem"><a href="#/trilha" class="btn ghost small" style="padding-left:0">← Trilha</a></p>
   <section class="unidade" style="--u-bg:${fg}">
-    <div><div class="kicker" style="color:#fff;opacity:.9">${d.grupo} · ${d.questoes} questões · peso ${d.peso}</div><h1 style="margin:.2rem 0 0;color:#fff">${esc(d.nome)}</h1></div>
+    <div><div class="kicker" style="color:#fff;opacity:.9">${d.complementar ? 'Complementar · fora da matriz de TI do edital' : `${d.grupo} · ${d.questoes} questões · peso ${d.peso}`}</div><h1 style="margin:.2rem 0 0;color:#fff">${esc(d.nome)}</h1></div>
     <a class="btn white-out" href="#/questoes/praticar?d=${d.id}">Praticar</a>
   </section>
   <div class="trilha-stats" aria-label="Seu progresso"><span>${ICO.chama}<b>${pl.ofensiva(S, hoje()).dias}</b></span><span>${ICO.raio}<b>${pl.xpTotal(S)}</b> XP</span><span>${ICO.estrela}<b>${aulasDisc.reduce((t, a) => t + jg.estrelasAula(S, a.id), 0)}</b>/${aulasDisc.length * 3}</span></div>
@@ -2040,7 +2041,7 @@ function viewQuestoes() {
   <p class="muted">Responda e veja na hora o comentário de cada alternativa, com um jeito simples de entender o assunto.</p>
   <a class="card materia destaque" href="#/questoes/praticar?d=todas"><span class="topo"><span class="kicker">Todas as matérias</span><span class="pct num">${feitas(qs)}/${qs.length} feitas</span></span><span class="nome">Praticar misturado</span></a>
   ${PROVAS.filter((pp) => pp.espelho === 'disponivel').map((pp) => { const l = qs.filter((q) => q.origem?.prova === pp.id); return `<a class="card materia" href="#/questoes/praticar?p=${pp.id}"><span class="topo"><span class="kicker">Espelho · ${esc(pp.banca)} ${pp.ano}</span><span class="pct num">${feitas(l)}/${l.length} feitas</span></span><span class="nome">${esc(pp.rotulo || pp.orgao)} · ${esc(pp.cargo.split(' — ').length > 1 && !pp.rotulo ? pp.cargo.split(' — ').pop() : pp.cargo.split(' (')[0].replace(' — Prova 1', '').replace(' — Prova 2', ''))}</span></a>`; }).join('')}
-  ${DISCIPLINAS.map((dd) => { const l = qs.filter((q) => q.disciplina === dd.id); if (!l.length) return ''; return `<a class="card materia" href="#/questoes/praticar?d=${dd.id}"><span class="topo"><span class="kicker">${dd.grupo === 'Específicos' ? 'Específica' : 'Geral'} · peso ${dd.peso}</span><span class="pct num">${feitas(l)}/${l.length} feitas</span></span><span class="nome">${esc(dd.nome)}</span></a>`; }).join('')}
+  ${DISCIPLINAS.map((dd) => { const l = qs.filter((q) => q.disciplina === dd.id); if (!l.length) return ''; return `<a class="card materia" href="#/questoes/praticar?d=${dd.id}"><span class="topo"><span class="kicker">${dd.complementar ? 'Complementar' : `${dd.grupo === 'Específicos' ? 'Específica' : 'Geral'} · peso ${dd.peso}`}</span><span class="pct num">${feitas(l)}/${l.length} feitas</span></span><span class="nome">${esc(dd.nome)}</span></a>`; }).join('')}
   <p class="nota-rodape">${ICO.info}<span>Questões autorais. As do tipo “espelho” seguem o assunto de uma questão real e indicam a prova de origem.</span></p>`;
 }
 
@@ -2547,7 +2548,7 @@ function viewSobre() {
 
 // ---------- PARTE 2: contagem de visitas, lembretes e botão "Avaliar" ----------
 // GoatCounter: sem cookies; só a primeira parte da rota é contada (ver p2.caminhoContagem). Em localhost ele não conta.
-const VERSAO_APP = 'v80';
+const VERSAO_APP = 'v81';
 let ultimaContada = null;
 function contarVisita() {
   const caminho = p2.caminhoContagem(location.hash);

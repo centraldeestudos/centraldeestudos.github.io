@@ -1,6 +1,7 @@
 import { aplicarAprofundamento } from './aprofundar/index.js';
 import { LABS } from './labs/index.js';
 import { AULAS_IGUAL_L, QUESTOES_IGUAL_L } from './aulas-igual-lote.js';
+import { AULAS_LTBA_L, QUESTOES_LTBA_L } from './aulas-ltba-lote.js';
 import { AULAS_EST_L, QUESTOES_EST_L } from './aulas-est-lote.js';
 import { AULAS_CONT_L, QUESTOES_CONT_L } from './aulas-cont-lote.js';
 import { AULAS_TRIB_L, QUESTOES_TRIB_L } from './aulas-trib-lote.js';
@@ -47,6 +48,7 @@ const base = { skill: SKILL, disciplina: 'RLM', topico: 'RLM-01', versao: 1, aut
 
 export const QUESTOES_AULAS = [
   ...QUESTOES_IGUAL_L,
+  ...QUESTOES_LTBA_L,
   ...QUESTOES_EST_L,
   ...QUESTOES_CONT_L,
   ...QUESTOES_TRIB_L,
@@ -252,6 +254,7 @@ export const AULAS = [
   ...AULAS_CONT_L,
   ...AULAS_EST_L,
   ...AULAS_IGUAL_L,
+  ...AULAS_LTBA_L,
 ];
 
 // Liga os exercícios interativos genéricos às aulas que ainda não tinham visual próprio.

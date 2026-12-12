@@ -11,8 +11,12 @@ import * as st from '../sefaz/src/logic/state.js';
 import { recomendar } from '../sefaz/src/logic/recommend.js';
 
 // ---------- matriz e pontuação ----------
+// A disciplina complementar (LTBA, item 5 do roteiro) fica fora da matriz e vale 0 ponto.
+const MATRIZ = DISCIPLINAS.filter((d) => !d.complementar);
+
 test('matriz: 10 disciplinas, 70 questões, 175 pontos; específicos 105 e gerais 70', () => {
-  assert.equal(DISCIPLINAS.length, 10);
+  assert.equal(MATRIZ.length, 10);
+  assert.equal(DISCIPLINAS.filter((d) => d.complementar).map((d) => d.id).join(), 'LTBA');
   assert.equal(totalQuestoes(DISCIPLINAS), 70);
   assert.equal(maxObjetiva(DISCIPLINAS), 175);
   const esp = DISCIPLINAS.filter((d) => d.grupo === 'Específicos');
@@ -23,14 +27,14 @@ test('matriz: 10 disciplinas, 70 questões, 175 pontos; específicos 105 e gerai
 
 test('matriz: pesos por disciplina iguais ao documento', () => {
   const esperado = { TI: [20, 3], GEST: [8, 3], RLM: [7, 3], PORT: [7, 2], CONST: [5, 2], ADM: [5, 2], TRIB: [5, 2], CONT: [5, 2], EST: [5, 2], IGUAL: [3, 2] };
-  for (const d of DISCIPLINAS) assert.deepEqual([d.questoes, d.peso], esperado[d.id], d.id);
-  const ids = DISCIPLINAS.flatMap((d) => d.topicos.map((t) => t.id));
+  for (const d of MATRIZ) assert.deepEqual([d.questoes, d.peso], esperado[d.id], d.id);
+  const ids = MATRIZ.flatMap((d) => d.topicos.map((t) => t.id));
   assert.equal(new Set(ids).size, ids.length, 'ids de tópico únicos');
   assert.equal(ids.length, 12 + 8 + 10 + 6 + 8 + 9 + 9 + 10 + 9 + 10);
 });
 
 test('matriz: nenhuma disciplina de outras áreas importada', () => {
-  const nomes = DISCIPLINAS.map((d) => d.nome.toLowerCase());
+  const nomes = MATRIZ.map((d) => d.nome.toLowerCase());
   assert.ok(!nomes.some((n) => n.includes('legislação tributária do estado') || n.includes('setor público') || n.includes('auditoria')));
 });
 
