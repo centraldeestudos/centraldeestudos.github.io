@@ -25,16 +25,16 @@ export const NARRACAO = {
   "d": 68.9
  },
  "adm-03-agentes-melhor": {
-  "h": "254ceb26",
-  "d": 111.1
+  "h": "5da991a0",
+  "d": 197.4
  },
  "adm-03-agentes-prova": {
-  "h": "3586daaa",
-  "d": 40.8
+  "h": "f5b136be",
+  "d": 74.7
  },
  "adm-03-agentes-zero": {
-  "h": "64a06673",
-  "d": 57.5
+  "h": "f40937fe",
+  "d": 76.1
  },
  "adm-04-regime-melhor": {
   "h": "c17adbc8",

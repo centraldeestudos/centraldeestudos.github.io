@@ -20,3 +20,16 @@ test('ADM-04 usa o estatuto baiano e deixa a 8.112 só como comparação', () =>
 test('ADM-04 segue em revisão', () => {
   assert.notEqual(aula.estado, 'validado');
 });
+
+// Item 5 do roteiro (11/12/2026): ADM-03 também segue a Lei 6.677/1994 (arts. 2º, 3º, 175, 176, 181 a 186).
+const a03 = AULAS.find((a) => a.topico === 'ADM-03');
+const t03 = JSON.stringify(a03);
+
+test('ADM-03 ensina pelo estatuto baiano e deixa a 8.112 só como comparação', () => {
+  assert.match(t03, /art\. 175, IV/);                 // dever de obediência
+  assert.match(t03, /número certo/);                  // art. 3º da 6.677
+  assert.match(t03, /art\. 181/);                     // três esferas
+  assert.doesNotMatch(t03, /Texto normativo \(Lei 8\.112/);
+  assert.ok(a03.referencias.some((r) => /6\.677/.test(r.titulo)));
+  assert.notEqual(a03.estado, 'validado');
+});
