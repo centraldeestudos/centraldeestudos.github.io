@@ -155,9 +155,12 @@ export const DISCIPLINAS = [
   // Disciplina COMPLEMENTAR (item 5 do roteiro, 11/12/2026): fora da matriz de TI do edital de 2022.
   // questoes 0 e peso 0: não entra na pontuação, nos simulados nem no ciclo de matérias.
   { id: 'LTBA', nome: 'Legislação Tributária da Bahia', grupo: 'Complementar', complementar: true, questoes: 0, peso: 0, topicos: [
+    ['LTBA-01', 'Código Tributário do Estado da Bahia (COTEB)', 'Lei nº 3.956/1981: acréscimos moratórios, administração tributária, certidões e contribuição de melhoria.', 'atualizado'],
     ['LTBA-02', 'ICMS: incidência e fato gerador', 'Lei nº 7.014/1996, arts. 1º a 4º; não incidência; transferências entre estabelecimentos do mesmo titular.', 'atualizado'],
     ['LTBA-03', 'ICMS: sujeição passiva', 'Contribuinte, responsáveis solidários, diferimento, substituição tributária e antecipação parcial (arts. 5º a 14).', 'atualizado'],
     ['LTBA-04', 'ICMS: cálculo e apuração', 'Alíquotas, base de cálculo, não cumulatividade, apuração, reduções de multa, RICMS (Decreto nº 13.780/2012) e a transição para o IBS (EC 132/2023).', 'atualizado'],
+    ['LTBA-05', 'ITD e IPVA', 'Lei nº 4.826/1989 (ITD) e Lei nº 6.348/1991 (IPVA), com a Lei nº 14.802/2024 e a EC 132/2023.', 'atualizado'],
+    ['LTBA-06', 'Processo administrativo fiscal (RPAF e CONSEF)', 'Decreto nº 7.629/1999 (RPAF) e COTEB, arts. 122 a 147-B.', 'atualizado'],
   ], notas: [
     'Não faz parte da matriz de TI do edital de 2022: na prova de 2022 a Legislação Tributária caiu nas outras áreas de Agente de Tributos. Fica como conteúdo complementar.',
     'Textos lidos nas versões com notas da SEFAZ-BA em 11/12/2026; o RICMS com notas só foi lido até 31/12/2020.',
