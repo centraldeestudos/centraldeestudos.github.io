@@ -10,7 +10,7 @@ import { estadoLab } from '../sefaz/src/logic/lab.js';
 import { GERAIS, MUDANCAS_NORMAS, POR_MATERIA } from './auditoria-dados.mjs';
 
 const BASE = 'https://centraldeestudos.github.io/sefaz/';
-const HOJE = '03/12/2026';
+const HOJE = '12/12/2026';
 const OUT = new URL('../revisao/', import.meta.url);
 mkdirSync(OUT, { recursive: true });
 
@@ -60,7 +60,11 @@ function labHTML(a) {
 
 function aulaHTML(a, n) {
   const t = topico(a.topico);
-  const qs = [a.exercicioAcompanhado, a.exercicioIndependente, a.exercicioExtra].map((id) => QUESTOES_AULAS.find((q) => q.id === id));
+  const base = [a.exercicioAcompanhado, a.exercicioIndependente, a.exercicioExtra];
+  // Aulas com mais de 3 questões (ex.: LTBA, com 11): entram todas as que têm o mesmo prefixo de id.
+  const pref = String(a.exercicioAcompanhado || '').replace(/q\d+$/, 'q');
+  const ids = [...base, ...QUESTOES_AULAS.filter((q) => pref.length > 1 && q.id.startsWith(pref) && !base.includes(q.id)).map((q) => q.id)];
+  const qs = ids.map((id) => QUESTOES_AULAS.find((q) => q.id === id));
   return `<h2>Aula ${n} — ${esc(a.titulo)}</h2>
   <p class="meta">Identificador: ${esc(a.id)} · Tópico do edital: ${esc(a.topico)}${t ? ` — ${esc(t.titulo)} (escopo: ${esc(t.escopo)})` : ''} · Duração prevista: ${a.duracaoMin} min · Estado: em revisão · Link: <a href="${BASE}#/aula/${a.id}">${BASE}#/aula/${a.id}</a></p>
   <p><i>${md(a.subtitulo)}</i></p>
@@ -100,7 +104,7 @@ DISCIPLINAS.forEach((d, idx) => {
   <div class="aviso"><p><b>Para o(a) revisor(a).</b> Este material foi escrito por um assistente de inteligência artificial e conferido contra as fontes citadas em cada aula, mas ainda não teve revisão humana. Pedimos que confira:</p>
   <ol><li>se o conteúdo está correto e atualizado (leis, números, prazos, fórmulas);</li><li>se as fontes citadas dizem o que a aula afirma;</li><li>se cada questão tem uma única alternativa correta e se os comentários de todas as alternativas estão certos;</li><li>se o exercício interativo ensina o certo;</li><li>se a linguagem está clara para estudantes do ensino médio ao concurso.</li></ol>
   <p>Anote as correções na ficha ao fim de cada aula (ou direto no arquivo Word, com controle de alterações). Ao terminar, preencha a ficha geral abaixo.</p></div>
-  <h3>Conteúdo deste pacote</h3><ul><li>Parte 1: ${aulas.length} aulas completas (cada uma com ${aulas[0] ? '3' : '0'} questões comentadas e exercício interativo)</li><li>Parte 2: ${esp.length} questões espelho da matéria</li>${bd ? `<li>Parte 3: ${LICOES.length} microlições de Banco de dados (tópico TI-06) e ${QUESTOES_BD.length} questões</li>` : ''}</ul>
+  <h3>Conteúdo deste pacote</h3><ul><li>Parte 1: ${aulas.length} aulas completas (com ${QUESTOES_AULAS.filter((q) => q.disciplina === d.id).length} questões comentadas e exercício interativo)</li><li>Parte 2: ${esp.length} questões espelho da matéria</li>${bd ? `<li>Parte 3: ${LICOES.length} microlições de Banco de dados (tópico TI-06) e ${QUESTOES_BD.length} questões</li>` : ''}</ul>
   <h3>Pontos de atenção desta matéria</h3>${pts.length ? pts.map(pontoHTML).join('') : '<p>Nenhum ponto específico além da revisão geral.</p>'}
   <h3>Normas que mudaram depois do edital de 2022</h3>${tabelaMudancas(d.id)}
   <div class="ficha"><p><b>Ficha geral da matéria — ${esc(d.nome)}</b></p><p>Aulas aprovadas: ____ de ${aulas.length} &nbsp; Questões espelho conferidas: ____ de ${esp.length}</p>
