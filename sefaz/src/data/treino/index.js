@@ -11,5 +11,7 @@ import { TREINO_CONT_2 } from './cont-2.js';
 import { TREINO_CONT_3 } from './cont-3.js';
 import { TREINO_LTBA_1 } from './ltba-1.js';
 import { TREINO_LTBA_2 } from './ltba-2.js';
+import { TREINO_PORT_1 } from './port-1.js';
+import { TREINO_PORT_2 } from './port-2.js';
 
-export const QUESTOES_TREINO = [...TREINO_TI_1, ...TREINO_TI_2, ...TREINO_TI_3, ...TREINO_TI_4, ...TREINO_TRIB_1, ...TREINO_TRIB_2, ...TREINO_TRIB_3, ...TREINO_CONT_1, ...TREINO_CONT_2, ...TREINO_CONT_3, ...TREINO_LTBA_1, ...TREINO_LTBA_2];
+export const QUESTOES_TREINO = [...TREINO_TI_1, ...TREINO_TI_2, ...TREINO_TI_3, ...TREINO_TI_4, ...TREINO_TRIB_1, ...TREINO_TRIB_2, ...TREINO_TRIB_3, ...TREINO_CONT_1, ...TREINO_CONT_2, ...TREINO_CONT_3, ...TREINO_LTBA_1, ...TREINO_LTBA_2, ...TREINO_PORT_1, ...TREINO_PORT_2];
