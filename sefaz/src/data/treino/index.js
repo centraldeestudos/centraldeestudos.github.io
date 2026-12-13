@@ -3,5 +3,8 @@ import { TREINO_TI_1 } from './ti-1.js';
 import { TREINO_TI_2 } from './ti-2.js';
 import { TREINO_TI_3 } from './ti-3.js';
 import { TREINO_TI_4 } from './ti-4.js';
+import { TREINO_TRIB_1 } from './trib-1.js';
+import { TREINO_TRIB_2 } from './trib-2.js';
+import { TREINO_TRIB_3 } from './trib-3.js';
 
-export const QUESTOES_TREINO = [...TREINO_TI_1, ...TREINO_TI_2, ...TREINO_TI_3, ...TREINO_TI_4];
+export const QUESTOES_TREINO = [...TREINO_TI_1, ...TREINO_TI_2, ...TREINO_TI_3, ...TREINO_TI_4, ...TREINO_TRIB_1, ...TREINO_TRIB_2, ...TREINO_TRIB_3];
