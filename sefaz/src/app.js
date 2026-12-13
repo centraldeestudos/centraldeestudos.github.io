@@ -502,14 +502,22 @@ window.addEventListener('appinstalled', () => { pedidoInstalacao = null; toast('
 function instalarHTML() {
   const instalado = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   if (instalado) return '';
-  ctl.instalar = async () => { if (!pedidoInstalacao) return; pedidoInstalacao.prompt(); await pedidoInstalacao.userChoice; pedidoInstalacao = null; render(); };
+  // iPhone e iPad não têm instalação por botão (a Apple não oferece o aviso de instalar): o botão abre o passo a passo do aparelho.
+  const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  ctl.instalar = async () => {
+    if (!pedidoInstalacao) { const d = document.getElementById('inst-passos'); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'center' }); } return; }
+    pedidoInstalacao.prompt(); await pedidoInstalacao.userChoice; pedidoInstalacao = null; render();
+  };
+  const passosIOS = `<li><strong>iPhone ou iPad, no Safari:</strong> toque em ··· (ou no botão Compartilhar, o quadrado com a seta), depois em Compartilhar e em “Adicionar à Tela de Início”. Confirme em “Adicionar”.</li>
+        <li><strong>iPhone ou iPad, no Chrome:</strong> toque no botão Compartilhar, ao lado do endereço, e depois em “Adicionar à Tela de Início”.</li>
+        <li>Digite o endereço <strong>centraldeestudos.github.io</strong> na barra de endereço, não na busca do Google: o site ainda não aparece nas buscas.</li>`;
   return `<section class="card" aria-labelledby="inst-t">
     <div class="row" style="gap:.9rem;align-items:center;flex-wrap:nowrap"><img src="icones/icone-192.png" alt="" width="64" height="64" style="border-radius:16px;flex:none">
       <div><div class="kicker" id="inst-t">Instalar como app</div><div class="small muted">Abra a Central pelo ícone, em tela cheia, como um aplicativo.</div></div></div>
-    <button class="btn primary block" data-act="instalar" style="margin-top:.9rem" ${pedidoInstalacao ? '' : 'hidden'}>Instalar agora</button>
-    <details style="margin-top:.4rem"><summary>Como instalar no seu aparelho</summary>
+    <button class="btn primary block" data-act="instalar" style="margin-top:.9rem" ${pedidoInstalacao || ios ? '' : 'hidden'}>${ios ? 'Como instalar no iPhone' : 'Instalar agora'}</button>
+    <details id="inst-passos" style="margin-top:.4rem"><summary>Como instalar no seu aparelho</summary>
       <ul class="small" style="padding-left:1.1rem;margin:.2rem 0 0">
-        <li><strong>iPhone ou iPad (Safari):</strong> toque em Compartilhar e depois em “Adicionar à Tela de Início”.</li>
+        ${passosIOS}
         <li><strong>Android (Chrome):</strong> toque no menu ⋮ e em “Instalar app” ou “Adicionar à tela inicial”.</li>
         <li><strong>Mac (Safari):</strong> menu Arquivo → “Adicionar ao Dock”.</li>
         <li><strong>Computador (Chrome ou Edge):</strong> clique no ícone de instalar, no fim da barra de endereço.</li>
@@ -2549,7 +2557,7 @@ function viewSobre() {
 
 // ---------- PARTE 2: contagem de visitas, lembretes e botão "Avaliar" ----------
 // GoatCounter: sem cookies; só a primeira parte da rota é contada (ver p2.caminhoContagem). Em localhost ele não conta.
-const VERSAO_APP = 'v84';
+const VERSAO_APP = 'v85';
 let ultimaContada = null;
 function contarVisita() {
   const caminho = p2.caminhoContagem(location.hash);
