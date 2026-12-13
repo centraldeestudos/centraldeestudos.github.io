@@ -30,7 +30,7 @@ test('meta do item 6: pelo menos 30 questões por assunto nas matérias concluí
   const { QUESTOES_ESPELHO, LOTES_EXTRA } = await import('../sefaz/src/data/espelho/index.js');
   const { QUESTOES } = await import('../sefaz/src/data/licoes-bd.js');
   const todas = [...QUESTOES, ...QUESTOES_AULAS, ...QUESTOES_ESPELHO, ...LOTES_EXTRA, ...QUESTOES_TREINO];
-  const CONCLUIDAS = ['TI', 'TRIB', 'CONT', 'LTBA', 'PORT', 'CONST', 'ADM']; // acrescente cada matéria quando o lote dela for publicado
+  const CONCLUIDAS = ['TI', 'TRIB', 'CONT', 'LTBA', 'PORT', 'CONST', 'ADM', 'RLM']; // acrescente cada matéria quando o lote dela for publicado
   for (const id of CONCLUIDAS) for (const t of DISCIPLINAS.find((d) => d.id === id).topicos) {
     const n = todas.filter((q) => q.topico === t.id).length;
     assert.ok(n >= 30, `${t.id}: ${n} questões`);
