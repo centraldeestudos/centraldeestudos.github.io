@@ -30,6 +30,7 @@ import { EVENTOS, ORDEM_EVENTOS, PAPEIS, RESPONSABILIDADES } from './data/aula-t
 import { SAIDAS_SIM, rotear as rotearGateway, GATEWAYS, SIMBOLOS } from './data/aula-ti-02.js';
 import { FATOS, MESES, TRIMESTRE_DO_MES, REGIOES, DESAFIOS_CUBO } from './data/aula-ti-12.js';
 import { INTERVALOS, vencidos, adiar } from './logic/srs.js';
+import * as fc from './logic/flashcards.js';
 import { pontuar, maxObjetiva, totalQuestoes } from './logic/scoring.js';
 import { createStore, localStorageBackend } from './logic/store.js';
 import { migrarDoFragmento } from './logic/migrar.js';
@@ -111,7 +112,7 @@ const ICON = {
 };
 
 // ---------- sessões de estudo (tempo real medido) ----------
-const ROTAS_SESSAO = { licao: 'licao', aula: 'aula', revisao: 'revisao', 'simulados/mini': 'mini', 'simulados/espelho': 'espelho', 'simulados/pegadinha': 'pegadinha', 'simulados/discursiva': 'discursiva', 'questoes/praticar': 'banco', pares: 'pares' };
+const ROTAS_SESSAO = { licao: 'licao', aula: 'aula', revisao: 'revisao', 'simulados/mini': 'mini', 'simulados/espelho': 'espelho', 'simulados/pegadinha': 'pegadinha', 'simulados/discursiva': 'discursiva', 'questoes/praticar': 'banco', pares: 'pares', flashcards: 'flashcards' };
 function tipoSessao(partes) {
   const chave2 = partes.slice(0, 2).join('/');
   return ROTAS_SESSAO[chave2] || ROTAS_SESSAO[partes[0]] || null;
@@ -145,6 +146,7 @@ function render() {
   try {
     if (partes[0] !== 'licao' && partes[0] !== 'aula') licaoAberta = null;
     if (partes[0] !== 'revisao') filaRevisao = null;
+    if (partes[0] !== 'flashcards') filaCards = null;
     if (partes[1] !== 'praticar') filaBanco = null;
     const publica = { opiniao: viewOpiniao, privacidade: viewPrivacidade }[partes[0]];
     if (P && !S.onboarding?.concluidoEm && partes[0] !== 'boas-vindas' && !publica) { location.replace('#/boas-vindas'); return; }
@@ -185,6 +187,7 @@ function rotear(p, q) {
     case 'boas-vindas': return viewBoasVindas(Number(q.get('passo') || 0));
     case 'cobertura': return viewCobertura();
     case 'revisoes': return viewRevisoes();
+    case 'flashcards': return viewFlashcards();
     case 'revisao': return viewSessaoRevisao(q.get('reduzida') === '1');
     case 'simulados':
       if (p[1] === 'mini') return q.get('resultado') ? viewResultadoSimulado(q.get('resultado')) : viewSimulado('mini');
@@ -430,7 +433,7 @@ function renderChrome(atual) {
       ${botaoTema()}
       <a class="icon-btn" href="#/ajustes" aria-label="Ajustes" ${atual === 'ajustes' ? 'aria-current="page"' : ''}>${ICON.ajustes}</a>
       <a class="avatar-link" href="#/perfil" aria-label="Seu perfil: ${esc(nomePerfil())}" ${atual === 'perfil' ? 'aria-current="page"' : ''}>${avatarHTML()}</a></div>`;
-  const due = vencidos(S.revisoes, hoje()).length;
+  const due = vencidos(S.revisoes, hoje()).length + fc.cardsVencidos(S.flashcards, hoje()).length;
   const itens = [['hoje', 'Hoje'], ['trilha', 'Trilha'], ['revisoes', 'Revisões'], ['simulados', 'Simulados'], ['caderno', 'Caderno']];
   nav.innerHTML = itens.map(([id, n]) => `<a href="#/${id}" ${atual === id ? 'aria-current="page"' : ''}>${ICON[id]}<span>${n}</span>${id === 'revisoes' && due ? `<span class="count"><span class="sr-only">, </span>${due}<span class="sr-only"> para hoje</span></span>` : ''}</a>`).join('');
 }
@@ -542,6 +545,7 @@ function viewHoje() {
   const d = hoje();
   const rec = recomendar({ estado: S, licoes: LICOES, discursivas: DISCURSIVAS, hoje: d, fase: { minutos: 60 } });
   const due = vencidos(S.revisoes, d);
+  const cardsHoje = fc.cardsVencidos(S.flashcards, d).length;
   const ultimaAtividade = [S.sessoes.at(-1)?.data, S.tentativas.at(-1)?.data].filter(Boolean).sort().at(-1);
   const ausencia = ultimaAtividade ? diffDays(ultimaAtividade, d) : 0;
   const nome = nomePerfil();
@@ -570,6 +574,7 @@ function viewHoje() {
       <a class="stat chama ${of.estudouHoje ? 'on' : ''}" href="#/perfil"><b class="num">${ICO.chama}${of.dias}</b><span>${of.dias === 1 ? 'dia de ofensiva' : 'dias de ofensiva'}${of.dias && !of.estudouHoje ? ' · estude hoje para manter' : ''}</span></a>
       <a class="stat xp" href="#/perfil"><b class="num">${ICO.raio}${xp}</b><span>XP de prática${pctNovas !== null ? ` · ${pctNovas}% de acerto em questões novas` : ''}</span></a>
       <a class="stat" href="#/revisoes"><b class="num">${due.length}</b><span>${due.length === 1 ? 'revisão para hoje' : 'revisões para hoje'}</span></a>
+      <a class="stat" href="#/flashcards"><b class="num">${cardsHoje}</b><span>${cardsHoje === 1 ? 'flashcard para hoje' : 'flashcards para hoje'}</span></a>
     </div>
     <div class="meta-dia">
       <div class="split small"><b>Meta do dia</b><span class="num">${meta.feitas}/${meta.meta} questões${meta.ok ? ' · batida!' : ''}</span></div>
@@ -596,6 +601,12 @@ function viewHoje() {
     <div class="big num">${due.length}<small>${due.length === 1 ? 'conceito' : 'conceitos'}</small></div>
     <p class="small muted" style="margin:.4rem 0 .8rem">Recuperar da memória no dia certo é o que fixa o conteúdo. Leva poucos minutos.</p>
     <a class="btn primary" href="#/revisao">Começar revisão</a></section>` : ''}
+
+  ${cardsHoje ? `<section class="card destaque revisao-hoje" aria-labelledby="fc-t">
+    <div class="kicker" id="fc-t">Flashcards dos seus erros</div>
+    <div class="big num">${cardsHoje}<small>${cardsHoje === 1 ? 'card' : 'cards'}</small></div>
+    <p class="small muted" style="margin:.4rem 0 .8rem">Cada questão que você errou volta como flashcard no dia certo, até ficar fácil.</p>
+    <a class="btn primary" href="#/flashcards">Revisar flashcards</a></section>` : ''}
 
   <div class="section-t"><h2>Missões do dia</h2><span>${miss.filter((m) => m.feito >= m.total).length} de ${miss.length}</span></div>
   <ul class="clean card missoes">${miss.map((m) => `<li class="${m.feito >= m.total ? 'ok' : ''}"><span class="ic" aria-hidden="true">${m.feito >= m.total ? ICO.check : ICO.alvo}</span>
@@ -1904,8 +1915,10 @@ function viewRevisoes() {
   const itens = Object.values(S.revisoes).sort((a, b) => a.vence.localeCompare(b.vence));
   const due = vencidos(S.revisoes, d);
   ctl.adiar = (el) => { S.revisoes[el.dataset.skill] = adiar(S.revisoes[el.dataset.skill], addDays(d, 1)); salvar('Revisão adiada para amanhã. Adiar não conta como revisão feita.'); render(); };
+  const rc = fc.resumoCards(S.flashcards, d);
   return `<h1>Revisões</h1>
   <p class="muted">Recuperar da memória, em intervalos crescentes, a partir da data em que você realmente estudou.</p>
+  <a class="card fc-atalho" href="#/flashcards"><span><b>Flashcards dos seus erros</b><span class="small muted">${rc.hoje ? `${rc.hoje} para hoje` : 'Nenhum para hoje'} · ${rc.ativos} em revisão · ${rc.dominados} dominados</span></span><span aria-hidden="true">→</span></a>
   ${itens.length === 0 ? `<div class="card"><h2 style="margin-top:0">Nenhuma revisão ainda</h2><p>As revisões aparecem depois que você conclui uma microlição. Nada é agendado sem estudo registrado.</p><a class="btn primary" href="#/hoje">Ir para Hoje</a></div>` : `
   ${due.length ? `<a class="btn primary block" href="#/revisao">Começar ${due.length} revisão(ões)</a><p></p>` : `<p class="info-box">Nenhuma revisão vencida hoje. Próxima: ${fmtDate(itens[0].vence)} (${relativeLabel(itens[0].vence, d)}).</p>`}
   <ul class="clean card list">${itens.map((r) => `<li>
@@ -1916,6 +1929,71 @@ function viewRevisoes() {
   <details class="card"><summary>Como as revisões são agendadas</summary>
   <ul><li>Depois do estudo: revisão em D+1.</li><li>Acerto com certeza: avança para D+7, depois D+30, depois manutenção a cada 90 dias.</li><li>Acerto com dúvida: repete o mesmo intervalo.</li><li>Erro ou acerto por chute: volta para D+1.</li><li>A revisão usa, de preferência, uma questão que você ainda não viu. Repetir a mesma questão ajuda, mas não comprova domínio sozinha.</li><li>Atrasos não apagam o que você já demonstrou.</li></ul></details>`;
 }
+
+// ---------- FLASHCARDS (erros → revisão espaçada; ver logic/flashcards.js) ----------
+const ROTULO_INTERVALO = (n) => (n === 1 ? 'amanhã' : `em ${n} dias`);
+let filaCards = null; // { ids, idx, virado, feitos }
+function versoCard(q) {
+  const certa = q.alternativas.find((a) => a.correta);
+  const aula = q.topico ? aulasDoTopico(q.topico)[0] : null;
+  return { certa, aula };
+}
+function viewFlashcards() {
+  const d = hoje();
+  if (!filaCards) filaCards = { ids: fc.cardsVencidos(S.flashcards, d).map((c) => c.questao).filter((id) => questao(id)), idx: 0, virado: false, feitos: 0 };
+  const f = filaCards;
+  ctl.sair = () => { filaCards = null; location.hash = '#/revisoes'; };
+  const topo = `<div class="sessao-top"><button class="btn small" data-act="sair">Sair</button><span class="etapa">${f.ids.length && f.idx < f.ids.length ? `Card ${f.idx + 1} de ${f.ids.length}` : ''}</span></div>`;
+  const rc = fc.resumoCards(S.flashcards, d);
+  if (f.idx >= f.ids.length) {
+    ctl.denovo = () => { filaCards = null; render(); };
+    return `${topo}<h1>Flashcards</h1>
+    <div class="card"><p style="margin-top:0">${f.feitos ? `Você revisou ${f.feitos} ${f.feitos === 1 ? 'card' : 'cards'} agora.` : rc.total ? 'Nenhum flashcard vence hoje.' : 'Você ainda não tem flashcards.'}</p>
+    <p class="small muted" style="margin:0">${rc.total ? `${rc.ativos} em revisão · ${rc.dominados} dominados${rc.proxima ? ` · próximo ${relativeLabel(rc.proxima, d)} (${fmtDate(rc.proxima)})` : ''}` : 'Cada questão que você errar, no treino, nas aulas ou nos simulados, vira um flashcard automaticamente.'}</p></div>
+    <div class="stack"><a class="btn primary block" href="#/hoje">Voltar para Hoje</a>${rc.total ? '' : '<a class="btn block" href="#/questoes">Praticar questões</a>'}</div>
+    <details class="card"><summary>Como os flashcards funcionam</summary><ul>
+      <li>Toda questão errada vira um card. Errar a mesma questão de novo não cria outro card: ele volta ao começo.</li>
+      <li>Fácil: o card volta em 1, 3, 7, 15 e 30 dias. Depois de “Fácil” no intervalo de 30 dias, ele é dominado e sai da fila.</li>
+      <li>Difícil: repete o intervalo atual. Errei: volta amanhã.</li>
+      <li>No teclado: espaço vira o card; 1, 2 e 3 respondem.</li></ul></details>`;
+  }
+  const qid = f.ids[f.idx]; const q = questao(qid); const card = S.flashcards[qid];
+  const { certa, aula } = versoCard(q);
+  const etapa = card.etapa; const ult = etapa >= fc.INTERVALOS_CARD.length - 1;
+  const quando = { errei: ROTULO_INTERVALO(1), dificil: ROTULO_INTERVALO(fc.INTERVALOS_CARD[etapa]), facil: ult ? 'dominado' : ROTULO_INTERVALO(fc.INTERVALOS_CARD[etapa + 1]) };
+  ctl.virar = () => { f.virado = true; focarApos = 'fc-verso'; render(); };
+  ctl.resp = (el) => {
+    const r = el.dataset.r; if (!f.virado || !fc.RESPOSTAS_CARD[r]) return;
+    S.flashcards[qid] = fc.responderCard(card, r, d);
+    f.idx += 1; f.virado = false; f.feitos += 1;
+    salvar(S.flashcards[qid].dominado ? 'Card dominado. Ele saiu da fila.' : `Card volta ${quando[r]}.`); render();
+  };
+  const links = [aula ? `<a class="btn small" href="#/aula/${esc(aula.id)}">Ver a aula</a>` : '', q.topico && vespera(q.topico) ? `<a class="btn small" href="#/vespera/${esc(q.topico)}">Resumo de véspera</a>` : ''].join('');
+  return `${topo}<h1 class="sr-only">Flashcards</h1>
+  <article class="card fc-card ${f.virado ? 'virado' : ''}" aria-live="polite">
+    <div class="kicker">${esc(disciplina(q.disciplina)?.nome || '')}${q.topico ? ` · ${esc(q.topico)}` : ''}${card.erros > 1 ? ` · errada ${card.erros} vezes` : ''}</div>
+    <div class="fc-frente"><p class="fc-pergunta">${md(q.enunciado)}</p></div>
+    ${f.virado ? `<div class="fc-verso" id="fc-verso">
+      <p class="fc-certa"><b>Resposta certa:</b> ${md(certa?.texto || '')}</p>
+      ${certa?.comentario ? `<p>${md(certa.comentario)}</p>` : ''}
+      ${q.simples ? `<p class="small muted">${md(q.simples)}</p>` : ''}
+      ${links ? `<p class="fc-links">${links}</p>` : ''}
+    </div>` : ''}
+  </article>
+  ${f.virado ? `<div class="fc-botoes" role="group" aria-label="Como foi lembrar?">
+      <button class="btn fc-errei" data-act="resp" data-r="errei"><b>Errei</b><span class="small">${quando.errei}<span class="fc-tecla"> · tecla 1</span></span></button>
+      <button class="btn fc-dificil" data-act="resp" data-r="dificil"><b>Difícil</b><span class="small">${quando.dificil}<span class="fc-tecla"> · tecla 2</span></span></button>
+      <button class="btn primary fc-facil" data-act="resp" data-r="facil"><b>Fácil</b><span class="small">${quando.facil}<span class="fc-tecla"> · tecla 3</span></span></button></div>`
+    : `<button class="btn primary block grande" data-act="virar">Virar o card <span class="small">(espaço)</span></button>
+      <p class="small muted" style="text-align:center">Tente lembrar a resposta antes de virar.</p>`}`;
+}
+document.addEventListener('keydown', (e) => {
+  if (!filaCards || !location.hash.startsWith('#/flashcards') || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.target.closest?.('input, textarea, select, [contenteditable]')) return;
+  if ((e.key === ' ' || e.code === 'Space') && !filaCards.virado && ctl.virar) { e.preventDefault(); ctl.virar(); return; }
+  const r = { 1: 'errei', 2: 'dificil', 3: 'facil' }[e.key];
+  if (r && filaCards.virado && ctl.resp) { e.preventDefault(); ctl.resp({ dataset: { r } }); }
+});
 
 let filaRevisao = null; // { skills, idx, atual: { skill, qid, tid } }
 function escolherQuestao(skill) {
@@ -2481,7 +2559,7 @@ function viewPrivacidade() {
   <h1>Privacidade</h1>
   <p class="muted">Resumo de como a Central de Estudos trata seus dados hoje. Não substitui um texto jurídico, que será publicado pela Klogan Labs quando houver contas online.</p>
   <section class="card"><h2 style="margin-top:0">O que fica no seu aparelho</h2><ul>
-    <li>Perfil (nome, foto, objetivo, data da prova), respostas, notas, revisões e simulados ficam no armazenamento do navegador deste aparelho, separados por perfil.</li>
+    <li>Perfil (nome, foto, objetivo, data da prova), respostas, notas, revisões, flashcards dos erros e simulados ficam no armazenamento do navegador deste aparelho, separados por perfil.</li>
     <li>A foto é reduzida no próprio aparelho antes de ser guardada.</li>
     <li>A Central não tem servidor próprio, contas online nem anúncios.</li>
     <li><b>Lembretes:</b> começam desligados. Se você ligar em Ajustes, o horário fica salvo aqui e o navegador pede permissão para notificar. Nada é enviado.</li></ul></section>
@@ -2595,7 +2673,7 @@ function viewSobre() {
 
 // ---------- PARTE 2: contagem de visitas, lembretes e botão "Avaliar" ----------
 // GoatCounter: sem cookies; só a primeira parte da rota é contada (ver p2.caminhoContagem). Em localhost ele não conta.
-const VERSAO_APP = 'v98';
+const VERSAO_APP = 'v99';
 let ultimaContada = null;
 function contarVisita() {
   const caminho = p2.caminhoContagem(location.hash);
@@ -2619,7 +2697,7 @@ async function dispararLembrete() {
   carregar();
   const c = lembreteCfg();
   if (S && c.ligado && c.ultimo !== hoje()) {
-    const m = p2.mensagemLembrete({ revisoes: vencidos(S.revisoes, hoje()).length, estudouHoje: pl.ofensiva(S, hoje()).estudouHoje });
+    const m = p2.mensagemLembrete({ revisoes: vencidos(S.revisoes, hoje()).length, flashcards: fc.cardsVencidos(S.flashcards, hoje()).length, estudouHoje: pl.ofensiva(S, hoje()).estudouHoje });
     if (m) {
       const op = { body: m.corpo, icon: 'icones/icone-192.png', badge: 'icones/favicon-32.png', tag: 'cde-lembrete', data: { url: './#/hoje' } };
       try { const reg = await navigator.serviceWorker?.getRegistration(); if (reg) await reg.showNotification(m.titulo, op); else new Notification(m.titulo, op); } catch { try { new Notification(m.titulo, op); } catch { /* sem suporte */ } }

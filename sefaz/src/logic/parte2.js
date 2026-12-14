@@ -55,8 +55,12 @@ export function msAteProximo(hora, agora = new Date()) {
 }
 
 // Texto da notificação. Sem culpa nem falsa urgência: só o que há para fazer hoje.
-export function mensagemLembrete({ revisoes = 0, estudouHoje = false } = {}) {
-  if (revisoes > 0) return { titulo: 'Revisões de hoje', corpo: revisoes === 1 ? '1 revisão vence hoje. Leva poucos minutos.' : `${revisoes} revisões vencem hoje. Leva poucos minutos.` };
+export function mensagemLembrete({ revisoes = 0, flashcards = 0, estudouHoje = false } = {}) {
+  const total = revisoes + flashcards;
+  if (total > 0) {
+    const partes = [revisoes ? (revisoes === 1 ? '1 revisão' : `${revisoes} revisões`) : '', flashcards ? (flashcards === 1 ? '1 flashcard' : `${flashcards} flashcards`) : ''].filter(Boolean).join(' e ');
+    return { titulo: 'Revisões de hoje', corpo: `${partes} ${total === 1 ? 'vence' : 'vencem'} hoje. Leva poucos minutos.` };
+  }
   if (estudouHoje) return null; // já estudou e não há revisão: não incomoda
   return { titulo: 'Hora de estudar', corpo: 'Que tal algumas questões agora? Seu plano está esperando na tela Hoje.' };
 }
