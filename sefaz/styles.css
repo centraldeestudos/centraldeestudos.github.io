@@ -1020,3 +1020,21 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 .fc-botoes .btn .small { font-weight: 400; opacity: .85; }
 .fc-errei { border-color: var(--coral); color: var(--coral); }
 @media (hover: none), (max-width: 560px) { .fc-tecla { display: none; } }
+
+/* "Por que errei?" e padrão dos erros (v100) */
+.porque { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin: .7rem 0; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
+.porque-t { font-weight: 700; flex: 1 0 100%; }
+.porque-ops { display: flex; flex-wrap: wrap; gap: .4rem; }
+.porque .btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.porque-saida { flex: 1 0 100%; }
+.porque-saida:empty { display: none; }
+.porque-dica { margin: .5rem 0 0; }
+.fc-base { padding: .6rem .7rem; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--accent); margin-bottom: .8rem; }
+.padrao-linha { padding: .5rem 0; border-top: 1px solid var(--line); }
+.padrao-linha:first-child { border-top: 0; }
+.padrao-barra { display: flex; height: .55rem; border-radius: 99px; overflow: hidden; background: var(--line); margin-top: .3rem; }
+.padrao-barra i { display: block; height: 100%; }
+.pm-atencao { --pm: #e0a100; } .pm-nao_sabia { --pm: #1a7db0; } .pm-pegadinha { --pm: #c2456f; }
+.padrao-barra i, .pm-leg::before { background: var(--pm); }
+.pm-leg { display: inline-flex; align-items: center; gap: .25rem; margin-right: .5rem; white-space: nowrap; }
+.pm-leg::before { content: ""; width: .7rem; height: .7rem; border-radius: 3px; }

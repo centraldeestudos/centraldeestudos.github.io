@@ -31,6 +31,7 @@ import { SAIDAS_SIM, rotear as rotearGateway, GATEWAYS, SIMBOLOS } from './data/
 import { FATOS, MESES, TRIMESTRE_DO_MES, REGIOES, DESAFIOS_CUBO } from './data/aula-ti-12.js';
 import { INTERVALOS, vencidos, adiar } from './logic/srs.js';
 import * as fc from './logic/flashcards.js';
+import * as mt from './logic/motivos.js';
 import { pontuar, maxObjetiva, totalQuestoes } from './logic/scoring.js';
 import { createStore, localStorageBackend } from './logic/store.js';
 import { migrarDoFragmento } from './logic/migrar.js';
@@ -277,20 +278,66 @@ function feedbackHTML(q, t) {
     : `<div class="fb bad" role="status"><span aria-hidden="true">✗</span><span>Incorreta. Você marcou ${LETRAS[t.escolha]}; o gabarito é ${LETRAS[gab]}.</span></div>`;
   const chute = t.correta && t.confianca !== 'certeza'
     ? `<p class="info-box">${t.confianca === 'chute' ? 'Acerto por chute: este conceito continua em revisão.' : 'Acerto com dúvida: a revisão repete o mesmo intervalo até você responder com segurança.'}</p>` : '';
-  const causa = t.correta ? '' : `<fieldset class="card"><legend>O que causou o erro?</legend><div class="chips">
-    ${Object.entries(st.CAUSAS).map(([k, v]) => `<label class="opt"><input type="radio" name="causa-${t.id}" value="${k}" data-change="causa" data-t="${t.id}" ${t.causa === k ? 'checked' : ''}><span>${v}</span></label>`).join('')}
-    </div><p class="hint">A causa orienta a próxima ação e fica no seu caderno de erros.</p></fieldset>`;
   return `<section aria-label="Correção" id="correcao">
     <p class="small muted">${esc(q.enunciado)}</p>
-    ${fb}${chute}
+    ${fb}${chute}${porqueHTML(t, q)}
     ${q.armadilha ? `<div class="info-box"><strong>A pegadinha:</strong> ${esc(q.armadilha)}</div>` : ''}
     ${q.simples ? `<div class="info-box"><strong>Jeito simples de entender:</strong> ${esc(q.simples)}</div>` : ''}
     <h3>Comentário de todas as alternativas</h3>
     <ol class="clean alts-review">${q.alternativas.map((a, i) => `<li class="${a.correta ? 'gab' : ''} ${i === t.escolha ? 'marcada' : ''}">
       <div class="split"><strong>${LETRAS[i]}) ${esc(a.texto)}</strong><span>${a.correta ? '<span class="tag ok">Gabarito</span>' : ''} ${i === t.escolha ? '<span class="tag info">Sua resposta</span>' : ''}</span></div>
       <p class="coment">${esc(a.comentario)}</p></li>`).join('')}</ol>
-    ${causa}
   </section>`;
+}
+
+// "Por que errei?" (item 10): opcional, não bloqueia; grava na tentativa, no erro e no flashcard.
+function linksEstudo(q, destaque = false) {
+  const aula = q?.topico ? aulasDoTopico(q.topico)[0] : null;
+  const cls = destaque ? 'btn small primary' : 'btn small';
+  return [aula ? `<a class="${cls}" href="#/aula/${esc(aula.id)}">Ver a aula</a>` : '', q?.topico && vespera(q.topico) ? `<a class="${cls}" href="#/vespera/${esc(q.topico)}">Resumo de véspera</a>` : ''].join('');
+}
+function dicaMotivoHTML(motivo, q) {
+  if (motivo === 'nao_sabia') { const l = linksEstudo(q, true); return l ? `<div class="porque-dica"><p class="small" style="margin:0 0 .4rem">Comece pela base deste assunto:</p><p class="fc-links" style="margin:0">${l}</p></div>` : ''; }
+  const d = mt.dicaDoMotivo(motivo, q);
+  return d ? `<p class="porque-dica info-box"><b>${d.especifica ? 'A armadilha desta questão' : motivo === 'atencao' ? 'Dica de atenção' : 'Como a pegadinha costuma vir'}:</b> ${esc(d.texto)}</p>` : '';
+}
+function porqueHTML(t, q, { card = null } = {}) {
+  if (!card && (!t || t.correta)) return '';
+  const atual = card ? card.motivo : t.motivo;
+  const alvo = card ? `data-q="${esc(card.questao)}"` : `data-t="${esc(t.id)}"`;
+  return `<div class="porque" role="group" aria-label="Por que errei? Opcional">
+    <span class="porque-t">Por que errei? <span class="small muted">(opcional)</span></span>
+    <span class="porque-ops">${Object.entries(mt.MOTIVOS).map(([k, v]) => `<button type="button" class="btn small" data-motivo="${k}" ${alvo} aria-pressed="${atual === k}">${v}</button>`).join('')}</span>
+    <div class="porque-saida">${card ? '' : dicaMotivoHTML(atual, q)}</div></div>`;
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-motivo]');
+  if (!b || !S) return;
+  e.preventDefault();
+  const grupo = b.closest('.porque');
+  const novo = b.getAttribute('aria-pressed') === 'true' ? null : b.dataset.motivo;
+  if (b.dataset.q) {
+    mt.registrarMotivoCard(S, b.dataset.q, novo);
+    salvar(novo ? `Motivo anotado: ${mt.MOTIVOS[novo]}.` : 'Motivo removido.');
+    if (filaCards) render();
+    return;
+  }
+  const t = mt.registrarMotivo(S, b.dataset.t, novo);
+  if (!t) return;
+  salvar(novo ? `Motivo anotado: ${mt.MOTIVOS[novo]}.` : 'Motivo removido.');
+  grupo.querySelectorAll('[data-motivo]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.motivo === novo)));
+  grupo.querySelector('.porque-saida').innerHTML = dicaMotivoHTML(novo, questao(t.questao));
+});
+
+// Painel "padrão dos seus erros" por matéria (base para o diagnóstico do item 11).
+function painelPadraoHTML() {
+  const pads = mt.padraoErros(S.tentativas).filter((p) => p.erros);
+  if (!pads.length) return '';
+  const barra = (p) => `<span class="padrao-barra" role="img" aria-label="${Object.entries(mt.MOTIVOS_CURTOS).map(([k, v]) => `${v} ${p.pct[k]}%`).join(', ')}">${Object.keys(mt.MOTIVOS).map((k) => `<i class="pm-${k}" style="width:${p.pct[k]}%"></i>`).join('')}</span>`;
+  return `<section class="card padrao-erros" aria-labelledby="pe-t"><h2 id="pe-t" style="margin-top:0;font-size:1.2rem">Padrão dos seus erros</h2>
+    <p class="small muted" style="margin:.2rem 0 .6rem">Pelo “Por que errei?” que você marca. <span class="pm-leg pm-atencao">atenção</span> <span class="pm-leg pm-nao_sabia">não sabia</span> <span class="pm-leg pm-pegadinha">pegadinha</span></p>
+    <ul class="clean">${pads.map((p) => `<li class="padrao-linha"><div class="split small"><b>${esc(disciplina(p.disciplina)?.nome || p.disciplina)}</b><span class="muted">${p.erros} ${p.erros === 1 ? 'erro' : 'erros'} · ${p.classificados} com motivo</span></div>
+      ${p.classificados ? barra(p) : ''}<p class="small" style="margin:.2rem 0 0">${esc(mt.fraseDoPadrao(p, p.disciplina))}</p></li>`).join('')}</ul></section>`;
 }
 
 function ligarCausa(onChange) {
@@ -882,6 +929,7 @@ function quizFolha({ pid, cabeca, ids, contexto, aoTerminar }) {
       const gab = q.alternativas.find((x) => x.correta);
       caixa.querySelector('#quiz-fb').innerHTML = `<div class="fb ${t.correta ? 'ok' : 'bad'}"><span aria-hidden="true">${t.correta ? '✓' : '✗'}</span><span>${t.correta ? 'Isso!' : `A resposta é ${LETRAS[q.alternativas.indexOf(gab)]}.`} ${esc(q.alternativas[escolha].comentario || '')}</span></div>
         ${q.armadilha ? `<p class="info-box"><b>A pegadinha:</b> ${esc(q.armadilha)}</p>` : ''}
+        ${porqueHTML(t, q)}
         <button class="btn primary block" id="quiz-prox">${i + 1 < ids.length ? 'Próxima' : 'Ver resultado'}</button>`;
       caixa.querySelector('#quiz-prox').addEventListener('click', () => { i += 1; passo(); });
     }));
@@ -1856,7 +1904,7 @@ function viewLicao(id) {
       const q = questao(qid);
       const tid = e.respostas?.[qid];
       const t = tid && S.tentativas.find((x) => x.id === tid);
-      const podeSeguir = t && (t.correta || t.causa);
+      const podeSeguir = Boolean(t);
       ctl.responder = (form) => {
         const r = lerResposta(form);
         const tt = st.registrarTentativa(S, r.q, { escolha: r.escolha, confianca: r.confianca, duracaoMs: r.duracaoMs, data: hoje(), quando: new Date().toISOString(), contexto: 'licao' });
@@ -1868,7 +1916,7 @@ function viewLicao(id) {
         <h1 class="prompt">${passo.papel === 'tentativa' ? 'Agora é com você' : 'Mesma ideia, outra situação'}</h1>
         <p class="sub">${passo.papel === 'tentativa' ? 'Responda com o que lembra. Errar aqui faz parte: o comentário vem logo depois.' : 'Isso verifica se a ideia vale fora do exemplo que você viu.'}</p>
         ${questaoHTML(q, { chave: `${id}-${qid}`, tentativa: t })}
-        ${t ? `${!podeSeguir ? '<p class="hint hint-causa">Escolha a causa do erro para continuar.</p>' : ''}${cta('Continuar', { pode: podeSeguir })}` : ''}`;
+        ${t ? `${cta('Continuar', { pode: podeSeguir })}` : ''}`;
       break;
     }
     case 'registro': {
@@ -1950,6 +1998,7 @@ function viewFlashcards() {
     return `${topo}<h1>Flashcards</h1>
     <div class="card"><p style="margin-top:0">${f.feitos ? `Você revisou ${f.feitos} ${f.feitos === 1 ? 'card' : 'cards'} agora.` : rc.total ? 'Nenhum flashcard vence hoje.' : 'Você ainda não tem flashcards.'}</p>
     <p class="small muted" style="margin:0">${rc.total ? `${rc.ativos} em revisão · ${rc.dominados} dominados${rc.proxima ? ` · próximo ${relativeLabel(rc.proxima, d)} (${fmtDate(rc.proxima)})` : ''}` : 'Cada questão que você errar, no treino, nas aulas ou nos simulados, vira um flashcard automaticamente.'}</p></div>
+    ${painelPadraoHTML()}
     <div class="stack"><a class="btn primary block" href="#/hoje">Voltar para Hoje</a>${rc.total ? '' : '<a class="btn block" href="#/questoes">Praticar questões</a>'}</div>
     <details class="card"><summary>Como os flashcards funcionam</summary><ul>
       <li>Toda questão errada vira um card. Errar a mesma questão de novo não cria outro card: ele volta ao começo.</li>
@@ -1958,7 +2007,7 @@ function viewFlashcards() {
       <li>No teclado: espaço vira o card; 1, 2 e 3 respondem.</li></ul></details>`;
   }
   const qid = f.ids[f.idx]; const q = questao(qid); const card = S.flashcards[qid];
-  const { certa, aula } = versoCard(q);
+  const { certa } = versoCard(q);
   const etapa = card.etapa; const ult = etapa >= fc.INTERVALOS_CARD.length - 1;
   const quando = { errei: ROTULO_INTERVALO(1), dificil: ROTULO_INTERVALO(fc.INTERVALOS_CARD[etapa]), facil: ult ? 'dominado' : ROTULO_INTERVALO(fc.INTERVALOS_CARD[etapa + 1]) };
   ctl.virar = () => { f.virado = true; focarApos = 'fc-verso'; render(); };
@@ -1968,16 +2017,20 @@ function viewFlashcards() {
     f.idx += 1; f.virado = false; f.feitos += 1;
     salvar(S.flashcards[qid].dominado ? 'Card dominado. Ele saiu da fila.' : `Card volta ${quando[r]}.`); render();
   };
-  const links = [aula ? `<a class="btn small" href="#/aula/${esc(aula.id)}">Ver a aula</a>` : '', q.topico && vespera(q.topico) ? `<a class="btn small" href="#/vespera/${esc(q.topico)}">Resumo de véspera</a>` : ''].join('');
+  const naoSabia = card.motivo === 'nao_sabia';
+  const links = linksEstudo(q, naoSabia);
   return `${topo}<h1 class="sr-only">Flashcards</h1>
   <article class="card fc-card ${f.virado ? 'virado' : ''}" aria-live="polite">
-    <div class="kicker">${esc(disciplina(q.disciplina)?.nome || '')}${q.topico ? ` · ${esc(q.topico)}` : ''}${card.erros > 1 ? ` · errada ${card.erros} vezes` : ''}</div>
+    <div class="kicker">${esc(disciplina(q.disciplina)?.nome || '')}${q.topico ? ` · ${esc(q.topico)}` : ''}${card.erros > 1 ? ` · errada ${card.erros} vezes` : ''}${card.motivo ? ` · ${esc(mt.MOTIVOS_CURTOS[card.motivo])}` : ''}</div>
     <div class="fc-frente"><p class="fc-pergunta">${md(q.enunciado)}</p></div>
     ${f.virado ? `<div class="fc-verso" id="fc-verso">
+      ${naoSabia && links ? `<div class="porque-dica fc-base"><p class="small" style="margin:0 0 .4rem"><b>Você marcou que não sabia.</b> Comece pela base:</p><p class="fc-links" style="margin:0">${links}</p></div>` : ''}
       <p class="fc-certa"><b>Resposta certa:</b> ${md(certa?.texto || '')}</p>
       ${certa?.comentario ? `<p>${md(certa.comentario)}</p>` : ''}
       ${q.simples ? `<p class="small muted">${md(q.simples)}</p>` : ''}
-      ${links ? `<p class="fc-links">${links}</p>` : ''}
+      ${card.motivo && !naoSabia ? dicaMotivoHTML(card.motivo, q) : ''}
+      ${links && !naoSabia ? `<p class="fc-links">${links}</p>` : ''}
+      ${porqueHTML(null, q, { card })}
     </div>` : ''}
   </article>
   ${f.virado ? `<div class="fc-botoes" role="group" aria-label="Como foi lembrar?">
@@ -2034,12 +2087,11 @@ function viewSessaoRevisao(reduzida) {
   ctl.proxima = () => { f.idx += 1; f.atual = null; render(); };
   ligarCausa(liberarContinuar);
   const item = S.revisoes[skill];
-  const podeSeguir = t && (t.correta || t.causa);
+  const podeSeguir = Boolean(t);
   return `${topo}<h1>${esc(skillNome(skill))}</h1>
     <p class="small muted">${jaVista ? 'Questão já vista antes: repetir ajuda, mas não comprova domínio sozinha.' : 'Questão nova para você.'}</p>
     ${questaoHTML(q, { chave: `rev-${skill}-${q.id}`, tentativa: t })}
     ${t ? `<p class="info-box">Próxima revisão desta habilidade: ${fmtDate(item.vence)} (${relativeLabel(item.vence, d)}).</p>
-      ${!podeSeguir ? '<p class="hint hint-causa">Classifique a causa do erro para continuar.</p>' : ''}
       <button class="btn primary block" data-act="proxima" ${podeSeguir ? '' : 'disabled'}>Continuar</button>` : ''}`;
 }
 
@@ -2196,10 +2248,10 @@ function viewPraticar(disc) {
   };
   ctl.proxima = () => { f.idx += 1; f.tid = null; render(); };
   ligarCausa(liberarContinuar);
-  const podeSeguir = t && (t.correta || t.causa);
+  const podeSeguir = Boolean(t);
   return `${topo}<h1 class="sr-only">Praticar questões</h1>
     ${questaoHTML(q, { chave: `banco-${q.id}`, tentativa: t })}
-    ${t ? `${!podeSeguir ? '<p class="hint hint-causa">Escolha a causa do erro para continuar.</p>' : ''}<div class="bottom-cta"><div class="inner"><button class="btn primary" style="flex:1" data-act="proxima" ${podeSeguir ? '' : 'disabled'}>Próxima questão</button></div></div>` : ''}`;
+    ${t ? `<div class="bottom-cta"><div class="inner"><button class="btn primary" style="flex:1" data-act="proxima" ${podeSeguir ? '' : 'disabled'}>Próxima questão</button></div></div>` : ''}`;
 }
 
 // ---------- CATÁLOGO DE PROVAS ----------
@@ -2308,13 +2360,14 @@ function viewCaderno(aba) {
     corpo = S.erros.length === 0 ? '<div class="card"><p style="margin:0">Nenhum erro registrado. Quando errar uma questão, ela aparece aqui com a causa e espaço para a correção.</p></div>'
       : `<ul class="clean">${[...S.erros].reverse().map((e) => {
         const q = questao(e.questao); const t = S.tentativas.find((x) => x.id === e.tentativa); const gab = q.alternativas.findIndex((a) => a.correta);
-        return `<li class="card"><p class="small muted">${fmtDate(e.data)} · ${esc(e.topico)} · ${({ mini: 'minissimulado', licao: 'lição', revisao: 'revisão' })[t?.contexto] || ''}</p>
+        return `<li class="card"><p class="small muted">${fmtDate(e.data)} · ${esc(e.topico)} · ${({ mini: 'minissimulado', licao: 'lição', revisao: 'revisão' })[t?.contexto] || ''}${t?.motivo ? ` · <span class="tag">${esc(mt.MOTIVOS[t.motivo])}</span>` : ''}</p>
           <p>${esc(q.enunciado)}</p>
           <p class="small">Sua resposta: <strong>${LETRAS[t.escolha]})</strong> ${esc(q.alternativas[t.escolha].texto)}<br>Gabarito: <strong>${LETRAS[gab]})</strong> ${esc(q.alternativas[gab].texto)}</p>
           <p class="small muted">${esc(q.alternativas[t.escolha].comentario)}</p>
           <label class="field" for="c-${e.id}">Causa</label><select id="c-${e.id}" data-change="causaErro" data-id="${e.id}"><option value="">Não classificada</option>${Object.entries(st.CAUSAS).map(([k, v]) => `<option value="${k}" ${e.causa === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
           <form data-form="salvarCorrecao" data-id="${e.id}" style="margin-top:.6rem"><label class="field" for="r-${e.id}">Correção com suas palavras</label><textarea id="r-${e.id}" name="correcao" rows="2">${esc(e.correcao)}</textarea><button class="btn small" type="submit" style="margin-top:.4rem">Salvar correção</button></form></li>`;
       }).join('')}</ul>`;
+    corpo = painelPadraoHTML() + corpo;
   } else {
     corpo = `<div id="form-area">${topicoPre ? formNota({ topico: topicoPre }) : '<button class="btn primary block" data-act="novaNota">Nova nota</button>'}</div>
       ${S.notas.length === 0 ? '<p class="muted" style="margin-top:1rem">Nenhuma nota ainda.</p>' : `<ul class="clean" style="margin-top:1rem">${[...S.notas].reverse().map((n) => `<li class="card">
@@ -2340,7 +2393,7 @@ function cadernoMarkdown() {
   linhas.push('## Erros', '');
   for (const e of S.erros) {
     const q = questao(e.questao); const t = S.tentativas.find((x) => x.id === e.tentativa); const gab = q.alternativas.findIndex((a) => a.correta);
-    linhas.push(`### ${fmtDate(e.data)} — ${e.topico}`, '', q.enunciado, '', `- Minha resposta: ${LETRAS[t.escolha]}) ${q.alternativas[t.escolha].texto}`, `- Gabarito: ${LETRAS[gab]}) ${q.alternativas[gab].texto}`, `- Causa: ${st.CAUSAS[e.causa] || 'não classificada'}`, `- Correção: ${e.correcao || '—'}`, '');
+    linhas.push(`### ${fmtDate(e.data)} — ${e.topico}`, '', q.enunciado, '', `- Minha resposta: ${LETRAS[t.escolha]}) ${q.alternativas[t.escolha].texto}`, `- Gabarito: ${LETRAS[gab]}) ${q.alternativas[gab].texto}`, `- Por que errei: ${mt.MOTIVOS[t?.motivo] || '—'}`, `- Causa: ${st.CAUSAS[e.causa] || 'não classificada'}`, `- Correção: ${e.correcao || '—'}`, '');
   }
   return linhas.join('\n');
 }
@@ -2559,7 +2612,7 @@ function viewPrivacidade() {
   <h1>Privacidade</h1>
   <p class="muted">Resumo de como a Central de Estudos trata seus dados hoje. Não substitui um texto jurídico, que será publicado pela Klogan Labs quando houver contas online.</p>
   <section class="card"><h2 style="margin-top:0">O que fica no seu aparelho</h2><ul>
-    <li>Perfil (nome, foto, objetivo, data da prova), respostas, notas, revisões, flashcards dos erros e simulados ficam no armazenamento do navegador deste aparelho, separados por perfil.</li>
+    <li>Perfil (nome, foto, objetivo, data da prova), respostas (com o “Por que errei?”, quando você marca), notas, revisões, flashcards dos erros e simulados ficam no armazenamento do navegador deste aparelho, separados por perfil.</li>
     <li>A foto é reduzida no próprio aparelho antes de ser guardada.</li>
     <li>A Central não tem servidor próprio, contas online nem anúncios.</li>
     <li><b>Lembretes:</b> começam desligados. Se você ligar em Ajustes, o horário fica salvo aqui e o navegador pede permissão para notificar. Nada é enviado.</li></ul></section>
@@ -2673,7 +2726,7 @@ function viewSobre() {
 
 // ---------- PARTE 2: contagem de visitas, lembretes e botão "Avaliar" ----------
 // GoatCounter: sem cookies; só a primeira parte da rota é contada (ver p2.caminhoContagem). Em localhost ele não conta.
-const VERSAO_APP = 'v99';
+const VERSAO_APP = 'v100';
 let ultimaContada = null;
 function contarVisita() {
   const caminho = p2.caminhoContagem(location.hash);
