@@ -36,6 +36,7 @@ import { migrarDoFragmento } from './logic/migrar.js';
 import * as st from './logic/state.js';
 import { recomendar } from './logic/recommend.js';
 import * as p2 from './logic/parte2.js';
+import { SECOES_VESPERA, vespera } from './data/vespera/index.js';
 
 // ---------- infraestrutura ----------
 const migrados = migrarDoFragmento(); // progresso trazido do endereço antigo, se houver
@@ -179,6 +180,7 @@ function rotear(p, q) {
     case 'trilha': return p[1] ? viewDisciplina(p[1]) : viewTrilha();
     case 'licao': return viewLicao(p[1]);
     case 'aula': return viewAula(p[1]);
+    case 'vespera': return p[1] ? viewVespera(p[1]) : viewVesperaLista(q.get('d'));
     case 'perfil': return viewPerfil();
     case 'boas-vindas': return viewBoasVindas(Number(q.get('passo') || 0));
     case 'cobertura': return viewCobertura();
@@ -726,6 +728,7 @@ function viewDisciplina(id) {
     <div><div class="kicker" style="color:#fff;opacity:.9">${d.complementar ? 'Complementar · fora da matriz de TI do edital' : `${d.grupo} · ${d.questoes} questões · peso ${d.peso}`}</div><h1 style="margin:.2rem 0 0;color:#fff">${esc(d.nome)}</h1></div>
     <a class="btn white-out" href="#/questoes/praticar?d=${d.id}">Praticar</a>
   </section>
+  ${d.topicos.some((t) => vespera(t.id)) ? `<p style="margin:.6rem 0 0;text-align:center"><a class="btn ghost small" href="#/vespera?d=${d.id}">📄 Resumos de véspera (1 página por assunto)</a></p>` : ''}
   <div class="trilha-stats" aria-label="Seu progresso"><span>${ICO.chama}<b>${pl.ofensiva(S, hoje()).dias}</b></span><span>${ICO.raio}<b>${pl.xpTotal(S)}</b> XP</span><span>${ICO.estrela}<b>${aulasDisc.reduce((t, a) => t + jg.estrelasAula(S, a.id), 0)}</b>/${aulasDisc.length * 3}</span></div>
   <ol class="clean caminho" aria-label="Caminho de tópicos de ${esc(d.nome)}">${linhas.join('')}</ol>
   <p class="small muted" style="text-align:center">Toque nas bolinhas para começar · toque na turma para 5 questões do trecho (estrela amarela = acerto) · baús abrem com um desafio de 3 questões e dão XP em dobro no dia</p>
@@ -737,10 +740,44 @@ function viewDisciplina(id) {
       <p class="small muted" style="margin:.25rem 0 0">${esc(t.id)} · ${esc(t.escopo)}</p>
       ${t.alertaNormativo ? '<p class="small" style="margin:.4rem 0 0"><span class="tag warn">Norma: conferir antes do novo certame</span></p>' : ''}
       ${as.map((a) => `<p style="margin:.5rem 0 0"><a href="#/aula/${a.id}">Aula: ${esc(a.titulo)}</a></p>`).join('')}
+      ${vespera(t.id) ? `<p style="margin:.3rem 0 0"><a href="#/vespera/${t.id}">Resumo de véspera</a></p>` : ''}
       ${ls.map((l) => licaoResumo(l)).join('')}
     </li>`;
   }).join('')}</ul></details>
   <p class="nota-rodape">${ICO.info}<span>“Disponível” = publicado, validação humana pendente. <a href="#/cobertura">Mapa de cobertura</a></span></p>`;
+}
+
+// ---------- RESUMO DE VÉSPERA (item 7): uma página por assunto, com impressão/PDF em uma folha ----------
+const negrito = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+function viewVespera(id) {
+  const r = vespera(id); const t = topico(id);
+  if (!r || !t) return '<h1>Resumo não encontrado</h1><a class="btn" href="#/trilha">Voltar à trilha</a>';
+  const d = t.disciplina;
+  const irmaos = d.topicos.filter((x) => vespera(x.id)); const i = irmaos.findIndex((x) => x.id === id);
+  ctl.imprimir = () => window.print();
+  const aula = aulasDoTopico(id)[0];
+  return `<div class="no-print vespera-nav"><a href="#/vespera?d=${d.id}" class="btn ghost small" style="padding-left:0">← Resumos de ${esc(d.nome)}</a>
+    <button class="btn primary small" data-act="imprimir">Imprimir / salvar PDF</button></div>
+  <article class="vespera" aria-labelledby="vesp-h">
+    <header class="vespera-cab"><div class="eyebrow">Resumo de véspera · ${esc(d.nome)} · ${esc(id)}</div>
+      <h1 id="vesp-h">${esc(t.titulo)}</h1><p class="small muted" style="margin:.1rem 0 0">${esc(t.escopo)}</p></header>
+    ${SECOES_VESPERA.filter(([k]) => r[k]?.length).map(([k, nome]) => `<section class="vesp-sec vesp-${k}"><h2>${nome}</h2><ul>${r[k].map((x) => `<li>${negrito(x)}</li>`).join('')}</ul></section>`).join('')}
+    <p class="vespera-rodape">Em revisão: escrito a partir das aulas e do texto oficial vigente; revisão humana pendente. Confira a lei atualizada antes da prova. · Central de Estudos · Copyright © 2026. by Klogan Labs.</p>
+  </article>
+  <div class="no-print vespera-nav" style="margin-top:1rem">
+    ${i > 0 ? `<a class="btn ghost small" href="#/vespera/${irmaos[i - 1].id}">← ${esc(irmaos[i - 1].titulo)}</a>` : '<span></span>'}
+    ${aula ? `<a class="btn ghost small" href="#/aula/${aula.id}">Abrir a aula</a>` : ''}
+    ${i < irmaos.length - 1 ? `<a class="btn ghost small" href="#/vespera/${irmaos[i + 1].id}">${esc(irmaos[i + 1].titulo)} →</a>` : '<span></span>'}
+  </div>`;
+}
+function viewVesperaLista(discId) {
+  const ds = DISCIPLINAS.filter((d) => d.topicos.some((t) => vespera(t.id)) && (!discId || d.id === discId));
+  return `<p style="margin:0 0 .6rem"><a href="${discId ? `#/trilha/${discId}` : '#/trilha'}" class="btn ghost small" style="padding-left:0">← Voltar</a></p>
+  <h1>Resumos de véspera</h1>
+  <p class="sub">Uma página por assunto com o que mais cai, números, pegadinhas e artigos-chave. Abra um e toque em “Imprimir / salvar PDF” para levar no papel.</p>
+  <p class="aviso small">Em revisão: revisão humana pendente.</p>
+  ${ds.map((d) => `<section class="card"><h2 style="margin:0 0 .4rem;font-size:1.05rem">${esc(d.nome)}</h2><ol class="vesp-lista">${d.topicos.filter((t) => vespera(t.id)).map((t) => `<li><a href="#/vespera/${t.id}">${esc(t.titulo)}</a> <span class="small muted">${esc(t.id)}</span></li>`).join('')}</ol></section>`).join('') || '<p>Nenhum resumo publicado ainda.</p>'}
+  ${discId ? '<p><a href="#/vespera">Ver os resumos de todas as matérias</a></p>' : ''}`;
 }
 
 // ---------- CAMADA DE JOGO: popover do nó, turma, baús e “Combine os pares” ----------
@@ -1595,6 +1632,7 @@ function viewAula(id) {
   <h1 class="titulo-licao">${esc(a.titulo)}</h1>
   <p class="sub">${esc(a.subtitulo)}</p>
   <p class="aviso small">Rascunho em revisão: conferido pelo autor contra a fonte citada no fim da aula; revisão humana pendente.</p>
+  ${vespera(a.topico) ? `<p style="margin:0 0 1rem"><a class="btn ghost small" href="#/vespera/${a.topico}">📄 Resumo de véspera</a></p>` : ''}
 
   <section class="card"><div class="eyebrow">Objetivo</div><p style="margin:.2rem 0 0;font-size:1.05rem">${esc(a.objetivo)}</p></section>
   <details class="card"><summary>Pré-requisito: ${esc(a.preRequisitos.map((x) => x.titulo).join(', '))}</summary>${a.preRequisitos.map((x) => `<p class="small" style="margin:.5rem 0 0">${esc(x.texto)}</p>`).join('')}</details>
@@ -2557,7 +2595,7 @@ function viewSobre() {
 
 // ---------- PARTE 2: contagem de visitas, lembretes e botão "Avaliar" ----------
 // GoatCounter: sem cookies; só a primeira parte da rota é contada (ver p2.caminhoContagem). Em localhost ele não conta.
-const VERSAO_APP = 'v95';
+const VERSAO_APP = 'v96';
 let ultimaContada = null;
 function contarVisita() {
   const caminho = p2.caminhoContagem(location.hash);

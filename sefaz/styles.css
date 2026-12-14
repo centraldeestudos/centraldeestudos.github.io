@@ -982,3 +982,26 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 .av-form textarea { width: 100%; }
 .av-erro { color: var(--danger, #b42318); font-size: .85rem; margin: .2rem 0 .4rem; min-height: 0; }
 .av-erro:empty { display: none; }
+
+/* Resumo de véspera (item 7): leitura limpa na tela e impressão em uma folha A4 */
+.vespera-nav { display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; margin: 0 0 .8rem; }
+.vespera { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 1rem 1.1rem; line-height: 1.45; }
+.vespera h1 { margin: .2rem 0 0; font-size: 1.35rem; }
+.vespera-cab { border-bottom: 2px solid currentColor; padding-bottom: .5rem; margin-bottom: .4rem; }
+.vesp-sec h2 { font-size: .95rem; margin: .8rem 0 .25rem; text-transform: uppercase; letter-spacing: .03em; }
+.vesp-sec ul { margin: 0; padding-left: 1.1rem; }
+.vesp-sec li { margin: .18rem 0; }
+.vesp-pegadinhas h2::before { content: "⚠ "; }
+.vespera-rodape { font-size: .72rem; opacity: .75; margin: .9rem 0 0; border-top: 1px solid currentColor; padding-top: .35rem; }
+.vesp-lista { margin: 0; padding-left: 1.3rem; } .vesp-lista li { margin: .25rem 0; }
+@media print {
+  @page { size: A4; margin: 11mm 12mm; }
+  html, body { background: #fff !important; color: #000 !important; }
+  .topbar, .nav, .rodape-site, .btn-avaliar, .no-print, .aviso, .toast { display: none !important; }
+  .app { max-width: none; padding: 0; }
+  .vespera { background: #fff !important; color: #000 !important; padding: 0; font-size: 10.5pt; line-height: 1.35; border: 0; }
+  .vespera * { color: #000 !important; }
+  .vespera h1 { font-size: 14pt; } .vesp-sec h2 { font-size: 10.5pt; margin: .45rem 0 .1rem; }
+  .vesp-sec li { margin: .05rem 0; break-inside: avoid; }
+  .vespera-rodape { font-size: 7.5pt; }
+}
