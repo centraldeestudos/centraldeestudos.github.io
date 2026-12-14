@@ -7,8 +7,8 @@ import { DISCIPLINAS } from '../sefaz/src/data/edital-2022.js';
 import { AULAS, QUESTOES_AULAS } from '../sefaz/src/data/aulas.js';
 import { QUESTOES_TREINO } from '../sefaz/src/data/treino/index.js';
 
-// Matérias já com resumo em todos os assuntos (acrescente a cada versão).
-const PRONTAS = ['TI', 'TRIB', 'CONT', 'LTBA', 'PORT', 'CONST', 'ADM'];
+// Desde a v98, todas as matérias (inclusive a complementar LTBA) têm resumo em todos os assuntos.
+const PRONTAS = DISCIPLINAS.map((d) => d.id);
 const MAX_CARACTERES = 2300; // cabe em uma folha A4 com a impressão de styles.css
 const MAX_ITENS = 22;
 
