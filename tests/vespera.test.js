@@ -8,7 +8,7 @@ import { AULAS, QUESTOES_AULAS } from '../sefaz/src/data/aulas.js';
 import { QUESTOES_TREINO } from '../sefaz/src/data/treino/index.js';
 
 // Matérias já com resumo em todos os assuntos (acrescente a cada versão).
-const PRONTAS = ['TI', 'TRIB', 'CONT', 'LTBA'];
+const PRONTAS = ['TI', 'TRIB', 'CONT', 'LTBA', 'PORT', 'CONST', 'ADM'];
 const MAX_CARACTERES = 2300; // cabe em uma folha A4 com a impressão de styles.css
 const MAX_ITENS = 22;
 
@@ -36,7 +36,7 @@ test('resumo de véspera cabe em uma página e tem o essencial', () => {
     assert.ok(itens <= MAX_ITENS, `${id}: ${itens} itens (máx. ${MAX_ITENS})`);
     const n = tamanhoVespera(r);
     assert.ok(n <= MAX_CARACTERES && n >= 700, `${id}: ${n} caracteres`);
-    for (const k of chaves) for (const x of r[k] || []) assert.ok(!/validad/i.test(x), `${id}: não pode dizer "validado"`);
+    for (const k of chaves) for (const x of r[k] || []) assert.ok(!/\bvalidad[oa]s?\b/i.test(x), `${id}: não pode dizer "validado"`);
   }
 });
 
