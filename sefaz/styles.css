@@ -960,6 +960,7 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 /* v65: personagem com animação de verdade (turma/anim/*.webp): só a animação, sem o balanço da imagem parada nem a tarefa */
 .personagem.animado .corpo { animation: none !important; }
 .personagem.animado .acc { display: none; }
+.personagem.animado.pula .corpo, .personagem.animado.comemora .corpo { animation: pula .55s cubic-bezier(.3,1.6,.5,1) 3 !important; }
 /* v70: 5 estrelinhas embaixo de cada personagem (amarela = acerto; branca = erro ou sem resposta) */
 .estrelas-turma { display: flex; gap: 2px; justify-content: center; margin-top: .2rem; padding: 2px 5px; border-radius: 999px; background: color-mix(in srgb, var(--surface) 85%, transparent); }
 .estrelas-turma i { width: 14px; height: 14px; display: block; } .estrelas-turma svg { width: 100%; height: 100%; display: block; }
@@ -1038,8 +1039,15 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 .pm-leg { display: inline-flex; align-items: center; gap: .25rem; margin-right: .5rem; white-space: nowrap; }
 .pm-leg::before { content: ""; width: .7rem; height: .7rem; border-radius: 3px; }
 
-/* toque no personagem: pede outro movimento real */
+/* ===== v101 — gestos da turma: balões (emotes) e toque no personagem ===== */
 .personagem[data-vivo] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.personagem .emote { position: absolute; left: 62%; top: -6%; z-index: 2; font-size: clamp(14px, 32%, 26px); line-height: 1; white-space: nowrap; pointer-events: none;
+  animation: emote 1.8s ease-out forwards; filter: drop-shadow(0 1px 1px rgba(0,0,0,.25)); }
+.personagem .emote.sono { font-weight: 800; color: #64748b; letter-spacing: .1em; font-size: clamp(11px, 22%, 18px); }
+.personagem .emote.nota { color: #7c3aed; font-weight: 800; }
+@keyframes emote { 0% { opacity: 0; transform: translate(-50%, 6px) scale(.5); } 18% { opacity: 1; transform: translate(-50%, -4px) scale(1.15); } 30% { transform: translate(-50%, -6px) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-30%, -26px) scale(.95); } }
+@media (prefers-reduced-motion: reduce) { .personagem .emote { display: none; } }
+:root[data-movimento="reduzido"] .personagem .emote { display: none; }
 /* v102 — as 5 causas detalhadas junto do "Por que errei?" */
 .porque-causa { flex: 1 0 100%; margin-top: .2rem; }
 .porque-causa summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: .2rem 0; }
