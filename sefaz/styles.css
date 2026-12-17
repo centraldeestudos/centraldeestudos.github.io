@@ -1038,3 +1038,13 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 .padrao-barra i, .pm-leg::before { background: var(--pm); }
 .pm-leg { display: inline-flex; align-items: center; gap: .25rem; margin-right: .5rem; white-space: nowrap; }
 .pm-leg::before { content: ""; width: .7rem; height: .7rem; border-radius: 3px; }
+
+/* ===== v101 — gestos da turma: balões (emotes) e toque no personagem ===== */
+.personagem[data-vivo] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.personagem .emote { position: absolute; left: 62%; top: -6%; z-index: 2; font-size: clamp(14px, 32%, 26px); line-height: 1; white-space: nowrap; pointer-events: none;
+  animation: emote 1.8s ease-out forwards; filter: drop-shadow(0 1px 1px rgba(0,0,0,.25)); }
+.personagem .emote.sono { font-weight: 800; color: #64748b; letter-spacing: .1em; font-size: clamp(11px, 22%, 18px); }
+.personagem .emote.nota { color: #7c3aed; font-weight: 800; }
+@keyframes emote { 0% { opacity: 0; transform: translate(-50%, 6px) scale(.5); } 18% { opacity: 1; transform: translate(-50%, -4px) scale(1.15); } 30% { transform: translate(-50%, -6px) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-30%, -26px) scale(.95); } }
+@media (prefers-reduced-motion: reduce) { .personagem .emote { display: none; } }
+:root[data-movimento="reduzido"] .personagem .emote { display: none; }

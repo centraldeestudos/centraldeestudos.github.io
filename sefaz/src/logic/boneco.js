@@ -1,5 +1,6 @@
 // Dá vida à turma na tela: cada personagem visível, de tempos em tempos, faz uma ação sozinho
-// (vira e fica de costas, olha para os lados e para cima, se abaixa, tenta correr, fala, pula),
+// (vira e fica de costas, olha para os lados e para cima, se abaixa, tenta correr, fala, pula) e gestos
+// (dança, gira, acena, pensa, cochila, espreguiça, passeia, dá cambalhota…), e reage ao toque.
 // trocando entre as poses desenhadas (sefaz/turma/poses/) com uma transição de “mola”.
 // Respeita “menos movimento” (do sistema ou de Ajustes) e só anima o que está na tela.
 import { POSES } from '../data/poses-turma.js';
@@ -110,9 +111,54 @@ const ACOES = {
       { duration: 700, easing: 'ease-out' }).finished.catch(() => {});
   },
 };
+
+// ---------- gestos: movimentos do corpo inteiro (servem para todos, inclusive os de animação de verdade) ----------
+// Mexem só no contêiner .corpo (a animação WebP continua tocando por dentro) e podem soltar um balão (emote).
+const corpoDe = (b) => b.img.parentElement;
+const mexer = (b, quadros, opc) => corpoDe(b).animate(quadros, { easing: 'ease-in-out', ...opc }).finished.catch(() => {});
+function emote(b, txt, classe = '') {
+  const e = document.createElement('span');
+  e.className = `emote ${classe}`; e.textContent = txt; e.setAttribute('aria-hidden', 'true');
+  b.el.appendChild(e); setTimeout(() => e.remove(), 1900);
+}
+const GESTOS = {
+  async pular(b) { await mexer(b, [{ transform: 'none' }, { transform: 'scale(1.08,.9)', offset: .2 }, { transform: 'translateY(-18%) scale(.95,1.06)', offset: .5 }, { transform: 'scale(1.05,.94)', offset: .82 }, { transform: 'none' }], { duration: 720, easing: 'ease-out' }); },
+  async pularDuplo(b) { for (let i = 0; i < 2; i++) await GESTOS.pular(b); },
+  async dancar(b) {
+    emote(b, '♪', 'nota');
+    await mexer(b, [{ transform: 'none' }, { transform: 'rotate(-8deg) translateX(-6%)' }, { transform: 'translateY(-6%) rotate(0)' }, { transform: 'rotate(8deg) translateX(6%)' }, { transform: 'translateY(-6%) rotate(0)' }, { transform: 'none' }], { duration: 900, iterations: 2 });
+  },
+  async girar(b) { await mexer(b, [{ transform: 'none' }, { transform: 'translateY(-8%) scaleX(0)', offset: .25 }, { transform: 'translateY(-12%) scaleX(-1)', offset: .5 }, { transform: 'translateY(-8%) scaleX(0)', offset: .75 }, { transform: 'none' }], { duration: 900 }); },
+  async cambalhota(b) { await mexer(b, [{ transform: 'none' }, { transform: 'scale(1.06,.9)', offset: .15 }, { transform: 'translateY(-30%) rotate(180deg) scale(.85)', offset: .5 }, { transform: 'translateY(-6%) rotate(340deg)', offset: .85 }, { transform: 'rotate(360deg)' }], { duration: 1100, easing: 'cubic-bezier(.4,0,.3,1)' }); },
+  async espreguicar(b) { await mexer(b, [{ transform: 'none' }, { transform: 'scale(.97,1.12)', offset: .4 }, { transform: 'scale(.97,1.12) rotate(-3deg)', offset: .6 }, { transform: 'scale(1.04,.95)', offset: .85 }, { transform: 'none' }], { duration: 1700 }); },
+  async balancar(b) { await mexer(b, [{ transform: 'none' }, { transform: 'rotate(-6deg)' }, { transform: 'rotate(6deg)' }, { transform: 'rotate(-4deg)' }, { transform: 'none' }], { duration: 1800 }); },
+  async tremer(b) { emote(b, '💦', 'gota'); await mexer(b, [{ transform: 'none' }, { transform: 'translateX(-4%)' }, { transform: 'translateX(4%)' }], { duration: 90, iterations: 10, direction: 'alternate' }); },
+  async acenar(b) { emote(b, '👋'); await mexer(b, [{ transform: 'none' }, { transform: 'rotate(-5deg) translateY(-3%)' }, { transform: 'rotate(4deg)' }, { transform: 'rotate(-5deg) translateY(-3%)' }, { transform: 'none' }], { duration: 1200 }); },
+  async pensar(b) { emote(b, '💭', 'pensa'); await mexer(b, [{ transform: 'none' }, { transform: 'rotate(-6deg) translateY(-2%)', offset: .25 }, { transform: 'rotate(-6deg) translateY(-2%)', offset: .8 }, { transform: 'none' }], { duration: 1800 }); },
+  async ideia(b) { emote(b, '💡'); await GESTOS.pular(b); },
+  async surpresa(b) { emote(b, '❗'); await mexer(b, [{ transform: 'none' }, { transform: 'translateY(-14%) scale(1.06)', offset: .25 }, { transform: 'translateX(-6%) scale(.98,1.02)', offset: .6 }, { transform: 'none' }], { duration: 800, easing: 'ease-out' }); },
+  async cochilar(b) { emote(b, 'z z z', 'sono'); await mexer(b, [{ transform: 'none' }, { transform: 'rotate(7deg) translateY(3%) scale(1,.97)', offset: .3 }, { transform: 'rotate(7deg) translateY(3%) scale(1,.97)', offset: .85 }, { transform: 'none' }], { duration: 2200 }); },
+  async coracao(b) { emote(b, '❤️'); await mexer(b, [{ transform: 'none' }, { transform: 'scale(1.06)' }, { transform: 'none' }, { transform: 'scale(1.06)' }, { transform: 'none' }], { duration: 900 }); },
+  async comemorar(b) { emote(b, '⭐', 'estrela'); await GESTOS.pularDuplo(b); },
+  async passear(b) { // anda para um lado e volta, virando o corpo na direção do passo
+    const dist = Math.min(50, b.el.offsetWidth * 0.8) * (Math.random() < 0.5 ? 1 : -1);
+    for (const [de, ate] of [[0, dist], [dist, 0]]) {
+      const lado = ate > de ? 1 : -1;
+      const passos = corpoDe(b).animate([{ transform: `scaleX(${lado})` }, { transform: `translateY(-5%) scaleX(${lado})` }, { transform: `scaleX(${lado})` }], { duration: 320, iterations: Infinity });
+      await b.el.animate([{ translate: `${de}px 0` }, { translate: `${ate}px 0` }], { duration: 1300, easing: 'ease-in-out', fill: 'forwards' }).finished.catch(() => {});
+      passos.cancel();
+    }
+    b.el.getAnimations().forEach((a) => a.cancel());
+  },
+};
+const PESOS_GESTOS = [['pular', 3], ['dancar', 3], ['balancar', 3], ['acenar', 3], ['pensar', 2], ['espreguicar', 2], ['passear', 2], ['girar', 2], ['ideia', 2],
+  ['surpresa', 1], ['cochilar', 1], ['coracao', 1], ['tremer', 1], ['cambalhota', 1], ['pularDuplo', 1]];
+export const NOMES_GESTOS = Object.keys(GESTOS);
+
 const PESOS = [['virar', 3], ['olharLados', 3], ['olharCima', 2], ['abaixar', 2], ['correr', 2], ['falar', 3], ['pular', 1]];
 function sortearAcao(b) {
-  const ok = PESOS.filter(([n]) => n !== b.ultima);
+  const lista = b.anim ? PESOS_GESTOS : [...PESOS, ...PESOS_GESTOS];
+  const ok = lista.filter(([n]) => n !== b.ultima);
   let t = Math.random() * ok.reduce((s, [, p]) => s + p, 0);
   for (const [n, p] of ok) { t -= p; if (t <= 0) return n; }
   return ok[0][0];
@@ -122,9 +168,10 @@ async function agir(b, nome = sortearAcao(b)) {
   if (b.ocupado) return;
   b.ocupado = true; b.ultima = nome;
   try {
-    await prepararPoses(b);
-    if (b.el.isConnected && !reduzido()) { await ACOES[nome](b); await ESPERA(200); }
-    if (b.el.isConnected) await pose(b, 'frente');
+    if (!b.anim) await prepararPoses(b);
+    const fazer = ACOES[nome] || GESTOS[nome];
+    if (b.el.isConnected && !reduzido() && fazer) { await fazer(b); await ESPERA(200); }
+    if (b.el.isConnected && !b.anim) await pose(b, 'frente');
   } finally { b.ocupado = false; b.proxima = performance.now() + sorteio(2500, 6500); }
 }
 
@@ -133,7 +180,6 @@ function tique() {
   const agora = performance.now();
   for (const b of vivos) {
     if (!b.el.isConnected) { vivos.delete(b); visiveis?.unobserve(b.el); continue; }
-    if (b.anim) continue; // animado: o ciclo próprio cuida dele
     if (!b.visivel || b.ocupado || agora < b.proxima) continue;
     if (b.el.classList.contains('comemora') || b.el.classList.contains('triste')) continue;
     agir(b);
@@ -157,8 +203,13 @@ export function animarTurma(raiz = document.body) {
   const varrer = () => raiz.querySelectorAll('.personagem[data-id]:not([data-vivo])').forEach(ligar);
   new MutationObserver(varrer).observe(raiz, { childList: true, subtree: true });
   varrer();
+  raiz.addEventListener('click', (ev) => { const el = ev.target.closest?.('.personagem[data-vivo]'); if (el && !reduzido()) acaoJa(el); });
   relogio = setInterval(tique, 400);
 }
 
 // Pede uma ação já (ex.: ao tocar no personagem).
-export function acaoJa(el, nome) { const b = el?._boneco; if (b && !b.anim && ACOES[nome]) agir(b, nome); }
+export function acaoJa(el, nome) {
+  const b = el?._boneco; if (!b) return;
+  if (!nome) nome = sortearAcao(b);
+  if (GESTOS[nome] || (!b.anim && ACOES[nome])) agir(b, nome);
+}
