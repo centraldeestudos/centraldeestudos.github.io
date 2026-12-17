@@ -18,7 +18,7 @@ function aplicarMov(b, mov) {
   return m.ms;
 }
 
-// Escolhe o próximo movimento: nunca repete o atual quando há outro; o primeiro (falar) aparece mais.
+// Escolhe o próximo movimento: nunca repete o atual quando há outro.
 export function proximoMovimento(movs, atual, sorte = Math.random()) {
   if (movs.length < 2) return movs[0];
   const outros = movs.filter((x) => x !== atual);
