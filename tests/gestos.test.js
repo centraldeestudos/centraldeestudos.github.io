@@ -1,17 +1,17 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { NOMES_GESTOS } from '../sefaz/src/logic/boneco.js';
+import { readFileSync, existsSync } from 'node:fs';
+import { proximoMovimento } from '../sefaz/src/logic/boneco.js';
 
-test('turma tem pelo menos 15 gestos de corpo inteiro', () => {
-  assert.ok(NOMES_GESTOS.length >= 15, `só ${NOMES_GESTOS.length}`);
-  for (const g of ['dancar', 'girar', 'acenar', 'pensar', 'cochilar', 'passear', 'cambalhota']) assert.ok(NOMES_GESTOS.includes(g), g);
+test('turma só usa movimentos reais: nada de poses paradas nem gestos feitos por código', () => {
+  const js = readFileSync(new URL('../sefaz/src/logic/boneco.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(js, /POSES|GESTOS|\.animate\(/);
+  assert.ok(!existsSync(new URL('../sefaz/turma/poses', import.meta.url)), 'pasta de poses paradas ainda existe');
 });
 
-test('gestos respeitam o modo de menos movimento (balões somem)', () => {
-  const css = readFileSync(new URL('../sefaz/styles.css', import.meta.url), 'utf8');
-  assert.match(css, /data-movimento="reduzido"\] \.personagem \.emote \{ display: none/);
-  assert.match(css, /prefers-reduced-motion: reduce\) \{ \.personagem \.emote/);
+test('próximo movimento nunca repete o atual quando há outro', () => {
+  assert.equal(proximoMovimento(['falar'], 'falar'), 'falar');
+  for (const s of [0, 0.5, 0.99]) assert.notEqual(proximoMovimento(['falar', 'acenar', 'pensar'], 'acenar', s), 'acenar');
 });
 
 test('"Por que errei?" mantém as 5 causas detalhadas (opcional) junto da pergunta rápida', () => {

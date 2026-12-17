@@ -2,7 +2,7 @@
 // Cada um fica “vivo” na tela mesmo com a página parada: respira, balança, dá um pulinho de vez em quando
 // e faz a sua tarefa (fumaça, pena escrevendo, engrenagem girando…), sempre de frente para o aluno.
 
-import { PROPORCAO } from '../data/poses-turma.js';
+import { PROPORCAO } from '../data/proporcao-turma.js';
 import { ANIM } from '../data/animacoes-turma.js';
 
 export const TURMA = {
