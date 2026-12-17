@@ -1048,3 +1048,7 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 @keyframes emote { 0% { opacity: 0; transform: translate(-50%, 6px) scale(.5); } 18% { opacity: 1; transform: translate(-50%, -4px) scale(1.15); } 30% { transform: translate(-50%, -6px) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-30%, -26px) scale(.95); } }
 @media (prefers-reduced-motion: reduce) { .personagem .emote { display: none; } }
 :root[data-movimento="reduzido"] .personagem .emote { display: none; }
+/* v102 — as 5 causas detalhadas junto do "Por que errei?" */
+.porque-causa { flex: 1 0 100%; margin-top: .2rem; }
+.porque-causa summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: .2rem 0; }
+.porque-causa .porque-ops { margin-top: .4rem; }

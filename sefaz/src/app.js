@@ -308,8 +308,21 @@ function porqueHTML(t, q, { card = null } = {}) {
   return `<div class="porque" role="group" aria-label="Por que errei? Opcional">
     <span class="porque-t">Por que errei? <span class="small muted">(opcional)</span></span>
     <span class="porque-ops">${Object.entries(mt.MOTIVOS).map(([k, v]) => `<button type="button" class="btn small" data-motivo="${k}" ${alvo} aria-pressed="${atual === k}">${v}</button>`).join('')}</span>
-    <div class="porque-saida">${card ? '' : dicaMotivoHTML(atual, q)}</div></div>`;
+    <div class="porque-saida">${card ? '' : dicaMotivoHTML(atual, q)}</div>${card ? '' : causaDetalheHTML(t)}</div>`;
 }
+// As 5 causas detalhadas continuam à mão, junto da pergunta rápida (opcional, para quem quer ir mais fundo).
+function causaDetalheHTML(t) {
+  return `<details class="porque-causa" ${t.causa ? 'open' : ''}><summary class="small">Detalhar a causa <span class="muted">(opcional, vai para o Caderno de erros)</span></summary>
+    <span class="porque-ops" role="group" aria-label="Causa detalhada">${Object.entries(st.CAUSAS).map(([k, v]) => `<button type="button" class="btn small" data-causa-t="${esc(t.id)}" data-causa="${k}" aria-pressed="${t.causa === k}">${v}</button>`).join('')}</span></details>`;
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-causa-t]');
+  if (!b || !S) return;
+  e.preventDefault();
+  st.classificarErro(S, b.dataset.causaT, b.dataset.causa);
+  salvar(`Causa registrada no Caderno de erros: ${st.CAUSAS[b.dataset.causa]}.`);
+  b.closest('.porque-ops').querySelectorAll('[data-causa]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+});
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-motivo]');
   if (!b || !S) return;
@@ -2726,7 +2739,7 @@ function viewSobre() {
 
 // ---------- PARTE 2: contagem de visitas, lembretes e botão "Avaliar" ----------
 // GoatCounter: sem cookies; só a primeira parte da rota é contada (ver p2.caminhoContagem). Em localhost ele não conta.
-const VERSAO_APP = 'v101';
+const VERSAO_APP = 'v102';
 let ultimaContada = null;
 function contarVisita() {
   const caminho = p2.caminhoContagem(location.hash);
