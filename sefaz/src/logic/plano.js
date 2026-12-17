@@ -125,17 +125,20 @@ export function progressoPorDisciplina(s, disciplinas, questoes) {
 
 // Ciclo de matérias: cada disciplina tem uma fatia proporcional ao seu valor na prova (questões × peso).
 // A próxima do ciclo é a que está mais abaixo da sua fatia nas últimas 4 semanas.
+// Com o diagnóstico aplicado, a fatia vem da grade do aluno (diagnostico.js).
 export function proximaDoCiclo(s, disciplinas, hoje) {
   const desde = addDays(hoje, -27);
   const total = disciplinas.reduce((a, d) => a + d.questoes * d.peso, 0);
   const recentes = (s.tentativas || []).filter((t) => t.data >= desde);
   const n = recentes.length;
+  // Grade do diagnóstico (item 11), quando aplicada, substitui o valor da prova como fatia ideal.
+  const grade = s.diagnostico?.aplicado && Array.isArray(s.diagnostico.grade) ? new Map(s.diagnostico.grade.map((g) => [g.id, g.fatia])) : null;
   const linhas = disciplinas.map((d) => {
-    const alvo = (d.questoes * d.peso) / total;
+    const alvo = grade ? (grade.get(d.id) ?? 0) : (d.questoes * d.peso) / total;
     const feitas = recentes.filter((t) => t.disciplina === d.id).length;
     const real = n ? feitas / n : 0;
     return { id: d.id, nome: d.nome, alvo, real, feitas, falta: alvo - real };
   });
   const ordem = [...linhas].sort((a, b) => b.falta - a.falta || b.alvo - a.alvo);
-  return { proxima: ordem[0], linhas, amostra: n };
+  return { proxima: ordem[0], linhas, amostra: n, grade: Boolean(grade) };
 }

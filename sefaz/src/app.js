@@ -32,6 +32,7 @@ import { FATOS, MESES, TRIMESTRE_DO_MES, REGIOES, DESAFIOS_CUBO } from './data/a
 import { INTERVALOS, vencidos, adiar } from './logic/srs.js';
 import * as fc from './logic/flashcards.js';
 import * as mt from './logic/motivos.js';
+import * as dg from './logic/diagnostico.js';
 import { pontuar, maxObjetiva, totalQuestoes } from './logic/scoring.js';
 import { createStore, localStorageBackend } from './logic/store.js';
 import { migrarDoFragmento } from './logic/migrar.js';
@@ -113,7 +114,7 @@ const ICON = {
 };
 
 // ---------- sessões de estudo (tempo real medido) ----------
-const ROTAS_SESSAO = { licao: 'licao', aula: 'aula', revisao: 'revisao', 'simulados/mini': 'mini', 'simulados/espelho': 'espelho', 'simulados/pegadinha': 'pegadinha', 'simulados/discursiva': 'discursiva', 'questoes/praticar': 'banco', pares: 'pares', flashcards: 'flashcards' };
+const ROTAS_SESSAO = { licao: 'licao', aula: 'aula', revisao: 'revisao', 'simulados/mini': 'mini', 'simulados/espelho': 'espelho', 'simulados/pegadinha': 'pegadinha', 'simulados/discursiva': 'discursiva', 'questoes/praticar': 'banco', pares: 'pares', flashcards: 'flashcards', diagnostico: 'diagnostico' };
 function tipoSessao(partes) {
   const chave2 = partes.slice(0, 2).join('/');
   return ROTAS_SESSAO[chave2] || ROTAS_SESSAO[partes[0]] || null;
@@ -148,6 +149,7 @@ function render() {
     if (partes[0] !== 'licao' && partes[0] !== 'aula') licaoAberta = null;
     if (partes[0] !== 'revisao') filaRevisao = null;
     if (partes[0] !== 'flashcards') filaCards = null;
+    if (partes[0] !== 'diagnostico') diagFluxo = null;
     if (partes[1] !== 'praticar') filaBanco = null;
     const publica = { opiniao: viewOpiniao, privacidade: viewPrivacidade }[partes[0]];
     if (P && !S.onboarding?.concluidoEm && partes[0] !== 'boas-vindas' && !publica) { location.replace('#/boas-vindas'); return; }
@@ -189,6 +191,7 @@ function rotear(p, q) {
     case 'cobertura': return viewCobertura();
     case 'revisoes': return viewRevisoes();
     case 'flashcards': return viewFlashcards();
+    case 'diagnostico': return viewDiagnostico();
     case 'revisao': return viewSessaoRevisao(q.get('reduzida') === '1');
     case 'simulados':
       if (p[1] === 'mini') return q.get('resultado') ? viewResultadoSimulado(q.get('resultado')) : viewSimulado('mini');
@@ -617,6 +620,7 @@ function viewHoje() {
   const novas = S.tentativas.filter((t) => t.nova);
   const pctNovas = novas.length ? Math.round((novas.filter((t) => t.correta).length / novas.length) * 100) : null;
 
+  ctl.dispensarDiag = () => { S.ajustes.diagnosticoDispensado = true; salvar('Tudo bem. O diagnóstico fica em Ajustes, quando quiser.'); render(); };
   ctl.trocar = (el) => { const box = document.getElementById('alternativas'); box.hidden = !box.hidden; el.setAttribute('aria-expanded', String(!box.hidden)); };
   const p = rec.principal;
   const verbo = p ? ({ licao: p.titulo.startsWith('Continuar') ? '' : 'Começar: ', revisao: 'Fazer ', discursiva: 'Treinar: ', mini: 'Fazer: ' }[p.tipo] ?? '') : '';
@@ -649,6 +653,11 @@ function viewHoje() {
       <ul id="alternativas" class="clean list alternativas" hidden>${rec.alternativas.map((a) => `<li><a href="${a.href}">${esc(a.titulo)}</a> <span class="muted small">≈${a.minutos} min</span><br><span class="small muted">${esc(a.motivo)}</span></li>`).join('')}</ul>`
     : `<a class="btn primary block grande" href="#/questoes/praticar?d=${prox.id}"><span>Praticar ${esc(dProx.nome)}</span><span aria-hidden="true">→</span></a><p class="motivo">Você concluiu as lições disponíveis. Siga o ciclo de matérias abaixo.</p>`}
   </section>
+
+  ${!S.diagnostico && !S.ajustes.diagnosticoDispensado ? `<section class="card destaque diag-convite" aria-labelledby="dg-t">
+    <div class="kicker" id="dg-t">Diagnóstico de entrada · opcional</div>
+    <p style="margin:.3rem 0 .7rem">Responda 4 perguntas e 10 questões (≈10 min) e a Central monta sua grade: a ordem e o peso de cada matéria no seu ciclo.</p>
+    <div class="row" style="gap:.5rem;flex-wrap:wrap"><a class="btn primary" href="#/diagnostico">Fazer o diagnóstico</a><button class="btn ghost small" data-act="dispensarDiag">Agora não</button></div></section>` : ''}
 
   ${faltam ? `<section class="card primeiros" aria-labelledby="pp-t">
     <div class="split"><h2 id="pp-t" style="margin:0;font-size:1.3rem">Primeiros passos</h2><span class="tag info">${passos.length - faltam} de ${passos.length}</span></div>
@@ -683,10 +692,10 @@ function viewHoje() {
     <p class="small muted" style="margin:.5rem 0 0">Dias com contorno azul são os que você planejou estudar. O ✓ aparece quando há estudo registrado.</p>
     <div class="ciclo-prox">
       <div class="row" style="gap:.8rem;flex-wrap:nowrap">${dicon(dProx)}<div style="min-width:0"><div class="kicker">Próxima matéria do ciclo</div><div style="font-weight:700">${esc(prox.nome)}</div>
-      <div class="small muted">${ciclo.amostra ? `Vale ${Math.round(prox.alvo * 100)}% da prova e recebeu ${Math.round(prox.real * 100)}% das suas questões nas últimas 4 semanas.` : `É a matéria que mais vale na prova (${Math.round(prox.alvo * 100)}% dos pontos). O ciclo começa por ela.`}</div></div></div>
+      <div class="small muted">${ciclo.grade ? `Tem ${Math.round(prox.alvo * 100)}% da sua grade (diagnóstico) e recebeu ${Math.round(prox.real * 100)}% das suas questões nas últimas 4 semanas.` : ciclo.amostra ? `Vale ${Math.round(prox.alvo * 100)}% da prova e recebeu ${Math.round(prox.real * 100)}% das suas questões nas últimas 4 semanas.` : `É a matéria que mais vale na prova (${Math.round(prox.alvo * 100)}% dos pontos). O ciclo começa por ela.`}</div></div></div>
       <a class="btn primary block" style="margin-top:.7rem" href="#/questoes/praticar?d=${prox.id}">Praticar ${nProx} questões de ${esc(dProx.nome)}</a>
       <details style="margin-top:.6rem"><summary class="small">Como o ciclo divide as matérias</summary>
-        <p class="small muted">Cada matéria ganha uma fatia proporcional ao que vale na prova (questões × peso). A próxima do ciclo é a que está mais abaixo da sua fatia.</p>
+        <p class="small muted">${ciclo.grade ? 'As fatias vêm da sua grade do diagnóstico: valor na prova, o que você já estudou e o que acertou. <a href="#/diagnostico">Ver a grade</a>.' : 'Cada matéria ganha uma fatia proporcional ao que vale na prova (questões × peso).'} A próxima do ciclo é a que está mais abaixo da sua fatia.</p>
         <ul class="clean ciclo-lista">${[...ciclo.linhas].sort((a, b) => b.alvo - a.alvo).map((l) => `<li><span class="small">${esc(l.nome)}</span><span class="bar fina dupla" role="img" aria-label="Fatia ideal ${Math.round(l.alvo * 100)}%, feito ${Math.round(l.real * 100)}%"><i class="alvo" style="width:${Math.round(l.alvo * 100)}%"></i><i class="real" style="width:${Math.round(l.real * 100)}%"></i></span><span class="small num muted">${Math.round(l.real * 100)}/${Math.round(l.alvo * 100)}%</span></li>`).join('')}</ul>
         <p class="small muted" style="margin:0">Barra clara: fatia ideal. Barra escura: o que você fez.</p></details>
     </div>
@@ -2061,6 +2070,104 @@ document.addEventListener('keydown', (e) => {
   if (r && filaCards.virado && ctl.resp) { e.preventDefault(); ctl.resp({ dataset: { r } }); }
 });
 
+// ---------- DIAGNÓSTICO DE ENTRADA (item 11; ver logic/diagnostico.js) ----------
+let diagFluxo = null; // { passo, respostas, ids, idx, escolhas }
+function viewDiagnostico() {
+  const d = hoje();
+  const dps = DISCIPLINAS.filter((x) => !x.complementar);
+  ctl.sair = () => { diagFluxo = null; location.hash = '#/hoje'; };
+  ctl.refazer = () => { diagFluxo = { passo: 'questionario' }; render(); };
+  const topo = (txt = '') => `<div class="sessao-top"><button class="btn small" data-act="sair">Sair</button><span class="etapa">${txt}</span></div>`;
+  if (!diagFluxo && !S.diagnostico) diagFluxo = { passo: 'questionario' };
+  if (!diagFluxo) return resultadoDiagnosticoHTML(topo('Diagnóstico'));
+  const f = diagFluxo;
+  if (f.passo === 'questionario') {
+    const ant = S.diagnostico?.respostas || {};
+    f.dias = f.dias || ant.dias || [...S.plano.dias];
+    ctl.diaDiag = (el) => { const i = Number(el.dataset.d); f.dias = f.dias.includes(i) ? f.dias.filter((x) => x !== i) : [...f.dias, i].sort(); el.setAttribute('aria-pressed', String(f.dias.includes(i))); };
+    ctl.diagQuest = (form) => {
+      const fd = new FormData(form);
+      const respostas = { dataProva: fd.get('dataProva') || null, horasDia: Number(fd.get('horasDia')), dias: f.dias, estudou: Object.fromEntries(dps.map((x) => [x.id, fd.get(`exp-${x.id}`) || 'pouco'])) };
+      const erros = dg.validarQuestionario(respostas);
+      if (erros.length) { toast(erros[0]); return; }
+      const feitas = new Set(S.tentativas.map((t) => t.questao));
+      const ids = dg.escolherQuestoesDiagnostico(todasQuestoes(), DISCIPLINAS, { semente: jg.sementeDe(P.id + new Date().toISOString()), feitas });
+      diagFluxo = { passo: 'questoes', respostas, ids, idx: 0, escolhas: {} };
+      render();
+    };
+    const horas = ant.horasDia || 1;
+    return `${topo('Passo 1 de 2')}<h1>Diagnóstico de entrada</h1>
+    <p class="muted">Quatro perguntas rápidas e depois 10 questões das matérias que mais pesam. Com isso, a Central monta sua grade: a ordem e a fatia de cada matéria no seu ciclo. Dá para refazer quando quiser.</p>
+    <form class="card" data-form="diagQuest">
+      <label class="field" for="dg-prova">1. Data da prova <span class="muted small">(opcional)</span></label>
+      <input id="dg-prova" name="dataProva" type="date" min="${d}" value="${esc(ant.dataProva || S.perfil.dataProva || '')}">
+      <label class="field" for="dg-horas" style="margin-top:1rem">2. Quantas horas por dia você consegue estudar?</label>
+      <select id="dg-horas" name="horasDia">${dg.HORAS.map((h) => `<option value="${h}" ${h === horas ? 'selected' : ''}>${h === 0.5 ? '30 minutos' : `${h} ${h === 1 ? 'hora' : 'horas'}`}</option>`).join('')}</select>
+      <p class="field" style="margin-top:1rem">3. Em quais dias da semana?</p>
+      <div class="dias-sel" role="group" aria-label="Dias de estudo">${pl.DIAS_SEMANA.map((n, i) => `<button type="button" class="opt" data-act="diaDiag" data-d="${i}" aria-pressed="${f.dias.includes(i)}">${n}</button>`).join('')}</div>
+      <fieldset style="margin-top:1rem"><legend>4. Você já estudou cada matéria?</legend>
+      <ul class="clean diag-exp">${dps.map((x) => `<li><label for="exp-${x.id}">${esc(x.nome)}</label><select id="exp-${x.id}" name="exp-${x.id}">${Object.entries(dg.EXPERIENCIA).map(([k, v]) => `<option value="${k}" ${(ant.estudou?.[x.id] || 'pouco') === k ? 'selected' : ''}>${v}</option>`).join('')}</select></li>`).join('')}</ul></fieldset>
+      <button class="btn primary block" type="submit" style="margin-top:1rem">Seguir para as 10 questões</button>
+    </form>`;
+  }
+  if (f.passo === 'questoes' && f.idx < f.ids.length) {
+    const q = questao(f.ids[f.idx]);
+    const seguir = () => { f.idx += 1; if (f.idx >= f.ids.length) concluirDiagnostico(); render(); };
+    ctl.responder = (form) => {
+      const r = lerResposta(form);
+      st.registrarTentativa(S, r.q, { escolha: r.escolha, confianca: r.confianca, duracaoMs: r.duracaoMs, data: d, quando: new Date().toISOString(), contexto: 'diagnostico' });
+      f.escolhas[r.q.id] = r.escolha; salvar(); seguir();
+    };
+    ctl.pularDiag = () => seguir();
+    return `${topo(`Passo 2 de 2 · questão ${f.idx + 1} de ${f.ids.length}`)}
+    <h1 class="sr-only">Diagnóstico: questão ${f.idx + 1}</h1>
+    <p class="kicker">${esc(disciplina(q.disciplina)?.nome || '')}</p>
+    ${questaoHTML(q, { chave: `diag-${q.id}`, rotuloBotao: f.idx + 1 < f.ids.length ? 'Responder e seguir' : 'Responder e ver minha grade', semFeedback: true, numero: f.idx + 1 })}
+    <p style="text-align:center"><button class="btn ghost small" data-act="pularDiag">Não sei, pular</button></p>
+    <p class="small muted" style="text-align:center">O comentário de cada questão aparece no fim, junto com a sua grade.</p>`;
+  }
+  diagFluxo = null;
+  return resultadoDiagnosticoHTML(topo('Diagnóstico'));
+}
+function concluirDiagnostico() {
+  const f = diagFluxo;
+  const qs = f.ids.map((id) => questao(id));
+  const novo = dg.criarDiagnostico({ respostas: f.respostas, questoes: qs, escolhas: f.escolhas, disciplinas: DISCIPLINAS, data: hoje() });
+  S.diagnostico = { ...novo, vezes: (S.diagnostico?.vezes || 0) + 1, tentativas: Object.fromEntries(qs.map((q) => [q.id, S.tentativas.filter((t) => t.questao === q.id && t.contexto === 'diagnostico').at(-1)?.id || null])) };
+  diagFluxo = null;
+  salvar('Diagnóstico concluído. Veja sua grade.');
+}
+function resultadoDiagnosticoHTML(topo) {
+  const g = S.diagnostico; const d = hoje();
+  const r = g.respostas; const horas = dg.horasPorSemana(g.grade, r);
+  const sem = dg.semanasAteProva(d, r.dataProva); const meta = dg.metaSugerida(r.horasDia);
+  ctl.aplicarGrade = () => {
+    S.diagnostico.aplicado = true; S.diagnostico.aplicadoEm = d;
+    S.plano.questoesDia = meta; S.plano.dias = [...r.dias];
+    if (r.dataProva) S.perfil.dataProva = r.dataProva;
+    salvar('Grade aplicada: o ciclo, a meta e os dias seguem o diagnóstico.'); render();
+  };
+  ctl.cicloPadrao = () => { S.diagnostico.aplicado = false; salvar('Ciclo de volta ao padrão (valor na prova). A grade continua guardada.'); render(); };
+  const pct = (x) => `${Math.round(x * 100)}%`;
+  return `${topo}<h1>Sua grade de estudo</h1>
+  <p class="muted">Diagnóstico de ${fmtDate(g.feitoEm)} · ${g.acertos} de ${g.total} questões certas${sem !== null ? ` · ${sem} ${sem === 1 ? 'semana' : 'semanas'} até a prova` : ''}.</p>
+  <section class="card"><h2 style="margin-top:0;font-size:1.2rem">Ordem e fatia das matérias</h2>
+    <p class="small muted" style="margin-top:0">Com ${r.horasDia === 0.5 ? '30 minutos' : `${r.horasDia} h`} por dia em ${r.dias.length} ${r.dias.length === 1 ? 'dia' : 'dias'} da semana (${r.dias.map((i) => pl.DIAS_SEMANA[i]).join(', ')}). Meta sugerida: ${meta} questões por dia.</p>
+    <ol class="clean diag-grade">${g.grade.map((x) => `<li><div class="split"><b>${x.ordem}. ${esc(x.nome)}</b><span class="num">${pct(x.fatia)} · ≈${horas.find((h) => h.id === x.id)?.horas || 0} h/sem.</span></div>
+      <span class="bar fina" role="img" aria-label="Fatia ${pct(x.fatia)}"><i style="width:${pct(x.fatia)}"></i></span>
+      <p class="small muted" style="margin:.2rem 0 0">${esc(x.motivo)}${g.resultado[x.id]?.feitas ? ` · diagnóstico: ${g.resultado[x.id].certas}/${g.resultado[x.id].feitas}` : ''}</p></li>`).join('')}</ol>
+    ${g.aplicado ? `<p class="info-box">Grade aplicada${g.aplicadoEm ? ` em ${fmtDate(g.aplicadoEm)}` : ''}: o ciclo de matérias da tela Hoje segue estas fatias.</p>
+      <div class="stack"><a class="btn primary block" href="#/hoje">Ir para Hoje</a><button class="btn block" data-act="cicloPadrao">Voltar ao ciclo padrão (valor na prova)</button></div>`
+    : `<div class="stack"><button class="btn primary block" data-act="aplicarGrade">Usar esta grade no meu plano</button><a class="btn block" href="#/hoje">Agora não</a></div>
+      <p class="small muted">Usar a grade muda o ciclo de matérias, a meta diária (${meta} questões) e os dias planejados${r.dataProva ? ' e guarda a data da prova' : ''}. Você pode voltar ao ciclo padrão quando quiser.</p>`}
+  </section>
+  <details class="card"><summary>Ver as ${g.total} questões com comentário</summary>
+    ${g.questoes.map((qid, i) => { const q = questao(qid); const t = S.tentativas.find((x) => x.id === g.tentativas?.[qid]); return q ? `<div class="diag-rev"><p class="kicker">Questão ${i + 1} · ${esc(disciplina(q.disciplina)?.nome || '')}</p>${t ? feedbackHTML(q, t) : `<p class="small muted">Você pulou esta questão.</p><p>${esc(q.enunciado)}</p><p class="small"><b>Gabarito:</b> ${esc(q.alternativas.find((a) => a.correta)?.texto || '')}</p>`}</div>` : ''; }).join('')}
+  </details>
+  <p><button class="btn" data-act="refazer">Refazer o diagnóstico</button></p>
+  <p class="small muted">Como a grade é feita: cada matéria parte do que vale na prova (questões × peso). Sobe 30% se você nunca estudou e desce 30% se já domina; sobe 25% se errou todas as questões dela no diagnóstico e desce 15% se acertou todas. Depois, tudo é ajustado para somar 100%.</p>`;
+}
+
 let filaRevisao = null; // { skills, idx, atual: { skill, qid, tid } }
 function escolherQuestao(skill) {
   const pool = [...questoesDaSkill(skill), ...QUESTOES_AULAS.filter((q) => q.skill === skill)];
@@ -2453,7 +2560,8 @@ function viewAjustes() {
     <select id="meta" data-change="meta">${pl.METAS.map((m) => `<option value="${m.questoes}" ${S.plano.questoesDia === m.questoes ? 'selected' : ''}>${m.questoes} questões por dia · ${m.nome}</option>`).join('')}</select>
     <p class="field" style="margin-top:1rem">Dias planejados</p>
     <div class="dias-sel" role="group" aria-label="Dias de estudo">${pl.DIAS_SEMANA.map((n, i) => `<button class="opt" data-act="dia" data-d="${i}" aria-pressed="${S.plano.dias.includes(i)}">${n}</button>`).join('')}</div>
-    <p class="hint">A meta semanal é a meta diária vezes os dias planejados. Estudar em outros dias também conta.</p></section>
+    <p class="hint">A meta semanal é a meta diária vezes os dias planejados. Estudar em outros dias também conta.</p>
+    <p style="margin:.8rem 0 0"><a class="btn small" href="#/diagnostico">${S.diagnostico ? 'Ver ou refazer o diagnóstico' : 'Fazer o diagnóstico de entrada'}</a> <span class="hint">${S.diagnostico?.aplicado ? 'Seu ciclo segue a grade do diagnóstico.' : 'O diagnóstico sugere meta, dias e a fatia de cada matéria.'}</span></p></section>
 
   <section class="card"><h2 style="margin-top:0">Leitura</h2>
     <fieldset><legend>Tamanho do texto</legend><div class="chips">${[16, 18, 20, 22, 24].map((v) => opt('fonte', v, `${v} px`, a.fonte)).join('')}</div></fieldset>
@@ -2625,7 +2733,7 @@ function viewPrivacidade() {
   <h1>Privacidade</h1>
   <p class="muted">Resumo de como a Central de Estudos trata seus dados hoje. Não substitui um texto jurídico, que será publicado pela Klogan Labs quando houver contas online.</p>
   <section class="card"><h2 style="margin-top:0">O que fica no seu aparelho</h2><ul>
-    <li>Perfil (nome, foto, objetivo, data da prova), respostas (com o “Por que errei?”, quando você marca), notas, revisões, flashcards dos erros e simulados ficam no armazenamento do navegador deste aparelho, separados por perfil.</li>
+    <li>Perfil (nome, foto, objetivo, data da prova), respostas (com o “Por que errei?”, quando você marca), diagnóstico de entrada e grade de estudo, notas, revisões, flashcards dos erros e simulados ficam no armazenamento do navegador deste aparelho, separados por perfil.</li>
     <li>A foto é reduzida no próprio aparelho antes de ser guardada.</li>
     <li>A Central não tem servidor próprio, contas online nem anúncios.</li>
     <li><b>Lembretes:</b> começam desligados. Se você ligar em Ajustes, o horário fica salvo aqui e o navegador pede permissão para notificar. Nada é enviado.</li></ul></section>
@@ -2739,7 +2847,7 @@ function viewSobre() {
 
 // ---------- PARTE 2: contagem de visitas, lembretes e botão "Avaliar" ----------
 // GoatCounter: sem cookies; só a primeira parte da rota é contada (ver p2.caminhoContagem). Em localhost ele não conta.
-const VERSAO_APP = 'v102';
+const VERSAO_APP = 'v103';
 let ultimaContada = null;
 function contarVisita() {
   const caminho = p2.caminhoContagem(location.hash);

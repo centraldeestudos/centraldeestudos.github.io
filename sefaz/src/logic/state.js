@@ -34,6 +34,7 @@ export function estadoInicial() {
     bonus: [], // { tipo: personagem|bau|pares|perfeito, id, xp, data }
     pares: {}, // aulaId → { venceu, perfeito, melhorTempo, jogadas }
     flashcards: {}, // questão → card de revisão espaçada (ver flashcards.js)
+    diagnostico: null, // último diagnóstico de entrada e grade (ver diagnostico.js)
   };
 }
 
