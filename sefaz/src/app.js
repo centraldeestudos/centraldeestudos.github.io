@@ -36,6 +36,7 @@ import * as dg from './logic/diagnostico.js';
 import * as cc from './logic/ciclo.js';
 import * as rel from './logic/relatorio.js';
 import * as tt from './logic/tutor.js';
+import * as bs from './logic/busca.js';
 import { pontuar, maxObjetiva, totalQuestoes } from './logic/scoring.js';
 import { createStore, localStorageBackend } from './logic/store.js';
 import { migrarDoFragmento } from './logic/migrar.js';
@@ -108,6 +109,7 @@ function comemorarMarcos() {
 }
 
 const ICON = {
+  busca: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
   hoje: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
   trilha: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h6a4 4 0 0 1 0 8h-4a4 4 0 0 0 0 8"/></svg>',
   revisoes: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>',
@@ -214,6 +216,7 @@ function rotear(p, q) {
     case 'ajustes': return viewAjustes();
     case 'perfis': return viewPerfis(false);
     case 'encerrado': return viewEncerrado();
+    case 'busca': return viewBusca(q.get('q') || '');
     case 'sobre': return viewSobre();
     case 'capa': return viewCapa();
     case 'pares': return viewPares(p[1]);
@@ -510,6 +513,7 @@ function renderChrome(atual) {
     <div class="acts">
       <a class="pill-stat ${of.estudouHoje ? 'on' : ''}" href="#/perfil" title="Ofensiva: dias seguidos com estudo"><span aria-hidden="true">${ICO.chama}</span><b class="num">${of.dias}</b><span class="sr-only"> ${of.dias === 1 ? 'dia' : 'dias'} de ofensiva</span></a>
       <a class="pill-stat xp" href="#/perfil" title="XP: pontos de prática"><span aria-hidden="true">${ICO.raio}</span><b class="num">${xp}</b><span class="sr-only"> XP</span></a>
+      <a class="icon-btn" href="#/busca" aria-label="Buscar assunto, lei ou palavra" title="Buscar" ${atual === 'busca' ? 'aria-current="page"' : ''}>${ICON.busca}</a>
       ${botaoTema()}
       <a class="icon-btn" href="#/ajustes" aria-label="Ajustes" ${atual === 'ajustes' ? 'aria-current="page"' : ''}>${ICON.ajustes}</a>
       <a class="avatar-link" href="#/perfil" aria-label="Seu perfil: ${esc(nomePerfil())}" ${atual === 'perfil' ? 'aria-current="page"' : ''}>${avatarHTML()}</a></div>`;
@@ -891,6 +895,33 @@ function viewVespera(id) {
     ${i < irmaos.length - 1 ? `<a class="btn ghost small" href="#/vespera/${irmaos[i + 1].id}">${esc(irmaos[i + 1].titulo)} →</a>` : '<span></span>'}
   </div>`;
 }
+// Busca (item 16): assunto, lei/artigo ou palavra em assuntos, aulas, resumos de véspera e questões.
+const EXEMPLOS_BUSCA = ['ICMS', 'Lei 7.014', 'art. 3º CTN', 'crase', 'SQL', 'licitação', 'princípio da legalidade', 'Scrum'];
+function viewBusca(consulta) {
+  ctl.buscar = (f) => { const v = new FormData(f).get('q')?.toString().trim() || ''; location.hash = v ? `#/busca?q=${encodeURIComponent(v)}` : '#/busca'; };
+  const r = consulta ? bs.buscar(consulta, { disciplinas: DISCIPLINAS, aulas: AULAS, vespera, questoes: todasQuestoes() }) : null;
+  const nomeT = (id) => topico(id)?.titulo || id;
+  const bloco = (titulo, itens, html) => itens.length ? `<section class="card busca-grupo"><h2>${titulo} <span class="chip">${itens.length}</span></h2><ul class="clean busca-lista">${itens.map(html).join('')}</ul></section>` : '';
+  let res = '';
+  if (r && !r.total) res = `<div class="card"><p style="margin:0"><b>Nada encontrado para “${esc(consulta)}”.</b></p><p class="small muted" style="margin:.3rem 0 0">Tente uma palavra só, sem abreviar, ou o número da lei sem o ano (ex.: 7.014).</p></div>`;
+  else if (r) res = `<p class="small muted" role="status">${r.total} resultado${r.total === 1 ? '' : 's'} para “${esc(consulta)}”.</p>
+    ${bloco('Assuntos do edital', r.assuntos, (x) => `<li><a href="#/trilha/${esc(x.disciplina)}"><b>${esc(x.titulo)}</b></a> <span class="small muted">${esc(x.nomeDisciplina)} · ${esc(x.id)}</span><br><span class="small">${esc(bs.trecho(x.texto, r.termos))}</span>
+      <p class="fc-links" style="margin:.3rem 0 0">${aulasDoTopico(x.id)[0] ? `<a class="btn small" href="#/aula/${esc(aulasDoTopico(x.id)[0].id)}">Aula</a>` : ''}${vespera(x.id) ? `<a class="btn small" href="#/vespera/${esc(x.id)}">Resumo</a>` : ''}<a class="btn small" href="#/questoes/praticar?t=${esc(x.id)}">Questões</a></p></li>`)}
+    ${bloco('Aulas', r.aulas, (x) => `<li><a href="#/aula/${esc(x.id)}"><b>${esc(x.titulo)}</b></a> <span class="small muted">${esc(nomeT(x.topico))}</span><br><span class="small">${esc(bs.trecho(x.texto, r.termos))}</span></li>`)}
+    ${bloco('Resumos de véspera', r.resumos, (x) => `<li><a href="#/vespera/${esc(x.id)}"><b>${esc(x.titulo)}</b></a> <span class="small muted">${esc(x.nomeDisciplina)}</span><br><span class="small">${esc(bs.trecho(x.texto, r.termos))}</span></li>`)}
+    ${r.totalQuestoes ? `<section class="card busca-grupo"><h2>Questões <span class="chip">${r.totalQuestoes}</span></h2>
+      <p class="small muted" style="margin:0 0 .5rem">Praticar as questões dos assuntos onde a busca apareceu:</p>
+      <p class="fc-links" style="margin:0 0 .6rem">${r.questoesPorTopico.slice(0, 6).map(([t, n]) => `<a class="btn small" href="#/questoes/praticar?t=${esc(t)}">${esc(nomeT(t))} (${n})</a>`).join('')}</p>
+      <ul class="clean busca-lista">${r.questoes.map((x) => `<li><span class="small">${esc(bs.trecho(x.texto, r.termos, 200))}</span><br><span class="small muted">${esc(nomeT(x.topico))}</span></li>`).join('')}</ul></section>` : ''}`;
+  return `<h1>Buscar</h1>
+  <p class="sub">Procure por assunto, lei, artigo ou palavra nas aulas, nos resumos de véspera e no banco de questões.</p>
+  <form data-form="buscar" class="busca-form" role="search">
+    <label class="sr-only" for="busca-q">O que você procura?</label>
+    <input id="busca-q" name="q" type="search" value="${esc(consulta)}" placeholder="Ex.: ICMS, Lei 7.014, crase" autocomplete="off" enterkeyhint="search" ${consulta ? '' : 'autofocus'}>
+    <button class="btn primary" type="submit">Buscar</button></form>
+  ${r ? res : `<p class="small muted" style="margin:.8rem 0 .3rem">Experimente:</p><p class="fc-links">${EXEMPLOS_BUSCA.map((x) => `<a class="btn small ghost" href="#/busca?q=${encodeURIComponent(x)}">${esc(x)}</a>`).join('')}</p>`}`;
+}
+
 function viewVesperaLista(discId) {
   const ds = DISCIPLINAS.filter((d) => d.topicos.some((t) => vespera(t.id)) && (!discId || d.id === discId));
   return `<p style="margin:0 0 .6rem"><a href="${discId ? `#/trilha/${discId}` : '#/trilha'}" class="btn ghost small" style="padding-left:0">← Voltar</a></p>
@@ -3053,7 +3084,7 @@ function viewSobre() {
 
 // ---------- PARTE 2: contagem de visitas, lembretes e botão "Avaliar" ----------
 // GoatCounter: sem cookies; só a primeira parte da rota é contada (ver p2.caminhoContagem). Em localhost ele não conta.
-const VERSAO_APP = 'v110';
+const VERSAO_APP = 'v111';
 let ultimaContada = null;
 function contarVisita() {
   const caminho = p2.caminhoContagem(location.hash);

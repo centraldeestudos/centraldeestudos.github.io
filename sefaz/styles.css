@@ -1081,3 +1081,11 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 .contagem.fase-semana .contagem-num b, .contagem.fase-amanha .contagem-num b, .contagem.fase-hoje .contagem-num b { color: #d1242f; }
 .contagem .bar { margin-top: .45rem; }
 .tarefa-principal { margin-top: .9rem; }
+
+/* Busca (item 16, v111) */
+.busca-form { display: flex; gap: .5rem; margin: .4rem 0 1rem; }
+.busca-form input { flex: 1; min-width: 0; }
+.busca-grupo h2 { margin: 0 0 .5rem; font-size: 1.05rem; }
+.busca-lista li { padding: .55rem 0; border-top: 1px solid var(--line); }
+.busca-lista li:first-child { border-top: 0; padding-top: 0; }
+@media (max-width: 420px) { .topbar .acts .icon-btn { min-width: 32px; padding: 0 .1rem; } .brand-t { font-size: .94rem; letter-spacing: 0; } }
