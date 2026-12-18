@@ -170,6 +170,7 @@ function render() {
   renderChrome(partes[0]);
   contarVisita();
   $main.innerHTML = (simulada ? `<p class="aviso">Data simulada para teste: ${fmtDate(hoje())}. Remova “?hoje=” do endereço para usar a data real.</p>` : '') + html;
+  aplicarModoFoco(P && partes[0] === 'aula' && S?.ajustes?.modoFoco);
   const alvo = focarApos && document.getElementById(focarApos);
   focarApos = null;
   if (alvo) {
@@ -895,6 +896,33 @@ function viewVespera(id) {
     ${i < irmaos.length - 1 ? `<a class="btn ghost small" href="#/vespera/${irmaos[i + 1].id}">${esc(irmaos[i + 1].titulo)} →</a>` : '<span></span>'}
   </div>`;
 }
+// Modo foco nas aulas (item 17): leitura limpa, barra de progresso da leitura e ciclos de 25 min (técnica Pomodoro).
+const FOCO_MIN = 25;
+let focoInicio = null, focoTimer = null, focoAvisado = 0;
+function aplicarModoFoco(ligado) {
+  document.body.classList.toggle('modo-foco', Boolean(ligado));
+  let barra = document.getElementById('foco-barra');
+  if (!ligado) { clearInterval(focoTimer); focoTimer = null; focoInicio = null; focoAvisado = 0; barra?.remove(); return; }
+  if (!barra) { barra = document.createElement('div'); barra.id = 'foco-barra'; barra.setAttribute('aria-hidden', 'true'); barra.innerHTML = '<i></i>'; document.body.prepend(barra); }
+  if (!focoInicio) focoInicio = Date.now();
+  const tique = () => {
+    const min = Math.floor((Date.now() - focoInicio) / 60000);
+    const el = document.getElementById('foco-relogio');
+    if (el) el.textContent = `⏱ ${min} min${min >= FOCO_MIN ? ' · pausa?' : ''}`;
+    const ciclos = Math.floor(min / FOCO_MIN);
+    if (ciclos > focoAvisado) { focoAvisado = ciclos; toast(`${ciclos * FOCO_MIN} minutos de foco. Que tal 5 minutos de pausa? Levante, beba água e volte.`); }
+  };
+  clearInterval(focoTimer); tique(); focoTimer = setInterval(tique, 20000);
+  progressoLeitura();
+}
+function progressoLeitura() {
+  const i = document.querySelector('#foco-barra i'); if (!i) return;
+  const max = document.documentElement.scrollHeight - innerHeight;
+  i.style.width = `${max > 0 ? Math.min(100, Math.round((scrollY / max) * 100)) : 100}%`;
+}
+addEventListener('scroll', progressoLeitura, { passive: true });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('modo-foco') && S) { S.ajustes.modoFoco = false; salvar('Modo foco desligado.'); render(); } });
+
 // Busca (item 16): assunto, lei/artigo ou palavra em assuntos, aulas, resumos de véspera e questões.
 const EXEMPLOS_BUSCA = ['ICMS', 'Lei 7.014', 'art. 3º CTN', 'crase', 'SQL', 'licitação', 'princípio da legalidade', 'Scrum'];
 function viewBusca(consulta) {
@@ -1780,7 +1808,10 @@ function viewAula(id) {
       ${t ? `<p class="small muted">Pistas usadas: ${t.pistas ?? 0}.</p>` : ''}</section>`;
   };
 
-  return `<div class="sessao-top"><a class="btn small" href="#/trilha/${a.disciplina}">Pausar e sair</a><span class="etapa">Aula · ${esc(disciplina(a.disciplina).nome)}</span></div>
+  ctl.modoFoco = () => { S.ajustes.modoFoco = !S.ajustes.modoFoco; salvar(S.ajustes.modoFoco ? 'Modo foco ligado. Toque de novo ou aperte Esc para sair.' : 'Modo foco desligado.'); render(); };
+  return `<div class="sessao-top"><a class="btn small" href="#/trilha/${a.disciplina}">Pausar e sair</a><span class="etapa">Aula · ${esc(disciplina(a.disciplina).nome)}</span>
+    <span class="foco-relogio" id="foco-relogio" aria-live="off"></span>
+    <button class="btn small ${S.ajustes.modoFoco ? 'primary' : 'ghost'}" data-act="modoFoco" aria-pressed="${S.ajustes.modoFoco ? 'true' : 'false'}" title="Esconde avisos e enfeites, mostra o progresso da leitura e um cronômetro de 25 min">${S.ajustes.modoFoco ? 'Sair do foco' : 'Modo foco'}</button></div>
   <div class="eyebrow">${esc(a.topico)} · aula completa · ≈${a.duracaoMin} min</div>
   <h1 class="titulo-licao">${esc(a.titulo)}</h1>
   <p class="sub">${esc(a.subtitulo)}</p>
@@ -3084,7 +3115,7 @@ function viewSobre() {
 
 // ---------- PARTE 2: contagem de visitas, lembretes e botão "Avaliar" ----------
 // GoatCounter: sem cookies; só a primeira parte da rota é contada (ver p2.caminhoContagem). Em localhost ele não conta.
-const VERSAO_APP = 'v111';
+const VERSAO_APP = 'v112';
 let ultimaContada = null;
 function contarVisita() {
   const caminho = p2.caminhoContagem(location.hash);

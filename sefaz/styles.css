@@ -1089,3 +1089,15 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 .busca-lista li { padding: .55rem 0; border-top: 1px solid var(--line); }
 .busca-lista li:first-child { border-top: 0; padding-top: 0; }
 @media (max-width: 420px) { .topbar .acts .icon-btn { min-width: 32px; padding: 0 .1rem; } .brand-t { font-size: .94rem; letter-spacing: 0; } }
+
+/* Modo foco nas aulas (item 17, v112) */
+#foco-barra { position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 50; background: transparent; }
+#foco-barra i { display: block; height: 100%; width: 0; background: var(--brand); transition: width .15s linear; }
+.foco-relogio { font-size: .85rem; color: var(--text-2); margin-left: auto; white-space: nowrap; }
+.foco-relogio:empty { display: none; }
+body.modo-foco::before, body.modo-foco::after { display: none; }
+body.modo-foco .btn-avaliar, body.modo-foco main .aviso, body.modo-foco main .eyebrow + h1 + .sub + .aviso, body.modo-foco main .hoje-turma, body.modo-foco main .fala-linha svg { display: none !important; }
+body.modo-foco main { max-width: 38rem; margin-inline: auto; }
+body.modo-foco main p, body.modo-foco main li { line-height: 1.75; }
+body.modo-foco main .card { box-shadow: none; }
+@media print { #foco-barra { display: none; } }
