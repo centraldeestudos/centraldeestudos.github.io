@@ -5,3 +5,7 @@ capturas/hoje-computador.jpg
 capturas/licao-celular.jpg
 revisao/
 videos/
+tutor-worker/node_modules/
+tutor-worker/kv-explicacoes.json
+tutor-worker/lote-estado.json
+tutor-worker/.wrangler/

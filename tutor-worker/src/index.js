@@ -59,7 +59,7 @@ export default {
     if (!texto) return json({ erro: 'O tutor não conseguiu responder. Tente de novo.' }, 502, h);
 
     await env.TUTOR_KV.put(chaveCota, String(usadas + 1), { expirationTtl: 60 * 60 * 30 });
-    if (chaveCache) await env.TUTOR_KV.put(chaveCache, texto, { expirationTtl: 60 * 60 * 24 * 90 });
+    if (chaveCache) await env.TUTOR_KV.put(chaveCache, texto, { expirationTtl: 60 * 60 * 24 * 365 });
     return json({ resposta: texto, restantes: Math.max(0, limite - usadas - 1), limite }, 200, h);
   },
 };
