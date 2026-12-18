@@ -9,4 +9,4 @@ ORIGENS = "https://centraldeestudos.github.io,http://localhost:5173"
 # Crie o espaço com: npx wrangler kv namespace create TUTOR_KV  e cole o id abaixo.
 [[kv_namespaces]]
 binding = "TUTOR_KV"
-id = "COLE_AQUI_O_ID_DO_KV"
+id = "7ac82a43104c45fda6f088d8b59b2994"
