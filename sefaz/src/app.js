@@ -34,6 +34,7 @@ import * as fc from './logic/flashcards.js';
 import * as mt from './logic/motivos.js';
 import * as dg from './logic/diagnostico.js';
 import * as cc from './logic/ciclo.js';
+import * as rel from './logic/relatorio.js';
 import { pontuar, maxObjetiva, totalQuestoes } from './logic/scoring.js';
 import { createStore, localStorageBackend } from './logic/store.js';
 import { migrarDoFragmento } from './logic/migrar.js';
@@ -115,7 +116,7 @@ const ICON = {
 };
 
 // ---------- sessões de estudo (tempo real medido) ----------
-const ROTAS_SESSAO = { licao: 'licao', aula: 'aula', revisao: 'revisao', 'simulados/mini': 'mini', 'simulados/espelho': 'espelho', 'simulados/pegadinha': 'pegadinha', 'simulados/discursiva': 'discursiva', 'questoes/praticar': 'banco', pares: 'pares', flashcards: 'flashcards', diagnostico: 'diagnostico' };
+const ROTAS_SESSAO = { licao: 'licao', aula: 'aula', revisao: 'revisao', 'simulados/mini': 'mini', 'simulados/espelho': 'espelho', 'simulados/completo': 'completo', 'simulados/pegadinha': 'pegadinha', 'simulados/discursiva': 'discursiva', 'questoes/praticar': 'banco', pares: 'pares', flashcards: 'flashcards', diagnostico: 'diagnostico' };
 function tipoSessao(partes) {
   const chave2 = partes.slice(0, 2).join('/');
   return ROTAS_SESSAO[chave2] || ROTAS_SESSAO[partes[0]] || null;
@@ -152,6 +153,7 @@ function render() {
     if (partes[0] !== 'flashcards') filaCards = null;
     if (partes[0] !== 'diagnostico') diagFluxo = null;
     if (partes[0] !== 'ciclo') { pararRelogioCiclo(); editandoCiclo = false; }
+    if (partes[0] !== 'simulados' || !['completo', 'espelho'].includes(partes[1])) pausarRelogioSim();
     if (partes[1] !== 'praticar') filaBanco = null;
     const publica = { opiniao: viewOpiniao, privacidade: viewPrivacidade }[partes[0]];
     if (P && !S.onboarding?.concluidoEm && partes[0] !== 'boas-vindas' && !publica) { location.replace('#/boas-vindas'); return; }
@@ -199,6 +201,7 @@ function rotear(p, q) {
     case 'simulados':
       if (p[1] === 'mini') return q.get('resultado') ? viewResultadoSimulado(q.get('resultado')) : viewSimulado('mini');
       if (p[1] === 'espelho') return viewSimulado('espelho');
+      if (p[1] === 'completo') return viewSimulado('completo');
       if (p[1] === 'pegadinha') return viewSimulado('pegadinha');
       if (p[1] === 'resultado') return viewResultadoSimulado(p[2]);
       if (p[1] === 'historico') return viewHistorico();
@@ -2324,12 +2327,18 @@ function viewSimulados() {
   const res = (tipo) => S.simulados.filter((x) => x.tipo === tipo && x.resultado);
   const andamento = (tipo) => S.simulados.find((x) => x.tipo === tipo && !x.resultado);
   const linhaRes = (m) => `<li>${fmtDate(m.data)} · ${m.resultado.pontos}/${m.resultado.max} pontos · ${m.resultado.acertos} de ${m.questoes.length} corretas · <a href="#/simulados/resultado/${m.id}">ver correção</a></li>`;
-  const esp = andamento('espelho');
+  const esp = andamento('espelho'); const comp = andamento('completo');
   return `<h1>Simulados</h1>
+  <section class="card destaque"><div class="kicker">Novo · prova inteira com relógio</div>
+    <h2 style="margin:.3rem 0 .4rem">Simulado completo cronometrado</h2>
+    <p>${totalQuestoes(DISCIPLINAS)} questões sorteadas do banco na quantidade de cada matéria do edital, com cronômetro. No fim, um relatório mostra onde você perde pontos: matéria, assunto, tipo de erro e tempo.</p>
+    <a class="btn primary" href="#/simulados/completo">${comp ? `Continuar (questão ${comp.idx + 1} de ${comp.questoes.length})` : 'Começar simulado completo'}</a>
+    ${res('completo').length ? `<ul class="clean list" style="margin-top:.8rem">${res('completo').slice(-3).reverse().map(linhaRes).join('')}</ul>` : ''}
+  </section>
   <section class="card destaque"><div class="kicker">FGV · formato da prova real</div>
     <h2 style="margin:.3rem 0 .4rem">Simulado espelho SEFAZ-BA</h2>
     <p>70 questões autorais, uma para cada questão da prova anterior de TI, no mesmo assunto e na mesma ordem. Pontuação com os pesos do edital: até ${maxObjetiva(DISCIPLINAS)} pontos.</p>
-    <a class="btn primary" href="#/simulados/espelho">${esp ? `Continuar (questão ${esp.idx + 1} de 70)` : 'Começar simulado completo'}</a>
+    <a class="btn" href="#/simulados/espelho">${esp ? `Continuar (questão ${esp.idx + 1} de 70)` : 'Começar simulado espelho'}</a>
     ${res('espelho').length ? `<ul class="clean list" style="margin-top:.8rem">${res('espelho').slice(-3).reverse().map(linhaRes).join('')}</ul>` : ''}
   </section>
   <section class="card"><h2 style="margin-top:0">Minissimulado · 10 questões</h2>
@@ -2354,7 +2363,21 @@ function viewSimulados() {
 }
 
 // Simulado em andamento (mini = 10 variadas; espelho = 70 na ordem da prova)
-const ROTULO_SIM = { pegadinha: 'Modo Pegadinha', mini: 'Minissimulado', espelho: 'Simulado espelho SEFAZ-BA' };
+const ROTULO_SIM = { pegadinha: 'Modo Pegadinha', mini: 'Minissimulado', espelho: 'Simulado espelho SEFAZ-BA', completo: 'Simulado completo cronometrado' };
+// Relógio dos simulados com tempo (completo e espelho). O tempo só corre com a tela do simulado aberta.
+let relogioSim = null;
+function pausarRelogioSim() {
+  clearInterval(relogioSim); relogioSim = null;
+  for (const x of S?.simulados || []) if (!x.resultado && x.retomadaEm) { x.gastoMs = (x.gastoMs || 0) + Date.now() - x.retomadaEm; x.retomadaEm = null; }
+}
+const fmtRelogio = (ms) => { const t = Math.max(0, Math.ceil(ms / 1000)); const h = Math.floor(t / 3600); const m = Math.floor((t % 3600) / 60); return `${h}:${String(m).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`; };
+// Tempo esgotado: as questões que faltam ficam em branco e o simulado é corrigido.
+function esgotarSimulado(sim) {
+  pausarRelogioSim();
+  for (const qid of sim.questoes) if (!sim.respostas[qid]) sim.respostas[qid] = { escolha: null, confianca: 'branco', duracaoMs: 0, branco: true };
+  sim.idx = sim.questoes.length; sim.esgotado = true;
+  finalizarSimulado(sim, hoje()); salvar('O tempo acabou. As questões que faltavam ficaram em branco.'); render();
+}
 function viewSimulado(tipo) {
   const d = hoje();
   const sim = S.simulados.find((x) => x.tipo === tipo && !x.resultado);
@@ -2362,32 +2385,53 @@ function viewSimulado(tipo) {
   if (!sim) {
     ctl.iniciar = () => {
       let ordem;
+      const sel = document.getElementById('tempo-sim'); const limiteMin = sel ? Number(sel.value) : 0;
       if (tipo === 'espelho') ordem = QUESTOES_ESPELHO.map((q) => q.id);
+      else if (tipo === 'completo') ordem = rel.montarCompleto(todasQuestoes(), DISCIPLINAS, { feitas: new Set(S.tentativas.map((t) => t.questao)) });
       else if (tipo === 'pegadinha') ordem = jg.embaralhar(jg.questoesPegadinha(todasQuestoes()), jg.sementeDe(String(Date.now()))).slice(0, 10).map((q) => q.id);
       else {
         const cont = (id) => S.tentativas.filter((t) => t.questao === id).length;
         ordem = todasQuestoes().map((q) => ({ q, r: Math.random() })).sort((a, b) => (cont(a.q.id) - cont(b.q.id)) || (a.r - b.r)).slice(0, 10).map((x) => x.q.id);
       }
-      S.simulados.push({ id: st.uid('s'), tipo, data: d, questoes: ordem, respostas: {}, idx: 0, resultado: null, inicio: new Date().toISOString() });
+      S.simulados.push({ id: st.uid('s'), tipo, data: d, questoes: ordem, respostas: {}, idx: 0, resultado: null, inicio: new Date().toISOString(), ...(['completo', 'espelho'].includes(tipo) ? { limiteMin, gastoMs: 0, retomadaEm: null } : {}) });
       salvar(); render();
     };
-    const info = tipo === 'espelho'
+    const escolhaTempo = ['completo', 'espelho'].includes(tipo) ? `<label class="small" for="tempo-sim"><b>Tempo do simulado</b></label>
+      <select id="tempo-sim" style="display:block;margin:.3rem 0 1rem">${rel.TEMPOS_SIMULADO.map((t) => `<option value="${t.min}" ${t.min === 240 ? 'selected' : ''}>${t.rotulo}</option>`).join('')}</select>
+      <p class="small muted">A prova real teve 6 horas para objetiva e discursiva juntas. O relógio só corre com o simulado aberto: ao pausar, ele para. Quando o tempo acaba, as questões que faltam ficam em branco, como na prova.</p>` : '';
+    const info = tipo === 'completo'
+      ? `<ul><li>${totalQuestoes(DISCIPLINAS)} questões sorteadas do banco, na quantidade de cada matéria do edital (as que você ainda não fez vêm primeiro).</li><li>Uma por tela, sem comentário até o fim, como na prova.</li><li>Pontuação com os pesos do edital (máximo ${maxObjetiva(DISCIPLINAS)}).</li><li>No fim: relatório de onde você perde pontos.</li></ul><p class="small muted">Questões autorais, em revisão.</p>`
+      : tipo === 'espelho'
       ? `<ul><li>70 questões, na ordem da prova anterior: Português, Constitucional, Administrativo, Tributário, Contabilidade, Estatística, Igualdade, Informática, Gestão e Raciocínio Lógico.</li><li>Comentários de todas as alternativas no fim.</li><li>Pontuação com os pesos do edital: gerais valem 2, específicas valem 3 (máximo ${maxObjetiva(DISCIPLINAS)}).</li><li>A prova real teve 6 horas, incluindo a discursiva. Pode pausar e continuar quando quiser.</li></ul>
          <p class="small muted">Questões autorais “espelho”: mesmo assunto da questão original, com texto e situação próprios. A prova original não é reproduzida.</p>`
       : tipo === 'pegadinha' ? `<ul><li>${Math.min(10, jg.questoesPegadinha(todasQuestoes()).length)} questões com armadilhas clássicas de banca, uma por tela.</li><li>No fim, cada comentário explica qual era a pegadinha.</li><li>Pode pausar e continuar depois.</li></ul><p class="small muted">Questões autorais, em revisão.</p>`
       : '<ul><li>10 questões variadas, uma por tela.</li><li>Comentários no fim.</li><li>Pontuação pelo peso de cada disciplina.</li><li>Pode pausar e continuar depois.</li></ul>';
-    return `<p><a href="#/simulados">← Simulados</a></p><h1>${ROTULO_SIM[tipo]}</h1>${info}
+    return `<p><a href="#/simulados">← Simulados</a></p><h1>${ROTULO_SIM[tipo]}</h1>${info}${escolhaTempo}
       <button class="btn primary block" data-act="iniciar">Começar</button>`;
+  }
+  ctl.sair = () => { pausarRelogioSim(); salvar('Simulado pausado. Suas respostas e o tempo foram salvos.'); location.hash = '#/simulados'; };
+  let relogioHTML = '';
+  if (sim.limiteMin) {
+    if (!sim.retomadaEm) sim.retomadaEm = Date.now();
+    if (rel.restanteMs(sim) <= 0) { setTimeout(() => esgotarSimulado(sim), 0); return '<p>O tempo acabou. Corrigindo…</p>'; }
+    clearInterval(relogioSim);
+    relogioSim = setInterval(() => {
+      const el = document.getElementById('relogio-sim'); const r = rel.restanteMs(sim);
+      if (r <= 0) { esgotarSimulado(sim); return; }
+      if (el) { el.textContent = fmtRelogio(r); el.classList.toggle('alerta', r < 15 * 60000); }
+    }, 1000);
+    const r = rel.restanteMs(sim);
+    relogioHTML = `<span class="relogio-sim ${r < 15 * 60000 ? 'alerta' : ''}" role="timer" aria-label="Tempo restante"><b id="relogio-sim" class="num">${fmtRelogio(r)}</b></span>`;
   }
   const q = questao(sim.questoes[sim.idx]);
   const disc = disciplina(q.disciplina);
-  const topo = `<div class="sessao-top"><button class="btn small" data-act="sair">Pausar e sair</button><span class="etapa">Questão ${sim.idx + 1} de ${sim.questoes.length}</span></div>
+  const topo = `<div class="sessao-top"><button class="btn small" data-act="sair">Pausar e sair</button>${relogioHTML}<span class="etapa">Questão ${sim.idx + 1} de ${sim.questoes.length}</span></div>
     <div class="progress" aria-hidden="true" style="margin-bottom:1rem"><span style="width:${Math.round((sim.idx / sim.questoes.length) * 100)}%"></span></div>`;
   ctl.responder = (form) => {
     const r = lerResposta(form);
     sim.respostas[q.id] = { escolha: r.escolha, confianca: r.confianca, duracaoMs: r.duracaoMs };
     sim.idx += 1;
-    if (sim.idx >= sim.questoes.length) finalizarSimulado(sim, d);
+    if (sim.idx >= sim.questoes.length) { pausarRelogioSim(); finalizarSimulado(sim, d); }
     salvar(); render();
   };
   return `${topo}<h1 class="sr-only">${ROTULO_SIM[tipo]}</h1><p class="kicker" style="margin:0 0 .4rem">${esc(disc.nome)} · peso ${disc.peso}</p>
@@ -2397,8 +2441,8 @@ function viewSimulado(tipo) {
 function finalizarSimulado(sim, d) {
   const tids = {};
   for (const qid of sim.questoes) {
-    const q = questao(qid); const r = sim.respostas[qid];
-    const t = st.registrarTentativa(S, q, { ...r, data: d, quando: new Date().toISOString(), contexto: sim.tipo });
+    const q = questao(qid); const r = sim.respostas[qid] || { escolha: null, confianca: 'branco', duracaoMs: 0, branco: true };
+    const t = st.registrarTentativa(S, q, { escolha: r.escolha, confianca: r.confianca, duracaoMs: r.duracaoMs, data: d, quando: new Date().toISOString(), contexto: sim.tipo });
     tids[qid] = t.id;
     // Erro em simulado antecipa a revisão da habilidade (se houver estudo registrado). Acerto não avança estágio.
     if (!t.correta && S.revisoes[q.skill]) S.revisoes[q.skill] = { ...S.revisoes[q.skill], estagio: 0, vence: addDays(d, 1), historico: [...S.revisoes[q.skill].historico, { data: d, tipo: 'erro_simulado' }] };
@@ -2406,6 +2450,7 @@ function finalizarSimulado(sim, d) {
   const resp = sim.questoes.map((qid) => ({ disciplina: questao(qid).disciplina, correta: S.tentativas.find((t) => t.id === tids[qid]).correta }));
   const p = pontuar(DISCIPLINAS, resp, { modo: sim.tipo === 'espelho' ? 'integral' : 'parcial' });
   sim.tentativas = tids;
+  if (sim.limiteMin !== undefined) sim.tempoGastoMs = sim.limiteMin ? Math.min(sim.gastoMs || 0, sim.limiteMin * 60000) : sim.gastoMs || 0;
   sim.resultado = { pontos: p.pontos, max: p.max, acertos: resp.filter((r) => r.correta).length, novas: sim.questoes.filter((qid) => S.tentativas.find((t) => t.id === tids[qid]).nova).length, porDisciplina: p.porDisciplina };
   location.hash = `#/simulados/resultado/${sim.id}`;
 }
@@ -2423,11 +2468,37 @@ function viewResultadoSimulado(id) {
     <div class="card destaque"><div class="display" style="font-size:2.4rem;margin:0">${r.pontos} <span class="muted" style="font-size:1.2rem">de ${r.max} pontos</span></div>
     <p style="margin:.3rem 0 0">${r.acertos} de ${sim.questoes.length} corretas · ${r.novas} questões eram novas para você.</p>
     <p class="small muted" style="margin:.4rem 0 0">${sim.tipo === 'espelho' ? 'Estimativa com questões autorais no formato da prova anterior. Não é previsão de nota nem de aprovação.' : `Amostra de ${sim.questoes.length} questões: orienta o estudo, mas não estima a nota da prova.`}</p></div>
+    ${sim.tempoGastoMs !== undefined ? `<p class="small muted">Tempo usado: ${fmtRelogio(sim.tempoGastoMs)}${sim.limiteMin ? ` de ${fmtRelogio(sim.limiteMin * 60000)}` : ''}${sim.esgotado ? ' · o tempo acabou antes do fim' : ''}.</p>` : ''}
+    ${sim.questoes.length >= 10 ? relatorioPerdasHTML(sim) : ''}
     <h2>Por disciplina</h2>
     <div class="card table-wrap"><table><thead><tr><th>Disciplina</th><th class="num">Acertos</th><th class="num">Pontos</th></tr></thead><tbody>${linhas}</tbody></table></div>
     <h2>Correção comentada</h2>
     ${sim.questoes.map((qid, i) => { const t = S.tentativas.find((x) => x.id === sim.tentativas[qid]); const q = questao(qid); return `<details class="card" ${t?.correta ? '' : 'open'}><summary>${t?.correta ? '✓' : '✗'} Questão ${i + 1} · ${esc(disciplina(q.disciplina).nome)}</summary>${feedbackHTML(q, t)}</details>`; }).join('')}
     <div class="stack"><button class="btn primary block" data-act="encerrar">Encerrar por hoje</button><a class="btn block" href="#/hoje">Fazer mais uma atividade</a></div>`;
+}
+
+function relatorioPerdasHTML(sim) {
+  const itens = sim.questoes.map((qid) => {
+    const q = questao(qid); const t = S.tentativas.find((x) => x.id === sim.tentativas[qid]); const dd = disciplina(q.disciplina);
+    return { disciplina: dd.id, nome: dd.nome, topico: q.topico, topicoNome: topico(q.topico)?.titulo || q.topico, peso: dd.peso, correta: Boolean(t?.correta), confianca: t?.confianca, duracaoMs: t?.duracaoMs || 0, branco: Boolean(sim.respostas[qid]?.branco) };
+  });
+  const r = rel.relatorioPerdas(itens);
+  if (!r.totalPerdido) return '<section class="card destaque"><h2 style="margin-top:0">Onde você perde pontos</h2><p>Você não perdeu nenhum ponto neste simulado. Excelente!</p></section>';
+  const pct = (x) => `${Math.round(x * 100)}%`;
+  const seg = (ms) => (ms >= 60000 ? `${Math.floor(ms / 60000)} min ${Math.round((ms % 60000) / 1000)} s` : `${Math.round(ms / 1000)} s`);
+  const causas = [['certeza', 'Errou com certeza', 'o conceito está errado na sua cabeça: revise a teoria'], ['duvida', 'Errou com dúvida', 'conhece parte do assunto: faça mais questões'], ['chute', 'Chutou e errou', 'assunto não estudado ainda'], ['branco', 'Em branco', 'faltou tempo: treine o ritmo']].filter(([k]) => r.causas[k]);
+  return `<section class="card destaque relatorio-perdas" aria-labelledby="rp-t"><h2 id="rp-t" style="margin-top:0">Onde você perde pontos</h2>
+    <p>Você deixou <b class="num">${r.totalPerdido}</b> pontos na mesa.${r.ganho ? ` Se recuperar metade dos erros em ${r.foco.map((g) => esc(g.nome)).join(', ')}, ganha cerca de <b class="num">${Math.round(r.ganho)}</b> pontos.` : ''}</p>
+    <h3 class="small">Por matéria</h3>
+    <ul class="clean ciclo-lista">${r.porMateria.filter((g) => g.perdidos).map((g) => `<li><span class="small">${esc(g.nome)}</span><span class="bar fina" role="img" aria-label="${pct(g.pctDoPerdido)} dos pontos perdidos"><i style="width:${pct(g.pctDoPerdido)}"></i></span><span class="small num muted">−${g.perdidos} (${g.erros}/${g.total})</span></li>`).join('')}</ul>
+    <h3 class="small">Assuntos que mais tiraram pontos</h3>
+    <ol class="small">${r.porAssunto.slice(0, 6).map((g) => `<li><b>${esc(g.nome)}</b> <span class="muted">(${esc(disciplina(g.disciplina).nome)})</span>: ${g.erros} de ${g.total} erradas, −${g.perdidos} pontos · <a href="#/questoes/praticar?t=${g.id}">praticar</a> · <a href="#/vespera/${g.id}">resumo</a></li>`).join('')}</ol>
+    <h3 class="small">Tipo de erro</h3>
+    <ul class="small">${causas.map(([k, rot, dica]) => `<li><b>${rot}</b>: ${r.causas[k]} ${r.causas[k] === 1 ? 'questão' : 'questões'} (−${r.pontosCausa[k]} pontos), ${dica}.</li>`).join('')}</ul>
+    ${r.sorte ? `<p class="small muted">Atenção: ${r.sorte} dos seus pontos vieram de acertos com dúvida ou chute. Na prova, eles podem escapar.</p>` : ''}
+    <h3 class="small">Tempo</h3>
+    <p class="small">Tempo típico por questão: <b>${seg(r.mediana)}</b>.${r.tempoMateria[0]?.mediaMs ? ` Matéria mais lenta: ${esc(r.tempoMateria[0].nome)} (${seg(r.tempoMateria[0].mediaMs)} por questão).` : ''}${r.demoradasErradas ? ` ${r.demoradasErradas} ${r.demoradasErradas === 1 ? 'questão demorada terminou' : 'questões demoradas terminaram'} em erro: na prova, pule e volte depois.` : ''}</p>
+  </section>`;
 }
 
 function viewHistorico() { location.hash = '#/simulados/espelho'; return ''; }
@@ -2951,7 +3022,7 @@ function viewSobre() {
 
 // ---------- PARTE 2: contagem de visitas, lembretes e botão "Avaliar" ----------
 // GoatCounter: sem cookies; só a primeira parte da rota é contada (ver p2.caminhoContagem). Em localhost ele não conta.
-const VERSAO_APP = 'v107';
+const VERSAO_APP = 'v108';
 let ultimaContada = null;
 function contarVisita() {
   const caminho = p2.caminhoContagem(location.hash);
