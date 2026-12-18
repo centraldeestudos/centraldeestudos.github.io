@@ -35,6 +35,7 @@ import * as mt from './logic/motivos.js';
 import * as dg from './logic/diagnostico.js';
 import * as cc from './logic/ciclo.js';
 import * as rel from './logic/relatorio.js';
+import * as tt from './logic/tutor.js';
 import { pontuar, maxObjetiva, totalQuestoes } from './logic/scoring.js';
 import { createStore, localStorageBackend } from './logic/store.js';
 import { migrarDoFragmento } from './logic/migrar.js';
@@ -221,7 +222,9 @@ function rotear(p, q) {
 }
 
 // ---------- eventos delegados ----------
-document.addEventListener('click', (e) => {
+document.addEventListener('click', async (e) => {
+  const cop = e.target.closest('[data-copiar-tutor]');
+  if (cop) { e.preventDefault(); try { await navigator.clipboard.writeText(cop.dataset.copiarTutor); toast('Pergunta copiada. Cole na IA que preferir.'); } catch { toast('Não deu para copiar neste navegador.'); } return; }
   const el = e.target.closest('[data-act]');
   if (el?.dataset.act === 'trocarTema' && S) { e.preventDefault(); trocarTema(); return; }
   if (!el || !ctl[el.dataset.act]) return;
@@ -296,7 +299,15 @@ function feedbackHTML(q, t) {
     <ol class="clean alts-review">${q.alternativas.map((a, i) => `<li class="${a.correta ? 'gab' : ''} ${i === t.escolha ? 'marcada' : ''}">
       <div class="split"><strong>${LETRAS[i]}) ${esc(a.texto)}</strong><span>${a.correta ? '<span class="tag ok">Gabarito</span>' : ''} ${i === t.escolha ? '<span class="tag info">Sua resposta</span>' : ''}</span></div>
       <p class="coment">${esc(a.comentario)}</p></li>`).join('')}</ol>
+    ${tutorHTML(tt.perguntaQuestao({ q, escolha: t.escolha, disciplina: disciplina(q.disciplina)?.nome || '', topico: topico(q.topico)?.titulo || '' }), 'Ainda com dúvida nesta questão?')}
   </section>`;
+}
+
+// Tutor (item 14): abre o ChatGPT ou o Claude com a pergunta pronta, em outra aba. Nunca o Gemini.
+function tutorHTML(texto, titulo = 'Quer uma explicação diferente?') {
+  return `<div class="tutor-box"><p class="small" style="margin:0 0 .4rem"><b>${esc(titulo)}</b> Pergunte ao tutor: a pergunta já vai pronta, com a questão e o gabarito.</p>
+    <p class="fc-links" style="margin:0">${tt.linksTutor(texto).map((l) => `<a class="btn small" href="${esc(l.href)}" target="_blank" rel="noopener noreferrer">Abrir no ${esc(l.nome)}</a>`).join('')}<button class="btn small ghost" data-copiar-tutor="${esc(texto)}">Copiar pergunta</button></p>
+    <p class="small muted" style="margin:.35rem 0 0">Abre em outra aba e precisa de conta no serviço escolhido. Só vai o texto da pergunta: nada do seu perfil ou progresso. A resposta vem de uma IA e pode errar; confira com a aula.</p></div>`;
 }
 
 // "Por que errei?" (item 10): opcional, não bloqueia; grava na tentativa, no erro e no flashcard.
@@ -1782,6 +1793,8 @@ function viewAula(id) {
     <p class="small muted">Responda de cabeça antes de revelar.</p>
     <ol class="clean revisao-rapida">${a.revisao.map(([pq, r], i) => `<li id="rev-${i}" tabindex="-1"><b>${esc(pq)}</b>${ea.revelar[i] ? `<p class="small" style="margin:.3rem 0 0">${esc(r)}</p>` : `<button class="btn small ghost" data-act="revelar" data-i="${i}">Revelar resposta</button>`}</li>`).join('')}</ol></section>
 
+  ${(() => { const tp = topico(a.topico); return tp ? `<section class="bloco" aria-labelledby="tutor-t"><h2 id="tutor-t" class="bloco-t">Tirar dúvida com o tutor</h2>${tutorHTML(tt.perguntaAssunto({ disciplina: tp.disciplina.nome, topico: tp.titulo, escopo: tp.escopo }), 'Não ficou claro?')}</section>` : ''; })()}
+
   <section class="bloco" aria-labelledby="ref-t"><h2 id="ref-t" class="bloco-t">Referências</h2>
     <ul class="small">${a.referencias.map((r) => `<li><a href="${r.url}" target="_blank" rel="noopener">${esc(r.titulo)}</a> — ${esc(r.autor)} (${esc(r.publicacao)}). Consultado em ${fmtDate(r.consulta)}. ${esc(r.trechos)}</li>`).join('')}</ul>
     <p class="small muted">${esc(a.autoria.autor)} · ${esc(a.autoria.revisaoTecnica)} · validação humana pendente.</p></section>
@@ -2910,6 +2923,7 @@ function viewPrivacidade() {
   <section class="card"><h2 style="margin-top:0">O que fica no seu aparelho</h2><ul>
     <li>Perfil (nome, foto, objetivo, data da prova), respostas (com o “Por que errei?”, quando você marca), diagnóstico de entrada e grade de estudo, notas, revisões, flashcards dos erros e simulados ficam no armazenamento do navegador deste aparelho, separados por perfil.</li>
     <li>A foto é reduzida no próprio aparelho antes de ser guardada.</li>
+    <li>Tutor: os botões “Abrir no ChatGPT” e “Abrir no Claude” só enviam, quando você toca neles, o texto da questão ou do assunto para o serviço escolhido, que tem a própria política de privacidade. Nenhum dado do seu perfil vai junto.</li>
     <li>A Central não tem servidor próprio, contas online nem anúncios.</li>
     <li><b>Lembretes:</b> começam desligados. Se você ligar em Ajustes, o horário fica salvo aqui e o navegador pede permissão para notificar. Nada é enviado.</li></ul></section>
   <section class="card"><h2 style="margin-top:0">O que sai do aparelho</h2><ul>
@@ -3022,7 +3036,7 @@ function viewSobre() {
 
 // ---------- PARTE 2: contagem de visitas, lembretes e botão "Avaliar" ----------
 // GoatCounter: sem cookies; só a primeira parte da rota é contada (ver p2.caminhoContagem). Em localhost ele não conta.
-const VERSAO_APP = 'v108';
+const VERSAO_APP = 'v109';
 let ultimaContada = null;
 function contarVisita() {
   const caminho = p2.caminhoContagem(location.hash);

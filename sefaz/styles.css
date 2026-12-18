@@ -1069,3 +1069,6 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 .relogio-sim b { font-size: 1rem; }
 .relogio-sim.alerta, .relogio-sim b.alerta { color: #d1242f; }
 .relatorio-perdas h3 { margin: .9rem 0 .3rem; }
+
+/* Tutor (item 14, v109) */
+.tutor-box { margin-top: 1rem; padding: .75rem .85rem; border-radius: 12px; border: 1px dashed var(--linha, rgba(127,127,127,.35)); }
