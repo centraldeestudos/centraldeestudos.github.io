@@ -142,3 +142,23 @@ export function proximaDoCiclo(s, disciplinas, hoje) {
   const ordem = [...linhas].sort((a, b) => b.falta - a.falta || b.alvo - a.alvo);
   return { proxima: ordem[0], linhas, amostra: n, grade: Boolean(grade) };
 }
+
+// Contagem regressiva da prova (item 15): dias, semanas, fase da preparação e o que priorizar.
+// inicio: primeiro dia de estudo registrado (para a barra "tempo de preparação já usado").
+export function contagemProva(dataProva, hoje, inicio = null) {
+  if (!dataProva) return null;
+  const dias = diffDays(hoje, dataProva);
+  if (dias < 0) return { dias, fase: 'passou', titulo: 'A data da prova já passou', dica: 'Atualize a data quando sair o novo edital.' };
+  const fase = dias === 0 ? 'hoje' : dias === 1 ? 'amanha' : dias <= 7 ? 'semana' : dias <= 30 ? 'mes' : dias <= 90 ? 'trimestre' : 'longe';
+  const DICAS = {
+    hoje: 'Boa prova! Nada de conteúdo novo: leia só os resumos de véspera que já conhece, coma bem e chegue cedo.',
+    amanha: 'Véspera: revise os resumos de véspera, separe documentos e caneta e durma cedo. Sem maratona de questões.',
+    semana: 'Reta final: resumos de véspera, flashcards e revisões. Um simulado curto no máximo; nada de assunto novo.',
+    mes: 'Último mês: um simulado completo por semana, revise os erros e reforce as matérias que mais tiram pontos.',
+    trimestre: 'Fase de consolidação: siga o ciclo, faça questões todos os dias e um simulado completo a cada 15 dias.',
+    longe: 'Fase de base: siga o ciclo de estudos, aprenda a teoria e resolva questões de cada assunto estudado.',
+  };
+  const total = inicio && inicio < dataProva ? diffDays(inicio, dataProva) : null;
+  const pct = total ? Math.max(0, Math.min(100, Math.round(((total - dias) / total) * 100))) : null;
+  return { dias, semanas: Math.floor(dias / 7), fase, dica: DICAS[fase], pctTempo: pct };
+}

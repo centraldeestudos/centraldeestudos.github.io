@@ -634,6 +634,9 @@ function viewHoje() {
   const conq = st.conquistas(S, d); const miss = pl.missoes(S, d);
   const passos = primeirosPassos(); const faltam = passos.filter((x) => !x.ok).length;
   const prova = S.perfil.dataProva && S.perfil.dataProva >= d ? diffDays(d, S.perfil.dataProva) : null;
+  const inicioEstudo = [S.tentativas[0]?.data, S.sessoes[0]?.data, S.onboarding?.concluidoEm?.slice(0, 10)].filter(Boolean).sort()[0] || null;
+  const cont = pl.contagemProva(S.perfil.dataProva, d, inicioEstudo);
+  ctl.dataProvaHoje = (el) => { if (!el.value) return; S.perfil.dataProva = el.value; salvar('Data da prova salva. A contagem regressiva começou.'); render(); };
   const novas = S.tentativas.filter((t) => t.nova);
   const pctNovas = novas.length ? Math.round((novas.filter((t) => t.correta).length / novas.length) * 100) : null;
 
@@ -648,9 +651,10 @@ function viewHoje() {
   ${ausencia >= 5 ? '<p class="info-box">Que bom ver você de volta. Recomece pequeno: uma revisão ou cinco questões já contam. Nada do que você demonstrou foi perdido.</p>' : ''}
 
   <section class="card missao" aria-labelledby="missao-t">
-    <div class="kicker">Missão de hoje${prova !== null ? ` · ${prova === 0 ? 'a prova é hoje' : `faltam ${prova} dias para a prova`}` : ''}</div>
+    <div class="kicker">Missão de hoje</div>
     <span class="hoje-turma" aria-hidden="true">${personagemSVG(personagemDaPosicao(Number(d.slice(8, 10))), { tamanho: 64, rotulo: false })}</span>
     <h1 id="missao-t">${saudacao()}${nome ? `, <span class="destaque-nome">${esc(nome)}</span>` : ''}!</h1>
+    ${contagemHTML(cont)}
     <div class="stats">
       <a class="stat chama ${of.estudouHoje ? 'on' : ''}" href="#/perfil"><b class="num">${ICO.chama}${of.dias}</b><span>${of.dias === 1 ? 'dia de ofensiva' : 'dias de ofensiva'}${of.dias && !of.estudouHoje ? ' · estude hoje para manter' : ''}</span></a>
       <a class="stat xp" href="#/perfil"><b class="num">${ICO.raio}${xp}</b><span>XP de prática${pctNovas !== null ? ` · ${pctNovas}% de acerto em questões novas` : ''}</span></a>
@@ -661,6 +665,7 @@ function viewHoje() {
       <div class="split small"><b>Meta do dia</b><span class="num">${meta.feitas}/${meta.meta} questões${meta.ok ? ' · batida!' : ''}</span></div>
       <span class="bar grossa" role="img" aria-label="Meta do dia: ${meta.feitas} de ${meta.meta} questões"><i style="width:${meta.pct}%"></i></span>
     </div>
+    <div class="kicker tarefa-principal">Tarefa principal de hoje</div>
     ${p ? `<a class="btn primary block grande" href="${p.href}"><span>${esc(verbo + p.titulo)}</span><span aria-hidden="true">→</span></a>
       <p class="motivo">${esc(p.motivo)} <span class="num">≈${p.minutos} min.</span></p>
       <div class="hero-alt">
@@ -738,6 +743,18 @@ function progressoDisc(d) {
   const praticados = d.topicos.filter((t) => licoesDoTopico(t.id).some((l) => S.licoes[l.id]?.concluidaEm)).length;
   const retidos = d.topicos.filter((t) => licoesDoTopico(t.id).some((l) => S.revisoes[l.skill]?.retencaoDemonstrada)).length;
   return { praticado: (praticados - retidos) / n * 100, retido: retidos / n * 100 };
+}
+// Contagem regressiva da prova (item 15). Sem data, convida a informar ali mesmo.
+function contagemHTML(c) {
+  if (!c) return `<div class="contagem vazia"><label class="small" for="hoje-prova"><b>Quando é a sua prova?</b> Com a data, a Central mostra a contagem regressiva e o que priorizar em cada fase.</label>
+    <input id="hoje-prova" type="date" min="${hoje()}" data-change="dataProvaHoje"></div>`;
+  if (c.fase === 'passou') return `<div class="contagem"><p class="small" style="margin:0"><b>${esc(c.titulo)}.</b> ${esc(c.dica)} <a href="#/perfil">Mudar a data</a></p></div>`;
+  const vesp = ['semana', 'amanha', 'hoje'].includes(c.fase);
+  return `<div class="contagem fase-${c.fase}" role="group" aria-label="Contagem regressiva da prova">
+    <div class="contagem-num"><b class="num">${c.dias === 0 ? 'Hoje' : c.dias}</b><span>${c.dias === 0 ? 'é o dia da prova' : c.dias === 1 ? 'dia para a prova' : `dias para a prova${c.semanas >= 2 ? ` · ${c.semanas} semanas` : ''}`}</span></div>
+    ${c.pctTempo !== null ? `<span class="bar fina" role="img" aria-label="${c.pctTempo}% do tempo de preparação já passou"><i style="width:${c.pctTempo}%"></i></span>` : ''}
+    <p class="small" style="margin:.45rem 0 0">${esc(c.dica)}${vesp ? ' <a href="#/vespera">Abrir os resumos de véspera</a>.' : c.fase === 'mes' ? ' <a href="#/simulados/completo">Fazer um simulado completo</a>.' : ''}</p>
+    <p class="small muted" style="margin:.2rem 0 0">Prova em ${fmtDate(S.perfil.dataProva)} · <a href="#/perfil">mudar a data</a></p></div>`;
 }
 function cicloCardHTML() {
   const c = S.cicloEstudo; const s = cc.sessaoAtual(c);
@@ -3036,7 +3053,7 @@ function viewSobre() {
 
 // ---------- PARTE 2: contagem de visitas, lembretes e botão "Avaliar" ----------
 // GoatCounter: sem cookies; só a primeira parte da rota é contada (ver p2.caminhoContagem). Em localhost ele não conta.
-const VERSAO_APP = 'v109';
+const VERSAO_APP = 'v110';
 let ultimaContada = null;
 function contarVisita() {
   const caminho = p2.caminhoContagem(location.hash);

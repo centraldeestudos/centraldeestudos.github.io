@@ -1072,3 +1072,12 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 
 /* Tutor (item 14, v109) */
 .tutor-box { margin-top: 1rem; padding: .75rem .85rem; border-radius: 12px; border: 1px dashed var(--linha, rgba(127,127,127,.35)); }
+
+/* Contagem regressiva da prova (item 15, v110) */
+.contagem { margin: -.3rem 0 1rem; padding: .7rem .85rem; border-radius: 14px; background: var(--card-2, rgba(127,127,127,.1)); }
+.contagem.vazia input { display: block; margin-top: .45rem; }
+.contagem-num { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
+.contagem-num b { font-size: 2.4rem; line-height: 1; }
+.contagem.fase-semana .contagem-num b, .contagem.fase-amanha .contagem-num b, .contagem.fase-hoje .contagem-num b { color: #d1242f; }
+.contagem .bar { margin-top: .45rem; }
+.tarefa-principal { margin-top: .9rem; }
