@@ -1038,7 +1038,7 @@ function quizFolha({ pid, cabeca, ids, contexto, aoTerminar }) {
     if (i >= ids.length) { caixa.innerHTML = aoTerminar(res, estrelas()); return; }
     const q = questao(ids[i]);
     caixa.innerHTML = `<button class="icon-btn folha-x" data-fechar aria-label="Fechar">✕</button>
-      <div class="fala-linha">${personagemSVG(pid, { tamanho: 64 })}<div class="balao">${esc(p.fala)} <span class="small muted">${cabeca}</span></div></div>
+      <div class="fala-linha">${personagemSVG(pid, { tamanho: 64, mov: 'pensar' })}<div class="balao">${esc(p.fala)} <span class="small muted">${cabeca}</span></div></div>
       <div class="split" style="margin:.5rem 0"><span class="kicker">Questão ${i + 1} de ${ids.length} · ${esc(q.topico)}</span>${estrelas()}</div>
       <p class="prompt" style="font-size:1.05rem;margin:.3rem 0 .6rem">${esc(q.enunciado)}</p>
       <div class="relampago">${q.alternativas.map((o, n) => `<button class="opt" data-op="${n}"><b>${LETRAS[n]})</b> ${esc(o.texto)}</button>`).join('')}</div>
@@ -3115,7 +3115,7 @@ function viewSobre() {
 
 // ---------- PARTE 2: contagem de visitas, lembretes e botão "Avaliar" ----------
 // GoatCounter: sem cookies; só a primeira parte da rota é contada (ver p2.caminhoContagem). Em localhost ele não conta.
-const VERSAO_APP = 'v112';
+const VERSAO_APP = 'v113';
 let ultimaContada = null;
 function contarVisita() {
   const caminho = p2.caminhoContagem(location.hash);
