@@ -33,6 +33,7 @@ import { INTERVALOS, vencidos, adiar } from './logic/srs.js';
 import * as fc from './logic/flashcards.js';
 import * as mt from './logic/motivos.js';
 import * as dg from './logic/diagnostico.js';
+import * as cc from './logic/ciclo.js';
 import { pontuar, maxObjetiva, totalQuestoes } from './logic/scoring.js';
 import { createStore, localStorageBackend } from './logic/store.js';
 import { migrarDoFragmento } from './logic/migrar.js';
@@ -150,6 +151,7 @@ function render() {
     if (partes[0] !== 'revisao') filaRevisao = null;
     if (partes[0] !== 'flashcards') filaCards = null;
     if (partes[0] !== 'diagnostico') diagFluxo = null;
+    if (partes[0] !== 'ciclo') { pararRelogioCiclo(); editandoCiclo = false; }
     if (partes[1] !== 'praticar') filaBanco = null;
     const publica = { opiniao: viewOpiniao, privacidade: viewPrivacidade }[partes[0]];
     if (P && !S.onboarding?.concluidoEm && partes[0] !== 'boas-vindas' && !publica) { location.replace('#/boas-vindas'); return; }
@@ -192,6 +194,7 @@ function rotear(p, q) {
     case 'revisoes': return viewRevisoes();
     case 'flashcards': return viewFlashcards();
     case 'diagnostico': return viewDiagnostico();
+    case 'ciclo': return viewCiclo();
     case 'revisao': return viewSessaoRevisao(q.get('reduzida') === '1');
     case 'simulados':
       if (p[1] === 'mini') return q.get('resultado') ? viewResultadoSimulado(q.get('resultado')) : viewSimulado('mini');
@@ -694,6 +697,7 @@ function viewHoje() {
       <div class="row" style="gap:.8rem;flex-wrap:nowrap">${dicon(dProx)}<div style="min-width:0"><div class="kicker">Próxima matéria do ciclo</div><div style="font-weight:700">${esc(prox.nome)}</div>
       <div class="small muted">${ciclo.grade ? `Tem ${Math.round(prox.alvo * 100)}% da sua grade (diagnóstico) e recebeu ${Math.round(prox.real * 100)}% das suas questões nas últimas 4 semanas.` : ciclo.amostra ? `Vale ${Math.round(prox.alvo * 100)}% da prova e recebeu ${Math.round(prox.real * 100)}% das suas questões nas últimas 4 semanas.` : `É a matéria que mais vale na prova (${Math.round(prox.alvo * 100)}% dos pontos). O ciclo começa por ela.`}</div></div></div>
       <a class="btn primary block" style="margin-top:.7rem" href="#/questoes/praticar?d=${prox.id}">Praticar ${nProx} questões de ${esc(dProx.nome)}</a>
+      ${cicloCardHTML()}
       <details style="margin-top:.6rem"><summary class="small">Como o ciclo divide as matérias</summary>
         <p class="small muted">${ciclo.grade ? 'As fatias vêm da sua grade do diagnóstico: valor na prova, o que você já estudou e o que acertou. <a href="#/diagnostico">Ver a grade</a>.' : 'Cada matéria ganha uma fatia proporcional ao que vale na prova (questões × peso).'} A próxima do ciclo é a que está mais abaixo da sua fatia.</p>
         <ul class="clean ciclo-lista">${[...ciclo.linhas].sort((a, b) => b.alvo - a.alvo).map((l) => `<li><span class="small">${esc(l.nome)}</span><span class="bar fina dupla" role="img" aria-label="Fatia ideal ${Math.round(l.alvo * 100)}%, feito ${Math.round(l.real * 100)}%"><i class="alvo" style="width:${Math.round(l.alvo * 100)}%"></i><i class="real" style="width:${Math.round(l.real * 100)}%"></i></span><span class="small num muted">${Math.round(l.real * 100)}/${Math.round(l.alvo * 100)}%</span></li>`).join('')}</ul>
@@ -720,6 +724,12 @@ function progressoDisc(d) {
   const praticados = d.topicos.filter((t) => licoesDoTopico(t.id).some((l) => S.licoes[l.id]?.concluidaEm)).length;
   const retidos = d.topicos.filter((t) => licoesDoTopico(t.id).some((l) => S.revisoes[l.skill]?.retencaoDemonstrada)).length;
   return { praticado: (praticados - retidos) / n * 100, retido: retidos / n * 100 };
+}
+function cicloCardHTML() {
+  const c = S.cicloEstudo; const s = cc.sessaoAtual(c);
+  if (!s) return `<div class="info-box small" style="margin-top:.7rem"><b>Novo: ciclo de estudos.</b> Uma fila de sessões com o tempo de cada matéria, inspirada no método de Alexandre Meirelles. <a href="#/ciclo">Montar meu ciclo</a></div>`;
+  const ds = disciplina(s.disciplina);
+  return `<a class="btn block" style="margin-top:.5rem" href="#/ciclo">Ciclo de estudos: sessão ${c.pos + 1} de ${c.fila.length} · ${esc(ds.nome)} (${s.minutos} min)</a>`;
 }
 function dicon(d) { const [bg, fg] = CORES_DISC[d.id]; return `<span class="dicon" style="background:${bg};color:${fg}" aria-hidden="true">${SIGLA[d.id]}</span>`; }
 
@@ -2072,6 +2082,100 @@ document.addEventListener('keydown', (e) => {
 
 // ---------- DIAGNÓSTICO DE ENTRADA (item 11; ver logic/diagnostico.js) ----------
 let diagFluxo = null; // { passo, respostas, ids, idx, escolhas }
+// Ciclo de estudos (item 12): fila de sessões inspirada no método de Alexandre Meirelles (ver logic/ciclo.js).
+let cronoCiclo = null; // { inicio, pausadoMs, pausa } do cronômetro da sessão atual
+let relogioCiclo = null;
+function pararRelogioCiclo() { clearInterval(relogioCiclo); relogioCiclo = null; }
+function viewCiclo() {
+  const d = hoje();
+  const dps = DISCIPLINAS.filter((x) => !x.complementar);
+  const c = S.cicloEstudo;
+  const montar = (form) => {
+    const fd = new FormData(form);
+    const dificuldade = Object.fromEntries(dps.map((x) => [x.id, fd.get(`dif-${x.id}`) || 'media']));
+    S.cicloEstudo = cc.novoCiclo({ disciplinas: dps, diag: S.diagnostico, horas: Number(fd.get('horas')), sessaoMin: Number(fd.get('sessao')), dificuldade, data: d });
+    cronoCiclo = null; pararRelogioCiclo();
+    salvar('Ciclo montado. Siga a fila: terminou uma sessão, passe para a próxima.'); render();
+  };
+  if (!c || editandoCiclo) {
+    ctl.montarCiclo = (form) => { editandoCiclo = false; montar(form); };
+    ctl.cancelarCiclo = () => { editandoCiclo = false; render(); };
+    const horas = c?.horas || (S.diagnostico?.respostas ? Math.max(6, Math.round(S.diagnostico.respostas.horasDia * S.diagnostico.respostas.dias.length)) : 20);
+    const sessao = c?.sessaoMin || 60;
+    const fat = cc.fatias(dps, S.diagnostico);
+    return `<h1>Ciclo de estudos</h1>
+    <p class="muted">Inspirado no método de Alexandre Meirelles. Em vez de prender cada matéria a um dia da semana, você segue uma fila de sessões: terminou uma, passa para a próxima; terminou a fila, começa outra volta. Se um dia não der para estudar, nada se perde: a fila espera por você.</p>
+    <form class="card" data-form="montarCiclo">
+      <h2 style="margin-top:0;font-size:1.2rem">1. Quanto tempo por semana?</h2>
+      <div class="row" style="gap:.4rem;flex-wrap:wrap">${cc.HORAS_OPCOES.map((h) => `<label class="tag"><input type="radio" name="horas" value="${h}" ${h === horas || (!cc.HORAS_OPCOES.includes(horas) && h === 20) ? 'checked' : ''}> ${h} h</label>`).join('')}</div>
+      <h2 style="font-size:1.2rem">2. Duração de cada sessão</h2>
+      <div class="row" style="gap:.4rem;flex-wrap:wrap">${cc.SESSAO_OPCOES.map((m) => `<label class="tag"><input type="radio" name="sessao" value="${m}" ${m === sessao ? 'checked' : ''}> ${m} min</label>`).join('')}</div>
+      <p class="small muted">Sessões de 60 minutos são um bom começo: dá para ver a teoria e resolver questões. Com pouco tempo no dia, use 30 ou 45.</p>
+      <h2 style="font-size:1.2rem">3. Como cada matéria é para você?</h2>
+      <p class="small muted" style="margin-top:0">Matéria difícil ganha mais sessões; matéria fácil, menos. Toda matéria da prova entra pelo menos uma vez por volta.${S.diagnostico ? ' A sugestão vem do seu diagnóstico.' : ''}</p>
+      <ul class="clean ciclo-dif">${dps.filter((x) => fat[x.id] > 0).map((x) => { const atual = c?.dificuldade?.[x.id] || cc.dificuldadeSugerida(S.diagnostico, x.id); return `<li><span class="small"><b>${esc(x.nome)}</b> <span class="muted">· ${Math.round(fat[x.id] * 100)}% ${S.diagnostico?.aplicado ? 'da sua grade' : 'da prova'}</span></span>
+        <select name="dif-${x.id}" aria-label="Dificuldade de ${esc(x.nome)}">${Object.entries(cc.DIFICULDADE).map(([k, v]) => `<option value="${k}" ${k === atual ? 'selected' : ''}>${v.rotulo}</option>`).join('')}</select></li>`; }).join('')}</ul>
+      <div class="stack"><button class="btn primary block" type="submit">${c ? 'Remontar o ciclo' : 'Montar meu ciclo'}</button>${c ? '<button class="btn block" type="button" data-act="cancelarCiclo">Cancelar</button>' : ''}</div>
+      ${c ? '<p class="small muted">Remontar começa uma fila nova. As horas que você já estudou continuam no histórico.</p>' : ''}
+    </form>`;
+  }
+  const s = cc.sessaoAtual(c); const ds = disciplina(s.disciplina);
+  const res = cc.resumoVolta(c);
+  const semana = cc.minutosSemana(c, addDays(d, -6));
+  const fmtMin = (m) => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60}` : ''}` : `${m} min`);
+  const decorrido = () => (cronoCiclo ? (cronoCiclo.pausa ? cronoCiclo.pausadoMs : cronoCiclo.pausadoMs + Date.now() - cronoCiclo.inicio) : 0);
+  const mmss = (ms) => { const t = Math.floor(ms / 1000); return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`; };
+  const tique = () => { const el = document.getElementById('crono-ciclo'); if (!el) { pararRelogioCiclo(); return; } const ms = decorrido(); el.textContent = mmss(ms); el.classList.toggle('ok', ms >= s.minutos * 60000); };
+  ctl.iniciarCrono = () => { cronoCiclo = { inicio: Date.now(), pausadoMs: 0, pausa: false }; pararRelogioCiclo(); relogioCiclo = setInterval(tique, 1000); render(); };
+  ctl.pausarCrono = () => { if (!cronoCiclo) return; if (cronoCiclo.pausa) { cronoCiclo.inicio = Date.now(); cronoCiclo.pausa = false; relogioCiclo = setInterval(tique, 1000); } else { cronoCiclo.pausadoMs = decorrido(); cronoCiclo.pausa = true; pararRelogioCiclo(); } render(); };
+  ctl.concluirSessao = () => {
+    const min = cronoCiclo ? Math.max(1, Math.round(decorrido() / 60000)) : s.minutos;
+    const voltaAntes = c.voltas;
+    cc.concluirSessao(c, d, min); cronoCiclo = null; pararRelogioCiclo();
+    if (c.voltas > voltaAntes) { celebrar('meta'); salvar(`Volta ${c.voltas} completa! Uma nova volta começa agora.`); } else salvar(`Sessão de ${ds.nome} registrada (${fmtMin(min)}).`);
+    render();
+  };
+  ctl.pularSessao = () => { cc.pularSessao(c); cronoCiclo = null; pararRelogioCiclo(); salvar('Sessão adiada: ela volta logo depois da próxima.'); render(); };
+  ctl.editarCiclo = () => { editandoCiclo = true; render(); };
+  if (cronoCiclo && !cronoCiclo.pausa && !relogioCiclo) relogioCiclo = setInterval(tique, 1000);
+  const proximas = [];
+  for (let i = 1; i <= Math.min(6, c.fila.length - 1); i++) proximas.push(c.fila[(c.pos + i) % c.fila.length]);
+  const nQ = todasQuestoes().filter((q) => q.disciplina === ds.id).length;
+  return `<h1>Ciclo de estudos</h1>
+  <p class="muted small">Inspirado no método de Alexandre Meirelles · ${c.horas} h por volta · sessões de ${c.sessaoMin} min${c.usaGrade ? ' · fatias da sua grade' : ''}.</p>
+  <section class="card missao" aria-labelledby="cs-t">
+    <div class="kicker">Sessão ${c.pos + 1} de ${c.fila.length} · volta ${c.voltas + 1}</div>
+    <div class="row" style="gap:.8rem;flex-wrap:nowrap;margin:.4rem 0">${dicon(ds)}<div><h2 id="cs-t" style="margin:0;font-size:1.4rem">${esc(ds.nome)}</h2><div class="small muted">${fmtMin(s.minutos)}: comece pela teoria e termine com questões.</div></div></div>
+    <div class="crono-ciclo"><b id="crono-ciclo" class="num ${decorrido() >= s.minutos * 60000 ? 'ok' : ''}" aria-live="off">${mmss(decorrido())}</b><span class="small muted"> de ${mmss(s.minutos * 60000)}</span></div>
+    <div class="row" style="gap:.5rem;flex-wrap:wrap;margin:.5rem 0">
+      ${cronoCiclo ? `<button class="btn" data-act="pausarCrono">${cronoCiclo.pausa ? 'Continuar' : 'Pausar'}</button>` : '<button class="btn" data-act="iniciarCrono">Iniciar cronômetro</button>'}
+      <a class="btn" href="#/trilha/${ds.id}">Ver as aulas</a>
+      <a class="btn" href="#/questoes/praticar?d=${ds.id}">Resolver questões (${nQ})</a>
+    </div>
+    <button class="btn primary block grande" data-act="concluirSessao"><span>Concluí esta sessão</span><span aria-hidden="true">→</span></button>
+    <p class="small muted" style="margin:.5rem 0 0">${cronoCiclo ? 'Ao concluir, vale o tempo do cronômetro.' : `Sem cronômetro, a sessão conta ${fmtMin(s.minutos)}.`} <button class="btn ghost small" data-act="pularSessao">Deixar para depois</button></p>
+  </section>
+  <section class="card"><div class="split"><h2 style="margin:0;font-size:1.2rem">Volta atual</h2><span class="tag info">${res.pct}%</span></div>
+    <span class="bar grossa" role="img" aria-label="Volta ${res.pct}% concluída"><i style="width:${res.pct}%"></i></span>
+    <p class="small muted">${fmtMin(res.totalFeito)} de ${fmtMin(res.totalPlan)} nesta volta · ${c.voltas} ${c.voltas === 1 ? 'volta completa' : 'voltas completas'} · ${fmtMin(semana)} nos últimos 7 dias.</p>
+    <h3 class="small" style="margin:.6rem 0 .3rem">Próximas da fila</h3>
+    <ol class="clean ciclo-fila">${proximas.map((x) => `<li>${dicon(disciplina(x.disciplina))}<span class="small">${esc(disciplina(x.disciplina).nome)}</span><span class="small muted num">${x.minutos} min</span></li>`).join('')}</ol>
+    <details style="margin-top:.6rem"><summary class="small">Tempo de cada matéria na volta</summary>
+      <ul class="clean ciclo-lista">${res.linhas.map((l) => `<li><span class="small">${esc(disciplina(l.id).nome)}</span><span class="bar fina dupla" role="img" aria-label="Planejado ${fmtMin(l.planejado)}, feito ${fmtMin(l.feito)}"><i class="alvo" style="width:${Math.round((l.planejado / res.totalPlan) * 100 * 3)}%"></i><i class="real" style="width:${Math.min(100, Math.round((l.feito / res.totalPlan) * 100 * 3))}%"></i></span><span class="small num muted">${fmtMin(l.feito)}/${fmtMin(l.planejado)}</span></li>`).join('')}</ul></details>
+  </section>
+  <details class="card"><summary>Como funciona o ciclo</summary>
+    <ul class="small">
+      <li>Cada matéria ganha um tempo que depende do quanto ela vale ${c.usaGrade ? 'na sua grade do diagnóstico' : 'na prova (questões × peso)'} e de como ela é para você (fácil, média ou difícil).</li>
+      <li>As sessões se alternam entre as matérias, para não passar horas seguidas na mesma e para revisar tudo a cada volta.</li>
+      <li>Você não precisa terminar uma volta por semana. O ritmo é o seu; o que importa é seguir a fila.</li>
+      <li>"Deixar para depois" troca a sessão de lugar com a próxima. Ela não some.</li>
+    </ul>
+    <p class="small muted">Este ciclo é inspirado nas ideias que Alexandre Meirelles divulga sobre estudo para concursos. Não é um material oficial dele.</p>
+  </details>
+  <p><button class="btn" data-act="editarCiclo">Mudar horas, sessões ou dificuldade</button></p>`;
+}
+let editandoCiclo = false;
+
 function viewDiagnostico() {
   const d = hoje();
   const dps = DISCIPLINAS.filter((x) => !x.complementar);
@@ -2847,7 +2951,7 @@ function viewSobre() {
 
 // ---------- PARTE 2: contagem de visitas, lembretes e botão "Avaliar" ----------
 // GoatCounter: sem cookies; só a primeira parte da rota é contada (ver p2.caminhoContagem). Em localhost ele não conta.
-const VERSAO_APP = 'v106';
+const VERSAO_APP = 'v107';
 let ultimaContada = null;
 function contarVisita() {
   const caminho = p2.caminhoContagem(location.hash);

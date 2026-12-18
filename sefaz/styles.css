@@ -1054,3 +1054,12 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 .diag-grade .bar { display: block; margin-top: .3rem; }
 .diag-rev { border-top: 1px solid var(--line); padding-top: .8rem; margin-top: .8rem; }
 @media (max-width: 420px) { .diag-exp li { flex-direction: column; align-items: stretch; gap: .25rem; } .diag-exp select { max-width: none; } }
+
+/* Ciclo de estudos (item 12, v107) */
+.ciclo-dif li { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .35rem 0; border-bottom: 1px solid var(--linha, rgba(0,0,0,.08)); }
+.ciclo-dif select { max-width: 11rem; }
+.crono-ciclo { margin: .3rem 0; }
+.crono-ciclo b { font-size: 2.2rem; letter-spacing: .02em; }
+.crono-ciclo b.ok { color: var(--ok, #1a7f37); }
+.ciclo-fila li { display: flex; align-items: center; gap: .55rem; padding: .25rem 0; }
+.ciclo-fila li .small:nth-child(2) { flex: 1; }

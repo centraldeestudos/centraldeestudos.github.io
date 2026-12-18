@@ -35,6 +35,7 @@ export function estadoInicial() {
     pares: {}, // aulaId → { venceu, perfeito, melhorTempo, jogadas }
     flashcards: {}, // questão → card de revisão espaçada (ver flashcards.js)
     diagnostico: null, // último diagnóstico de entrada e grade (ver diagnostico.js)
+    cicloEstudo: null, // ciclo de estudos em fila de sessões (ver ciclo.js)
   };
 }
 
