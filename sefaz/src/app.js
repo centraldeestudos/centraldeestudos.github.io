@@ -37,6 +37,7 @@ import * as cc from './logic/ciclo.js';
 import * as rel from './logic/relatorio.js';
 import * as tt from './logic/tutor.js';
 import * as bs from './logic/busca.js';
+import { TUTOR_URL } from './data/tutor-config.js';
 import { pontuar, maxObjetiva, totalQuestoes } from './logic/scoring.js';
 import { createStore, localStorageBackend } from './logic/store.js';
 import { migrarDoFragmento } from './logic/migrar.js';
@@ -303,12 +304,47 @@ function feedbackHTML(q, t) {
     <ol class="clean alts-review">${q.alternativas.map((a, i) => `<li class="${a.correta ? 'gab' : ''} ${i === t.escolha ? 'marcada' : ''}">
       <div class="split"><strong>${LETRAS[i]}) ${esc(a.texto)}</strong><span>${a.correta ? '<span class="tag ok">Gabarito</span>' : ''} ${i === t.escolha ? '<span class="tag info">Sua resposta</span>' : ''}</span></div>
       <p class="coment">${esc(a.comentario)}</p></li>`).join('')}</ol>
-    ${tutorHTML(tt.perguntaQuestao({ q, escolha: t.escolha, disciplina: disciplina(q.disciplina)?.nome || '', topico: topico(q.topico)?.titulo || '' }), 'Ainda com dúvida nesta questão?')}
+    ${tutorHTML(tt.perguntaQuestao({ q, escolha: t.escolha, disciplina: disciplina(q.disciplina)?.nome || '', topico: topico(q.topico)?.titulo || '' }), 'Ainda com dúvida nesta questão?', { tipo: 'questao', id: `${q.id}@${q.versao || 1}`, enunciado: q.enunciado, alternativas: q.alternativas.map((a) => ({ texto: a.texto, correta: Boolean(a.correta), comentario: a.comentario })), escolha: t.escolha, armadilha: q.armadilha || '', disciplina: disciplina(q.disciplina)?.nome || '', topico: topico(q.topico)?.titulo || '' })}
   </section>`;
 }
 
 // Tutor (item 14): abre o ChatGPT ou o Claude com a pergunta pronta, em outra aba. Nunca o Gemini.
-function tutorHTML(texto, titulo = 'Quer uma explicação diferente?') {
+// Tutor dentro do app (item 14b): quando TUTOR_URL está ligado, a explicação aparece aqui mesmo.
+const TUTOR_PEDIDOS = new Map();
+function aparelhoId() { let id = localStorage.getItem('cde-aparelho'); if (!id) { id = crypto.randomUUID?.() || String(Math.random()).slice(2); localStorage.setItem('cde-aparelho', id); } return id; }
+function mdTutor(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').split(/\n{2,}/).map((bl) => /^\s*[-•*] /m.test(bl) ? `<ul>${bl.split('\n').filter((l) => l.trim()).map((l) => `<li>${l.replace(/^\s*[-•*]\s+/, '')}</li>`).join('')}</ul>` : `<p>${bl.replace(/\n/g, '<br>')}</p>`).join(''); }
+async function perguntarTutor(box, pergunta = '') {
+  const chave = box.dataset.tutor; const ped = TUTOR_PEDIDOS.get(chave); if (!ped) return;
+  const conv = box.querySelector('.tutor-conversa'); const status = box.querySelector('.tutor-status');
+  ped.hist = ped.hist || [];
+  if (pergunta) conv.insertAdjacentHTML('beforeend', `<div class="tutor-msg aluno">${esc(pergunta)}</div>`);
+  status.textContent = 'O tutor está pensando…'; box.querySelectorAll('button, input').forEach((x) => { x.disabled = true; });
+  try {
+    const r = await fetch(TUTOR_URL, { method: 'POST', headers: { 'content-type': 'application/json', 'x-aparelho': aparelhoId() }, body: JSON.stringify({ ...ped.dados, historico: ped.hist, pergunta }) });
+    const j = await r.json().catch(() => ({}));
+    if (!j.resposta) throw new Error(j.erro || 'O tutor não respondeu agora.');
+    if (ped.hist.length === 0 && !pergunta) ped.hist.push({ role: 'assistant', content: j.resposta });
+    else { if (pergunta) ped.hist.push({ role: 'user', content: pergunta }); ped.hist.push({ role: 'assistant', content: j.resposta }); }
+    conv.insertAdjacentHTML('beforeend', `<div class="tutor-msg ia">${mdTutor(j.resposta)}</div>`);
+    box.querySelector('.tutor-iniciar')?.remove();
+    box.querySelector('.tutor-seguir').hidden = false;
+    status.textContent = typeof j.restantes === 'number' ? `${j.cache ? 'Explicação já pronta, não gastou pergunta. ' : ''}Você ainda tem ${j.restantes} de ${j.limite} perguntas hoje.` : '';
+  } catch (e) { status.textContent = e.message; }
+  box.querySelectorAll('button, input').forEach((x) => { x.disabled = false; });
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('.tutor-iniciar'); if (b) { e.preventDefault(); perguntarTutor(b.closest('[data-tutor]')); } });
+document.addEventListener('submit', (e) => { const f = e.target.closest('form.tutor-seguir'); if (!f) return; e.preventDefault(); const i = f.querySelector('input'); const v = i.value.trim(); if (v) { i.value = ''; perguntarTutor(f.closest('[data-tutor]'), v); } });
+
+function tutorHTML(texto, titulo = 'Quer uma explicação diferente?', dados = null) {
+  if (TUTOR_URL && dados) {
+    const chave = `${dados.tipo}:${dados.id}`; if (!TUTOR_PEDIDOS.has(chave)) TUTOR_PEDIDOS.set(chave, { dados });
+    return `<div class="tutor-box" data-tutor="${esc(chave)}"><p class="small" style="margin:0 0 .4rem"><b>${esc(titulo)}</b> O tutor explica aqui mesmo, com base no gabarito e nos comentários desta questão.</p>
+      <div class="tutor-conversa" aria-live="polite"></div>
+      <button class="btn small primary tutor-iniciar" type="button">Perguntar ao tutor</button>
+      <form class="tutor-seguir" hidden><label class="sr-only" for="ts-${esc(chave)}">Outra dúvida</label><input id="ts-${esc(chave)}" type="text" maxlength="600" placeholder="Ainda com dúvida? Pergunte aqui" autocomplete="off"><button class="btn small" type="submit">Enviar</button></form>
+      <p class="small muted tutor-status" role="status" style="margin:.35rem 0 0"></p>
+      <p class="small muted" style="margin:.35rem 0 0">Resposta de IA (Claude): pode errar; o gabarito da questão é o que vale. Só vai o texto da questão, nada do seu perfil.</p></div>`;
+  }
   return `<div class="tutor-box"><p class="small" style="margin:0 0 .4rem"><b>${esc(titulo)}</b> Pergunte ao tutor: a pergunta já vai pronta, com a questão e o gabarito.</p>
     <p class="fc-links" style="margin:0">${tt.linksTutor(texto).map((l) => `<a class="btn small" href="${esc(l.href)}" target="_blank" rel="noopener noreferrer">Abrir no ${esc(l.nome)}</a>`).join('')}<button class="btn small ghost" data-copiar-tutor="${esc(texto)}">Copiar pergunta</button></p>
     <p class="small muted" style="margin:.35rem 0 0">Abre em outra aba e precisa de conta no serviço escolhido. Só vai o texto da pergunta: nada do seu perfil ou progresso. A resposta vem de uma IA e pode errar; confira com a aula.</p></div>`;
@@ -1872,7 +1908,7 @@ function viewAula(id) {
     <p class="small muted">Responda de cabeça antes de revelar.</p>
     <ol class="clean revisao-rapida">${a.revisao.map(([pq, r], i) => `<li id="rev-${i}" tabindex="-1"><b>${esc(pq)}</b>${ea.revelar[i] ? `<p class="small" style="margin:.3rem 0 0">${esc(r)}</p>` : `<button class="btn small ghost" data-act="revelar" data-i="${i}">Revelar resposta</button>`}</li>`).join('')}</ol></section>
 
-  ${(() => { const tp = topico(a.topico); return tp ? `<section class="bloco" aria-labelledby="tutor-t"><h2 id="tutor-t" class="bloco-t">Tirar dúvida com o tutor</h2>${tutorHTML(tt.perguntaAssunto({ disciplina: tp.disciplina.nome, topico: tp.titulo, escopo: tp.escopo }), 'Não ficou claro?')}</section>` : ''; })()}
+  ${(() => { const tp = topico(a.topico); return tp ? `<section class="bloco" aria-labelledby="tutor-t"><h2 id="tutor-t" class="bloco-t">Tirar dúvida com o tutor</h2>${tutorHTML(tt.perguntaAssunto({ disciplina: tp.disciplina.nome, topico: tp.titulo, escopo: tp.escopo }), 'Não ficou claro?', { tipo: 'assunto', id: a.topico, disciplina: tp.disciplina.nome, topico: tp.titulo, escopo: tp.escopo })}</section>` : ''; })()}
 
   <section class="bloco" aria-labelledby="ref-t"><h2 id="ref-t" class="bloco-t">Referências</h2>
     <ul class="small">${a.referencias.map((r) => `<li><a href="${r.url}" target="_blank" rel="noopener">${esc(r.titulo)}</a> — ${esc(r.autor)} (${esc(r.publicacao)}). Consultado em ${fmtDate(r.consulta)}. ${esc(r.trechos)}</li>`).join('')}</ul>
@@ -3115,7 +3151,7 @@ function viewSobre() {
 
 // ---------- PARTE 2: contagem de visitas, lembretes e botão "Avaliar" ----------
 // GoatCounter: sem cookies; só a primeira parte da rota é contada (ver p2.caminhoContagem). Em localhost ele não conta.
-const VERSAO_APP = 'v113';
+const VERSAO_APP = 'v114';
 let ultimaContada = null;
 function contarVisita() {
   const caminho = p2.caminhoContagem(location.hash);

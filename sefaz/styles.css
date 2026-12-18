@@ -1101,3 +1101,10 @@ body.modo-foco main { max-width: 38rem; margin-inline: auto; }
 body.modo-foco main p, body.modo-foco main li { line-height: 1.75; }
 body.modo-foco main .card { box-shadow: none; }
 @media print { #foco-barra { display: none; } }
+.tutor-conversa:empty { display: none; }
+.tutor-conversa { display: grid; gap: .5rem; margin: .4rem 0 .6rem; }
+.tutor-msg { padding: .6rem .75rem; border-radius: 12px; font-size: .95rem; }
+.tutor-msg p, .tutor-msg ul { margin: .3rem 0; } .tutor-msg ul { padding-left: 1.1rem; }
+.tutor-msg.ia { background: var(--card-2, rgba(127,127,127,.1)); }
+.tutor-msg.aluno { justify-self: end; max-width: 85%; background: var(--brand); color: #fff; }
+.tutor-seguir { display: flex; gap: .4rem; } .tutor-seguir input { flex: 1; min-width: 0; }
