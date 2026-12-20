@@ -312,7 +312,7 @@ function feedbackHTML(q, t) {
 // Tutor dentro do app (item 14b): quando TUTOR_URL está ligado, a explicação aparece aqui mesmo.
 const TUTOR_PEDIDOS = new Map();
 function aparelhoId() { let id = localStorage.getItem('cde-aparelho'); if (!id) { id = crypto.randomUUID?.() || String(Math.random()).slice(2); localStorage.setItem('cde-aparelho', id); } return id; }
-function mdTutor(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').split(/\n{2,}/).map((bl) => /^\s*[-•*] /m.test(bl) ? `<ul>${bl.split('\n').filter((l) => l.trim()).map((l) => `<li>${l.replace(/^\s*[-•*]\s+/, '')}</li>`).join('')}</ul>` : `<p>${bl.replace(/\n/g, '<br>')}</p>`).join(''); }
+function mdTutor(t) { return esc(t).replace(/^#{1,4}\s+(.+)$/gm, '**$1**').replace(/^\s*-{3,}\s*$/gm, '').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').split(/\n{2,}/).map((bl) => /^\s*[-•*] /m.test(bl) ? `<ul>${bl.split('\n').filter((l) => l.trim()).map((l) => `<li>${l.replace(/^\s*[-•*]\s+/, '')}</li>`).join('')}</ul>` : `<p>${bl.replace(/\n/g, '<br>')}</p>`).join(''); }
 async function perguntarTutor(box, pergunta = '') {
   const chave = box.dataset.tutor; const ped = TUTOR_PEDIDOS.get(chave); if (!ped) return;
   const conv = box.querySelector('.tutor-conversa'); const status = box.querySelector('.tutor-status');

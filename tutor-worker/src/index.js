@@ -54,6 +54,7 @@ export default {
       if (e instanceof Anthropic.APIError) return json({ erro: 'O tutor não respondeu agora. Tente de novo mais tarde.' }, 502, h);
       return json({ erro: 'Falha de conexão com o tutor.' }, 502, h);
     }
+    console.log(JSON.stringify({ uso: { entrada: r.usage?.input_tokens, saida: r.usage?.output_tokens }, modelo: r.model })); // só números, nunca o texto do aluno
     if (r.stop_reason === 'refusal') return json({ erro: 'O tutor não pode responder a esse pedido. Reformule a dúvida sobre a questão.' }, 200, h);
     const texto = r.content.filter((b) => b.type === 'text').map((b) => b.text).join('\n').trim();
     if (!texto) return json({ erro: 'O tutor não conseguiu responder. Tente de novo.' }, 502, h);

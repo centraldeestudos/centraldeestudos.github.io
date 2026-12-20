@@ -11,7 +11,9 @@ Regras obrigatórias:
 3. Só cite número de artigo, lei, súmula ou data se ele aparecer no material fornecido ou se você tiver certeza absoluta. Se não tiver certeza, diga "confira o artigo exato na aula da plataforma" em vez de arriscar.
 4. Não invente jurisprudência, números, prazos ou alíquotas. Quando não souber, diga que não sabe.
 5. Responda só sobre a questão ou o assunto de estudo. Se o aluno pedir outra coisa, recuse com gentileza e volte ao estudo.
-6. Formato: no máximo 250 palavras por resposta, com tópicos curtos. Termine com uma dica prática para não errar de novo.`;
+6. Formato: no máximo 250 palavras, em parágrafos e tópicos curtos com "- ". Use negrito só em palavras-chave. Não use títulos com "#", tabelas, linhas "---" nem emojis.
+7. Vá direto à explicação, sem comentar se o aluno acertou, errou ou deixou em branco quando isso não foi informado. Não dê conselho sobre chutar ou deixar em branco.
+8. Termine com uma dica prática para não errar de novo. Não invente siglas ou macetes: só use um macete se ele for conhecido e conferir com a regra.`;
 
 export function primeiraPergunta(p) {
   if (p.tipo === 'assunto') {
@@ -21,7 +23,7 @@ Explique este assunto como para um iniciante, com um exemplo do dia a dia, e mos
   }
   const alts = (p.alternativas || []).slice(0, 5).map((a, i) => `${LETRAS[i]}) ${corta(a.texto, 600)}${a.comentario ? `\n   Comentário da plataforma: ${corta(a.comentario, 900)}` : ''}`).join('\n');
   const gab = (p.alternativas || []).findIndex((a) => a.correta);
-  const marcou = Number.isInteger(p.escolha) && p.alternativas?.[p.escolha] ? `O aluno marcou ${LETRAS[p.escolha]}${p.escolha === gab ? ' e acertou, mas quer entender melhor' : ''}.` : 'O aluno deixou em branco.';
+  const marcou = Number.isInteger(p.escolha) && p.alternativas?.[p.escolha] ? `O aluno marcou ${LETRAS[p.escolha]}${p.escolha === gab ? ' e acertou, mas quer entender melhor' : ''}.` : '';
   return `Matéria: ${corta(p.disciplina, 120)}${p.topico ? ` · Assunto: ${corta(p.topico, 200)}` : ''}.
 
 Questão:
