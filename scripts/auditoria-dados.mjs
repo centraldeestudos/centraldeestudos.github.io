@@ -3,7 +3,7 @@
 // Usado por scripts/gerar-revisao.mjs para montar a AUDITORIA e a capa de cada pacote de revisão.
 
 export const GERAIS = [
-  { titulo: 'Nenhum conteúdo passou por revisão humana', onde: 'Todo o app: 90 aulas, 270 questões das aulas, 367 questões espelho, 2 microlições de Banco de dados com 12 questões, 90 exercícios interativos.',
+  { titulo: 'Nenhum conteúdo passou por revisão humana', onde: 'Todo o app: aulas, questões, microlições, exercícios interativos e resumos de véspera (quantidades na seção “Situação técnica do app”).',
     oque: 'Todo o conteúdo foi escrito e conferido contra as fontes pelo assistente de IA. No app, ele aparece como “em revisão”; nada aparece como “validado”.',
     porque: 'Um erro numa aula de concurso ensina errado a quem estuda. O selo de “validado” só pode existir com um revisor humano identificado.',
     fazer: 'Para cada matéria, um professor ou especialista revisa o pacote da matéria, preenche as fichas e devolve as correções. Depois, as correções entram no app e o revisor passa a constar como validador.',
