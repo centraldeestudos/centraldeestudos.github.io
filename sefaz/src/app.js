@@ -600,7 +600,7 @@ function rodapeHTML() {
 }
 
 function capaHTML({ comBotao = true } = {}) {
-  const nLic = LICOES.length; const nQ = QUESTOES.length;
+  const nLic = LICOES.length; const nQ = todasQuestoes().length;
   return `<section class="capa" aria-labelledby="capa-t">
     ${ILUSTRA}
     <div class="k">Curso atual: SEFAZ-BA · Agente de Tributos Estaduais</div>
@@ -3295,7 +3295,7 @@ function viewSobre() {
 
 // ---------- PARTE 2: contagem de visitas, lembretes e botão "Avaliar" ----------
 // GoatCounter: sem cookies; só a primeira parte da rota é contada (ver p2.caminhoContagem). Em localhost ele não conta.
-const VERSAO_APP = 'v119';
+const VERSAO_APP = 'v120';
 let ultimaContada = null;
 function contarVisita() {
   const caminho = p2.caminhoContagem(location.hash);
