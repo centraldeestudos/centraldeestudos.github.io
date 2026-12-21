@@ -44,6 +44,7 @@ import { migrarDoFragmento } from './logic/migrar.js';
 import * as st from './logic/state.js';
 import { recomendar } from './logic/recommend.js';
 import * as p2 from './logic/parte2.js';
+import * as ap from './logic/aprender.js';
 import { SECOES_VESPERA, vespera } from './data/vespera/index.js';
 
 // ---------- infraestrutura ----------
@@ -183,6 +184,7 @@ function render() {
     window.scrollTo(0, 0);
   }
   ctl.depois?.();
+  if (P && S?.onboarding?.concluidoEm) { marcarPontoDaRota(partes); if (partes[0] === 'hoje' && S.ajustes.passeioPendente) setTimeout(iniciarPasseio, 400); }
   let explodirId = null; try { explodirId = sessionStorage.getItem('cde:explodir'); } catch { /* */ }
   const noExplodir = explodirId && $main.querySelector('.caminho li.recem .no');
   if (noExplodir) { sessionStorage.removeItem('cde:explodir'); setTimeout(() => { noExplodir.scrollIntoView({ block: 'center' }); setTimeout(() => { som('estrela'); explodir(noExplodir, { quantidade: 90 }); }, 350); }, 200); }
@@ -219,6 +221,7 @@ function rotear(p, q) {
     case 'perfis': return viewPerfis(false);
     case 'encerrado': return viewEncerrado();
     case 'busca': return viewBusca(q.get('q') || '');
+    case 'dominio': return viewDominio();
     case 'sobre': return viewSobre();
     case 'capa': return viewCapa();
     case 'pares': return viewPares(p[1]);
@@ -688,8 +691,15 @@ function viewHoje() {
   const prox = ciclo.proxima; const dProx = disciplina(prox.id);
   const nProx = todasQuestoes().filter((q) => q.disciplina === prox.id).length;
 
+  const ponto = ap.pontoParaContinuar(S, d, pontoConcluido);
+  const voltar = ap.precisaRetorno(ultimaAtividade, d);
+  const semana = ap.resumoSemana(S.tentativas, S.sessoes, d);
+  const discVistas = new Set(S.tentativas.map((t) => t.disciplina)).size;
   return `<p class="estado-salvo"><i aria-hidden="true"></i>Progresso salvo neste aparelho</p>
-  ${ausencia >= 5 ? '<p class="info-box">Que bom ver você de volta. Recomece pequeno: uma revisão ou cinco questões já contam. Nada do que você demonstrou foi perdido.</p>' : ''}
+  ${ponto ? `<a class="card continuar" href="${ponto.href}"><span class="kicker">Continuar de onde parei</span><span class="cont-t">${esc(ponto.titulo)}</span><span class="small muted">${ponto.data === d ? 'Hoje' : ponto.data === addDays(d, -1) ? 'Ontem' : `Em ${fmtDate(ponto.data).slice(0, 5)}`} · toque para continuar</span><span class="seta" aria-hidden="true">→</span></a>` : ''}
+  ${voltar ? `<section class="card destaque retorno" aria-labelledby="ret-t"><div class="kicker" id="ret-t">Plano de volta · ${ausencia} dias sem estudar</div>
+    <p style="margin:.3rem 0 .6rem">Que bom ver você de novo! Nada do que você aprendeu foi perdido. Recomece leve: 5 questões fáceis (≈5 min), de assuntos que você já acertou. Depois, se quiser, as revisões.</p>
+    <div class="row" style="gap:.5rem;flex-wrap:wrap"><a class="btn primary" href="#/questoes/praticar?d=volta">Começar 5 minutos</a>${due.length || cardsHoje ? '<a class="btn ghost small" href="#/revisoes">Ver revisões</a>' : ''}</div></section>` : ''}
 
   <section class="card missao" aria-labelledby="missao-t">
     <div class="kicker">Missão de hoje</div>
@@ -716,6 +726,12 @@ function viewHoje() {
       <ul id="alternativas" class="clean list alternativas" hidden>${rec.alternativas.map((a) => `<li><a href="${a.href}">${esc(a.titulo)}</a> <span class="muted small">≈${a.minutos} min</span><br><span class="small muted">${esc(a.motivo)}</span></li>`).join('')}</ul>`
     : `<a class="btn primary block grande" href="#/questoes/praticar?d=${prox.id}"><span>Praticar ${esc(dProx.nome)}</span><span aria-hidden="true">→</span></a><p class="motivo">Você concluiu as lições disponíveis. Siga o ciclo de matérias abaixo.</p>`}
   </section>
+
+  ${semanaHTML(semana)}
+
+  ${S.tentativas.length >= 10 && discVistas >= 2 ? `<section class="card mistura" aria-labelledby="mix-t"><div class="kicker" id="mix-t">Revisão misturada</div>
+    <p style="margin:.3rem 0 .6rem">10 questões de matérias diferentes, uma depois da outra. Misturar dá mais trabalho, mas faz o conteúdo durar mais e treina reconhecer o assunto, como na prova.</p>
+    <div class="row" style="gap:.5rem;flex-wrap:wrap"><a class="btn primary" href="#/questoes/praticar?d=mistura">Fazer 10 misturadas</a><a class="btn ghost small" href="#/dominio">Ver meu mapa de domínio</a></div></section>` : ''}
 
   ${!S.diagnostico && !S.ajustes.diagnosticoDispensado ? `<section class="card destaque diag-convite" aria-labelledby="dg-t">
     <div class="kicker" id="dg-t">Diagnóstico de entrada · opcional</div>
@@ -812,6 +828,7 @@ function viewTrilha() {
   <div class="seg" role="group" aria-label="Filtrar disciplinas">
     ${[['todas', 'Todas'], ['esp', 'Específicas'], ['ger', 'Gerais']].map(([f, t]) => `<button data-act="filtro" data-f="${f}" aria-pressed="${filtroTrilha === f}">${t}</button>`).join('')}
   </div>
+  <p style="margin:.6rem 0 0"><a class="btn small" href="#/dominio"><span class="dom-bola" style="background:#1f8a4c;display:inline-block;margin-right:.35rem" aria-hidden="true"></span>Mapa de domínio: veja em cores o que você já domina</a></p>
   <div class="legend" aria-hidden="true"><span><i style="background:var(--ok)"></i>Retido</span><span><i style="background:var(--brand)"></i>Praticado</span><span><i style="background:var(--surface-2);border:1px solid var(--line)"></i>A estudar</span></div>
   ${lista.map((d) => {
     const nLic = d.topicos.reduce((s, t) => s + licoesDoTopico(t.id).length, 0);
@@ -1808,6 +1825,8 @@ function viewAula(id) {
   ctl.labVal = (el) => { const i = +el.dataset.p; const des = a.lab[i].desafios || []; const antes = des.filter(([, f]) => f(labEst.vals[i])).length; if (labValor(labEst, a.lab[i], i, el.dataset.k, el.type === 'checkbox' ? (el.checked ? 1 : 0) : el.value)) { rerender(`lab-${i}-${el.dataset.k}`); const depois = des.filter(([, f]) => f(labEst.vals[i])).length; if (depois > antes) { som('estrela'); explodir(document.querySelector(`#lab-t-${i}`)?.closest('section')?.querySelector('.desafios-cubo'), { quantidade: 45 }); } } };
   ctl.caso = (el) => { remedio.casos[el.dataset.i] = el.dataset.r; rerender(`caso-${el.dataset.i}`); };
   ctl.explicacao = (el) => { reg.explicacao = el.value; salvar(); };
+  ctl.conferirExpl = () => { const txt = document.getElementById('expl')?.value || ''; if (txt.trim().split(/\s+/).length < 8) { toast('Escreva pelo menos uma ou duas frases antes de comparar.'); return; } ea.conferiu = true; document.getElementById('expl-conf').innerHTML = explicacaoConfHTML(a, txt, true); };
+  ctl.autoExpl = (el) => { ap.salvarExplicacao(S, a.id, { texto: document.getElementById('expl')?.value || '', autoavaliacao: el.dataset.v, data: hoje() }); salvar(el.dataset.v === 'bem' ? 'Ótimo! Explicação guardada.' : 'Guardado. Releia a definição e a revisão rápida desta aula.'); document.getElementById('expl-conf').innerHTML = explicacaoConfHTML(a, document.getElementById('expl')?.value || '', true); };
   ctl.salvarNota = () => {
     const txt = (reg.explicacao || '').trim();
     if (txt.length < 15) return toast('Escreva pelo menos uma frase antes de salvar.');
@@ -1901,8 +1920,10 @@ function viewAula(id) {
 
   <section class="bloco" aria-labelledby="expl-t"><h2 id="expl-t" class="bloco-t">Explique com suas palavras</h2>
     <label class="field" for="expl">${esc(a.explique)}</label>
+    <p class="small muted" style="margin:.2rem 0 .4rem">Escreva como se ensinasse um colega. Depois compare com a aula: explicar é um dos jeitos mais fortes de fixar.</p>
     <textarea id="expl" rows="4" data-input="explicacao">${esc(reg.explicacao || '')}</textarea>
-    <button class="btn small" data-act="salvarNota" style="margin-top:.5rem">Salvar no caderno</button></section>
+    <div class="row" style="gap:.5rem;flex-wrap:wrap;margin-top:.5rem"><button class="btn small primary" data-act="conferirExpl">Comparar com a aula</button><button class="btn small" data-act="salvarNota">Salvar no caderno</button></div>
+    <div id="expl-conf" aria-live="polite">${explicacaoConfHTML(a, reg.explicacao || '', ea.conferiu)}</div></section>
 
   <section class="bloco" aria-labelledby="rev-t2"><h2 id="rev-t2" class="bloco-t">Revisão rápida</h2>
     <p class="small muted">Responda de cabeça antes de revelar.</p>
@@ -2631,6 +2652,110 @@ function relatorioPerdasHTML(sim) {
 
 function viewHistorico() { location.hash = '#/simulados/espelho'; return ''; }
 
+// ---------- CONTINUAR, SEMANA, DOMÍNIO, EXPLICAÇÃO E PASSEIO (itens 29 e 30 e sugestões de 20/12/2026) ----------
+function marcarPontoDaRota(partes) {
+  const d = hoje(); const [r, id] = partes;
+  let p = null;
+  if (r === 'aula' && id && aulaPorId(id)) p = { tipo: 'aula', id, href: `#/aula/${id}`, titulo: `Aula: ${aulaPorId(id).titulo}` };
+  else if (r === 'licao' && id && licao(id)) p = { tipo: 'licao', id, href: `#/licao/${id}`, titulo: `Lição: ${licao(id).titulo}` };
+  else if (r === 'simulados' && ROTULO_SIM[id] && S.simulados.some((x) => x.tipo === id && !x.resultado)) p = { tipo: 'simulado', id, href: `#/simulados/${id}`, titulo: ROTULO_SIM[id] };
+  else if (r === 'flashcards' && fc.cardsVencidos(S.flashcards, d).length) p = { tipo: 'flashcards', href: '#/flashcards', titulo: 'Flashcards dos seus erros' };
+  if (!p) return;
+  const antes = S.ultimoPonto;
+  if (antes?.href === p.href && antes.data === d) return;
+  ap.marcarPonto(S, { ...p, data: d }); P.set('estado', S);
+}
+function pontoConcluido(p) {
+  if (p.tipo === 'aula' || p.tipo === 'licao') return Boolean(S.licoes[p.id]?.concluidaEm);
+  if (p.tipo === 'simulado') return !S.simulados.some((x) => x.tipo === p.id && !x.resultado);
+  if (p.tipo === 'flashcards') return !fc.cardsVencidos(S.flashcards, hoje()).length;
+  return false;
+}
+function semanaHTML(r) {
+  const a = r.atual; const b = r.anterior;
+  if (!a.questoes && !b.questoes) return '';
+  const nome = (id) => esc(disciplina(id)?.nome || id);
+  const seta = (x, y) => (y == null || x == null ? '' : x > y ? ' <span class="sobe">▲</span>' : x < y ? ' <span class="desce">▼</span>' : '');
+  return `<section class="card semana-resumo" aria-labelledby="sem-t"><div class="kicker" id="sem-t">Sua semana · ${fmtDate(r.inicio).slice(0, 5)} a ${fmtDate(r.fim).slice(0, 5)}</div>
+    <div class="stats" style="margin-top:.5rem">
+      <div class="stat"><b class="num">${a.questoes}${seta(a.questoes, b.questoes)}</b><span>questões (semana anterior: ${b.questoes})</span></div>
+      <div class="stat"><b class="num">${a.pct == null ? '—' : `${a.pct}%`}${seta(a.pct, b.pct)}</b><span>de acerto${b.pct == null ? '' : ` (antes: ${b.pct}%)`}</span></div>
+      <div class="stat"><b class="num">${a.dias}</b><span>${a.dias === 1 ? 'dia de estudo' : 'dias de estudo'} · ${a.minutos} min</span></div></div>
+    <ul class="clean small" style="margin:.6rem 0 0">
+      ${r.melhorou ? `<li>📈 Melhorou em <b>${nome(r.melhorou.id)}</b>: agora ${Math.round(r.melhorou.pct * 100)}% de acerto.</li>` : ''}
+      ${r.piorou ? `<li>📉 Caiu em <b>${nome(r.piorou.id)}</b>. Vale uma revisão.</li>` : ''}
+      ${r.estudarAgora ? `<li>🎯 Estude agora: <a href="#/questoes/praticar?d=${r.estudarAgora}">${nome(r.estudarAgora)}</a>, a matéria com menos acertos nesta semana.</li>` : ''}
+      ${!r.melhorou && !r.piorou && !r.estudarAgora ? '<li>Responda pelo menos 3 questões por matéria para a Central comparar as semanas.</li>' : ''}
+    </ul></section>`;
+}
+function viewDominio() {
+  const qs = todasQuestoes(); const top = new Map(qs.map((q) => [q.id, q.topico]));
+  const dom = ap.dominioTopicos(S.tentativas, (id) => top.get(id));
+  const ROT = { verde: 'Domina', amarelo: 'Quase lá', vermelho: 'Precisa reforçar', cinza: 'Poucos dados' };
+  const tot = { verde: 0, amarelo: 0, vermelho: 0, cinza: 0 };
+  const blocos = DISCIPLINAS.map((dd) => {
+    const itens = dd.topicos.map((t) => { const x = dom[t.id]; const n = x?.nivel || 'cinza'; tot[n] += 1;
+      return `<li><a class="dom-t dom-${n}" href="#/questoes/praticar?t=${t.id}"><span class="dom-bola" aria-hidden="true"></span><span class="dom-nome">${esc(t.titulo)}</span><span class="small muted">${x ? `${x.certas} de ${x.feitas}` : 'sem questões'}</span><span class="sr-only"> · ${ROT[n]}</span></a></li>`; }).join('');
+    return `<details class="card" ${dd.topicos.some((t) => dom[t.id]) ? 'open' : ''}><summary><b>${esc(dd.nome)}</b></summary><ul class="clean dom-lista">${itens}</ul></details>`;
+  }).join('');
+  return `<p style="margin:0 0 .6rem"><a href="#/trilha" class="btn ghost small" style="padding-left:0">← Trilha</a></p>
+  <h1>Mapa de domínio</h1>
+  <p class="muted">Cada assunto ganha uma cor pelas suas últimas 10 respostas. Toque num assunto para praticar.</p>
+  <ul class="clean dom-legenda">${['vermelho', 'amarelo', 'verde', 'cinza'].map((n) => `<li class="dom-${n}"><span class="dom-bola" aria-hidden="true"></span>${ROT[n]} <b class="num">${tot[n]}</b></li>`).join('')}</ul>
+  <p class="small muted">Verde: 80% ou mais. Amarelo: de 50% a 79%. Vermelho: abaixo de 50%. Cinza: menos de 3 respostas no assunto.</p>
+  ${blocos}`;
+}
+function explicacaoConfHTML(a, texto, mostrar) {
+  if (!mostrar) return '';
+  const termos = ap.termosChave([a.definicao?.titulo, ...(a.definicao?.itens || []), ...(a.camadas?.prova || [])].filter(Boolean));
+  const c = ap.conferirExplicacao(texto, termos);
+  const ja = S.explicacoes?.[a.id]?.autoavaliacao;
+  return `<div class="card flat expl-conf" style="margin-top:.7rem">
+    <p class="small" style="margin:0 0 .4rem"><b>Palavras-chave da aula que você usou:</b> ${c.usados.length ? c.usados.map((x) => `<span class="tag ok">${esc(x)}</span>`).join(' ') : 'nenhuma ainda'}</p>
+    ${c.faltam.length ? `<p class="small" style="margin:0 0 .4rem"><b>Que tal incluir:</b> ${c.faltam.map((x) => `<span class="tag">${esc(x)}</span>`).join(' ')}</p>` : ''}
+    <p class="small" style="margin:.5rem 0 .2rem"><b>Compare com a definição da aula:</b></p>
+    <ul class="small">${(a.definicao?.itens || []).slice(0, 4).map((x) => `<li>${md(x)}</li>`).join('')}</ul>
+    <p class="small muted" style="margin:.3rem 0 .5rem">As palavras-chave são só uma pista: o que vale é a ideia estar certa.</p>
+    <div class="row" style="gap:.5rem;flex-wrap:wrap" role="group" aria-label="Como foi sua explicação?"><button class="btn small ${ja === 'bem' ? 'primary' : ''}" data-act="autoExpl" data-v="bem" aria-pressed="${ja === 'bem'}">Expliquei bem</button><button class="btn small ${ja === 'faltou' ? 'primary' : ''}" data-act="autoExpl" data-v="faltou" aria-pressed="${ja === 'faltou'}">Faltou alguma coisa</button></div></div>`;
+}
+const PASSOS_PASSEIO = [
+  ['.missao .btn.grande', 'Sua tarefa do dia', 'Comece sempre por aqui. A Central escolhe o que estudar agora, conforme seu progresso.'],
+  ['.continuar', 'Continuar de onde parei', 'Se você parar no meio de uma aula ou simulado, este botão leva de volta ao mesmo ponto.'],
+  ['#nav a[href="#/trilha"]', 'Trilha', 'Todas as matérias e assuntos do edital, com aulas, questões e resumos de véspera.'],
+  ['#nav a[href="#/revisoes"]', 'Revisões', 'O que você aprendeu volta no dia certo, e cada erro vira um flashcard. O número mostra o que vence hoje.'],
+  ['#nav a[href="#/simulados"]', 'Simulados', 'Provas completas com relógio, minissimulados e o Modo Pegadinha.'],
+  ['#nav a[href="#/caderno"]', 'Caderno', 'Suas notas e seus erros, com o motivo de cada um.'],
+  ['a[href="#/busca"]', 'Buscar', 'Procure qualquer assunto, lei ou palavra.'],
+  ['.btn-avaliar', 'Avaliar', 'Conte o que achou. Sua opinião ajuda a melhorar a Central.'],
+];
+function iniciarPasseio() {
+  if (document.querySelector('.passeio')) return;
+  S.ajustes.passeioPendente = false; P.set('estado', S);
+  const passos = PASSOS_PASSEIO.filter(([sel]) => { const el = document.querySelector(sel); return el && el.getClientRects().length; });
+  if (!passos.length) return;
+  let i = 0;
+  const caixa = document.createElement('div'); caixa.className = 'passeio'; caixa.setAttribute('role', 'dialog'); caixa.setAttribute('aria-modal', 'false'); caixa.setAttribute('aria-labelledby', 'passeio-t');
+  const luz = document.createElement('div'); luz.className = 'passeio-luz'; luz.setAttribute('aria-hidden', 'true');
+  const fechar = () => { caixa.remove(); luz.remove(); window.removeEventListener('hashchange', fechar); window.removeEventListener('resize', mostrar); document.removeEventListener('keydown', tecla); };
+  const tecla = (e) => { if (e.key === 'Escape') fechar(); };
+  function mostrar() {
+    const [sel, t, txt] = passos[i]; const el = document.querySelector(sel);
+    if (!el) { fechar(); return; }
+    el.scrollIntoView({ block: 'nearest' });
+    const r = el.getBoundingClientRect();
+    Object.assign(luz.style, { top: `${r.top - 6}px`, left: `${r.left - 6}px`, width: `${r.width + 12}px`, height: `${r.height + 12}px` });
+    caixa.innerHTML = `<div class="small muted">${i + 1} de ${passos.length} · passeio de 1 minuto</div><h2 id="passeio-t">${esc(t)}</h2><p>${esc(txt)}</p>
+      <div class="row" style="gap:.5rem;justify-content:space-between"><button class="btn ghost small" data-p="pular">Pular passeio</button><span class="row" style="gap:.4rem">${i ? '<button class="btn small" data-p="voltar">Voltar</button>' : ''}<button class="btn primary small" data-p="seguir">${i === passos.length - 1 ? 'Começar a estudar' : 'Próximo'}</button></span></div>`;
+    const alto = r.top > innerHeight / 2;
+    caixa.style.top = alto ? 'auto' : `${Math.min(r.bottom + 14, innerHeight - 220)}px`;
+    caixa.style.bottom = alto ? `${Math.max(innerHeight - r.top + 14, 12)}px` : 'auto';
+    caixa.querySelector('[data-p="seguir"]').focus();
+  }
+  caixa.addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (!b) return; if (b.dataset.p === 'pular') fechar(); else if (b.dataset.p === 'voltar') { i -= 1; mostrar(); } else if (i >= passos.length - 1) { fechar(); toast('Bons estudos! O passeio fica em Ajustes, se quiser rever.'); } else { i += 1; mostrar(); } });
+  document.body.append(luz, caixa); window.addEventListener('hashchange', fechar); window.addEventListener('resize', mostrar); document.addEventListener('keydown', tecla);
+  mostrar();
+}
+
 // ---------- BANCO DE QUESTÕES ----------
 let filaBanco = null; // { disc, ids, idx, tid }
 function viewQuestoes() {
@@ -2646,6 +2771,10 @@ function viewQuestoes() {
 }
 
 function viewPraticar(disc) {
+  if ((!filaBanco || filaBanco.disc !== disc) && (disc === 'mistura' || disc === 'volta')) {
+    const sem = Date.now() % 100000;
+    filaBanco = { disc, ids: disc === 'mistura' ? ap.filaMisturada(todasQuestoes(), S.tentativas, { semente: sem }) : ap.filaRetorno(todasQuestoes(), S.tentativas, { semente: sem }), idx: 0, tid: null };
+  }
   if (!filaBanco || filaBanco.disc !== disc) {
     const ultimo = (id) => S.tentativas.filter((t) => t.questao === id).at(-1)?.quando || '';
     const lista = todasQuestoes().filter((q) => disc === 'todas' || (disc.startsWith('prova:') ? q.origem?.prova === disc.slice(6) : disc.startsWith('topico:') ? q.topico === disc.slice(7) : q.disciplina === disc)).sort((a, b) => ultimo(a.id).localeCompare(ultimo(b.id)));
@@ -2653,14 +2782,14 @@ function viewPraticar(disc) {
   }
   const f = filaBanco;
   ctl.sair = () => { filaBanco = null; location.hash = '#/questoes'; };
-  const nome = disc === 'todas' ? 'Todas as matérias' : disc.startsWith('prova:') ? rotuloProva(disc.slice(6)) : disc.startsWith('topico:') ? `${topico(disc.slice(7))?.titulo || disc.slice(7)}` : disciplina(disc)?.nome || disc;
+  const nome = disc === 'mistura' ? 'Revisão misturada' : disc === 'volta' ? 'Plano de volta' : disc === 'todas' ? 'Todas as matérias' : disc.startsWith('prova:') ? rotuloProva(disc.slice(6)) : disc.startsWith('topico:') ? `${topico(disc.slice(7))?.titulo || disc.slice(7)}` : disciplina(disc)?.nome || disc;
   const topo = `<div class="sessao-top"><button class="btn small" data-act="sair">Pausar e sair</button><span class="etapa">${esc(nome)} · ${Math.min(f.idx + 1, f.ids.length)} de ${f.ids.length}</span></div>`;
   if (!f.ids.length) return `${topo}<h1>Sem questões</h1><p>Ainda não há questões desta matéria.</p>`;
   if (f.idx >= f.ids.length) {
     ctl.mais = () => { filaBanco = null; render(); };
     const sessao = f.ids.map((id) => S.tentativas.filter((t) => t.questao === id).at(-1)).filter(Boolean);
     return `${topo}<h1>Bloco concluído</h1><div class="card"><p style="margin:0">${sessao.filter((t) => t.correta).length} de ${sessao.length} corretas neste bloco.</p></div>
-      <div class="stack"><button class="btn primary block" data-act="mais">Fazer mais 10</button><a class="btn block" href="#/questoes">Escolher outra matéria</a><a class="btn ghost block" href="#/encerrado">Encerrar por hoje</a></div>`;
+      <div class="stack">${disc === 'volta' ? '<p class="info-box">Pronto: você voltou. Amanhã, siga a tarefa principal do dia, no seu ritmo.</p><a class="btn primary block" href="#/hoje">Voltar para Hoje</a>' : '<button class="btn primary block" data-act="mais">Fazer mais 10</button>'}<a class="btn block" href="#/questoes">Escolher outra matéria</a><a class="btn ghost block" href="#/encerrado">Encerrar por hoje</a></div>`;
   }
   const q = questao(f.ids[f.idx]);
   const t = f.tid && S.tentativas.find((x) => x.id === f.tid);
@@ -2835,6 +2964,7 @@ function viewAjustes() {
   ctl.ajuste = (el) => { S.ajustes[el.name] = el.name === 'fonte' || el.name === 'vozVelocidade' ? Number(el.value) : el.value; salvar('Ajuste salvo.'); aplicarAjustes(); };
   ctl.efeito = (el) => { S.ajustes[el.name] = el.checked; salvar(el.checked ? 'Ligado.' : 'Desligado.'); aplicarAjustes(); if (el.checked && el.name === 'sons') som('conquista'); if (el.checked && el.name === 'sonsBotoes') som('acerto'); if (el.checked && el.name === 'comemoracoes') celebrar('meta'); render(); };
   ctl.voz = (el) => { S.ajustes.voz = el.value || null; salvar('Voz salva.'); };
+  ctl.reverPasseio = () => { S.ajustes.passeioPendente = true; salvar(); location.hash = '#/hoje'; };
   ctl.testarVoz = () => leitor?.ler(['Olá! Eu sou a voz das suas aulas.', 'Vou ler cada explicação com calma, fazendo pausas nas vírgulas e nos pontos, como um professor em sala.'], { voz: vozAtual(), velocidade: S.ajustes.vozVelocidade || 1 });
   const lig = (name, rot, desc, padrao = true) => `<label class="cfg-linha cfg-on"><span><b>${rot}</b><span class="small muted">${desc}</span></span><input type="checkbox" role="switch" name="${name}" data-change="efeito" ${(padrao ? a[name] !== false : a[name] === true) ? 'checked' : ''}><span class="switch" aria-hidden="true"><i></i></span></label>`;
   const listaVozes = vozesPortugues(vozes);
@@ -2864,6 +2994,7 @@ function viewAjustes() {
     <p class="field" style="margin-top:1rem">Dias planejados</p>
     <div class="dias-sel" role="group" aria-label="Dias de estudo">${pl.DIAS_SEMANA.map((n, i) => `<button class="opt" data-act="dia" data-d="${i}" aria-pressed="${S.plano.dias.includes(i)}">${n}</button>`).join('')}</div>
     <p class="hint">A meta semanal é a meta diária vezes os dias planejados. Estudar em outros dias também conta.</p>
+    <p style="margin:.8rem 0 0"><button class="btn small" data-act="reverPasseio">Rever o passeio guiado (1 min)</button></p>
     <p style="margin:.8rem 0 0"><a class="btn small" href="#/diagnostico">${S.diagnostico ? 'Ver ou refazer o diagnóstico' : 'Fazer o diagnóstico de entrada'}</a> <span class="hint">${S.diagnostico?.aplicado ? 'Seu ciclo segue a grade do diagnóstico.' : 'O diagnóstico sugere meta, dias e a fatia de cada matéria.'}</span></p></section>
 
   <section class="card"><h2 style="margin-top:0">Leitura</h2>
@@ -2982,7 +3113,7 @@ function viewBoasVindas(passo) {
   ctl.bvProva = (el) => { pf.dataProva = el.value || null; salvar(); };
   ctl.bvSeguir = () => ir(passo + 1);
   ctl.bvVoltar = () => ir(Math.max(0, passo - 1));
-  ctl.bvFim = () => { S.onboarding = { concluidoEm: new Date().toISOString() }; salvar('Tudo pronto. Bons estudos!'); location.hash = '#/hoje'; };
+  ctl.bvFim = () => { S.onboarding = { concluidoEm: new Date().toISOString() }; S.ajustes.passeioPendente = true; salvar('Tudo pronto. Bons estudos!'); location.hash = '#/hoje'; };
   const barra = `<div class="lesson-top"><a class="close" href="#/perfis" aria-label="Trocar de perfil">${ICO.fechar}</a><div class="segs" style="grid-template-columns:repeat(${N},1fr)" role="progressbar" aria-valuemin="1" aria-valuemax="${N}" aria-valuenow="${passo + 1}" aria-label="Passo ${passo + 1} de ${N}">${Array.from({ length: N }, (_, k) => `<i class="${k < passo ? 'done' : k === passo ? 'now' : ''}"></i>`).join('')}</div></div>`;
   const opcoes = (k, lista) => `<div class="opcoes-grandes">${lista.map((v) => `<button class="opt-g" data-act="bvEscolha" data-k="${k}" data-v="${esc(v)}" aria-pressed="${pf[k] === v}">${esc(v)}</button>`).join('')}</div>`;
   const cta = (pode = true, ultimo = false) => `<div class="bottom-cta"><div class="inner">${passo > 0 ? '<button class="btn" data-act="bvVoltar">Voltar</button>' : ''}<button class="btn primary" style="flex:1" data-act="${ultimo ? 'bvFim' : 'bvSeguir'}" ${pode ? '' : 'disabled'}>${ultimo ? 'Começar a estudar' : 'Continuar'}</button></div></div>`;
@@ -3151,7 +3282,7 @@ function viewSobre() {
 
 // ---------- PARTE 2: contagem de visitas, lembretes e botão "Avaliar" ----------
 // GoatCounter: sem cookies; só a primeira parte da rota é contada (ver p2.caminhoContagem). Em localhost ele não conta.
-const VERSAO_APP = 'v115';
+const VERSAO_APP = 'v116';
 let ultimaContada = null;
 function contarVisita() {
   const caminho = p2.caminhoContagem(location.hash);
