@@ -32,3 +32,11 @@ test('relatório: pontos perdidos por matéria, assunto, causa e tempo', () => {
   assert.equal(r.demoradasErradas, 1);
   assert.equal(r.porAssunto.length, 2);
 });
+
+test('simulado completo: edital por bloco (Cebraspe) divide os itens entre as matérias do grupo', async () => {
+  const { montarCompleto: mc } = await import('../sefaz/src/logic/relatorio.js');
+  const discs = [{ id: 'A', grupo: 'g1', questoes: null, itensBloco: 4 }, { id: 'B', grupo: 'g1', questoes: null, itensBloco: 4 }, { id: 'C', grupo: 'g2', questoes: 3 }];
+  const qs = ['A', 'B', 'C'].flatMap((d) => Array.from({ length: 5 }, (_, i) => ({ id: d + i, disciplina: d })));
+  const ids = mc(qs, discs, { sorte: () => 0.5 });
+  assert.equal(ids.filter((x) => x[0] === 'A').length, 2); assert.equal(ids.filter((x) => x[0] === 'B').length, 2); assert.equal(ids.filter((x) => x[0] === 'C').length, 3);
+});

@@ -2529,6 +2529,7 @@ function esgotarSimulado(sim) {
 }
 function viewSimulado(tipo) {
   const d = hoje();
+  S.simulados = S.simulados.filter((x) => x.resultado || x.questoes?.length); // simulado vazio (sem questões) não trava a tela
   const sim = S.simulados.find((x) => x.tipo === tipo && !x.resultado);
   ctl.sair = () => { salvar('Simulado pausado. Suas respostas foram salvas.'); location.hash = '#/simulados'; };
   if (!sim) {
@@ -2542,6 +2543,7 @@ function viewSimulado(tipo) {
         const cont = (id) => S.tentativas.filter((t) => t.questao === id).length;
         ordem = todasQuestoes().map((q) => ({ q, r: Math.random() })).sort((a, b) => (cont(a.q.id) - cont(b.q.id)) || (a.r - b.r)).slice(0, 10).map((x) => x.q.id);
       }
+      if (!ordem.length) { toast('Ainda não há questões suficientes para este simulado.'); return; }
       S.simulados.push({ id: st.uid('s'), tipo, data: d, questoes: ordem, respostas: {}, idx: 0, resultado: null, inicio: new Date().toISOString(), ...(['completo', 'espelho'].includes(tipo) ? { limiteMin, gastoMs: 0, retomadaEm: null } : {}) });
       salvar(); render();
     };
@@ -3282,7 +3284,7 @@ function viewSobre() {
 
 // ---------- PARTE 2: contagem de visitas, lembretes e botão "Avaliar" ----------
 // GoatCounter: sem cookies; só a primeira parte da rota é contada (ver p2.caminhoContagem). Em localhost ele não conta.
-const VERSAO_APP = 'v116';
+const VERSAO_APP = 'v117';
 let ultimaContada = null;
 function contarVisita() {
   const caminho = p2.caminhoContagem(location.hash);

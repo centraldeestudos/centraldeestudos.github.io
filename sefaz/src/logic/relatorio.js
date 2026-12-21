@@ -4,11 +4,13 @@
 // com preferência pelas que o aluno ainda não fez. A ordem das matérias é a do edital.
 export function montarCompleto(questoes, disciplinas, { feitas = new Set(), sorte = Math.random } = {}) {
   const ids = [];
+  // Edital por bloco (ex.: Cebraspe, itens divididos entre as matérias do grupo): a cota vem do bloco.
+  const cota = (d) => d.questoes || (d.itensBloco ? Math.round(d.itensBloco / disciplinas.filter((x) => x.grupo === d.grupo).length) : 0);
   for (const d of disciplinas) {
-    if (!d.questoes) continue;
+    if (!cota(d)) continue;
     const qs = questoes.filter((q) => q.disciplina === d.id).map((q) => ({ id: q.id, nova: feitas.has(q.id) ? 1 : 0, r: sorte() }));
     qs.sort((a, b) => a.nova - b.nova || a.r - b.r);
-    ids.push(...qs.slice(0, d.questoes).map((x) => x.id));
+    ids.push(...qs.slice(0, cota(d)).map((x) => x.id));
   }
   return ids;
 }
