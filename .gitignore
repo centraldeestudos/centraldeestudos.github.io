@@ -9,3 +9,4 @@ tutor-worker/node_modules/
 tutor-worker/kv-explicacoes.json
 tutor-worker/lote-estado.json
 tutor-worker/.wrangler/
+provas-originais/
