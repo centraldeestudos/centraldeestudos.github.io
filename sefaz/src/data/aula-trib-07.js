@@ -63,7 +63,7 @@ export const QUESTOES_TRIB07 = [
       { texto: 'o IPVA terá alíquotas máximas fixadas pelo Senado e incidirá apenas sobre veículos terrestres.', comentario: 'Incorreta. O Senado fixa alíquotas MÍNIMAS do IPVA (art. 155, § 6º, I), e o imposto passou a incidir sobre veículos terrestres, aquáticos e aéreos, com exceções.' },
       { texto: 'o ICMS foi extinto em 2027 e substituído imediatamente pelo IBS.', comentario: 'Incorreta. Pelo ADCT (arts. 128 e 129, incluídos pela EC 132/2023), as alíquotas do ICMS são reduzidas de 2029 a 2032, e o imposto é extinto a partir de 2033.' },
       { texto: 'o IBS será de competência exclusiva dos Estados, no lugar do ICMS.', comentario: 'Incorreta. O IBS (art. 156-A) é de competência COMPARTILHADA entre Estados, Distrito Federal e Municípios.' },
-      { texto: 'o IPVA poderá ter alíquotas diferenciadas em função do tipo, do valor, da utilização e do impacto ambiental, e incidirá sobre veículos terrestres, aquáticos e aéreos, com as exceções previstas.', correta: true, comentario: 'Correta. É a redação atual do art. 155, § 6º, II e III, dada pela EC 132/2023. As exceções incluem, entre outras, aeronaves agrícolas e embarcações de transporte aquaviário ou de pesca.' },
+      { texto: 'o IPVA poderá ter alíquotas diferenciadas em função do valor e do impacto ambiental do veículo.', correta: true, comentario: 'Correta. É a redação atual do art. 155, § 6º, II, dada pela EC 132/2023, que cita também o tipo e a utilização. O inciso III estendeu o imposto a veículos aquáticos e aéreos, com exceções, como aeronaves agrícolas e embarcações de transporte aquaviário ou de pesca.' },
     ],
   },
 ];

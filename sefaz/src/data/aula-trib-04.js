@@ -26,8 +26,8 @@ export const QUESTOES_TRIB04 = [
     alternativas: [
       { texto: 'a entrega da declaração é obrigação principal, porque é exigida por lei.', comentario: 'Incorreta. Entregar declaração é prestação positiva no interesse da fiscalização: obrigação acessória (art. 113, § 2º). A principal tem por objeto pagar tributo ou penalidade pecuniária.' },
       { texto: 'a multa continua sendo obrigação acessória, pois decorre de uma obrigação acessória.', comentario: 'Incorreta. Pelo art. 113, § 3º, a acessória descumprida converte-se em principal quanto à penalidade pecuniária.' },
-      { texto: 'a obrigação acessória, pelo simples fato do descumprimento, converteu-se em obrigação principal relativamente à penalidade pecuniária.', correta: true, comentario: 'Correta. É a literalidade do art. 113, § 3º. Pagar a multa é obrigação principal, porque tem por objeto penalidade pecuniária (§ 1º).' },
-      { texto: 'a multa só seria devida se a empresa também tivesse deixado de pagar tributo.', comentario: 'Incorreta. A obrigação acessória é autônoma: o simples descumprimento já gera a penalidade, mesmo sem tributo devido.' },
+      { texto: 'a obrigação acessória descumprida converteu-se em principal quanto à penalidade pecuniária.', correta: true, comentario: 'Correta. É a regra do art. 113, § 3º: basta o simples fato do descumprimento. Pagar a multa é obrigação principal, porque tem por objeto penalidade pecuniária (§ 1º).' },
+      { texto: 'a multa só seria devida se a empresa também tivesse deixado de pagar o tributo do período.', comentario: 'Incorreta. A obrigação acessória é autônoma: o simples descumprimento já gera a penalidade, mesmo sem tributo devido.' },
       { texto: 'obrigação acessória só pode ser criada por lei complementar.', comentario: 'Incorreta. O CTN diz que a acessória decorre da “legislação tributária” (art. 113, § 2º), expressão mais ampla que “lei”.' },
     ],
   },
@@ -41,11 +41,11 @@ export const QUESTOES_TRIB04 = [
     ],
     simples: 'Contribuinte = ligado ao fato gerador. Responsável = obrigado por lei sem ser contribuinte.',
     alternativas: [
-      { texto: 'contribuinte, quando sua obrigação decorre de disposição expressa de lei, e responsável, quando tem relação direta com o fato gerador.', comentario: 'Incorreta. As definições estão invertidas.' },
+      { texto: 'contribuinte, quando sua obrigação decorre só de disposição expressa de lei, e responsável, quando tem relação pessoal e direta com o fato gerador.', comentario: 'Incorreta. As definições estão invertidas.' },
       { texto: 'responsável sempre que for pessoa jurídica, e contribuinte sempre que for pessoa natural.', comentario: 'Incorreta. O critério não é o tipo de pessoa, e sim a relação com o fato gerador ou a previsão expressa em lei.' },
       { texto: 'contribuinte em qualquer caso, pois o CTN não prevê a figura do responsável.', comentario: 'Incorreta. O art. 121, parágrafo único, II, prevê expressamente o responsável.' },
       { texto: 'responsável quando assumir o tributo em contrato particular, ainda que contra a definição legal.', comentario: 'Incorreta. Salvo lei em contrário, convenções particulares não podem ser opostas à Fazenda para modificar o sujeito passivo (art. 123).' },
-      { texto: 'contribuinte, quando tem relação pessoal e direta com a situação que constitui o fato gerador, e responsável, quando, sem ser contribuinte, sua obrigação decorre de disposição expressa de lei.', correta: true, comentario: 'Correta. É a redação do art. 121, parágrafo único, I e II.' },
+      { texto: 'contribuinte, quando tem relação pessoal e direta com o fato gerador, e responsável, quando sua obrigação decorre de disposição expressa de lei.', correta: true, comentario: 'Correta. É a redação do art. 121, parágrafo único, I e II.' },
     ],
   },
   {

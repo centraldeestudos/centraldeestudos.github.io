@@ -31,7 +31,7 @@ export const QUESTOES_CONST02 = [
       { texto: 'mandado de segurança, porque há omissão de autoridade pública.', comentario: 'Incorreta. O mandado de segurança é residual: só cabe quando o direito NÃO é amparado por habeas corpus ou habeas data (CF, art. 5º, LXIX). Aqui existe um remédio específico.' },
       { texto: 'habeas corpus, porque a servidora está sendo impedida de exercer um direito.', comentario: 'Incorreta. O habeas corpus protege a liberdade de locomoção (ir, vir e permanecer), ameaçada por ilegalidade ou abuso de poder (art. 5º, LXVIII). Não é o caso.' },
       { texto: 'mandado de injunção, porque falta uma decisão do órgão.', comentario: 'Incorreta. O mandado de injunção supre a falta de NORMA regulamentadora que impede exercer um direito constitucional (art. 5º, LXXI). Falta de decisão em um pedido não é falta de norma.' },
-      { texto: 'habeas data, e a demora de mais de dez dias sem decisão serve como prova exigida pela lei.', correta: true, comentario: 'Correta. O habeas data assegura o conhecimento de informações relativas à pessoa do impetrante em registros de entidades governamentais (art. 5º, LXXII, a). A Lei 9.507/1997 (art. 8º, parágrafo único, I) exige prova da recusa ou do decurso de mais de dez dias sem decisão.' },
+      { texto: 'habeas data, porque já se passaram mais de dez dias sem decisão.', correta: true, comentario: 'Correta. O habeas data assegura o conhecimento de informações relativas à pessoa do impetrante em registros de entidades governamentais (art. 5º, LXXII, a). A Lei 9.507/1997 (art. 8º, parágrafo único, I) exige prova da recusa ou do decurso de mais de dez dias sem decisão.' },
       { texto: 'ação popular, porque o cadastro pertence ao patrimônio público.', comentario: 'Incorreta. A ação popular anula ato lesivo ao patrimônio público, à moralidade administrativa, ao meio ambiente ou ao patrimônio histórico e cultural (art. 5º, LXXIII). O interesse aqui é individual: dados da própria servidora.' },
     ],
   },
@@ -45,8 +45,8 @@ export const QUESTOES_CONST02 = [
     ],
     simples: 'Ação popular: o cidadão (eleitor) defende o que é de todos e, salvo má-fé, não paga custas.',
     alternativas: [
-      { texto: 'o morador só pode propor a ação se for advogado ou se tiver prejuízo pessoal com a venda.', comentario: 'Incorreta. A CF diz que “qualquer cidadão” é parte legítima. Não se exige prejuízo pessoal: o interesse protegido é coletivo.' },
-      { texto: 'o morador, se for cidadão, pode propor a ação para anular o ato e, salvo comprovada má-fé, fica isento de custas e do ônus da sucumbência.', correta: true, comentario: 'Correta. É a literalidade do art. 5º, LXXIII: qualquer cidadão pode propor ação popular para anular ato lesivo ao patrimônio público, ficando isento de custas e da sucumbência, salvo comprovada má-fé.' },
+      { texto: 'o morador só pode propor a ação se for advogado ou se demonstrar prejuízo pessoal com a venda.', comentario: 'Incorreta. A CF diz que “qualquer cidadão” é parte legítima. Não se exige prejuízo pessoal: o interesse protegido é coletivo.' },
+      { texto: 'o morador, se for cidadão, pode propor a ação e, salvo má-fé, fica isento de custas.', correta: true, comentario: 'Correta. Art. 5º, LXXIII: qualquer cidadão pode propor ação popular para anular ato lesivo ao patrimônio público, ficando isento de custas e do ônus da sucumbência, salvo comprovada má-fé.' },
       { texto: 'o remédio adequado é o mandado de segurança coletivo, proposto por qualquer morador.', comentario: 'Incorreta. O mandado de segurança coletivo só pode ser impetrado por partido político com representação no Congresso Nacional ou por organização sindical, entidade de classe ou associação em funcionamento há pelo menos um ano (art. 5º, LXX).' },
       { texto: 'a prova da cidadania é feita com o comprovante de residência no município.', comentario: 'Incorreta. A Lei 4.717/1965 (art. 1º, § 3º) diz que a cidadania se prova com o título eleitoral ou documento correspondente. Morar no município não basta.' },
       { texto: 'a ação popular serve apenas para proteger o meio ambiente.', comentario: 'Incorreta. O meio ambiente é um dos bens protegidos, ao lado do patrimônio público, da moralidade administrativa e do patrimônio histórico e cultural.' },
@@ -66,7 +66,7 @@ export const QUESTOES_CONST02 = [
       { texto: 'habeas data, pois o cidadão precisa ter acesso ao texto da lei.', comentario: 'Incorreta. O habeas data trata de informações sobre a própria pessoa em bancos de dados públicos, não de acesso a leis.' },
       { texto: 'habeas corpus, pois a omissão do legislador restringe a liberdade.', comentario: 'Incorreta. O habeas corpus é só para a liberdade de locomoção. “Liberdade” em sentido amplo não basta.' },
       { texto: 'ação popular, pois a omissão do legislador fere a moralidade administrativa.', comentario: 'Incorreta. A ação popular busca ANULAR um ato lesivo. Aqui não há ato a anular, e sim uma norma que falta.' },
-      { texto: 'mandado de injunção, que pode ser usado também quando a regulamentação existe mas é insuficiente.', correta: true, comentario: 'Correta. O art. 5º, LXXI prevê o mandado de injunção para a falta de norma regulamentadora. A Lei 13.300/2016 (art. 2º) admite a falta total ou parcial, considerando parcial a regulamentação insuficiente.' },
+      { texto: 'mandado de injunção, pois falta norma regulamentadora do direito.', correta: true, comentario: 'Correta. O art. 5º, LXXI prevê o mandado de injunção para a falta de norma regulamentadora. A Lei 13.300/2016 (art. 2º) admite a falta total ou parcial, considerando parcial a regulamentação insuficiente.' },
     ],
   },
 ];
