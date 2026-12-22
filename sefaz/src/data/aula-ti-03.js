@@ -28,7 +28,7 @@ export const QUESTOES_TI03 = [
       { texto: 'APO (Alinhar, Planejar e Organizar), porque trata da estratégia de TI.', comentario: 'Incorreta. APO trata de estratégia e organização, mas é domínio de GESTÃO. Quem planeja a estratégia é a gestão; a governança avalia, dirige e monitora.' },
       { texto: 'MEA (Monitorar, Avaliar e Medir), porque avaliar e monitorar são tarefas de governança.', comentario: 'Incorreta. É a pegadinha clássica: os verbos parecem de governança, mas MEA é domínio de GESTÃO. Ele monitora o desempenho e a conformidade da TI em relação a metas e controles internos e a requisitos externos.' },
       { texto: 'DSS (Entregar, Servir e Suportar), porque garante o funcionamento dos serviços.', comentario: 'Incorreta. DSS é gestão operacional: entrega e suporte dos serviços de I&T, incluindo segurança.' },
-      { texto: 'EDM (Avaliar, Dirigir e Monitorar), no qual o órgão de governança avalia opções estratégicas, dirige a alta gestão e monitora o alcance da estratégia.', correta: true, comentario: 'Correta. Os objetivos de governança estão no domínio EDM. Os de gestão estão em APO, BAI, DSS e MEA (ISACA).' },
+      { texto: 'EDM (Avaliar, Dirigir e Monitorar), porque define a direção e acompanha o alcance da estratégia.', correta: true, comentario: 'Correta. Os objetivos de governança estão no domínio EDM. Os de gestão estão em APO, BAI, DSS e MEA (ISACA).' },
       { texto: 'BAI (Construir, Adquirir e Implementar), porque decide quais soluções serão adquiridas.', comentario: 'Incorreta. BAI é gestão: define, adquire e implementa soluções e as integra aos processos de negócio.' },
     ],
   },
@@ -61,7 +61,7 @@ export const QUESTOES_TI03 = [
     alternativas: [
       { texto: 'Mantém os 37 processos do COBIT 5, apenas com nomes atualizados.', comentario: 'Incorreta. Os processos passaram de 37 para 40 objetivos de governança e de gestão.' },
       { texto: 'O domínio MEA reúne os objetivos de governança, ao lado do EDM.', comentario: 'Incorreta. Só o EDM é de governança. MEA é um dos quatro domínios de gestão.' },
-      { texto: 'Os antigos habilitadores do COBIT 5 passaram a se chamar componentes, como processos, estruturas organizacionais, informação, pessoas, cultura, políticas e serviços.', correta: true, comentario: 'Correta. O termo “componentes de governança” substitui os habilitadores. São 7: processos; estruturas organizacionais; fluxos e itens de informação; pessoas, habilidades e competências; cultura, ética e comportamento; políticas e procedimentos; serviços, infraestrutura e aplicações (ISACA).' },
+      { texto: 'Os antigos habilitadores do COBIT 5 passaram a se chamar componentes do sistema de governança.', correta: true, comentario: 'Correta. O termo “componentes de governança” substitui os habilitadores. São 7: processos; estruturas organizacionais; fluxos e itens de informação; pessoas, habilidades e competências; cultura, ética e comportamento; políticas e procedimentos; serviços, infraestrutura e aplicações (ISACA).' },
       { texto: 'Cada objetivo de gestão se relaciona a vários processos, por isso há mais processos do que objetivos.', comentario: 'Incorreta. Cada objetivo se relaciona sempre a um processo; o Core Model tem 40 objetivos e 40 processos.' },
       { texto: 'É um framework para organizar todos os processos de negócio da empresa.', comentario: 'Incorreta. O COBIT não organiza processos de negócio nem governa todas as tecnologias específicas; ele foca nos componentes de I&T para governar e gerir a informação.' },
     ],

@@ -28,7 +28,7 @@ export const QUESTOES_TI12 = [
     alternativas: [
       { texto: 'roll-up, porque os dados foram reorganizados por período.', comentario: 'Incorreta. Roll-up é o caminho inverso: sobe na hierarquia e agrega (de mês para trimestre), mostrando menos detalhe.' },
       { texto: 'slice, porque o tempo foi fixado em um único valor.', comentario: 'Incorreta. Nenhum valor foi fixado: o analista continua vendo todos os períodos, só que mais detalhados.' },
-      { texto: 'drill-down, pois desceu na hierarquia da dimensão tempo, de dados menos detalhados para mais detalhados.', correta: true, comentario: 'Correta. Drill-down converte dados menos detalhados em mais detalhados, descendo na hierarquia de conceitos. O exemplo da IBM é justamente passar do trimestre para o mês.' },
+      { texto: 'drill-down, porque desceu na hierarquia da dimensão tempo.', correta: true, comentario: 'Correta. Drill-down converte dados menos detalhados em mais detalhados, descendo na hierarquia de conceitos. O exemplo da IBM é justamente passar do trimestre para o mês.' },
       { texto: 'pivot, porque a visão do cubo foi girada.', comentario: 'Incorreta. Pivot troca os eixos (o que estava nas linhas vai para as colunas). Aqui o nível de detalhe mudou, não a posição dos eixos.' },
       { texto: 'dice, porque foi selecionado um subcubo com vários meses.', comentario: 'Incorreta. Dice filtra um subconjunto de valores, em uma faixa ou em várias dimensões. Aqui nada foi filtrado: todo o período continua na tela, só que mais detalhado.' },
     ],
@@ -43,7 +43,7 @@ export const QUESTOES_TI12 = [
     ],
     simples: 'Fixar um valor de uma dimensão e “cortar uma fatia” do cubo = slice.',
     alternativas: [
-      { texto: 'slice, que seleciona um valor em uma dimensão e gera um subcubo com uma dimensão a menos.', correta: true, comentario: 'Correta. O slice faz uma seleção em uma dimensão e reduz a dimensionalidade do cubo (Drexel). Fixando Tributo = IPVA, sobra a grade Tempo × Região.' },
+      { texto: 'slice, que seleciona um valor em uma dimensão do cubo.', correta: true, comentario: 'Correta. O slice faz uma seleção em uma dimensão e reduz a dimensionalidade do cubo (Drexel). Fixando Tributo = IPVA, sobra a grade Tempo × Região.' },
       { texto: 'drill-across, que combina dois cubos com dimensões comuns.', comentario: 'Incorreta. Drill-across acessa mais de uma tabela de fatos ligadas por dimensões comuns. Aqui existe um único cubo.' },
       { texto: 'roll-up, que remove o tributo somando os seus valores.', comentario: 'Incorreta. Roll-up agregaria todos os tributos (IPVA + ICMS). Aqui só o IPVA foi mantido, os outros foram descartados.' },
       { texto: 'pivot, que troca o tributo de lugar com a região.', comentario: 'Incorreta. Pivot só gira os eixos e não descarta valores.' },

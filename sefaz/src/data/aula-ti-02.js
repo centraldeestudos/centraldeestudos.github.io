@@ -41,11 +41,11 @@ export const QUESTOES_TI02 = [
     ],
     simples: 'AND: divide para todos sem perguntar e, na junção, espera todos chegarem.',
     alternativas: [
-      { texto: 'avalia as condições de cada saída e ativa só as verdadeiras.', comentario: 'Incorreta. Isso descreve o gateway inclusivo. O paralelo não verifica condições.' },
+      { texto: 'avalia as condições de cada saída, ativa só as verdadeiras e na junção espera as ativadas.', comentario: 'Incorreta. Isso descreve o gateway inclusivo. O paralelo não verifica condições.' },
       { texto: 'na junção, segue adiante assim que chega a primeira ficha, sem esperar as demais.', comentario: 'Incorreta. Esse é o comportamento de passagem do exclusivo. O paralelo espera todos os fluxos de entrada.' },
       { texto: 'tem como marcador um “X” dentro do losango.', comentario: 'Incorreta. O “X” é o marcador do exclusivo (opcional). O paralelo usa obrigatoriamente o sinal de mais (“+”).' },
       { texto: 'só pode ser usado para dividir o fluxo, nunca para juntá-lo.', comentario: 'Incorreta. A especificação diz que o paralelo serve para criar E para sincronizar (combinar) fluxos paralelos.' },
-      { texto: 'cria caminhos paralelos sem verificar condições, enviando uma ficha a cada saída, e na junção espera todos os fluxos de entrada antes de seguir.', correta: true, comentario: 'Correta. Seção 10.6.4: o gateway paralelo cria caminhos paralelos sem verificar condições, cada fluxo de saída recebe uma ficha, e, para os fluxos de entrada, ele espera todos antes de disparar a saída.' },
+      { texto: 'envia uma ficha a cada saída, sem verificar condições, e na junção espera todos os fluxos.', correta: true, comentario: 'Correta. Seção 10.6.4: o gateway paralelo cria caminhos paralelos sem verificar condições, cada fluxo de saída recebe uma ficha, e, para os fluxos de entrada, ele espera todos antes de disparar a saída.' },
     ],
   },
   {

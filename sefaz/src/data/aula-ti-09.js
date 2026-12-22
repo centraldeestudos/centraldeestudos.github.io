@@ -45,7 +45,7 @@ export const QUESTOES_TI09 = [
       { texto: 'garante a confidencialidade do documento, impedindo que terceiros o leiam.', comentario: 'Incorreta. A assinatura comprova autenticidade e integridade. O documento continua legível; para sigilo, é preciso cifrar.' },
       { texto: 'é gerada com a chave pública do signatário, para que todos possam conferi-la.', comentario: 'Incorreta. A chave pública é de todos. Se ela gerasse a assinatura, qualquer um poderia “assinar” em nome do dono.' },
       { texto: 'é aplicada sempre sobre o documento inteiro, pois o hash não tem relação com a assinatura.', comentario: 'Incorreta. Para ganhar velocidade, a codificação é feita sobre o hash do documento, que tem tamanho fixo e pequeno (Cartilha, 9.3).' },
-      { texto: 'comprova autenticidade e integridade: é gerada com a chave privada do signatário e verificada com a chave pública dele.', correta: true, comentario: 'Correta. Como só o dono conhece a chave privada, algo codificado com ela só pode ter vindo dele. A verificação usa a chave pública correspondente (Cartilha, 9.3).' },
+      { texto: 'comprova autenticidade e integridade, pois é gerada com a chave privada do signatário.', correta: true, comentario: 'Correta. Como só o dono conhece a chave privada, algo codificado com ela só pode ter vindo dele. A verificação usa a chave pública correspondente (Cartilha, 9.3).' },
       { texto: 'dispensa certificado digital, porque a chave pública sozinha já prova quem é o dono.', comentario: 'Incorreta. Um impostor pode divulgar uma chave pública falsa. O certificado digital, emitido por uma Autoridade Certificadora, associa a chave pública ao dono (Cartilha, 9.4).' },
     ],
   },
