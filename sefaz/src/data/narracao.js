@@ -133,8 +133,8 @@ export const NARRACAO = {
   "d": 81.2
  },
  "const-03-politicos-melhor": {
-  "h": "dc482ca8",
-  "d": 116.4
+  "h": "b2744c7a",
+  "d": 121.9
  },
  "const-03-politicos-prova": {
   "h": "6de3a415",
@@ -181,12 +181,12 @@ export const NARRACAO = {
   "d": 66.1
  },
  "const-07-seguranca-melhor": {
-  "h": "18c19352",
-  "d": 84.7
+  "h": "b417dd65",
+  "d": 116.1
  },
  "const-07-seguranca-prova": {
-  "h": "59e6f69",
-  "d": 31.9
+  "h": "7a7959a9",
+  "d": 38.1
  },
  "const-07-seguranca-zero": {
   "h": "135161d6",

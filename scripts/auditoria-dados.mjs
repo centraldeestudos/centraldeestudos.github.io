@@ -39,6 +39,8 @@ export const MUDANCAS_NORMAS = [
   ['IGUAL', 'Lei 15.384/2026', 'Inclui a violência vicária (art. 7º, VI) na Lei Maria da Penha.', 'igual-07'],
   ['IGUAL', 'Lei 13.341/2016 e estrutura federal atual', 'A lei extinguiu o ministério que reunia mulheres, igualdade racial, juventude e direitos humanos. A estrutura federal vigente hoje não foi conferida.', 'igual-10'],
   ['CONST', 'EC 111/2021 (art. 82)', 'O mandato presidencial passa a começar em 5 de janeiro. Conferir a regra de transição e a data de vigência.', 'const-06'],
+  ['CONST', 'EC 138/2025 (art. 37, XVI, “b”)', 'Um cargo de professor acumula com outro de qualquer natureza; antes, só com técnico ou científico.', 'const-05'],
+  ['CONST', 'EC 142/2026 (arts. 15, 22 a 24, 144, 144-A e 144-B)', 'Em vigor desde 03/12/2026. Sai a polícia ferroviária federal, entram as polícias municipais, a PRF passa a cuidar de rodovias, ferrovias e hidrovias federais, e a prisão provisória entra no art. 15. Se o edital seguir o texto anterior, estas questões voltam à redação antiga.', 'const-03, const-07'],
   ['TI', 'NIST — SHA-1', 'Aposentadoria do SHA-1 registrada na aula de criptografia.', 'ti-09'],
 ];
 
