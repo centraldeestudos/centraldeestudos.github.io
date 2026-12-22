@@ -26,7 +26,7 @@ export const QUESTOES_PORT05 = [
     simples: 'Troque a palavra feminina por uma masculina: se aparecer “ao”, há crase.',
     alternativas: [
       { texto: 'Ela passou a tarde à ler o relatório.', comentario: 'Incorreta. Antes de verbo no infinitivo (“ler”) não há artigo, então não há crase: “a ler”.' },
-      { texto: 'O fiscal dirigiu-se à uma contribuinte.', comentario: 'Incorreta. “Uma” é artigo indefinido e não se junta ao artigo “a”: “dirigiu-se a uma contribuinte”.' },
+      { texto: 'O fiscal dirigiu-se à uma contribuinte do setor.', comentario: 'Incorreta. “Uma” é artigo indefinido e não se junta ao artigo “a”: “dirigiu-se a uma contribuinte”.' },
       { texto: 'Os documentos foram entregues à diretora do setor.', correta: true, comentario: 'Correta. “Entregar” pede a preposição “a”, e “diretora” aceita o artigo “a”. Teste: “entregues ao diretor”. Como aparece “ao”, no feminino é “à”.' },
       { texto: 'A multa será paga à prazo.', comentario: 'Incorreta. “Prazo” é palavra masculina; antes dela não existe artigo “a”. O certo é “a prazo”.' },
       { texto: 'O auditor fez a pergunta à todos.', comentario: 'Incorreta. “Todos” é masculino e indefinido: não aceita o artigo “a”. O certo é “a todos”.' },
