@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { AULAS } from '../sefaz/src/data/aulas.js';
 import { ANIM } from '../sefaz/src/data/animacoes-turma.js';
-import { AULAS_COM_CENA, cenaDaAula } from '../sefaz/src/data/videos.js';
+import { AULAS_COM_CENA, EM_PREPARO, cenaDaAula } from '../sefaz/src/data/videos.js';
 import { prepararLinha, perguntaNoCaminho, IDS_DO_PLAYER } from '../sefaz/src/logic/videoaula.js';
 
 const palco = () => { const els = {}; const $ = (id) => (els[id] ??= { style: {}, classList: { toggle() {} } }); return $; };
 
 test('videoaulas: aula, voz e personagens existem, e a cena monta em todos os instantes', async () => {
-  for (const id of AULAS_COM_CENA) {
-    const { CENA } = await cenaDaAula(id)();
+  for (const id of [...AULAS_COM_CENA, ...Object.keys(EM_PREPARO)]) {
+    const { CENA } = await (cenaDaAula(id) || EM_PREPARO[id])();
     assert.ok(AULAS.some((a) => a.id === id && id === CENA.aula), id);
     assert.ok(existsSync(new URL(`../sefaz/${CENA.voz}`, import.meta.url)), `${id}: voz`);
     for (const c of CENA.personagens) assert.ok(ANIM[c.id]?.falar && ANIM[c.id]?.pensar, c.id);

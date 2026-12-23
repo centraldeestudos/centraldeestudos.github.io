@@ -1,0 +1,16 @@
+{
+ "motor": "edge",
+ "edge": {
+  "beto": { "voice": "pt-BR-AntonioNeural", "rate": "+4%" },
+  "lara": { "voice": "pt-BR-ThalitaMultilingualNeural", "rate": "+4%" },
+  "davi": { "voice": "pt-BR-AntonioNeural", "rate": "+4%", "pitch": "-8Hz" },
+  "maya": { "voice": "pt-BR-FranciscaNeural", "rate": "+4%" }
+ },
+ "elevenlabs": {
+  "modelo": "eleven_v3",
+  "beto": "",
+  "lara": "",
+  "davi": "",
+  "maya": ""
+ }
+}

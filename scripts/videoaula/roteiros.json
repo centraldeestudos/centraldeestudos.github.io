@@ -1,0 +1,736 @@
+{
+ "cont-01-fundamentos": {
+  "materia": "Contabilidade",
+  "titulo": "Para que serve",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Contabilidade é só fazer conta, né?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Não! Ela registra, organiza e informa tudo o que muda o patrimônio."
+   },
+   {
+    "id": "obj",
+    "quem": "davi",
+    "texto": "O objeto dela é o patrimônio. O objetivo é dar informação útil para decidir.",
+    "depois": 0.5
+   },
+   {
+    "id": "quem",
+    "quem": "maya",
+    "texto": "E quem usa essa informação?"
+   },
+   {
+    "id": "usa",
+    "quem": "davi",
+    "texto": "Na empresa, principalmente investidores e credores. No setor público, o cidadão cobra a prestação de contas.",
+    "depois": 0.5
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "Um banco olha os números antes de emprestar. Esse uso está entre os objetivos?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Sim! O banco é um credor e usa a informação para decidir.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. O sócio pagou a academia dele com dinheiro da empresa. Isso é despesa da empresa?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Não! O patrimônio do sócio é separado. Isso é uma retirada dele.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "cont-02-patrimonio": {
+  "materia": "Contabilidade",
+  "titulo": "Patrimônio",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, patrimônio é só o que a empresa tem de bom?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Na Contabilidade, não! Patrimônio junta bens, direitos e também obrigações."
+   },
+   {
+    "id": "ativo",
+    "quem": "beto",
+    "texto": "Bens e direitos formam o ativo. Caixa, estoque e valores a receber ficam aqui."
+   },
+   {
+    "id": "passivo",
+    "quem": "beto",
+    "texto": "As obrigações formam o passivo. São as dívidas, como fornecedores e empréstimos.",
+    "depois": 0.5
+   },
+   {
+    "id": "sobra",
+    "quem": "lara",
+    "texto": "E o que sobra é de quem?"
+   },
+   {
+    "id": "pl",
+    "quem": "beto",
+    "texto": "Dos donos! Ativo menos passivo é o patrimônio líquido.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "Se a empresa tem cem mil de ativo e sessenta mil de passivo?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "Faça a conta. Qual é o patrimônio líquido?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Quarenta mil! É cem menos sessenta. O erro comum é somar os dois.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. Se o passivo for maior que o ativo, qual é o nome da situação?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Passivo a descoberto! O ativo não cobre as dívidas, e o patrimônio líquido fica negativo.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "cont-03-fatos": {
+  "materia": "Contabilidade",
+  "titulo": "Fatos contábeis",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Comprar móveis à vista é uma despesa, né?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Não! Saiu dinheiro, mas entraram móveis do mesmo valor. O patrimônio líquido não mudou."
+   },
+   {
+    "id": "perm",
+    "quem": "davi",
+    "texto": "Esse é o fato permutativo: só troca uma coisa por outra."
+   },
+   {
+    "id": "mod",
+    "quem": "davi",
+    "texto": "No modificativo, o patrimônio líquido muda. Receita aumenta, despesa diminui."
+   },
+   {
+    "id": "misto",
+    "quem": "davi",
+    "texto": "E o misto faz as duas coisas: troca e muda ao mesmo tempo.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "E comprar mercadoria a prazo?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "Entra estoque e entra uma dívida igual. Que fato é esse?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Permutativo! Ativo e passivo sobem juntos, e o patrimônio líquido fica igual.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. A empresa pagou uma dívida de mil reais e ganhou cinquenta de desconto. Qual é o fato?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Misto aumentativo! Ela trocou caixa por dívida, e o desconto virou receita.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "cont-04-contas": {
+  "materia": "Contabilidade",
+  "titulo": "Débito e crédito",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, débito é dinheiro saindo e crédito é dinheiro entrando, né?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Na Contabilidade, não! E é aí que muita gente erra na prova."
+   },
+   {
+    "id": "esq",
+    "quem": "beto",
+    "texto": "Toda conta tem dois lados. Débito é só o lado esquerdo."
+   },
+   {
+    "id": "dir",
+    "quem": "beto",
+    "texto": "Crédito é só o lado direito. Nenhum é bom, nem ruim.",
+    "depois": 0.6
+   },
+   {
+    "id": "qual",
+    "quem": "lara",
+    "texto": "Então, qual deles aumenta a conta?"
+   },
+   {
+    "id": "ade",
+    "quem": "beto",
+    "texto": "Depende da conta. Ativo e despesa aumentam com débito."
+   },
+   {
+    "id": "resto",
+    "quem": "beto",
+    "texto": "Passivo, patrimônio líquido e receita aumentam com crédito.",
+    "depois": 0.6
+   },
+   {
+    "id": "mesa",
+    "quem": "lara",
+    "texto": "E se a empresa compra uma mesa de mil reais, à vista?"
+   },
+   {
+    "id": "entra",
+    "quem": "beto",
+    "texto": "O que entra, debita. Entrou a mesa: débito em Móveis."
+   },
+   {
+    "id": "vem",
+    "quem": "beto",
+    "texto": "De onde vem, credita. O dinheiro veio do caixa: crédito em Caixa."
+   },
+   {
+    "id": "fecha",
+    "quem": "beto",
+    "texto": "Mil de um lado, mil do outro. Sempre fecha!",
+    "depois": 0.6
+   },
+   {
+    "id": "quiz",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. Depreciação acumulada fica no ativo. O saldo dela é devedor ou credor?",
+    "depois": 3.6
+   },
+   {
+    "id": "resp",
+    "quem": "beto",
+    "texto": "Credor! Ela é uma conta retificadora: fica no ativo, mas com o saldo contrário."
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "cont-05-escrituracao": {
+  "materia": "Contabilidade",
+  "titulo": "Competência e caixa",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, a despesa só existe quando eu pago, né?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Esse é o regime de caixa. A Lei das Sociedades por Ações manda usar o de competência."
+   },
+   {
+    "id": "comp",
+    "quem": "beto",
+    "texto": "Na competência, vale o mês em que o fato acontece. No caixa, vale o mês do dinheiro.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "O aluguel de dezembro foi pago só em janeiro. E agora?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "Pela competência, em que mês entra a despesa?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Dezembro! Foi nesse mês que a empresa usou o imóvel.",
+    "depois": 0.5
+   },
+   {
+    "id": "seg",
+    "quem": "lara",
+    "texto": "E o seguro do ano todo, pago de uma vez?"
+   },
+   {
+    "id": "seg2",
+    "quem": "beto",
+    "texto": "Pagou doze mil em janeiro. Primeiro, isso vira ativo: seguros a apropriar."
+   },
+   {
+    "id": "seg3",
+    "quem": "beto",
+    "texto": "Depois, todo mês, uma parte vira despesa.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. Qual é a despesa de janeiro?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Mil reais! É doze mil dividido por doze meses. O resto continua no ativo.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "cont-06-operacoes": {
+  "materia": "Contabilidade",
+  "titulo": "Depreciação e custo",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "A máquina vai ficando velha. Isso aparece na Contabilidade?"
+   },
+   {
+    "id": "dep",
+    "quem": "davi",
+    "texto": "Aparece! É a depreciação: o valor do bem vira despesa aos poucos."
+   },
+   {
+    "id": "conta",
+    "quem": "davi",
+    "texto": "Pegue o custo, tire o valor residual e divida pela vida útil.",
+    "depois": 0.4
+   },
+   {
+    "id": "res",
+    "quem": "maya",
+    "texto": "Valor residual é quanto ela ainda vale no fim, né?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "Isso! Custou cinquenta mil, o residual é dez mil, e a vida útil é de cinco anos. Quanto é por ano?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Oito mil! Cinquenta menos dez dá quarenta. Quarenta dividido por cinco dá oito.",
+    "depois": 0.5
+   },
+   {
+    "id": "cmv",
+    "quem": "maya",
+    "texto": "E o custo do que a loja vendeu?"
+   },
+   {
+    "id": "cmv2",
+    "quem": "davi",
+    "texto": "Some o estoque inicial com as compras e tire o estoque final.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. Estoque inicial, dez mil. Compras, cinquenta mil. Estoque final, quinze mil. Qual é o custo?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Quarenta e cinco mil! Quem marca cinquenta olhou só as compras.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "cont-07-balancete": {
+  "materia": "Contabilidade",
+  "titulo": "Balancete",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, se o balancete fechou, está tudo certo?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Não! O balancete só mostra se os débitos são iguais aos créditos."
+   },
+   {
+    "id": "lista",
+    "quem": "beto",
+    "texto": "Ele lista as contas em duas colunas: saldo devedor e saldo credor."
+   },
+   {
+    "id": "dev",
+    "quem": "beto",
+    "texto": "Caixa, estoque e despesas ficam no lado devedor."
+   },
+   {
+    "id": "cre",
+    "quem": "beto",
+    "texto": "Fornecedores, capital e receitas ficam no credor. Na soma, os dois lados empatam.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "E se eu lançar quinhentos reais de energia na conta de aluguel?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "O valor está certo, mas a conta está errada. O balancete acusa esse erro?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Não acusa! As somas continuam iguais, e o erro fica escondido.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. A pessoa lançou o débito e esqueceu o crédito. O balancete fecha?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Não fecha! Um lado ficou maior que o outro. Esse erro ele mostra.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "cont-08-balanco": {
+  "materia": "Contabilidade",
+  "titulo": "Balanço patrimonial",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "No balanço, vem primeiro o que vale mais, né?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Não! O ativo segue a liquidez. Primeiro vem o que vira dinheiro mais rápido."
+   },
+   {
+    "id": "circ",
+    "quem": "davi",
+    "texto": "Caixa, contas a receber no curto prazo e estoque ficam no ativo circulante."
+   },
+   {
+    "id": "nc",
+    "quem": "davi",
+    "texto": "Investimentos, máquinas e marcas ficam no ativo não circulante."
+   },
+   {
+    "id": "pass",
+    "quem": "davi",
+    "texto": "Do outro lado, vêm o passivo circulante, o não circulante e o patrimônio líquido.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "E um empréstimo que vence daqui a trinta meses?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "Ele passa do fim do próximo exercício. Onde fica?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "No passivo não circulante! O circulante é para o que vence até o fim do exercício seguinte.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. Um terreno guardado só para valorizar é imobilizado ou investimento?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Investimento! No imobilizado, só entra o bem usado na atividade da empresa.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "cont-09-dre": {
+  "materia": "Contabilidade",
+  "titulo": "Resultado: a DRE",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, vendi quinhentos mil. Esse é o meu lucro?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Ainda não! A demonstração do resultado vai tirando uma coisa de cada vez."
+   },
+   {
+    "id": "liq",
+    "quem": "beto",
+    "texto": "Da receita bruta, tire as deduções, como devoluções e impostos sobre vendas. Sobra a receita líquida."
+   },
+   {
+    "id": "bruto",
+    "quem": "beto",
+    "texto": "Tire o custo do que foi vendido. Sobra o lucro bruto."
+   },
+   {
+    "id": "oper",
+    "quem": "beto",
+    "texto": "Tire as despesas operacionais. Sobra o resultado operacional.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "Posso fazer a conta?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "Receita bruta, quinhentos mil. Deduções, cinquenta mil. Custo, duzentos mil. Qual é o lucro bruto?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Duzentos e cinquenta mil! Quem marca trezentos esqueceu as deduções.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. As participações vêm antes ou depois do imposto de renda?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Depois! Primeiro o imposto de renda, depois as participações, e só então o lucro líquido.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "cont-10-normas": {
+  "materia": "Contabilidade",
+  "titulo": "Normas contábeis",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, toda empresa faz as mesmas demonstrações?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Não! Para as sociedades por ações, a Lei seis mil quatrocentos e quatro diz quais são."
+   },
+   {
+    "id": "lista",
+    "quem": "beto",
+    "texto": "Balanço, lucros ou prejuízos acumulados, resultado e fluxos de caixa."
+   },
+   {
+    "id": "dva",
+    "quem": "beto",
+    "texto": "A demonstração do valor adicionado é só para a companhia aberta.",
+    "depois": 0.5
+   },
+   {
+    "id": "quem",
+    "quem": "lara",
+    "texto": "E quem escreve as outras regras?"
+   },
+   {
+    "id": "cpc",
+    "quem": "beto",
+    "texto": "No setor privado, os pronunciamentos do CPC. No setor público, as normas do Conselho Federal de Contabilidade.",
+    "depois": 0.5
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "Uma sociedade anônima fechada é obrigada a fazer a demonstração do valor adicionado?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Não! A lei só obriga a companhia aberta.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. Os sócios colocaram cinquenta mil na empresa. Isso é receita?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Não! É aporte de capital. Aumenta o patrimônio líquido, mas não passa pelo resultado.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ }
+}
