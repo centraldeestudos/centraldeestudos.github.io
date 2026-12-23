@@ -9,3 +9,10 @@ export const VIDEOS = {
 
 export const ID_YOUTUBE = /^[A-Za-z0-9_-]{11}$/;
 export function videoDaAula(id) { const v = VIDEOS[id]; return v && ID_YOUTUBE.test(v.youtube) ? v : null; }
+
+// Videoaulas interativas, desenhadas pelo app (motor em logic/videoaula.js). Uma linha por aula pronta.
+const CENAS = {
+  'cont-04-contas': () => import('../videoaulas/cont-04-contas.js'),
+};
+export const AULAS_COM_CENA = Object.keys(CENAS);
+export const cenaDaAula = (id) => CENAS[id] || null;
