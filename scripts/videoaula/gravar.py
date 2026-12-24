@@ -8,12 +8,14 @@ ElevenLabs: a chave fica só nas Chaves do Mac (item "elevenlabs-central") ou na
 Cada fala fica guardada em videos/falas/ (fora do git): fala que não mudou não é gravada nem cobrada de novo.
 --conta mostra quantos caracteres seriam gravados, sem gastar nada.
 """
-import asyncio, base64, hashlib, json, os, subprocess, sys, urllib.request
+import asyncio, base64, hashlib, json, os, subprocess, sys, urllib.error, urllib.request
 
 PAUSA, INICIO, FINAL = 0.28, 0.35, 2.6
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.dirname(os.path.dirname(AQUI))
 CACHE = os.path.join(RAIZ, 'videos', 'falas'); APP = os.path.join(RAIZ, 'sefaz')
 VOZES = json.load(open(os.path.join(AQUI, 'vozes.json'), encoding='utf-8')); MOTOR = next((a[8:] for a in sys.argv[1:] if a.startswith('--motor=')), VOZES['motor'])
+
+GASTO = []  # (letras, créditos cobrados) de cada fala gravada no ElevenLabs
 
 
 def chave_eleven():
@@ -57,7 +59,10 @@ def eleven(voz, texto, mp3):
     chave = chave_eleven()
     corpo = json.dumps({'text': texto, 'model_id': VOZES[MOTOR]['modelo'], 'language_code': 'pt'}).encode()
     pedido = urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{voz}/with-timestamps', corpo, {'xi-api-key': chave, 'Content-Type': 'application/json'})
-    r = json.load(urllib.request.urlopen(pedido, timeout=120))
+    try: resposta = urllib.request.urlopen(pedido, timeout=120)
+    except urllib.error.HTTPError as e: sys.exit(f'ElevenLabs respondeu {e.code}: {e.read().decode()[:400]}')
+    GASTO.append((len(texto), resposta.headers.get('character-cost')))
+    r = json.load(resposta)
     open(mp3, 'wb').write(base64.b64decode(r['audio_base64']))
     return palavras_dos_caracteres(texto, r['alignment'])
 
@@ -100,5 +105,6 @@ async def main():
     os.makedirs(os.path.join(APP, 'src', 'videoaulas', 'linha'), exist_ok=True)
     vez = asyncio.Semaphore(4 if MOTOR == 'edge' else 2)
     for i in ids: await gravar(i, roteiros[i], vez)
+    if GASTO: print(f'ElevenLabs: {len(GASTO)} falas, {sum(n for n, _ in GASTO)} letras, {sum(int(c or 0) for _, c in GASTO)} créditos informados')
 
 if __name__ == '__main__': asyncio.run(main())
