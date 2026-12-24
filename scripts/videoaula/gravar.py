@@ -2,7 +2,9 @@
 
 Uso:  python scripts/videoaula/gravar.py [id da aula ...]     (sem ids: todas as aulas de roteiros.json)
 Vozes: scripts/videoaula/vozes.json. "motor" escolhe entre "edge" (grátis) e "elevenlabs".
-ElevenLabs: preencha o código das 4 vozes em vozes.json e deixe a chave só na variável ELEVENLABS_API_KEY.
+ElevenLabs: a chave fica só nas Chaves do Mac (item "elevenlabs-central") ou na variável ELEVENLABS_API_KEY. Para guardar:
+  security add-generic-password -U -a "$USER" -s elevenlabs-central -w
+--motor=elevenlabs usa esse motor só nesta gravação, sem mudar vozes.json.
 Cada fala fica guardada em videos/falas/ (fora do git): fala que não mudou não é gravada nem cobrada de novo.
 --conta mostra quantos caracteres seriam gravados, sem gastar nada.
 """
@@ -11,7 +13,13 @@ import asyncio, base64, hashlib, json, os, subprocess, sys, urllib.request
 PAUSA, INICIO, FINAL = 0.28, 0.35, 2.6
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.dirname(os.path.dirname(AQUI))
 CACHE = os.path.join(RAIZ, 'videos', 'falas'); APP = os.path.join(RAIZ, 'sefaz')
-VOZES = json.load(open(os.path.join(AQUI, 'vozes.json'), encoding='utf-8')); MOTOR = VOZES['motor']
+VOZES = json.load(open(os.path.join(AQUI, 'vozes.json'), encoding='utf-8')); MOTOR = next((a[8:] for a in sys.argv[1:] if a.startswith('--motor=')), VOZES['motor'])
+
+
+def chave_eleven():
+    if os.environ.get('ELEVENLABS_API_KEY'): return os.environ['ELEVENLABS_API_KEY']
+    r = subprocess.run(['security', 'find-generic-password', '-s', 'elevenlabs-central', '-w'], capture_output=True, text=True)
+    return r.stdout.strip() or sys.exit('Falta a chave do ElevenLabs (veja o começo deste arquivo).')
 
 
 def base(quem, texto):
@@ -46,7 +54,7 @@ def palavras_dos_caracteres(texto, al):
 
 
 def eleven(voz, texto, mp3):
-    chave = os.environ.get('ELEVENLABS_API_KEY') or sys.exit('Falta a variável ELEVENLABS_API_KEY.')
+    chave = chave_eleven()
     corpo = json.dumps({'text': texto, 'model_id': VOZES[MOTOR]['modelo'], 'language_code': 'pt'}).encode()
     pedido = urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{voz}/with-timestamps', corpo, {'xi-api-key': chave, 'Content-Type': 'application/json'})
     r = json.load(urllib.request.urlopen(pedido, timeout=120))
