@@ -108,7 +108,8 @@ test('ofensiva: conta dias seguidos e não quebra antes do fim de hoje', () => {
   assert.equal(pl.ofensiva(S, '2026-12-05').dias, 0);
   S.tentativas.push(tent('a', '2026-12-02', true), tent('b', '2026-12-03', false), tent('c', '2026-12-04', true));
   assert.deepEqual(pl.ofensiva(S, '2026-12-05'), { dias: 3, estudouHoje: false }, 'ontem ainda mantém a ofensiva');
-  assert.equal(pl.ofensiva(S, '2026-12-06').dias, 0, 'um dia inteiro sem estudo zera');
+  assert.equal(pl.ofensiva(S, '2026-12-06').dias, 3, 'uma falta isolada usa o dia de folga');
+  assert.equal(pl.ofensiva(S, '2026-12-07').dias, 0, 'dois dias inteiros sem estudo recomeçam');
   S.sessoes.push({ data: '2026-12-05', minutos: 5 });
   assert.deepEqual(pl.ofensiva(S, '2026-12-05'), { dias: 4, estudouHoje: true });
   assert.equal(pl.maiorOfensiva(S), 4);
@@ -262,7 +263,7 @@ test('recomendação: explica o motivo e respeita pré-requisitos e revisões', 
 test('conquistas dependem de critérios registrados, nunca presumidos', () => {
   const S = st.estadoInicial();
   assert.ok(st.conquistas(S, '2026-12-01').every((c) => !c.ok));
-  assert.equal(st.conquistas(S).length, 12);
+  assert.equal(st.conquistas(S).length, 30);
   S.tentativas.push(tent('a', '2026-12-01', true));
   assert.deepEqual(st.conquistas(S, '2026-12-01').filter((c) => c.ok).map((c) => c.id), ['primeiro-passo']);
 });

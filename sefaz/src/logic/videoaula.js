@@ -52,7 +52,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #f0a020;outline-offse
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}`;
 const ICO = { toca: '<svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>', pausa: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>', tocaP: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>' };
 
-// Cria o vídeo dentro de `lugar`. opcoes: velocidade(), reduzido(), aoTocar(), aoResponder(certo), aoErro().
+// Cria o vídeo dentro de `lugar`. opcoes: velocidade(), reduzido(), aoTocar(), aoResponder(certo), aoTerminar(), aoErro().
 export function criarVideoaula(cena, opcoes = {}) {
   const el = document.createElement('div'); el.className = 'videoaula';
   const raiz = el.attachShadow({ mode: 'open' });
@@ -92,7 +92,7 @@ export function criarVideoaula(cena, opcoes = {}) {
     b.img.style.height = m ? `${m.e * 100}%` : '100%';
     b.img.style.transform = m ? `translate(${-m.cx * 100}%, ${m.b * 100}%)` : 'translateX(-50%)';
   }
-  let legAtual = null;
+  let legAtual = null; let assistido = 0; // segundos realmente tocados (pular para o fim não conta como visto)
   function legenda() {
     let bloco = null; let quem = '';
     if (!espera) for (const f of L.falas) f.blocos.forEach((b, i) => { if (t >= b[0].a - 0.05 && t < (f.blocos[i + 1]?.[0].a ?? f.fim + 0.25)) { bloco = b; quem = f.quem; } });
@@ -113,10 +113,10 @@ export function criarVideoaula(cena, opcoes = {}) {
   function passo() {
     if (!tocando) return;
     if (!el.isConnected) { api.pausar(); return; }
-    const antes = t; t = Math.min(L.total, audio.currentTime);
+    const antes = t; t = Math.min(L.total, audio.currentTime); assistido += Math.max(0, t - antes);
     const p = perguntaNoCaminho(perguntas, antes, t, resp);
     if (p) { t = p.para; espera = p; audio.pause(); estado(false); $('fala').textContent = p.texto; $(p.opcoes[0].el).focus({ preventScroll: true }); return; }
-    if (audio.ended || t >= L.total) { t = L.total; estado(false); return; }
+    if (audio.ended || t >= L.total) { t = L.total; estado(false); if (assistido >= L.total * 0.7) { assistido = 0; opcoes.aoTerminar?.(); } return; }
     pintar(); quadro = requestAnimationFrame(passo);
   }
   const ir = (s) => { t = lim(s, 0, L.total); audio.currentTime = t; if (espera && t < espera.para) espera = null; for (const p of perguntas) if (t < p.para) delete resp[p.id]; pintar(); };
