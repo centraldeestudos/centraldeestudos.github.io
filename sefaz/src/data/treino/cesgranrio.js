@@ -2,7 +2,7 @@
 // Estilo: situação curta, comando que completa a frase e cinco alternativas enxutas. Nenhuma é cópia de prova.
 import { criarTreino, AUTORIA_TREINO } from './base.js';
 
-const de = (disciplina, linhas) => { const t = criarTreino(disciplina); return linhas.map((l) => ({ ...t(...l), banca: 'Cesgranrio', autoria: { ...AUTORIA_TREINO, revisaoTecnica: 'Autor, 25/12/2026' } })); };
+const de = (disciplina, linhas) => { const t = criarTreino(disciplina); return linhas.map(([id, top, enun, simples, alts]) => ({ ...t(id, top, enun, simples, alts.map(([x, c], i) => [x, `${i ? 'Incorreta' : 'Correta'}. ${c}`])), banca: 'Cesgranrio', autoria: { ...AUTORIA_TREINO, revisaoTecnica: 'Autor, 25/12/2026' } })); };
 
 export const TREINO_CESGRANRIO = [
   ...de('PORT', [
