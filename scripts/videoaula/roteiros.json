@@ -2219,5 +2219,551 @@
     "texto": "Então treine essa aula na Central de Estudos."
    }
   ]
+ },
+ "const-01-direitos": {
+  "materia": "Direito Constitucional",
+  "titulo": "Polícia à noite",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, com ordem judicial, a polícia entra na casa à noite?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Não! A ordem judicial só abre a porta durante o dia."
+   },
+   {
+    "id": "exc",
+    "quem": "beto",
+    "texto": "A qualquer hora, só em três casos: flagrante, desastre ou para prestar socorro."
+   },
+   {
+    "id": "reu",
+    "quem": "beto",
+    "texto": "Reunião pacífica e sem armas não precisa de autorização. Basta avisar antes.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "E se o morador deixar entrar?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "Com o consentimento do morador, a polícia pode entrar à noite?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Pode! A proteção é dele, e ele abriu a porta.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. A tortura é um crime imprescritível?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Não! Ela é inafiançável, mas prescreve. O racismo é que não prescreve.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "const-02-remedios": {
+  "materia": "Direito Constitucional",
+  "titulo": "Qual ação usar?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, meus dados estão errados num cadastro público. Que ação eu uso?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Habeas data! Ele serve para conhecer ou corrigir os seus dados.",
+    "voz": "Ábeas dáta! Ele serve para conhecer ou corrigir os seus dados."
+   },
+   {
+    "id": "hc",
+    "quem": "davi",
+    "texto": "Prisão ilegal? Habeas corpus. Falta uma lei? Mandado de injunção.",
+    "voz": "Prisão ilegal? Ábeas córpus. Falta uma lei? Mandado de injunção."
+   },
+   {
+    "id": "pop",
+    "quem": "davi",
+    "texto": "Dano ao patrimônio público? Ação popular, que só o cidadão propõe."
+   },
+   {
+    "id": "ms",
+    "quem": "davi",
+    "texto": "Sobrou, e há prova em documentos? Mandado de segurança.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "Posso ir direto ao juiz?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "No habeas data, é preciso provar que o órgão recusou o pedido?",
+    "voz": "No ábeas dáta, é preciso provar que o órgão recusou o pedido?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "É preciso! Vale a recusa ou a demora em responder.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. Uma associação com seis meses pode pedir mandado de segurança coletivo?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Não pode! Ela precisa de um ano de funcionamento.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "const-03-politicos": {
+  "materia": "Direito Constitucional",
+  "titulo": "Nato ou naturalizado?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, um brasileiro naturalizado pode ser senador?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Pode! Só não pode ser presidente do Senado."
+   },
+   {
+    "id": "nato",
+    "quem": "beto",
+    "texto": "São só para natos: presidente e vice, os presidentes da Câmara e do Senado e ministro do Supremo."
+   },
+   {
+    "id": "nato2",
+    "quem": "beto",
+    "texto": "Também diplomata, oficial das Forças Armadas e ministro da Defesa."
+   },
+   {
+    "id": "voto",
+    "quem": "beto",
+    "texto": "O voto é facultativo aos dezesseis e dezessete anos, depois dos setenta e para analfabetos.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "Então todo mundo que vota pode se candidatar?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "O analfabeto pode votar. Ele pode ser eleito?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Não pode! Ele vota, mas é inelegível.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. A Constituição permite cassar direitos políticos?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Não permite! Só existe perda ou suspensão, nos casos do artigo quinze.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "const-04-estado": {
+  "materia": "Direito Constitucional",
+  "titulo": "Quem faz a lei?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, sem lei federal, o Estado pode legislar sobre meio ambiente?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Pode! Sem a norma geral da União, o Estado legisla por completo."
+   },
+   {
+    "id": "conc",
+    "quem": "davi",
+    "texto": "Competência concorrente é fazer leis: a União dá as normas gerais, e o Estado completa."
+   },
+   {
+    "id": "com",
+    "quem": "davi",
+    "texto": "Competência comum é agir: todos cuidam da saúde e do meio ambiente."
+   },
+   {
+    "id": "priv",
+    "quem": "davi",
+    "texto": "Já direito civil e direito penal são privativos da União.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "E se a lei federal chegar depois?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "A lei federal nova revoga a lei estadual contrária?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Não revoga! Só suspende a eficácia da parte contrária.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. Direito tributário é privativo da União?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Não é! É concorrente. O Estado também legisla.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "const-05-adm-publica": {
+  "materia": "Direito Constitucional",
+  "titulo": "Prazo do concurso",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, um concurso de dois anos pode ganhar mais três?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Não pode! Ele prorroga uma vez só, e pelo mesmo prazo."
+   },
+   {
+    "id": "val",
+    "quem": "beto",
+    "texto": "A validade é de até dois anos. Se foi de um ano, prorroga por mais um."
+   },
+   {
+    "id": "est",
+    "quem": "beto",
+    "texto": "A estabilidade vem depois de três anos de exercício, com avaliação especial de desempenho.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "E se o cargo do servidor estável for extinto?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "Em disponibilidade, ele recebe o valor integral ou proporcional?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Proporcional ao tempo de serviço, até ser aproveitado em outro cargo.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. O cartaz da obra pública pode ter a foto do prefeito?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Não pode! Publicidade oficial não serve para promoção pessoal.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "const-06-executivo": {
+  "materia": "Direito Constitucional",
+  "titulo": "Segundo turno",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, quarenta e oito por cento dos votos válidos elegem o presidente?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "No primeiro turno, não! É preciso mais da metade dos votos válidos."
+   },
+   {
+    "id": "bra",
+    "quem": "davi",
+    "texto": "Brancos e nulos ficam fora da conta. Sem maioria, os dois mais votados disputam o segundo turno."
+   },
+   {
+    "id": "fila",
+    "quem": "davi",
+    "texto": "Se faltarem o presidente e o vice, a fila é: Câmara, Senado e Supremo.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "E quem leva o crime ao juiz?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "Quem promove a ação penal pública: o delegado ou o Ministério Público?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "O Ministério Público! Essa função é privativa dele.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. O Ministério Público faz parte do Poder Judiciário?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Não faz! Ele é uma instituição permanente, essencial à Justiça.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "const-07-seguranca": {
+  "materia": "Direito Constitucional",
+  "titulo": "Quem investiga?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, quem investiga um furto é a Polícia Militar?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Não! Quem investiga é a Polícia Civil."
+   },
+   {
+    "id": "pm",
+    "quem": "beto",
+    "texto": "A Polícia Militar patrulha as ruas e preserva a ordem pública."
+   },
+   {
+    "id": "pen",
+    "quem": "beto",
+    "texto": "A Polícia Penal cuida da segurança dos presídios. Os bombeiros militares fazem a defesa civil.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "E a segurança é problema só do Estado?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "A Constituição diz que a segurança pública é responsabilidade só do Estado ou de todos?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "De todos! É dever do Estado, mas direito e responsabilidade de todos.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. A Polícia Civil apura crime militar?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Não apura! As infrações penais militares ficam de fora.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "const-08-ordem-social": {
+  "materia": "Direito Constitucional",
+  "titulo": "Nunca contribuiu?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, minha avó nunca contribuiu. Ela pode receber algum benefício?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Pode! A assistência social não exige contribuição."
+   },
+   {
+    "id": "tres",
+    "quem": "davi",
+    "texto": "São três partes. Saúde é para todos. Previdência, para quem contribui. Assistência, para quem precisa."
+   },
+   {
+    "id": "val",
+    "quem": "davi",
+    "texto": "O idoso e a pessoa com deficiência, sem meios de se manter, recebem um salário mínimo.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "E o ônibus de graça?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "Na Constituição, a gratuidade no ônibus urbano vale depois dos sessenta ou dos sessenta e cinco anos?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Dos sessenta e cinco! Está no artigo duzentos e trinta.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. A educação é dever só do Estado?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Não é! É dever do Estado e da família.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
  }
 }
