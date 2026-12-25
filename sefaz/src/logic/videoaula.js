@@ -80,15 +80,19 @@ export function criarVideoaula(cena, opcoes = {}) {
   const cenaPronta = cena.montar({ $, L, F: L.F, mostrar, resp });
   const perguntas = cenaPronta.perguntas;
 
-  // Personagens: parado = primeira pose; falando, pensando ou acenando = animação real, que recomeça a cada trecho.
+  // Personagens: falando ou acenando = animação real, que recomeça a cada trecho. Quem não fala ouve:
+  // vira-se para quem fala e olha para a câmera de vez em quando. Ninguém fica imóvel com a aula tocando.
   const bonecos = cena.personagens.map((c) => ({ ...c, img: raiz.querySelector(`[data-p="${c.id}"] img`), mov: null, trechos: [...L.falas.filter((f) => f.quem === c.id).map((f) => ({ m: 'falar', ini: f.ini, fim: f.fim })), ...(cenaPronta.gestos?.[c.id] || [])] }));
   function moverBoneco(b) {
-    const parado = opcoes.reduzido?.() || !(tocando || espera);
+    const A = ANIM[b.id] || {}; const parado = opcoes.reduzido?.() || !(tocando || espera);
     const x = parado ? null : espera ? { m: 'pensar', ini: -1 } : b.trechos.find((k) => t >= k.ini && t < k.fim + 0.15);
-    const chave = x ? `${x.m}${x.ini}` : 'parado';
+    let nome = parado ? 'parada' : x?.m || 'ouvir';
+    if (nome === 'falar' && A.dizer) nome = 'dizer';
+    if (nome === 'pensar' && A.refletir) nome = 'refletir';
+    const chave = nome === 'ouvir' || !x ? nome : `${nome}${x.ini}`; // ouvir é contínuo: não recomeça entre uma fala e outra
     if (b.mov === chave) return;
-    b.mov = chave; const m = x && ANIM[b.id]?.[x.m];
-    b.img.src = m ? `turma/anim/${b.id}-${x.m}.webp#${x.ini}` : `turma/${b.id}.webp`;
+    b.mov = chave; const m = A[nome];
+    b.img.src = m ? `turma/anim/${b.id}-${nome}.webp${x && nome !== 'ouvir' ? `#${x.ini}` : ''}` : `turma/${b.id}.webp`;
     b.img.style.height = m ? `${m.e * 100}%` : '100%';
     b.img.style.transform = m ? `translate(${-m.cx * 100}%, ${m.b * 100}%)` : 'translateX(-50%)';
   }

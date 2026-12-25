@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { proximoMovimento } from '../sefaz/src/logic/boneco.js';
+import { proximoMovimento, movimentosDe } from '../sefaz/src/logic/boneco.js';
 
 test('turma só usa movimentos reais: nada de poses paradas nem gestos feitos por código', () => {
   const js = readFileSync(new URL('../sefaz/src/logic/boneco.js', import.meta.url), 'utf8');
@@ -19,4 +19,9 @@ test('"Por que errei?" mantém as 5 causas detalhadas (opcional) junto da pergun
   assert.match(app, /function causaDetalheHTML\(t\)/);
   assert.match(app, /causaDetalheHTML\(t\)\}<\/div>`/);
   assert.match(app, /data-causa-t=/);
+});
+
+test('turma: gestos das videoaulas não aparecem no sorteio das outras telas', () => {
+  assert.deepEqual(movimentosDe('lara'), ['acenar', 'falar', 'pensar']);
+  assert.deepEqual(movimentosDe('beto'), ['acenar', 'falar', 'pensar']);
 });
