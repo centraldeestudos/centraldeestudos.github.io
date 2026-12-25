@@ -188,7 +188,7 @@ export const TREINO_CESGRANRIO = [
       ['de autorrealização', 'É o nível mais alto da pirâmide de Maslow, outra teoria.'],
       ['de expectativa', 'Expectativa é conceito da teoria de Vroom.'],
       ['de equidade', 'Equidade é conceito da teoria de Adams, sobre comparação de recompensas.']]],
-    ['tr-cesg-gest-02', 'GEST-05', 'Para identificar as possíveis causas do atraso no atendimento, uma equipe organiza as hipóteses em categorias como método, mão de obra, máquina e material. A ferramenta da qualidade utilizada é o', 'Tem forma de espinha de peixe.', [
+    ['tr-cesg-gest-02', 'GEST-05', 'Para identificar as possíveis causas do atraso no atendimento, uma equipe organiza as hipóteses em categorias como método, mão de obra, máquina e material. A ferramenta da qualidade utilizada é o', 'O desenho lembra uma espinha de peixe, com as causas nas pontas.', [
       ['diagrama de Ishikawa', 'Organiza as causas possíveis de um problema em categorias; é o diagrama de causa e efeito.'],
       ['diagrama de Pareto', 'Ordena as causas por frequência ou impacto, para priorizar as principais.'],
       ['gráfico de dispersão', 'Mostra a relação entre duas variáveis.'],
