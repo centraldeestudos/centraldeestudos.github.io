@@ -756,7 +756,7 @@ function capaHTML({ comBotao = true } = {}) {
       <span class="chip"><b>${nQ}</b>&nbsp;questões comentadas</span><span class="chip">Revisão espaçada</span><span class="chip">Caderno de erros</span>
     </div>
     <div class="row" style="gap:.5rem">${comBotao ? '<a class="btn primary" href="#/hoje">Entrar na Central →</a>' : ''}<a class="btn" href="#/opiniao" style="background:transparent;color:#ffffff;border-color:rgba(255,255,255,.6)">Dar opinião</a></div>
-    <div class="rodape">Matriz do edital · ${nLic} lições disponíveis</div>
+    <div class="rodape">Matriz do edital · ${nLic + AULAS.length} lições disponíveis</div>
     <div class="rodape" style="margin-top:.3rem;text-transform:none;letter-spacing:0;font-family:var(--body)">Serve para concurseiros, estudantes do ensino médio e superior e professores. Projeto independente, sem vínculo com a SEFAZ-BA.</div>
   </section>
   <section class="card">
@@ -3460,7 +3460,7 @@ function viewSobre() {
 
 // ---------- PARTE 2: contagem de visitas, lembretes e botão "Avaliar" ----------
 // GoatCounter: sem cookies; só a primeira parte da rota é contada (ver p2.caminhoContagem). Em localhost ele não conta.
-const VERSAO_APP = 'v132';
+const VERSAO_APP = 'v133';
 let ultimaContada = null;
 function contarVisita() {
   const caminho = p2.caminhoContagem(location.hash);
