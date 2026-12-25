@@ -10,7 +10,7 @@ from PIL import Image, ImageSequence
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); ANIM = os.path.join(RAIZ, 'sefaz', 'turma', 'anim')
 META = os.path.join(RAIZ, 'scripts', 'animacoes-meta.json'); MAPA = os.path.join(RAIZ, 'sefaz', 'src', 'data', 'animacoes-turma.js')
 # personagem, movimento novo, origem, primeiro e último quadro, ms por quadro, vai e volta
-CORTES = [('lara', 'refletir', 'pensar', 7, 39, 130, True), ('maya', 'refletir', 'pensar', 11, 32, 140, True), ('beto', 'ouvir', 'pensar', 0, 12, 150, True), ('davi', 'ouvir', 'pensar', 39, 49, 150, True),
+CORTES = [('lara', 'refletir', 'pensar', 7, 39, 130, True), ('maya', 'refletir', 'pensar', 11, 32, 140, True),
           ('lara', 'dizer', 'falar', 10, 38, 100, True), ('lara', 'parada', 'ouvir', 0, 0, 100, False), ('maya', 'parada', 'ouvir', 0, 0, 100, False)]
 
 def sem_mancha(f):  # lara-falar veio com fundo preto: tira o resto que ficou entre o braço e a bermuda
