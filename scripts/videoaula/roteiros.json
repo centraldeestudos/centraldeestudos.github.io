@@ -732,5 +732,827 @@
     "texto": "Então treine essa aula na Central de Estudos."
    }
   ]
+ },
+ "ti-01-projetos": {
+  "materia": "Informática",
+  "titulo": "Valor agregado",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, gastei menos que o previsto. Meu projeto vai bem?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Nem sempre! Compare três valores: o planejado, o agregado e o custo real."
+   },
+   {
+    "id": "ev",
+    "quem": "beto",
+    "texto": "Valor agregado é o orçamento do trabalho que já ficou pronto."
+   },
+   {
+    "id": "cpi",
+    "quem": "beto",
+    "texto": "Agregado dividido pelo custo real mostra o custo."
+   },
+   {
+    "id": "spi",
+    "quem": "beto",
+    "texto": "Agregado dividido pelo planejado mostra o prazo."
+   },
+   {
+    "id": "regra",
+    "quem": "beto",
+    "texto": "Acima de um é bom. Abaixo de um é ruim.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "E se o agregado for cem e o custo real, cento e vinte e cinco?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "A conta dá zero vírgula oito. O custo está bom ou ruim?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Ruim! Ficou abaixo de um: gastou mais do que o valor entregue.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. Na sexta edição do Guia PMBOK, são quantas áreas de conhecimento?",
+    "voz": "Agora, a pegadinha. Na sexta edição do Guia Pimbóqui, são quantas áreas de conhecimento?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Dez! Cinco são os grupos de processos.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "ti-02-bpmn": {
+  "materia": "Informática",
+  "titulo": "Os losangos do BPMN",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, todo losango do diagrama quer dizer a mesma coisa?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Não! O símbolo de dentro muda a regra."
+   },
+   {
+    "id": "xis",
+    "quem": "davi",
+    "texto": "Com X, é exclusivo: só um caminho segue.",
+    "voz": "Com xis, é exclusivo: só um caminho segue."
+   },
+   {
+    "id": "ou",
+    "quem": "davi",
+    "texto": "Com círculo, é inclusivo: segue um caminho ou mais."
+   },
+   {
+    "id": "mais",
+    "quem": "davi",
+    "texto": "Com cruz, é paralelo: seguem todos, sem condição.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "E depois, para juntar os caminhos?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "Duas tarefas correram em paralelo. A junção paralela espera as duas?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Espera! O processo só continua quando as duas terminam.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. No exclusivo, duas condições são verdadeiras. Quantos caminhos seguem?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Um só! Vale a primeira condição verdadeira, na ordem.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "ti-03-cobit": {
+  "materia": "Informática",
+  "titulo": "COBIT 2019",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, governança e gestão são a mesma coisa?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Não! A governança decide o rumo. A gestão planeja e executa."
+   },
+   {
+    "id": "lista",
+    "quem": "beto",
+    "texto": "O COBIT tem cinco domínios, e só um é de governança.",
+    "voz": "O Cóbit tem cinco domínios, e só um é de governança."
+   },
+   {
+    "id": "edm",
+    "quem": "beto",
+    "texto": "É o EDM: avaliar, dirigir e monitorar.",
+    "voz": "É o é-dê-eme: avaliar, dirigir e monitorar."
+   },
+   {
+    "id": "gest",
+    "quem": "beto",
+    "texto": "Os outros quatro são de gestão: planejar, construir, entregar e medir.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "Mas o MEA também monitora e avalia!",
+    "voz": "Mas o eme-é-á também monitora e avalia!"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "Boa observação. Então, o MEA é governança ou gestão?",
+    "voz": "Boa observação. Então, o eme-é-á é governança ou gestão?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Gestão! Governança é só o EDM.",
+    "voz": "Gestão! Governança é só o é-dê-eme.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. São quantos objetivos na versão dois mil e dezenove?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Quarenta! Trinta e sete eram os processos da versão cinco.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "ti-04-testes": {
+  "materia": "Informática",
+  "titulo": "Testes de software",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, se passou nos testes, o programa está sem erro?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Não dá para garantir! O teste mostra defeitos, mas não prova que eles acabaram."
+   },
+   {
+    "id": "ver",
+    "quem": "davi",
+    "texto": "Verificação: o sistema faz o que foi pedido?"
+   },
+   {
+    "id": "val",
+    "quem": "davi",
+    "texto": "Validação: ele atende quem vai usar?",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "E depois que alguém corrige um defeito?"
+   },
+   {
+    "id": "conf",
+    "quem": "davi",
+    "texto": "A confirmação vê se o defeito sumiu."
+   },
+   {
+    "id": "reg",
+    "quem": "davi",
+    "texto": "A regressão vê se a mudança quebrou outra parte."
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "Corrigiram o cálculo. Quero saber se outra tela parou de funcionar. Qual é o teste?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Regressão! Ela procura estragos em outro lugar.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. Revisar um documento, sem rodar o programa, é teste?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "É, sim! É o teste estático. O dinâmico roda o programa.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "ti-05-scrum": {
+  "materia": "Informática",
+  "titulo": "Scrum",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, quem cancela a Sprint é o Scrum Master?",
+    "voz": "Professor, quem cancela a Isprínt é o Iscrâm Máster?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Não! Só o Product Owner, e só se a meta perder o sentido.",
+    "voz": "Não! Só o Pródact Ôuner, e só se a meta perder o sentido."
+   },
+   {
+    "id": "dura",
+    "quem": "beto",
+    "texto": "A Sprint dura um mês, no máximo.",
+    "voz": "A Isprínt dura um mês, no máximo."
+   },
+   {
+    "id": "dentro",
+    "quem": "beto",
+    "texto": "Dentro dela vêm o planejamento, a reunião diária, a revisão e a retrospectiva.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "E refinar a lista de tarefas, também é evento?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "Vamos ver. O refinamento do backlog é um evento do Scrum?",
+    "voz": "Vamos ver. O refinamento do béqui-lógui é um evento do Iscrâm?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Não! É uma atividade contínua. Os eventos são cinco, contando a Sprint.",
+    "voz": "Não! É uma atividade contínua. Os eventos são cinco, contando a Isprínt.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. Quanto tempo dura a reunião diária?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Quinze minutos! E ela é dos desenvolvedores.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "ti-07-logica": {
+  "materia": "Informática",
+  "titulo": "Teste de mesa",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, como eu descubro o que o programa vai mostrar?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Com o teste de mesa! Anote o valor de cada variável, linha por linha."
+   },
+   {
+    "id": "igual",
+    "quem": "davi",
+    "texto": "Um sinal de igual quer dizer recebe. Dois sinais comparam."
+   },
+   {
+    "id": "range",
+    "quem": "davi",
+    "texto": "E range três conta zero, um e dois. O três não entra.",
+    "voz": "E rêinge três conta zero, um e dois. O três não entra.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "Então vamos testar um programa!"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "O S começa em zero e soma o dobro de cada número. O que aparece no fim?",
+    "voz": "O ésse começa em zero e soma o dobro de cada número. O que aparece no fim?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Seis! Zero, mais dois, mais quatro.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. No Python, o que o sinal de por cento calcula?",
+    "voz": "Agora, a pegadinha. No Páiton, o que o sinal de por cento calcula?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "O resto da divisão! Dezessete por três dá cinco, e sobram dois.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "ti-08-soa": {
+  "materia": "Informática",
+  "titulo": "Web services",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, só dá para ligar sistemas da mesma linguagem?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Não! Um serviço na rede conversa com qualquer sistema, por mensagens."
+   },
+   {
+    "id": "wsdl",
+    "quem": "beto",
+    "texto": "O WSDL descreve o serviço: o que ele faz e como chamar.",
+    "voz": "O dáblio-ésse-dê-éle descreve o serviço: o que ele faz e como chamar."
+   },
+   {
+    "id": "soap",
+    "quem": "beto",
+    "texto": "O SOAP é o formato da mensagem.",
+    "voz": "O sôup é o formato da mensagem."
+   },
+   {
+    "id": "uddi",
+    "quem": "beto",
+    "texto": "E o UDDI é um catálogo para encontrar serviços.",
+    "voz": "E o u-dê-dê-í é um catálogo para encontrar serviços.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "E um sistema antigo, precisa ser refeito?"
+   },
+   {
+    "id": "leg",
+    "quem": "beto",
+    "texto": "Não precisa! Ele pode virar um serviço, sem mudar por dentro."
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "Então responda: quem descreve o serviço, o WSDL ou o SOAP?",
+    "voz": "Então responda: quem descreve o serviço, o dáblio-ésse-dê-éle ou o sôup?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "O WSDL! O SOAP cuida da mensagem.",
+    "voz": "O dáblio-ésse-dê-éle! O sôup cuida da mensagem.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. O serviço no padrão REST guarda o estado da conversa?",
+    "voz": "Agora, a pegadinha. O serviço no padrão Rést guarda o estado da conversa?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Não guarda! As operações são sem estado.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "ti-09-criptografia": {
+  "materia": "Informática",
+  "titulo": "Chaves e assinatura",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, documento com assinatura digital fica secreto?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Não! A assinatura prova quem fez e mostra se algo mudou."
+   },
+   {
+    "id": "sim",
+    "quem": "davi",
+    "texto": "Para esconder, existe a criptografia. Na simétrica, a mesma chave fecha e abre."
+   },
+   {
+    "id": "assim",
+    "quem": "davi",
+    "texto": "Na assimétrica, são duas: a pública e a privada. O que uma fecha, só a outra abre."
+   },
+   {
+    "id": "sig",
+    "quem": "davi",
+    "texto": "Para mandar segredo, use a chave pública de quem vai receber."
+   },
+   {
+    "id": "assina",
+    "quem": "davi",
+    "texto": "Para assinar, use a sua chave privada."
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "Ana quer mandar um segredo para Beto. Ela fecha com qual chave?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Com a pública de Beto! Só a chave privada dele abre.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. O hash é um resumo do texto. Dá para voltar ao original?",
+    "voz": "Agora, a pegadinha. O réxi é um resumo do texto. Dá para voltar ao original?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Não dá! Ele só serve para conferir se algo mudou.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "ti-10-permissoes": {
+  "materia": "Informática",
+  "titulo": "Permissões no Linux",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, o que é esse sete, cinco, zero?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "São as permissões no Linux! Um número para o dono, um para o grupo e um para os outros.",
+    "voz": "São as permissões no Línux! Um número para o dono, um para o grupo e um para os outros."
+   },
+   {
+    "id": "soma",
+    "quem": "beto",
+    "texto": "Ler vale quatro, escrever vale dois e executar vale um. Depois, é só somar."
+   },
+   {
+    "id": "sete",
+    "quem": "beto",
+    "texto": "Sete é tudo. Cinco é ler e executar. Zero é nada.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "Então eu consigo montar o meu!"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "O dono lê e escreve. O grupo só lê. Os outros, nada. Qual é o número?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Seis, quatro, zero! O seis é quatro mais dois.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. Um arquivo de senhas com sete, sete, sete é seguro?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Não! Qualquer usuário pode ler, mudar e executar.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "ti-11-tcpip": {
+  "materia": "Informática",
+  "titulo": "Camadas da internet",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, o IP garante que a mensagem chega?",
+    "voz": "Professor, o i-pê garante que a mensagem chega?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Não! Ele leva, mas não garante. Quem garante é o TCP.",
+    "voz": "Não! Ele leva, mas não garante. Quem garante é o tê-cê-pê."
+   },
+   {
+    "id": "cam",
+    "quem": "davi",
+    "texto": "São quatro camadas: aplicação, transporte, internet e enlace."
+   },
+   {
+    "id": "env",
+    "quem": "davi",
+    "texto": "No envio, cada camada põe o seu cabeçalho, como um envelope dentro do outro.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "E a porta, serve para quê?"
+   },
+   {
+    "id": "porta",
+    "quem": "davi",
+    "texto": "Para achar o programa certo. O endereço IP acha o computador.",
+    "voz": "Para achar o programa certo. O endereço i-pê acha o computador."
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "O site seguro, com HTTPS, usa qual porta?",
+    "voz": "O site seguro, com agá-tê-tê-pê-ésse, usa qual porta?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Quatrocentos e quarenta e três! A oitenta é do HTTP.",
+    "voz": "Quatrocentos e quarenta e três! A oitenta é do agá-tê-tê-pê.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. O IP fica em qual camada?",
+    "voz": "Agora, a pegadinha. O i-pê fica em qual camada?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Na camada de internet! No transporte ficam o TCP e o UDP.",
+    "voz": "Na camada de internet! No transporte ficam o tê-cê-pê e o u-dê-pê.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "ti-12-olap": {
+  "materia": "Informática",
+  "titulo": "Cubo OLAP",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, como eu analiso os dados dentro do cubo?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Com cinco movimentos! Pense num cubo de tempo, região e tributo."
+   },
+   {
+    "id": "down",
+    "quem": "beto",
+    "texto": "Drill down desce para o detalhe: do trimestre para o mês.",
+    "voz": "Dríu dáun desce para o detalhe: do trimestre para o mês."
+   },
+   {
+    "id": "up",
+    "quem": "beto",
+    "texto": "Roll up sobe para o resumo: do mês para o trimestre.",
+    "voz": "Rôu âp sobe para o resumo: do mês para o trimestre."
+   },
+   {
+    "id": "slice",
+    "quem": "beto",
+    "texto": "Slice corta uma fatia: um valor de uma dimensão.",
+    "voz": "Isláice corta uma fatia: um valor de uma dimensão."
+   },
+   {
+    "id": "dice",
+    "quem": "beto",
+    "texto": "Dice recorta um cubinho: filtra várias dimensões.",
+    "voz": "Dáice recorta um cubinho: filtra várias dimensões."
+   },
+   {
+    "id": "pivot",
+    "quem": "beto",
+    "texto": "E pivot gira a tabela. Os números não mudam.",
+    "voz": "E pivô gira a tabela. Os números não mudam."
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "Do valor por ano, você foi para o valor por mês. Que movimento é esse?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Drill down! Você desceu para o detalhe.",
+    "voz": "Dríu dáun! Você desceu para o detalhe.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. Filtrei o primeiro trimestre e só a Capital. É slice ou dice?",
+    "voz": "Agora, a pegadinha. Filtrei o primeiro trimestre e só a Capital. É isláice ou dáice?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Dice! São duas dimensões filtradas. No slice, é uma só.",
+    "voz": "Dáice! São duas dimensões filtradas. No isláice, é uma só.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
  }
 }

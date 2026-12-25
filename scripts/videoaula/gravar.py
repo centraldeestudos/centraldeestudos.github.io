@@ -6,6 +6,7 @@ ElevenLabs: a chave fica só nas Chaves do Mac (item "elevenlabs-central") ou na
   security add-generic-password -U -a "$USER" -s elevenlabs-central -w
 --motor=elevenlabs usa esse motor só nesta gravação, sem mudar vozes.json.
 Cada fala fica guardada em videos/falas/ (fora do git): fala que não mudou não é gravada nem cobrada de novo.
+"voz" numa fala é o texto como se fala (siglas, nomes estrangeiros), com o mesmo número de palavras de "texto", que vai na legenda.
 --conta mostra quantos caracteres seriam gravados, sem gastar nada.
 """
 import asyncio, base64, hashlib, json, os, subprocess, sys, urllib.error, urllib.request
@@ -67,12 +68,16 @@ def eleven(voz, texto, mp3):
     return palavras_dos_caracteres(texto, r['alignment'])
 
 
+def dito(f): return f.get('voz', f['texto'])
+
+
 async def falar(f, vez):
-    voz, b = base(f['quem'], f['texto'])
+    texto = dito(f); voz, b = base(f['quem'], texto)
+    if len(texto.split()) != len(f['texto'].split()): raise ValueError(f'{f["id"]}: "voz" e "texto" com número de palavras diferente')
     if not (os.path.exists(b + '.json') and os.path.exists(b + '.wav')):
         async with vez:
-            ps = await edge(voz, f['texto'], b + '.mp3') if MOTOR == 'edge' else await asyncio.to_thread(eleven, voz, f['texto'], b + '.mp3')
-        if len(ps) != len(f['texto'].split()): raise ValueError(f'{f["id"]}: {len(ps)} tempos para {len(f["texto"].split())} palavras: {f["texto"]}')
+            ps = await edge(voz, texto, b + '.mp3') if MOTOR == 'edge' else await asyncio.to_thread(eleven, voz, texto, b + '.mp3')
+        if len(ps) != len(texto.split()): raise ValueError(f'{f["id"]}: {len(ps)} tempos para {len(texto.split())} palavras: {texto}')
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', b + '.mp3', '-ar', '48000', '-ac', '1', '-t', str(ps[-1][1] + 0.18), b + '.wav'], check=True)
         json.dump(ps, open(b + '.json', 'w'), ensure_ascii=False)
     return b + '.wav', json.load(open(b + '.json'))
@@ -83,7 +88,7 @@ async def gravar(aula, r, vez):
     t, linhas = INICIO, []
     for f, (_, ps) in zip(r['falas'], feitos):
         fim = t + ps[-1][1]
-        linhas.append({**f, 'ini': round(t, 3), 'fim': round(fim, 3), 'palavras': [[round(t + a, 3), round(t + b, 3), w] for a, b, w in ps]})
+        linhas.append({**{k: v for k, v in f.items() if k != 'voz'}, 'ini': round(t, 3), 'fim': round(fim, 3), 'palavras': [[round(t + a, 3), round(t + b, 3), w] for a, b, w in ps]})
         t = fim + PAUSA + f.get('depois', 0)
     total = round(t + FINAL, 2)
     pasta = os.path.join(APP, 'videoaulas', aula); os.makedirs(pasta, exist_ok=True)
@@ -100,7 +105,7 @@ async def main():
     roteiros = json.load(open(os.path.join(AQUI, 'roteiros.json'), encoding='utf-8'))
     ids = [a for a in sys.argv[1:] if not a.startswith('--')] or list(roteiros); os.makedirs(CACHE, exist_ok=True)
     if '--conta' in sys.argv:
-        todas = {(f['quem'], f['texto']) for i in ids for f in roteiros[i]['falas']}
+        todas = {(f['quem'], dito(f)) for i in ids for f in roteiros[i]['falas']}
         return print(f'{len(ids)} videoaulas, {sum(len(t) for _, t in todas)} caracteres')
     os.makedirs(os.path.join(APP, 'src', 'videoaulas', 'linha'), exist_ok=True)
     vez = asyncio.Semaphore(4 if MOTOR == 'edge' else 2)
