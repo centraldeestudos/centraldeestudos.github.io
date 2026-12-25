@@ -587,6 +587,8 @@ function patenteHTML() {
 function recompensasHTML() {
   const d = hoje(); const m = rc.missaoDaSemana(S, d); const bau = rc.bauDaSemana(S, d);
   const feito = rc.desafioFeito(S, d); const resp = rc.respostasDoDesafio(S, d).length; const folga = pl.folgaDaSemana(S, d);
+  const total = S.desafio?.data === d ? S.desafio.ids.length : rc.QUESTOES_DESAFIO;
+  const recuperou = rc.recuperouNoDesafio(S, d);
   ctl.desafio = abrirDesafio; ctl.cartao = abrirCartao;
   ctl.bauSemana = () => {
     const xp = rc.abrirBauDaSemana(S, d); if (!xp) return;
@@ -596,8 +598,8 @@ function recompensasHTML() {
   return `<section class="card recompensas" aria-labelledby="rec-t"><h2 id="rec-t">Suas recompensas</h2>
     ${patenteHTML()}
     <div class="recomp"><span class="ic" aria-hidden="true">${feito ? ICO.check : ICO.alvo}</span><div><b>Desafio do dia</b>
-      <span class="small muted">${feito ? `Feito hoje: ${S.desafios[d]} de ${rc.QUESTOES_DESAFIO} acertos. Amanhã tem outro.` : '5 questões de matérias diferentes. Cada acerto vale XP em dobro.'}</span>
-      ${feito ? '' : `<button class="btn primary small" data-act="desafio">${resp ? `Continuar (${resp} de ${rc.QUESTOES_DESAFIO})` : 'Fazer o desafio'}</button>`}</div></div>
+      <span class="small muted">${feito ? `Hoje você acertou ${S.desafios[d]} de ${total}. ${recuperou ? 'Uma questão que você tinha errado agora virou acerto!' : 'Amanhã tem outro desafio.'}` : '5 questões com XP em dobro por acerto. Uma delas pode ser um erro anterior para revisar.'}</span>
+      ${feito ? '' : `<button class="btn primary small" data-act="desafio">${resp ? `Continuar (${resp} de ${total})` : 'Fazer o desafio'}</button>`}</div></div>
     <div class="recomp"><span class="ic" aria-hidden="true">${m.ok ? ICO.check : ICO.trofeu}</span><div><b>Missão da semana</b>
       <span class="split small"><span>${esc(m.titulo)}</span><span class="num">${m.feito}/${m.total}</span></span>
       <span class="bar grossa" aria-hidden="true"><i style="width:${Math.round((m.feito / m.total) * 100)}%"></i></span>
@@ -609,12 +611,19 @@ function recompensasHTML() {
 function abrirDesafio() {
   const d = hoje();
   S.desafio = rc.desafioDoDia(S, d, todasQuestoes()); salvar();
+  const total = S.desafio.ids.length;
+  if (!total || S.desafio.ids.some((id) => !questao(id))) {
+    toast('Não há questões disponíveis para este desafio.'); return;
+  }
   const antes = rc.respostasDoDesafio(S, d);
-  const f = quizFolha({ pid: personagemDaPosicao(jg.sementeDe(d)), ids: S.desafio.ids, contexto: 'desafio', respostas: antes, cabeca: 'Desafio do dia: 5 matérias, e cada acerto vale XP em dobro.',
+  const f = quizFolha({ pid: personagemDaPosicao(jg.sementeDe(d)), ids: S.desafio.ids, contexto: 'desafio', respostas: antes, cabeca: S.desafio.retomada ? 'Uma questão que você errou voltou para revisão. Cada acerto vale XP em dobro.' : 'Desafio do dia • XP em dobro por acerto.',
     aoTerminar: (res, estrelas) => {
-      const ac = rc.concluirDesafio(S, d); salvar(); celebrar(ac === rc.QUESTOES_DESAFIO ? 'conquista' : 'meta');
-      return `<div style="text-align:center"><h2 style="margin:.4rem 0">${ac} de ${rc.QUESTOES_DESAFIO} acertos</h2>${estrelas}
-        <p>${ac === rc.QUESTOES_DESAFIO ? 'Desafio perfeito!' : 'Desafio concluído. O que você errou já virou flashcard para revisar.'} Amanhã tem outro.</p>
+      const ac = rc.concluirDesafio(S, d);
+      if (ac === null) return '<p>O dia mudou. Abra o desafio de hoje.</p><button class="btn block" data-fechar>Voltar</button>';
+      salvar(); celebrar(ac === total ? 'conquista' : 'meta');
+      return `<div style="text-align:center"><h2 style="margin:.4rem 0">${ac} de ${total} acertos</h2>${estrelas}
+        ${rc.recuperouNoDesafio(S, d) ? '<p class="info-box"><b>De erro a acerto!</b> Você resolveu uma questão que tinha errado em outro dia.</p>' : ''}
+        <p>${ac === total ? 'Desafio perfeito!' : 'Desafio concluído. O que você errou já virou flashcard para revisar.'} Amanhã tem outro.</p>
         <button class="btn primary block" data-fechar>Continuar</button></div>`;
     } });
   f.addEventListener('click', (ev) => { if (ev.target === f || ev.target.closest('[data-fechar]')) render(); });
@@ -1243,7 +1252,10 @@ function quizFolha({ pid, cabeca, ids, contexto, aoTerminar, respostas = [] }) {
       <div id="quiz-fb" role="status"></div>`;
     caixa.querySelectorAll('.relampago .opt').forEach((btn) => btn.addEventListener('click', () => {
       const escolha = Number(btn.dataset.op); const t = st.registrarTentativa(S, q, { escolha, confianca: 'duvida', duracaoMs: 0, data: hoje(), quando: new Date().toISOString(), contexto });
-      res[i] = t.correta; salvar();
+      res[i] = t.correta;
+      // A última resposta já vale, mesmo se o aluno sair antes de ver o resultado.
+      if (contexto === 'desafio' && i + 1 === ids.length) rc.concluirDesafio(S, hoje());
+      salvar();
       caixa.querySelectorAll('.relampago .opt').forEach((x) => { x.disabled = true; if (q.alternativas[Number(x.dataset.op)].correta) x.classList.add('certa'); });
       if (t.correta) { som('acerto'); caixa.querySelector('.fala-linha .personagem')?.classList.add('comemora'); } else { btn.classList.add('errada', 'treme'); som('erro'); }
       const gab = q.alternativas.find((x) => x.correta);
@@ -3448,7 +3460,7 @@ function viewSobre() {
 
 // ---------- PARTE 2: contagem de visitas, lembretes e botão "Avaliar" ----------
 // GoatCounter: sem cookies; só a primeira parte da rota é contada (ver p2.caminhoContagem). Em localhost ele não conta.
-const VERSAO_APP = 'v130';
+const VERSAO_APP = 'v131';
 let ultimaContada = null;
 function contarVisita() {
   const caminho = p2.caminhoContagem(location.hash);

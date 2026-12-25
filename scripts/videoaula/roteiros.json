@@ -1554,5 +1554,670 @@
     "texto": "Então treine essa aula na Central de Estudos."
    }
   ]
+ },
+ "trib-01-tributo": {
+  "materia": "Direito Tributário",
+  "titulo": "Multa não é tributo",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, multa é um tipo de tributo?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Não! A multa castiga um ato ilícito. O tributo, nunca."
+   },
+   {
+    "id": "conc",
+    "quem": "beto",
+    "texto": "Tributo é obrigatório, em dinheiro, criado por lei. O fiscal não escolhe se cobra."
+   },
+   {
+    "id": "imp",
+    "quem": "beto",
+    "texto": "O imposto não depende de um serviço para você."
+   },
+   {
+    "id": "taxa",
+    "quem": "beto",
+    "texto": "A taxa paga fiscalização ou serviço específico e divisível."
+   },
+   {
+    "id": "mel",
+    "quem": "beto",
+    "texto": "A contribuição de melhoria vem de obra que valoriza o imóvel.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "E se a lei chamar de taxa o que é imposto?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "O que define a espécie: o nome ou o fato gerador?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "O fato gerador! O nome que está na lei não importa.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. Um Estado pode criar empréstimo compulsório?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Não pode! Só a União, por lei complementar.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "trib-02-fontes": {
+  "materia": "Direito Tributário",
+  "titulo": "Lei, decreto e medida provisória",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, um decreto pode criar um tributo?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Não! Criar tributo é tarefa da lei."
+   },
+   {
+    "id": "dec",
+    "quem": "davi",
+    "texto": "O decreto só detalha o que a lei já disse."
+   },
+   {
+    "id": "lc",
+    "quem": "davi",
+    "texto": "A lei complementar traz as normas gerais, como prescrição e decadência."
+   },
+   {
+    "id": "mp",
+    "quem": "davi",
+    "texto": "A medida provisória pode aumentar imposto. Em regra, só vale no ano seguinte, se virar lei até o fim do ano.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "E se eu seguir uma instrução da Receita, e ela for anulada depois?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "Você escapa da multa e dos juros. E do tributo, escapa também?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Não escapa! O tributo continua devido.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. Norma complementar é o mesmo que lei complementar?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Não é! Norma complementar é, por exemplo, uma instrução normativa.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "trib-03-legislacao": {
+  "materia": "Direito Tributário",
+  "titulo": "A multa que diminuiu",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, a multa baixou depois que eu fui autuada. Vale para mim?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Pode valer! Em regra, a lei olha para a frente. Mas há exceção."
+   },
+   {
+    "id": "ben",
+    "quem": "beto",
+    "texto": "Se a lei nova traz multa menor, ela alcança o passado."
+   },
+   {
+    "id": "cond",
+    "quem": "beto",
+    "texto": "A condição é o caso ainda não ter decisão definitiva."
+   },
+   {
+    "id": "ordem",
+    "quem": "beto",
+    "texto": "E quando falta norma, siga a ordem: analogia, princípios tributários, princípios de direito público e equidade.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "E se a lei nova diminuir o próprio tributo?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "Essa redução alcança o fato gerador do ano passado?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Não alcança! A volta ao passado é para a penalidade, não para o tributo.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. Posso cobrar um tributo por analogia?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Não pode! Tributo só se cobra com previsão em lei.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "trib-04-obrigacao": {
+  "materia": "Direito Tributário",
+  "titulo": "Principal e acessória",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, a venda é isenta. Ainda preciso emitir a nota fiscal?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Precisa! São duas obrigações diferentes."
+   },
+   {
+    "id": "prin",
+    "quem": "davi",
+    "texto": "A principal é pagar: tributo ou multa."
+   },
+   {
+    "id": "ace",
+    "quem": "davi",
+    "texto": "A acessória é fazer ou não fazer, como emitir nota e entregar declaração."
+   },
+   {
+    "id": "fonte",
+    "quem": "davi",
+    "texto": "A principal vem da lei. A acessória vem da legislação tributária.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "E se a loja não emitir a nota e levar uma multa?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "Pagar essa multa é obrigação principal ou acessória?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Principal! Multa é dinheiro a pagar.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. Dois irmãos devem juntos o mesmo imposto. O fisco precisa seguir uma ordem para cobrar?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Não precisa! Na solidariedade, não há benefício de ordem.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "trib-05-anterioridade": {
+  "materia": "Direito Tributário",
+  "titulo": "As duas esperas",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, uma lei de dezembro pode aumentar o ICMS já em janeiro?",
+    "voz": "Professor, uma lei de dezembro pode aumentar o í-cê-ême-ésse já em janeiro?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Não! Em regra, são duas esperas."
+   },
+   {
+    "id": "anual",
+    "quem": "beto",
+    "texto": "A anual proíbe cobrar no mesmo ano em que a lei foi publicada."
+   },
+   {
+    "id": "nov",
+    "quem": "beto",
+    "texto": "A noventena exige noventa dias, contados da publicação."
+   },
+   {
+    "id": "maior",
+    "quem": "beto",
+    "texto": "Vale a espera que terminar por último."
+   },
+   {
+    "id": "exc",
+    "quem": "beto",
+    "texto": "O IPI só espera os noventa dias. O imposto de renda só espera o ano seguinte.",
+    "voz": "O í-pê-í só espera os noventa dias. O imposto de renda só espera o ano seguinte.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "Então, a lei do ICMS saiu em vinte de dezembro.",
+    "voz": "Então, a lei do í-cê-ême-ésse saiu em vinte de dezembro."
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "O aumento começa em janeiro ou em março?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Em março! Antes disso, não passaram os noventa dias.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. O aumento da alíquota do IPVA respeita os noventa dias?",
+    "voz": "Agora, a pegadinha. O aumento da alíquota do í-pê-vê-á respeita os noventa dias?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Respeita! Só a base de cálculo do IPVA escapa dessa espera.",
+    "voz": "Respeita! Só a base de cálculo do í-pê-vê-á escapa dessa espera.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "trib-06-uniao": {
+  "materia": "Direito Tributário",
+  "titulo": "Imposto por decreto",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, o governo pode aumentar imposto por decreto?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Só em alguns casos, e dentro dos limites da lei."
+   },
+   {
+    "id": "quat",
+    "quem": "davi",
+    "texto": "São quatro: importação, exportação, IPI e IOF.",
+    "voz": "São quatro: importação, exportação, í-pê-í e í-ó-éfe."
+   },
+   {
+    "id": "porq",
+    "quem": "davi",
+    "texto": "Eles ajudam a regular a economia. Por isso, a alíquota pode mudar rápido."
+   },
+   {
+    "id": "res",
+    "quem": "davi",
+    "texto": "A União também pode criar um imposto novo, por lei complementar.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "E o imposto de renda, entra nessa lista?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "Um decreto aumentou a alíquota do imposto de renda. Isso pode?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Não pode! O imposto de renda só aumenta por lei.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. O imposto extraordinário de guerra exige lei complementar?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Não exige! Quem exige é o imposto residual.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "trib-07-estados": {
+  "materia": "Direito Tributário",
+  "titulo": "Quem cobra a herança?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, minha avó morava na Bahia e deixou um apartamento em Pernambuco. Quem cobra o imposto?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Depende do bem! O imposto da herança é o ITCMD, que é estadual.",
+    "voz": "Depende do bem! O imposto da herança é o í-tê-cê-ême-dê, que é estadual."
+   },
+   {
+    "id": "imo",
+    "quem": "beto",
+    "texto": "No imóvel, cobra o Estado onde ele fica."
+   },
+   {
+    "id": "mov",
+    "quem": "beto",
+    "texto": "No dinheiro e no carro, cobra o Estado onde a pessoa morava."
+   },
+   {
+    "id": "tres",
+    "quem": "beto",
+    "texto": "Os outros dois impostos estaduais são o ICMS e o IPVA.",
+    "voz": "Os outros dois impostos estaduais são o í-cê-ême-ésse e o í-pê-vê-á.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "E se o inventário for em São Paulo?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "Quem cobra sobre o dinheiro dela: Bahia ou São Paulo?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Bahia! Pela regra atual, vale onde ela morava.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. No IPVA, o Senado fixa a alíquota máxima ou a mínima?",
+    "voz": "Agora, a pegadinha. No í-pê-vê-á, o Senado fixa a alíquota máxima ou a mínima?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "A mínima! A máxima é no ITCMD.",
+    "voz": "A mínima! A máxima é no í-tê-cê-ême-dê.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "trib-08-municipios": {
+  "materia": "Direito Tributário",
+  "titulo": "Quando não há ITBI",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, coloquei um imóvel meu no capital da empresa. Pago ITBI?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Em regra, não paga! A exceção é a empresa que vive de negociar imóveis."
+   },
+   {
+    "id": "tres",
+    "quem": "davi",
+    "texto": "O município tem três impostos: IPTU, ITBI e ISS.",
+    "voz": "O município tem três impostos: í-pê-tê-ú, í-tê-bê-í e í-ésse-ésse."
+   },
+   {
+    "id": "itbi",
+    "quem": "davi",
+    "texto": "O ITBI é da venda de imóvel, entre pessoas vivas."
+   },
+   {
+    "id": "onde",
+    "quem": "davi",
+    "texto": "Ele fica com o município onde está o imóvel.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "E quando o imóvel vem de herança?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "Quem recebe um imóvel de herança paga ITBI?",
+    "voz": "Quem recebe um imóvel de herança paga í-tê-bê-í?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Não paga! Herança e doação são do ITCMD, que é estadual.",
+    "voz": "Não paga! Herança e doação são do í-tê-cê-ême-dê, que é estadual.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. A cobrança para a iluminação pública é uma taxa?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Não é! É uma contribuição, e pode vir na conta de luz.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "trib-09-receitas": {
+  "materia": "Direito Tributário",
+  "titulo": "Para onde vai o imposto?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, o IPVA que eu pago fica todo com o Estado?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Não! Metade vai para o município onde o carro é licenciado."
+   },
+   {
+    "id": "icms",
+    "quem": "beto",
+    "texto": "Do ICMS, os municípios recebem vinte e cinco por cento.",
+    "voz": "Do í-cê-ême-ésse, os municípios recebem vinte e cinco por cento."
+   },
+   {
+    "id": "itr",
+    "quem": "beto",
+    "texto": "Do imposto rural, metade. Ou tudo, se o município fiscalizar e cobrar."
+   },
+   {
+    "id": "fundo",
+    "quem": "beto",
+    "texto": "A União também divide parte do imposto de renda e do IPI, por meio de fundos.",
+    "voz": "A União também divide parte do imposto de renda e do í-pê-í, por meio de fundos.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "Então eu posso calcular a parte da minha cidade?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "Pode! Um carro de Feira de Santana pagou mil reais de IPVA. Quanto vai para a cidade?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Quinhentos reais! É a metade.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. A parte do ICMS é dividida por igual entre os municípios?",
+    "voz": "Agora, a pegadinha. A parte do í-cê-ême-ésse é dividida por igual entre os municípios?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Não é! O que mais pesa é o valor que cada um adicionou.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
  }
 }

@@ -22,6 +22,7 @@ const CENAS = {
   'cont-04-contas': () => import('../videoaulas/cont-04-contas.js'),
   ...lote('cont', ['cont-01-fundamentos', 'cont-02-patrimonio', 'cont-03-fatos', 'cont-05-escrituracao', 'cont-06-operacoes', 'cont-07-balancete', 'cont-08-balanco', 'cont-09-dre', 'cont-10-normas']),
   ...lote('ti', ['ti-01-projetos', 'ti-02-bpmn', 'ti-03-cobit', 'ti-04-testes', 'ti-05-scrum', 'ti-07-logica', 'ti-08-soa', 'ti-09-criptografia', 'ti-10-permissoes', 'ti-11-tcpip', 'ti-12-olap']),
+  ...lote('trib', ['trib-01-tributo', 'trib-02-fontes', 'trib-03-legislacao', 'trib-04-obrigacao', 'trib-05-anterioridade', 'trib-06-uniao', 'trib-07-estados', 'trib-08-municipios', 'trib-09-receitas']),
 };
 // Prontos, mas fora da aula até o dono aprovar. Para publicar, passe o lote para CENAS.
 export const EM_PREPARO = {};
