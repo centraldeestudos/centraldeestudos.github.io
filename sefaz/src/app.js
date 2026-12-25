@@ -135,7 +135,7 @@ const ICON = {
 };
 
 // ---------- sessões de estudo (tempo real medido) ----------
-const ROTAS_SESSAO = { licao: 'licao', aula: 'aula', revisao: 'revisao', 'simulados/mini': 'mini', 'simulados/espelho': 'espelho', 'simulados/completo': 'completo', 'simulados/pegadinha': 'pegadinha', 'simulados/discursiva': 'discursiva', 'questoes/praticar': 'banco', pares: 'pares', flashcards: 'flashcards', diagnostico: 'diagnostico' };
+const ROTAS_SESSAO = { licao: 'licao', aula: 'aula', revisao: 'revisao', 'simulados/mini': 'mini', 'simulados/espelho': 'espelho', 'simulados/completo': 'completo', 'simulados/pegadinha': 'pegadinha', 'simulados/cesgranrio': 'cesgranrio', 'simulados/discursiva': 'discursiva', 'questoes/praticar': 'banco', pares: 'pares', flashcards: 'flashcards', diagnostico: 'diagnostico' };
 function tipoSessao(partes) {
   const chave2 = partes.slice(0, 2).join('/');
   return ROTAS_SESSAO[chave2] || ROTAS_SESSAO[partes[0]] || null;
@@ -227,6 +227,7 @@ function rotear(p, q) {
       if (p[1] === 'espelho') return viewSimulado('espelho');
       if (p[1] === 'completo') return viewSimulado('completo');
       if (p[1] === 'pegadinha') return viewSimulado('pegadinha');
+      if (p[1] === 'cesgranrio') return viewSimulado('cesgranrio');
       if (p[1] === 'resultado') return viewResultadoSimulado(p[2]);
       if (p[1] === 'historico') return viewHistorico();
       if (p[1] === 'discursiva') return viewDiscursiva(p[2]);
@@ -2704,6 +2705,11 @@ function viewSimulados() {
     <a class="btn" href="#/simulados/mini">${andamento('mini') ? 'Continuar minissimulado' : 'Começar minissimulado'}</a>
     ${res('mini').length ? `<ul class="clean list" style="margin-top:.8rem">${res('mini').slice(-3).reverse().map(linhaRes).join('')}</ul>` : ''}
   </section>
+  <section class="card"><h2 style="margin-top:0">Estilo Cesgranrio · ${questoesCesgranrio().length} questões</h2>
+    <p>Treine o jeito de outra banca: situação curta, comando direto e alternativas enxutas.</p>
+    <a class="btn" href="#/simulados/cesgranrio">${andamento('cesgranrio') ? 'Continuar o simulado Cesgranrio' : 'Começar o simulado Cesgranrio'}</a>
+    ${res('cesgranrio').length ? `<ul class="clean list" style="margin-top:.8rem">${res('cesgranrio').slice(-3).reverse().map(linhaRes).join('')}</ul>` : ''}
+  </section>
   <section class="card"><h2 style="margin-top:0">Modo Pegadinha · ${jg.questoesPegadinha(todasQuestoes()).length} questões</h2>
     <p>Questões com as armadilhas que as bancas mais usam. O comentário mostra onde estava a pegadinha.</p>
     <a class="btn" href="#/simulados/pegadinha">${andamento('pegadinha') ? 'Continuar o Modo Pegadinha' : 'Começar o Modo Pegadinha'}</a>
@@ -2721,7 +2727,8 @@ function viewSimulados() {
 }
 
 // Simulado em andamento (mini = 10 variadas; espelho = 70 na ordem da prova)
-const ROTULO_SIM = { pegadinha: 'Modo Pegadinha', mini: 'Minissimulado', espelho: 'Simulado espelho SEFAZ-BA', completo: 'Simulado completo cronometrado' };
+const questoesCesgranrio = () => QUESTOES_TREINO.filter((q) => q.banca === 'Cesgranrio');
+const ROTULO_SIM = { cesgranrio: 'Simulado estilo Cesgranrio', pegadinha: 'Modo Pegadinha', mini: 'Minissimulado', espelho: 'Simulado espelho SEFAZ-BA', completo: 'Simulado completo cronometrado' };
 // Relógio dos simulados com tempo (completo e espelho). O tempo só corre com a tela do simulado aberta.
 let relogioSim = null;
 function pausarRelogioSim() {
@@ -2747,6 +2754,7 @@ function viewSimulado(tipo) {
       const sel = document.getElementById('tempo-sim'); const limiteMin = sel ? Number(sel.value) : 0;
       if (tipo === 'espelho') ordem = QUESTOES_ESPELHO.map((q) => q.id);
       else if (tipo === 'completo') ordem = rel.montarCompleto(todasQuestoes(), DISCIPLINAS, { feitas: new Set(S.tentativas.map((t) => t.questao)) });
+      else if (tipo === 'cesgranrio') ordem = questoesCesgranrio().map((q) => q.id);
       else if (tipo === 'pegadinha') ordem = jg.embaralhar(jg.questoesPegadinha(todasQuestoes()), jg.sementeDe(String(Date.now()))).slice(0, 10).map((q) => q.id);
       else {
         const cont = (id) => S.tentativas.filter((t) => t.questao === id).length;
@@ -2764,6 +2772,7 @@ function viewSimulado(tipo) {
       : tipo === 'espelho'
       ? `<ul><li>70 questões, na ordem da prova anterior: Português, Constitucional, Administrativo, Tributário, Contabilidade, Estatística, Igualdade, Informática, Gestão e Raciocínio Lógico.</li><li>Comentários de todas as alternativas no fim.</li><li>Pontuação com os pesos do edital: gerais valem 2, específicas valem 3 (máximo ${maxObjetiva(DISCIPLINAS)}).</li><li>A prova real teve 6 horas, incluindo a discursiva. Pode pausar e continuar quando quiser.</li></ul>
          <p class="small muted">Questões autorais “espelho”: mesmo assunto da questão original, com texto e situação próprios. A prova original não é reproduzida.</p>`
+      : tipo === 'cesgranrio' ? `<ul><li>${questoesCesgranrio().length} questões no estilo da banca Cesgranrio: situação curta e cinco alternativas enxutas.</li><li>Português, Raciocínio Lógico, Direito, Contabilidade, Estatística, Gestão e Informática.</li><li>Comentários de todas as alternativas no fim.</li><li>Pode pausar e continuar depois.</li></ul><p class="small muted">Questões autorais, em revisão. Não são cópias de provas, e a Central não tem vínculo com a banca.</p>`
       : tipo === 'pegadinha' ? `<ul><li>${Math.min(10, jg.questoesPegadinha(todasQuestoes()).length)} questões com armadilhas clássicas de banca, uma por tela.</li><li>No fim, cada comentário explica qual era a pegadinha.</li><li>Pode pausar e continuar depois.</li></ul><p class="small muted">Questões autorais, em revisão.</p>`
       : '<ul><li>10 questões variadas, uma por tela.</li><li>Comentários no fim.</li><li>Pontuação pelo peso de cada disciplina.</li><li>Pode pausar e continuar depois.</li></ul>';
     return `<p><a href="#/simulados">← Simulados</a></p><h1>${ROTULO_SIM[tipo]}</h1>${info}${escolhaTempo}
