@@ -1,5 +1,5 @@
 {
- "motor": "edge",
+ "motor": "elevenlabs",
  "edge": {
   "beto": { "voice": "pt-BR-AntonioNeural", "rate": "+4%" },
   "lara": { "voice": "pt-BR-ThalitaMultilingualNeural", "rate": "+4%" },
