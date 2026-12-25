@@ -29,11 +29,33 @@ export function desafioDoDia(s, hoje, questoes) {
   for (const q of questoes) { if (!porDisc.has(q.disciplina)) porDisc.set(q.disciplina, []); porDisc.get(q.disciplina).push(q); }
   const semente = sementeDe(`desafio-${hoje}`);
   const filas = embaralhar([...porDisc.keys()], semente).map((d) => embaralhar(porDisc.get(d), semente).sort((a, b) => Number(feitas.has(a.id)) - Number(feitas.has(b.id))));
+  // Uma questão errada em dia anterior volta para uma nova tentativa.
+  // Exclui cartões já dominados, ainda no intervalo ou fora da trilha atual.
+  const ultima = new Map((s.tentativas || []).map((t) => [t.questao, t]));
+  const retomada = questoes.filter((q) => {
+    const t = ultima.get(q.id);
+    const card = s.flashcards?.[q.id];
+    return t?.correta === false && t.data < hoje && !card?.dominado && (!card?.vence || card.vence <= hoje);
+  }).sort((a, b) => ultima.get(a.id).data.localeCompare(ultima.get(b.id).data))[0];
   const ids = [];
+  if (retomada) {
+    const fila = filas.find((f) => f[0].disciplina === retomada.disciplina);
+    fila.splice(fila.indexOf(retomada), 1);
+    fila.unshift(retomada);
+    filas.unshift(...filas.splice(filas.indexOf(fila), 1));
+  }
   for (let volta = 0; ids.length < QUESTOES_DESAFIO && filas.some((f) => f.length > volta); volta += 1) {
     for (const f of filas) if (f[volta] && ids.length < QUESTOES_DESAFIO) ids.push(f[volta].id);
   }
-  return { data: hoje, ids };
+  return { data: hoje, ids, retomada: retomada?.id || null };
+}
+
+// Só conta a primeira resposta de cada questão no desafio, mesmo ao reabrir a tela.
+export function recuperouNoDesafio(s, hoje) {
+  const desafio = s.desafio;
+  if (!desafio?.retomada || desafio.data !== hoje) return false;
+  const i = desafio.ids.indexOf(desafio.retomada);
+  return i >= 0 && respostasDoDesafio(s, hoje)[i] === true;
 }
 // Respostas já dadas no desafio de hoje, na ordem das questões (true/false).
 export function respostasDoDesafio(s, hoje) {
@@ -49,7 +71,10 @@ export function respostasDoDesafio(s, hoje) {
 export function desafioFeito(s, hoje) { return (s.desafios || {})[hoje] !== undefined; }
 export function concluirDesafio(s, hoje) {
   s.desafios = s.desafios || {};
-  if (s.desafios[hoje] === undefined) s.desafios[hoje] = respostasDoDesafio(s, hoje).filter(Boolean).length;
+  if (s.desafios[hoje] !== undefined) return s.desafios[hoje];
+  const respostas = respostasDoDesafio(s, hoje);
+  if (!respostas.length || respostas.length !== s.desafio.ids.length) return null;
+  s.desafios[hoje] = respostas.filter(Boolean).length;
   return s.desafios[hoje];
 }
 

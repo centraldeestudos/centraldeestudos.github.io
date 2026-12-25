@@ -37,6 +37,9 @@ test('desafio do dia: 5 matérias, só inéditas quando há, retoma no meio e va
   assert.deepEqual(rc.respostasDoDesafio(s, d), [true, false]);
   assert.deepEqual(rc.desafioDoDia(s, d, banco).ids, s.desafio.ids, 'não troca no meio');
   s.xpDobro = [d]; assert.equal(pl.xpTotal(s) - xp, pl.XP.acertoNova * 2, 'não acumula com o baú');
+  assert.equal(rc.concluirDesafio(s, d), null);
+  assert.equal(rc.desafioFeito(s, d), false);
+  for (const id of s.desafio.ids.slice(2)) s.tentativas.push(t(id, d, false, { contexto: 'desafio' }));
   assert.equal(rc.concluirDesafio(s, d), 1); assert.ok(rc.desafioFeito(s, d));
 });
 
@@ -56,4 +59,31 @@ test('conquistas: 30, sem repetição, e voltar depois de uma pausa também é c
   const c = st.conquistas(com('2026-12-01', '2026-12-10'), '2026-12-10');
   assert.equal(new Set(c.map((x) => x.id)).size, 30); assert.equal(new Set(c.map((x) => x.nome)).size, 30);
   assert.ok(c.find((x) => x.id === 'retomada').ok);
+});
+
+test('retomada traz um erro vencido da trilha e reconhece somente um acerto real', () => {
+  const s = st.estadoInicial(); const d = '2026-12-25';
+  for (const id of ['fora', 'B1', 'C1', 'D1', 'E1']) s.tentativas.push(t(id, '2026-12-20', false));
+  s.flashcards.B1 = { dominado: true };
+  s.flashcards.C1 = { vence: '2026-12-26' };
+  s.tentativas.push(t('D1', '2026-12-22'), t('F1', d, false));
+  s.desafio = rc.desafioDoDia(s, d, banco);
+  assert.equal(s.desafio.retomada, 'E1');
+  assert.equal(new Set(s.desafio.ids.map((id) => id[0])).size, 5);
+  assert.equal(rc.recuperouNoDesafio(s, d), false);
+  s.tentativas.push(t('E1', d, true, { contexto: 'desafio' }));
+  assert.ok(rc.recuperouNoDesafio(s, d));
+  assert.equal(rc.recuperouNoDesafio(s, '2026-12-26'), false);
+  assert.equal(rc.desafioDoDia(s, '2026-12-26', banco).retomada, 'C1');
+});
+
+test('banco pequeno não repete questões e acerto zero também conclui', () => {
+  const s = st.estadoInicial(); const d = '2026-12-25';
+  s.tentativas.push(t('A1', '2026-12-20', false));
+  s.desafio = rc.desafioDoDia(s, d, banco.slice(0, 3));
+  assert.equal(new Set(s.desafio.ids).size, 3);
+  for (const id of s.desafio.ids) s.tentativas.push(t(id, d, false, { contexto: 'desafio' }));
+  assert.equal(rc.concluirDesafio(s, d), 0);
+  assert.equal(rc.recuperouNoDesafio(s, d), false);
+  assert.equal(rc.desafioFeito(s, d), true);
 });
