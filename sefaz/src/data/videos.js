@@ -25,7 +25,7 @@ const CENAS = {
   ...lote('trib', ['trib-01-tributo', 'trib-02-fontes', 'trib-03-legislacao', 'trib-04-obrigacao', 'trib-05-anterioridade', 'trib-06-uniao', 'trib-07-estados', 'trib-08-municipios', 'trib-09-receitas']),
   ...lote('const', ['const-01-direitos', 'const-02-remedios', 'const-03-politicos', 'const-04-estado', 'const-05-adm-publica', 'const-06-executivo', 'const-07-seguranca', 'const-08-ordem-social']),
   ...lote('adm', ['adm-01-fundamentos', 'adm-02-organizacao', 'adm-03-agentes', 'adm-04-regime', 'adm-05-poderes', 'adm-06-ato', 'adm-07-servicos', 'adm-08-controle', 'adm-09-institutos']),
-  ...lote('est', ['est-01-dados', 'est-02-frequencias', 'est-03-posicao']),
+  ...lote('est', ['est-01-dados', 'est-02-frequencias', 'est-03-posicao', 'est-04-dispersao', 'est-05-exploracao', 'est-06-distribuicoes', 'est-07-inferencia', 'est-08-regressao', 'est-09-series']),
   ...lote('gest', ['gest-01-estrutura', 'gest-02-comportamento', 'gest-03-equipes', 'gest-04-6es', 'gest-05-qualidade', 'gest-06-licitacoes', 'gest-07-licitacoes-ba', 'gest-08-ti-bahia']),
   ...lote('igual', ['igual-01-cf', 'igual-02-ba', 'igual-03-estatuto', 'igual-04-crimes', 'igual-05-convencao-racial', 'igual-06-cedaw', 'igual-07-maria-da-penha', 'igual-08-penais', 'igual-09-sepromi', 'igual-10-seppir']),
   ...lote('ltba', ['ltba-01-coteb', 'ltba-02-icms-incidencia', 'ltba-03-icms-sujeicao', 'ltba-04-icms-calculo', 'ltba-05-itd-ipva', 'ltba-06-rpaf']),
