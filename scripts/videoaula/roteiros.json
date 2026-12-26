@@ -2765,5 +2765,3853 @@
     "texto": "Então treine essa aula na Central de Estudos."
    }
   ]
+ },
+ "adm-01-fundamentos": {
+  "materia": "Administrativo",
+  "titulo": "Nenhuma lei proíbe. Pode?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, nenhuma lei proíbe. Então o gestor pode criar uma taxa por portaria?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Não pode! O gestor só faz o que a lei autoriza."
+   },
+   {
+    "id": "a1",
+    "quem": "beto",
+    "texto": "Você, em casa, pode fazer tudo o que a lei não proíbe. Na Administração, é o contrário."
+   },
+   {
+    "id": "a2",
+    "quem": "beto",
+    "texto": "São cinco princípios na Constituição: legalidade, impessoalidade, moralidade, publicidade e eficiência.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "E colocar o nome do prefeito na obra?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "A propaganda com o nome do prefeito fere a impessoalidade ou a eficiência?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "A impessoalidade! A obra é do povo, e não do gestor.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. A razoabilidade está escrita no caput do artigo trinta e sete?",
+    "depois": 0.8,
+    "voz": "Agora, a pegadinha. A razoabilidade está escrita no cáput do artigo trinta e sete?"
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Não está! Ela aparece na lei do processo administrativo.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "adm-02-organizacao": {
+  "materia": "Administrativo",
+  "titulo": "Criou outra pessoa?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, o Estado criou, por lei, uma entidade só para fiscalizar o meio ambiente. Isso é desconcentração?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "É descentralização! Nasceu outra pessoa jurídica."
+   },
+   {
+    "id": "a1",
+    "quem": "davi",
+    "texto": "Desconcentrar é dividir dentro da mesma pessoa. Nasce um órgão, como uma secretaria."
+   },
+   {
+    "id": "a2",
+    "quem": "davi",
+    "texto": "Descentralizar é passar para outra pessoa. É o caso da autarquia, da fundação e da empresa estatal.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "E que entidade é essa?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "Criada por lei e de direito público. É autarquia ou empresa pública?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Autarquia! Empresa pública é de direito privado.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. O órgão tem personalidade jurídica própria?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Não tem! Quem tem é a entidade.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "adm-03-agentes": {
+  "materia": "Administrativo",
+  "titulo": "Ordem ilegal",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, o chefe mandou o servidor destruir documentos do processo. Ele tem que obedecer?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Não! Ordem claramente ilegal não se cumpre."
+   },
+   {
+    "id": "a1",
+    "quem": "beto",
+    "texto": "O servidor cumpre as ordens do chefe, menos as manifestamente ilegais. Aí, o dever é denunciar."
+   },
+   {
+    "id": "a2",
+    "quem": "beto",
+    "texto": "Cargo é do servidor estatutário. Emprego é do celetista, com carteira assinada. Função é o conjunto de tarefas.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "E a função de confiança?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "Quem ocupa função de confiança precisa ter cargo efetivo?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Precisa! O cargo em comissão é que aceita gente de fora.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. O jurado, que não recebe salário, é agente público?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "É! É um particular em colaboração com o Estado.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "adm-04-regime": {
+  "materia": "Administrativo",
+  "titulo": "Quem se move?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, o servidor foi para outro órgão, e o cargo foi junto. Isso é remoção?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Não! Quando o cargo vai junto, é relotação."
+   },
+   {
+    "id": "a1",
+    "quem": "davi",
+    "texto": "Remoção: o servidor muda de lugar, e o cargo fica."
+   },
+   {
+    "id": "a2",
+    "quem": "davi",
+    "texto": "Na Bahia, o estágio probatório dura três anos. A estabilidade também vem com três anos.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "E quem é demitido e ganha na Justiça?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "A demissão foi anulada, e ele voltou ao cargo. É reintegração ou reversão?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Reintegração! Reversão é a volta do aposentado.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. Exoneração é castigo?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Não é! Castigo é a demissão.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "adm-05-poderes": {
+  "materia": "Administrativo",
+  "titulo": "Fechou o restaurante",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, a vigilância fechou um restaurante sujo. Que poder é esse?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Poder de polícia! Ele limita o direito de um para proteger todos."
+   },
+   {
+    "id": "a1",
+    "quem": "beto",
+    "texto": "Poder hierárquico é o do chefe sobre a equipe. O disciplinar pune o servidor e quem tem contrato."
+   },
+   {
+    "id": "a2",
+    "quem": "beto",
+    "texto": "O regulamentar faz decretos para cumprir a lei.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "Precisa de ordem do juiz?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "O restaurante é um risco urgente. A vigilância precisa esperar o juiz para fechar?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Não precisa! Isso é a autoexecutoriedade.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. Multar por vingança é excesso ou desvio de poder?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Desvio! A finalidade foi trocada.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "adm-06-ato": {
+  "materia": "Administrativo",
+  "titulo": "Seis anos depois",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, uma licença ilegal foi dada há seis anos, e a pessoa estava de boa-fé. Dá para anular?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Não dá mais! O prazo é de cinco anos."
+   },
+   {
+    "id": "a1",
+    "quem": "davi",
+    "texto": "Anular é para ato ilegal. Volta até a origem."
+   },
+   {
+    "id": "a2",
+    "quem": "davi",
+    "texto": "Revogar é para ato legal que deixou de ser conveniente. Vale dali para a frente.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "Quem pode revogar?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "O juiz pode revogar um ato de outro Poder por não ser conveniente?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Não pode! O juiz anula o que é ilegal. Revogar é da própria Administração.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. E se houve má-fé? O prazo de cinco anos protege?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Não protege! A má-fé afasta esse prazo.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "adm-07-servicos": {
+  "materia": "Administrativo",
+  "titulo": "Cortaram a luz",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, cortaram a luz por falta de pagamento. Isso pode?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Pode, se avisaram antes! A lei não chama isso de descontinuidade."
+   },
+   {
+    "id": "a1",
+    "quem": "beto",
+    "texto": "Também pode parar na emergência, ou por segurança, com aviso."
+   },
+   {
+    "id": "a2",
+    "quem": "beto",
+    "texto": "Concessão é para empresa ou consórcio. Permissão aceita também pessoa física.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "E quem paga o prejuízo da empresa?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "Na concessão, a empresa trabalha por conta e risco dela ou do governo?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Dela! O risco é da concessionária.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. O governo retoma o serviço por interesse público. É encampação ou caducidade?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Encampação! Caducidade é por falha da empresa.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "adm-08-controle": {
+  "materia": "Administrativo",
+  "titulo": "O ônibus atropelou",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, o ônibus da concessionária atropelou um pedestre. Ele precisa provar a culpa do motorista?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Não precisa! A responsabilidade é objetiva."
+   },
+   {
+    "id": "a1",
+    "quem": "davi",
+    "texto": "Bastam três coisas: a conduta, o dano e a ligação entre os dois."
+   },
+   {
+    "id": "a2",
+    "quem": "davi",
+    "texto": "Depois, a empresa cobra do motorista, mas só se ele teve dolo ou culpa. É o regresso.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "E se a culpa foi toda do pedestre?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "O pedestre se jogou na frente do ônibus. A empresa paga?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Não paga! Culpa só da vítima quebra a ligação.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. A vítima pode processar direto o servidor?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Não pode! Para o Supremo, a ação é contra o Estado ou a empresa.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "adm-09-institutos": {
+  "materia": "Administrativo",
+  "titulo": "Esqueceu o prazo",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, o servidor esqueceu o prazo, e o órgão pagou multa. Isso é improbidade?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Não é! Improbidade exige dolo, a vontade de fazer o errado."
+   },
+   {
+    "id": "a1",
+    "quem": "beto",
+    "texto": "Descuido pode dar outra punição, mas não improbidade."
+   },
+   {
+    "id": "a2",
+    "quem": "beto",
+    "texto": "Bens públicos: praça é de uso comum. Repartição é de uso especial. Terreno sem uso é dominical.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "Dá para vender a praça?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "A praça continua sendo praça. O Município pode vender?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Não pode! O dominical, sim, na forma da lei.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. Morei vinte anos em terreno público. Viro dono por usucapião?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Não vira! Bem público não tem usucapião.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "est-01-dados": {
+  "materia": "Estatística",
+  "titulo": "Número ou nome?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, no cadastro tem cidade, porte e número de carros. Tudo isso é dado?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "É! Mas são tipos diferentes. Uns são nomes, outros são números."
+   },
+   {
+    "id": "a1",
+    "quem": "beto",
+    "texto": "Qualitativa diz a qualidade. Cidade não tem ordem: é nominal. Porte tem ordem: é ordinal."
+   },
+   {
+    "id": "a2",
+    "quem": "beto",
+    "texto": "Quantitativa é número. Se você conta, é discreta. Se você mede, é contínua.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "E o número de carros?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "Número de carros é variável discreta ou contínua?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Discreta! Carro a gente conta.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. O código postal é número. Ele é quantitativo?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Não é! Não faz sentido somar códigos. Ele só identifica o lugar.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "est-02-frequencias": {
+  "materia": "Estatística",
+  "titulo": "Oito em quarenta",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, numa turma de quarenta alunos, oito tiraram entre cinco e sete. Quanto é isso em porcentagem?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Vinte por cento! Divida a parte pelo total."
+   },
+   {
+    "id": "a1",
+    "quem": "davi",
+    "texto": "Oito é a frequência absoluta. Oito dividido por quarenta é a relativa: vinte por cento."
+   },
+   {
+    "id": "a2",
+    "quem": "davi",
+    "texto": "A acumulada vai somando as classes. Na última, chega a cem por cento.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "Para que serve a acumulada?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "Quero saber quantos tiraram menos de sete. Uso a relativa ou a acumulada?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "A acumulada! Ela junta todas as classes até ali.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. A soma das frequências relativas pode dar noventa por cento?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Não pode! Tem que dar cem por cento.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "est-03-posicao": {
+  "materia": "Estatística",
+  "titulo": "Onde fica o meio?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, tenho oito valores: dois, quatro, seis, até dezesseis. Qual é a mediana?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Nove! Com quantidade par, faça a média dos dois do meio."
+   },
+   {
+    "id": "a1",
+    "quem": "beto",
+    "texto": "Os do meio são oito e dez. A média deles é nove."
+   },
+   {
+    "id": "a2",
+    "quem": "beto",
+    "texto": "Agora, os quartis. O primeiro é o meio da metade de baixo: cinco. O terceiro, da metade de cima: treze.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "Preciso colocar em ordem?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "Dá para achar a mediana com os dados fora de ordem?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Não dá! Primeiro, coloque em ordem.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. Troquei o dezesseis por cem. A mediana muda?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Não muda! Quem muda é a média.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "est-04-dispersao": {
+  "materia": "Estatística",
+  "titulo": "Quem varia mais?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, um setor tem desvio padrão cinco. O outro tem dez. O segundo varia mais?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Nem sempre! Compare o desvio com a média."
+   },
+   {
+    "id": "a1",
+    "quem": "davi",
+    "texto": "No setor A, a média é cinquenta. Cinco dividido por cinquenta: dez por cento."
+   },
+   {
+    "id": "a2",
+    "quem": "davi",
+    "texto": "No setor B, a média é duzentos. Dez dividido por duzentos: cinco por cento. Ele varia menos!",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "Essa conta tem nome?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "É a variância ou o coeficiente de variação?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Coeficiente de variação! É o desvio dividido pela média.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. Na variância da amostra, dividimos por n ou por n menos um?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Por n menos um! Por n, só na população.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "est-05-exploracao": {
+  "materia": "Estatística",
+  "titulo": "Trinta é normal?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, os quartis são cinco e treze, e apareceu um trinta. É normal?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Pode ser um valor atípico! Tem uma regra para isso."
+   },
+   {
+    "id": "a1",
+    "quem": "beto",
+    "texto": "Treze menos cinco são oito. Uma vez e meia de oito dá doze."
+   },
+   {
+    "id": "a2",
+    "quem": "beto",
+    "texto": "Some doze ao terceiro quartil: vinte e cinco. Trinta passou do limite!",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "Então eu apago o trinta?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "Achei um valor atípico. Eu apago ou investigo?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Investigue! Pode ser erro, e pode ser verdade.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. Correlação forte prova que um causa o outro?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Não prova! Só mostra que andam juntos.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "est-06-distribuicoes": {
+  "materia": "Estatística",
+  "titulo": "Chutou tudo",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, chutei vinte questões de certo ou errado. Quantas eu acerto?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Em média, dez! Multiplique o número de questões pela chance."
+   },
+   {
+    "id": "a1",
+    "quem": "davi",
+    "texto": "Vinte questões vezes metade: dez. Essa é a distribuição binomial. Só há acerto ou erro."
+   },
+   {
+    "id": "a2",
+    "quem": "davi",
+    "texto": "Já a normal tem forma de sino. Perto da média, a um desvio, ficam sessenta e oito por cento.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "E a dois desvios?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "A dois desvios da média, ficam noventa e cinco ou noventa e nove por cento?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Noventa e cinco! Noventa e nove vírgula sete é a três desvios.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. Na normal, a média e a mediana são diferentes?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "São iguais! O sino é simétrico.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "est-07-inferencia": {
+  "materia": "Estatística",
+  "titulo": "Condenar o inocente",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, eu confundo erro tipo um com erro tipo dois. Tem um jeito fácil?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Pense num julgamento! A hipótese nula é: o réu é inocente."
+   },
+   {
+    "id": "a1",
+    "quem": "beto",
+    "texto": "Condenar um inocente é o erro tipo um. Você rejeitou uma hipótese verdadeira."
+   },
+   {
+    "id": "a2",
+    "quem": "beto",
+    "texto": "Soltar um culpado é o erro tipo dois. Você não rejeitou uma hipótese falsa.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "E a confiança?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "Quero mais confiança. O intervalo fica mais largo ou mais estreito?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Mais largo! Para acertar mais, ele precisa abrir.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. Aumentei a amostra. O erro padrão aumenta?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Diminui! Mais dados, mais precisão.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "est-08-regressao": {
+  "materia": "Estatística",
+  "titulo": "A reta que prevê",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, a reta diz: acertos são dois mais três vezes as horas. E com quatro horas?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Quatorze acertos! Basta trocar as horas por quatro."
+   },
+   {
+    "id": "a1",
+    "quem": "davi",
+    "texto": "Três vezes quatro são doze. Mais dois, quatorze."
+   },
+   {
+    "id": "a2",
+    "quem": "davi",
+    "texto": "O três mostra quanto sobe a cada hora. O dois é onde a reta começa.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "E a escolha da amostra?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "Sorteei bairros e ouvi todos dentro deles. É por estratos ou por conglomerados?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Conglomerados! Sorteamos o grupo inteiro.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. A reta foi feita com até dez horas. Serve para cem horas?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Não é seguro! Fora dos dados, a previsão pode falhar.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "est-09-series": {
+  "materia": "Estatística",
+  "titulo": "A média que anda",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, a arrecadação foi nove, oito, nove e doze. O que é média móvel?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "É uma média que anda! Entra o mês novo, sai o mais antigo."
+   },
+   {
+    "id": "a1",
+    "quem": "beto",
+    "texto": "Primeiros três meses: nove, oito e nove. A média é oito vírgula sessenta e sete."
+   },
+   {
+    "id": "a2",
+    "quem": "beto",
+    "texto": "No quarto mês, sai o nove e entra o doze. Oito, nove e doze: nove vírgula sessenta e sete.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "Por que usar três meses?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "Se eu usar doze meses, a linha fica mais suave ou mais agitada?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Mais suave! Quanto mais meses, menos sobe e desce.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. Venda alta todo dezembro é tendência?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Não! É sazonalidade. Ela se repete na mesma época.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "gest-01-estrutura": {
+  "materia": "Gestão",
+  "titulo": "Como dividir a equipe?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, a Secretaria quer dividir a fiscalização. Por imposto, por região ou por equipe temporária?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Cada jeito tem um nome! Isso é departamentalização."
+   },
+   {
+    "id": "a1",
+    "quem": "beto",
+    "texto": "Por imposto, é por produto ou serviço. Por região, é territorial."
+   },
+   {
+    "id": "a2",
+    "quem": "beto",
+    "texto": "Equipe temporária, com pessoas de vários setores, é a matricial. Nela, há dois chefes.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "E a divisão por função?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "Vendas num setor, contabilidade em outro. Isso é por função ou por cliente?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Por função! Junta quem faz trabalho parecido.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. A estrutura matricial respeita um chefe só?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Não! Ela tem chefia dupla.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "gest-02-comportamento": {
+  "materia": "Gestão",
+  "titulo": "O salário subiu, e nada",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, aumentaram o salário e reformaram o prédio. Por que ninguém ficou motivado?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Porque isso só evita a insatisfação! É a teoria de Herzberg.",
+    "voz": "Porque isso só evita a insatisfação! É a teoria de Rértsberg."
+   },
+   {
+    "id": "a1",
+    "quem": "davi",
+    "texto": "Salário e ambiente são fatores higiênicos. Se faltam, incomodam. Se existem, não motivam."
+   },
+   {
+    "id": "a2",
+    "quem": "davi",
+    "texto": "O que motiva é o reconhecimento, a responsabilidade e o próprio trabalho.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "E a pirâmide?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "Em Maslow, o que fica no topo: a segurança ou a autorrealização?",
+    "depois": 0.8,
+    "voz": "Em Máslou, o que fica no topo: a segurança ou a autorrealização?"
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "A autorrealização! Na base, ficam as necessidades do corpo.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. Todo chefe é líder?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Nem sempre! O cargo dá autoridade. A liderança vem da influência.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "gest-03-equipes": {
+  "materia": "Gestão",
+  "titulo": "Delegou tudo?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, a chefe delegou tudo e, depois, ninguém sabia quem decidia. O que deu errado?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Faltou clareza! Delegar não é largar."
+   },
+   {
+    "id": "a1",
+    "quem": "beto",
+    "texto": "Diga o que foi delegado, até onde a pessoa decide, e veja se ela é capaz."
+   },
+   {
+    "id": "a2",
+    "quem": "beto",
+    "texto": "Quem delega continua respondendo pelo resultado.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "Delegar é igual a descentralizar?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "Um chefe passa parte do poder ao subordinado. É delegação ou descentralização?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Delegação! Descentralizar é espalhar a decisão por toda a organização.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. Todo grupo é uma equipe?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Não é! Equipe tem meta comum e compromisso entre todos.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "gest-04-6es": {
+  "materia": "Gestão",
+  "titulo": "Eficaz ou eficiente?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, atendemos cinquenta mil pessoas, e a meta era quarenta mil. Fomos eficientes?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Foram eficazes! Eficácia é entregar o que foi prometido."
+   },
+   {
+    "id": "a1",
+    "quem": "davi",
+    "texto": "Eficiência é gastar menos para entregar o mesmo."
+   },
+   {
+    "id": "a2",
+    "quem": "davi",
+    "texto": "Efetividade é mudar a vida das pessoas. É o impacto.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "E se as reclamações não caíram?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "Bateu a meta, mas nada mudou para o cidadão. Faltou eficácia ou efetividade?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Efetividade! O impacto não apareceu.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. Gastou vinte por cento menos por atendimento. Isso é eficiência ou eficácia?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Eficiência! É a relação entre custo e produto.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "gest-05-qualidade": {
+  "materia": "Gestão",
+  "titulo": "Que documento eu levo?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, o cidadão nunca sabe que documento levar. O que resolve isso?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "A Carta de Serviços! Ela é obrigatória por lei."
+   },
+   {
+    "id": "a1",
+    "quem": "beto",
+    "texto": "A carta mostra o serviço, os documentos, as etapas e o prazo."
+   },
+   {
+    "id": "a2",
+    "quem": "beto",
+    "texto": "O usuário também pode reclamar na ouvidoria e avaliar o atendimento.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "E o serviço adequado?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "O posto só abre quando quer. Falhou a cortesia ou a regularidade?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "A regularidade! O serviço precisa ter constância.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. O órgão pode exigir um documento que a lei não prevê?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Não pode! E deve partir da boa-fé do usuário.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "gest-06-licitacoes": {
+  "materia": "Gestão",
+  "titulo": "Qual modalidade?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, comprar computador comum, vender carro velho e escolher um projeto. É tudo a mesma licitação?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Não é! Cada caso tem a sua modalidade."
+   },
+   {
+    "id": "a1",
+    "quem": "davi",
+    "texto": "Computador comum: pregão. Carro velho: leilão. Projeto com prêmio: concurso."
+   },
+   {
+    "id": "a2",
+    "quem": "davi",
+    "texto": "Obra grande: concorrência. Solução que ninguém tem pronta: diálogo competitivo.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "E a ordem das fases?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "Na regra atual, o que vem primeiro: a habilitação ou o julgamento?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "O julgamento! Primeiro a proposta, depois os documentos do vencedor.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. A tomada de preços ainda existe?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Não existe! Ela e o convite acabaram com a lei antiga.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "gest-07-licitacoes-ba": {
+  "materia": "Gestão",
+  "titulo": "A lei certa da Bahia",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, estudei a lei baiana de licitações de dois mil e cinco. Ela ainda vale?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Não vale mais! A lei de dois mil e vinte e três ocupou o lugar dela."
+   },
+   {
+    "id": "a1",
+    "quem": "beto",
+    "texto": "Hoje, a Bahia segue a lei federal de licitações, e a lei estadual completa."
+   },
+   {
+    "id": "a2",
+    "quem": "beto",
+    "texto": "Ela trata, por exemplo, dos agentes do Estado e dos limites de valor.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "Vale para todo mundo?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "A lei estadual alcança o Tribunal de Contas, quando ele faz compras?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Alcança! Vale para os outros Poderes na função administrativa.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. E a empresa pública regida pela lei das estatais?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Fica de fora! As estatais têm lei própria.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "gest-08-ti-bahia": {
+  "materia": "Gestão",
+  "titulo": "Tudo num contrato só?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, a secretaria quer sistema, hospedagem e gestão num contrato só. Pode?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Não pode! O decreto da Bahia proíbe duas coisas."
+   },
+   {
+    "id": "a1",
+    "quem": "davi",
+    "texto": "Primeira: juntar mais de uma solução no mesmo contrato. Segunda: entregar a gestão da área a uma empresa."
+   },
+   {
+    "id": "a2",
+    "quem": "davi",
+    "texto": "Suporte e consultoria podem, com supervisão de servidores.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "E mandar nos empregados da empresa?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "O órgão pode indicar um conhecido para a empresa contratar?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Não pode! Também não pode dar ordens como se fosse o patrão.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. Para serviço comum, usa pregão ou concorrência?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Pregão! A concorrência é para casos mais complexos.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "igual-01-cf": {
+  "materia": "Igualdade",
+  "titulo": "Fundamento ou objetivo?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, promover o bem de todos, sem preconceito, é fundamento ou objetivo?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "É objetivo! Está no artigo terceiro da Constituição."
+   },
+   {
+    "id": "a1",
+    "quem": "beto",
+    "texto": "Objetivo começa com verbo: construir, garantir, erradicar, promover."
+   },
+   {
+    "id": "a2",
+    "quem": "beto",
+    "texto": "Fundamento é a base: soberania, cidadania, dignidade, trabalho e livre iniciativa, pluralismo político.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "E o repúdio ao racismo?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "O repúdio ao racismo está nos fundamentos ou nas relações internacionais?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Nas relações internacionais! É o artigo quarto.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. O crime de racismo prescreve?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Não prescreve! E também não aceita fiança.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "igual-02-ba": {
+  "materia": "Igualdade",
+  "titulo": "A regra da propaganda",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, a propaganda do governo da Bahia mostra quatro pessoas. Existe alguma regra?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Existe! Com mais de duas pessoas, uma delas deve ser negra."
+   },
+   {
+    "id": "a1",
+    "quem": "davi",
+    "texto": "Está na Constituição da Bahia, no capítulo do negro."
+   },
+   {
+    "id": "a2",
+    "quem": "davi",
+    "texto": "Ela também manda ensinar, na rede estadual, a participação do negro na nossa história.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "E com duas pessoas só?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "Se aparecem só duas pessoas, essa regra obriga?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Não obriga! Só com mais de duas.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. Um país com política oficial racista pode disputar licitação na Bahia?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Não pode! Nem por meio de empresas de lá.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "igual-03-estatuto": {
+  "materia": "Igualdade",
+  "titulo": "Pardo conta?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, quem se declara pardo faz parte da população negra, no Estatuto?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Faz! São as pessoas que se declaram pretas e pardas."
+   },
+   {
+    "id": "a1",
+    "quem": "beto",
+    "texto": "Vale a autodeclaração, conforme a classificação do instituto de estatística."
+   },
+   {
+    "id": "a2",
+    "quem": "beto",
+    "texto": "Ação afirmativa é um programa especial para corrigir desigualdades. É permitida e incentivada.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "E os Estados são obrigados a entrar no sistema nacional?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "No sistema de promoção da igualdade racial, o Estado entra por adesão ou por obrigação?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Por adesão! Ele escolhe participar.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. O Estatuto protege os cultos de matriz africana?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Protege! O culto, a liturgia e os locais.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "igual-04-crimes": {
+  "materia": "Igualdade",
+  "titulo": "Injúria racial é racismo?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, um colega foi xingado por causa da cor. Isso é crime de racismo?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "É! Desde dois mil e vinte e três, a injúria racial está na lei do racismo."
+   },
+   {
+    "id": "a1",
+    "quem": "davi",
+    "texto": "Injúria racial ofende uma pessoa certa. A pena é de dois a cinco anos, e multa."
+   },
+   {
+    "id": "a2",
+    "quem": "davi",
+    "texto": "Já o artigo vinte pune quem discrimina ou incita contra um grupo.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "E na internet?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "Incitar o racismo em rede social aumenta a pena?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Aumenta! Passa para dois a cinco anos.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. A injúria racial ainda está no Código Penal?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Não está! Lá ficou a ofensa por religião, idade ou deficiência.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "igual-05-convencao-racial": {
+  "materia": "Igualdade",
+  "titulo": "Cidadão e estrangeiro",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, a lei dá voto ao cidadão e não ao estrangeiro. Isso é discriminação racial?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Pela Convenção, não! Ela não trata da diferença entre cidadão e não cidadão."
+   },
+   {
+    "id": "a1",
+    "quem": "beto",
+    "texto": "Discriminação racial é distinguir por raça, cor, descendência ou origem nacional ou étnica."
+   },
+   {
+    "id": "a2",
+    "quem": "beto",
+    "texto": "Conta a intenção, e conta também o resultado.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "Então a cota racial é discriminação?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "Pela Convenção, a medida especial para igualar é discriminação?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Não é! Mas ela dura só até alcançar o objetivo.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. A regra parece neutra, mas prejudica um grupo. Pode ser discriminação?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Pode! O efeito também conta.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "igual-06-cedaw": {
+  "materia": "Igualdade",
+  "titulo": "Casada não sobe?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, a empresa não promove mulher casada. Isso é discriminação?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "É! A Convenção fala em exclusão baseada no sexo, com qualquer estado civil."
+   },
+   {
+    "id": "a1",
+    "quem": "davi",
+    "texto": "Basta prejudicar o direito da mulher. Pode ser pelo objetivo ou pelo resultado."
+   },
+   {
+    "id": "a2",
+    "quem": "davi",
+    "texto": "O Estado se compromete a mudar leis e também costumes, como a ideia de que a mulher é inferior.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "E a licença da gestante?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "Proteger a maternidade é discriminação contra o homem?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Não é! A própria Convenção diz isso.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. A medida para acelerar a igualdade pode durar para sempre?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Não pode! Ela acaba quando a igualdade chega.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "igual-07-maria-da-penha": {
+  "materia": "Igualdade",
+  "titulo": "Nunca moraram juntos",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, o ex-namorado ameaça a moça, mas eles nunca moraram juntos. A Lei Maria da Penha vale?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Vale! Basta a relação íntima de afeto. Não precisa morar junto."
+   },
+   {
+    "id": "a1",
+    "quem": "beto",
+    "texto": "Violência não é só bater. Pode ser física, psicológica, sexual, patrimonial ou moral."
+   },
+   {
+    "id": "a2",
+    "quem": "beto",
+    "texto": "O juiz pode afastar o agressor, proibir o contato e suspender a arma dele.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "E vigiar o celular dela?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "Vigiar e controlar a mulher é violência psicológica ou moral?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Psicológica! A moral é calúnia, difamação ou injúria.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. O agressor pode ser punido só com cesta básica?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Não pode! A lei proíbe.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "igual-08-penais": {
+  "materia": "Igualdade",
+  "titulo": "Agredido pela fé",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, agentes fizeram uma pessoa sofrer por causa da religião dela. Que crime é?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Tortura! A lei inclui a discriminação racial ou religiosa."
+   },
+   {
+    "id": "a1",
+    "quem": "davi",
+    "texto": "Tortura: violência ou ameaça grave, com sofrimento físico ou mental. Pena de dois a oito anos."
+   },
+   {
+    "id": "a2",
+    "quem": "davi",
+    "texto": "Genocídio: querer destruir um grupo, por exemplo, étnico ou religioso.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "E quem viu e não fez nada?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "O chefe devia impedir a tortura e se omitiu. Ele responde?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Responde! A pena vai de um a quatro anos.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. Matar uma só pessoa pode ser genocídio?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Pode! O que importa é a intenção de destruir o grupo.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "igual-09-sepromi": {
+  "materia": "Igualdade",
+  "titulo": "Uma secretaria virou duas",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, a Sepromi cuida das políticas para as mulheres?",
+    "voz": "Professor, a Seprômi cuida das políticas para as mulheres?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Já cuidou! Desde dois mil e onze, isso é de outra secretaria."
+   },
+   {
+    "id": "a1",
+    "quem": "beto",
+    "texto": "Em dois mil e seis, nasceu a Secretaria de Promoção da Igualdade. Cuidava de raça e de gênero."
+   },
+   {
+    "id": "a2",
+    "quem": "beto",
+    "texto": "Em dois mil e onze, nasceu a Secretaria de Políticas para as Mulheres. A Sepromi ficou com a igualdade racial.",
+    "voz": "Em dois mil e onze, nasceu a Secretaria de Políticas para as Mulheres. A Seprômi ficou com a igualdade racial.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "E mudou a sigla?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "O nome ganhou a palavra racial. A sigla Sepromi mudou?",
+    "depois": 0.8,
+    "voz": "O nome ganhou a palavra racial. A sigla Seprômi mudou?"
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Não mudou! Só o nome mudou.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. Quem criou a Sepromi foi a lei de dois mil e seis ou a de dois mil e onze?",
+    "depois": 0.8,
+    "voz": "Agora, a pegadinha. Quem criou a Seprômi foi a lei de dois mil e seis ou a de dois mil e onze?"
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "A de dois mil e seis! A outra reorganizou.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "igual-10-seppir": {
+  "materia": "Igualdade",
+  "titulo": "O caminho da Seppir",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, eu me perco com a Seppir. Quando ela nasceu, e o que virou?",
+    "voz": "Professor, eu me perco com a Sepír. Quando ela nasceu, e o que virou?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Siga as datas! Nasceu em dois mil e três."
+   },
+   {
+    "id": "a1",
+    "quem": "davi",
+    "texto": "Era uma secretaria especial, ligada diretamente à Presidência da República."
+   },
+   {
+    "id": "a2",
+    "quem": "davi",
+    "texto": "Em dois mil e quinze, entrou num ministério, junto com mulheres e direitos humanos. Em dois mil e dezesseis, esse ministério foi extinto.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "E para onde foi a tarefa?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "Em dois mil e dezesseis, a tarefa foi para a Justiça ou para a Educação?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Para a Justiça! O ministério passou a se chamar Justiça e Cidadania.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. As políticas para a juventude também foram para a Justiça?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Não foram! A lei deixou a juventude de fora.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "ltba-01-coteb": {
+  "materia": "Tributos da Bahia",
+  "titulo": "Quarenta dias de atraso",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, a empresa declarou o imposto, mas pagou quarenta dias depois. Quanto a mais ela paga?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Oito por cento! Porque ela declarou sozinha, sem fiscalização."
+   },
+   {
+    "id": "a1",
+    "quem": "beto",
+    "texto": "A tabela sobe por faixa. Até quinze dias, dois por cento. Até trinta, quatro. Até sessenta, oito. Até noventa, doze."
+   },
+   {
+    "id": "a2",
+    "quem": "beto",
+    "texto": "Depois de noventa dias, soma mais um por cento ao mês.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "E se o fiscal chegar antes?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "Veio o auto de infração. Vale essa tabela ou um por cento ao mês?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Um por cento ao mês! Depois de trinta dias de atraso.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. Oito por cento sobre mil reais dá oitenta ou cento e vinte reais?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Oitenta! Cento e vinte seria a faixa de doze.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "ltba-02-icms-incidencia": {
+  "materia": "Tributos da Bahia",
+  "titulo": "Do depósito para a loja",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, a rede levou televisores do depósito para a loja dela. Paga ICMS?",
+    "voz": "Professor, a rede levou televisores do depósito para a loja dela. Paga í-cê-ême-ésse?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Não paga! A mercadoria continua com o mesmo dono."
+   },
+   {
+    "id": "a1",
+    "quem": "davi",
+    "texto": "Desde dezembro de dois mil e vinte e quatro, a lei da Bahia só cita a saída. A transferência entre lojas do mesmo dono ficou fora."
+   },
+   {
+    "id": "a2",
+    "quem": "davi",
+    "texto": "E o crédito das compras continua valendo.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "E se eu importar para uso próprio?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "Trouxe uma máquina de fora do país, para usar. Paga ICMS?",
+    "depois": 0.8,
+    "voz": "Trouxe uma máquina de fora do país, para usar. Paga í-cê-ême-ésse?"
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Paga! Importação paga, até para uso próprio.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. Vendi com prejuízo. Escapo do imposto?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Não escapa! O lucro não importa.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "ltba-03-icms-sujeicao": {
+  "materia": "Tributos da Bahia",
+  "titulo": "A roupa veio de São Paulo",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, a loja da Bahia comprou roupa em São Paulo para revender. Ela paga algo na entrada?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Paga! É a antecipação parcial."
+   },
+   {
+    "id": "a1",
+    "quem": "beto",
+    "texto": "Pegue a alíquota da Bahia, vinte vírgula cinco. Tire os doze que vieram na nota. Falta oito vírgula cinco por cento."
+   },
+   {
+    "id": "a2",
+    "quem": "beto",
+    "texto": "Quando a loja vender, ela desconta o que já pagou.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "Então acabou o imposto?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "Depois da antecipação parcial, a loja ainda paga ICMS na venda?",
+    "depois": 0.8,
+    "voz": "Depois da antecipação parcial, a loja ainda paga í-cê-ême-ésse na venda?"
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Paga! A parcial não encerra a cobrança.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. E na substituição tributária?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Aí encerra! O imposto da cadeia já foi pago lá atrás.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "ltba-04-icms-calculo": {
+  "materia": "Tributos da Bahia",
+  "titulo": "O imposto está dentro",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, o produto custa mil reais, e o ICMS é de vinte vírgula cinco por cento. Quanto é o imposto?",
+    "voz": "Professor, o produto custa mil reais, e o í-cê-ême-ésse é de vinte vírgula cinco por cento. Quanto é o imposto?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Duzentos e cinco reais! O imposto já está dentro do preço."
+   },
+   {
+    "id": "a1",
+    "quem": "davi",
+    "texto": "Isso se chama cálculo por dentro. O ICMS faz parte da própria base.",
+    "voz": "Isso se chama cálculo por dentro. O í-cê-ême-ésse faz parte da própria base."
+   },
+   {
+    "id": "a2",
+    "quem": "davi",
+    "texto": "Se os mil reais fossem sem imposto, eu dividiria por zero vírgula setecentos e noventa e cinco. O preço seria mil duzentos e cinquenta e sete reais.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "E o imposto que já paguei na compra?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "Na compra, paguei cem. Na venda, devo duzentos e cinco. Pago quanto?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Cento e cinco! É a não cumulatividade.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. O arroz e o feijão pagam sete ou vinte vírgula cinco?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Sete por cento! A comida básica paga menos.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "ltba-05-itd-ipva": {
+  "materia": "Tributos da Bahia",
+  "titulo": "Herança de 250 mil",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, recebi duzentos e cinquenta mil reais de herança. Pago ITD na Bahia?",
+    "voz": "Professor, recebi duzentos e cinquenta mil reais de herança. Pago í-tê-dê na Bahia?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Paga! Nessa faixa, seis por cento: quinze mil reais."
+   },
+   {
+    "id": "a1",
+    "quem": "beto",
+    "texto": "Herança até cem mil não paga. Até duzentos mil, quatro por cento. Até trezentos mil, seis. Acima disso, oito."
+   },
+   {
+    "id": "a2",
+    "quem": "beto",
+    "texto": "Na doação, a tabela é outra: três, três e meio, e quatro por cento.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "E o meu carro?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "O carro comum, a gasolina, paga IPVA de um ou de dois e meio por cento?",
+    "depois": 0.8,
+    "voz": "O carro comum, a gasolina, paga í-pê-vê-á de um ou de dois e meio por cento?"
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Dois e meio! Um por cento é da moto e do caminhão.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. Herdei um apartamento em Pernambuco. O imposto é da Bahia?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Não é! Imóvel paga onde ele fica.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "ltba-06-rpaf": {
+  "materia": "Tributos da Bahia",
+  "titulo": "Chegou o auto!",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, a empresa recebeu um auto de infração. Quanto tempo ela tem para se defender?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Sessenta dias, contados da intimação!"
+   },
+   {
+    "id": "a1",
+    "quem": "davi",
+    "texto": "Na defesa, ela apresenta tudo de uma vez. Também pode contestar só uma parte."
+   },
+   {
+    "id": "a2",
+    "quem": "davi",
+    "texto": "Se perder, cabe recurso voluntário, em vinte dias.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "E quanto tempo dura a fiscalização?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "A fiscalização tem prazo de noventa dias. Pode prorrogar?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Pode! Mas precisa avisar por escrito.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. Um simples erro de forma sempre anula o auto?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Não anula, se der para saber a infração, o autuado e o valor.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "port-01-texto": {
+  "materia": "Português",
+  "titulo": "A quem se refere?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, na prova perguntam: a quem se refere a palavra ela? Como eu acho?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Volte no texto! Quase sempre, a resposta veio antes."
+   },
+   {
+    "id": "a1",
+    "quem": "beto",
+    "texto": "Veja: A informação explodiu. Ela provoca ansiedade. Troque ela por informação. Deu sentido? É isso!"
+   },
+   {
+    "id": "a2",
+    "quem": "beto",
+    "texto": "Retomar o que já foi dito é anáfora. Anunciar o que ainda vem é catáfora.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "E o tipo do texto?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "Uma receita de bolo manda fazer. Ela é narrativa ou injuntiva?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Injuntiva! Ela dá instruções.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. Disse apenas isto: volto amanhã. A palavra isto retoma ou anuncia?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Anuncia! O que ela indica vem depois.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "port-02-semantica": {
+  "materia": "Português",
+  "titulo": "Revisa, revise ou revisasse?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, qual é a diferença entre ele revisa e talvez ele revise?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "A certeza! Revisa é fato. Revise é dúvida."
+   },
+   {
+    "id": "a1",
+    "quem": "davi",
+    "texto": "Indicativo mostra certeza. Subjuntivo mostra dúvida ou desejo. Imperativo dá ordem ou conselho."
+   },
+   {
+    "id": "a2",
+    "quem": "davi",
+    "texto": "Compare: ele revisa. Talvez ele revise. Revise agora!",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "E palavras parecidas?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "Quero confirmar o acordo. Eu ratifico ou retifico?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Ratifico! Retificar é corrigir.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. Ele revisava o texto. A ação era habitual ou foi concluída?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Habitual! Concluída seria: ele revisou.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "port-03-morfologia": {
+  "materia": "Português",
+  "titulo": "Jantar é verbo?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, a palavra jantar é verbo ou substantivo?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Depende da frase! A classe muda com o uso."
+   },
+   {
+    "id": "a1",
+    "quem": "beto",
+    "texto": "Em o jantar estava ótimo, o artigo mostra que é substantivo."
+   },
+   {
+    "id": "a2",
+    "quem": "beto",
+    "texto": "Em vamos jantar cedo, é uma ação. É verbo.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "E como nascem palavras novas?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "Infeliz veio de feliz. Isso é derivação ou composição?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Derivação! Entrou um prefixo. Guarda-chuva é que é composição.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. De aluno para alunos, nasceu palavra nova?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Não! É só o plural. Mudou a forma, e a palavra é a mesma.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "port-04-sintaxe": {
+  "materia": "Português",
+  "titulo": "Havia ou haviam?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, haviam muitos processos. Está certo?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Não! O certo é: havia muitos processos."
+   },
+   {
+    "id": "a1",
+    "quem": "davi",
+    "texto": "Haver, com sentido de existir, não tem sujeito. Fica sempre no singular."
+   },
+   {
+    "id": "a2",
+    "quem": "davi",
+    "texto": "Com existir é diferente: existiam muitos processos. Ele concorda.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "E fazer, quando é tempo?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "Como se escreve: faz dois anos ou fazem dois anos?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Faz dois anos! Tempo também fica no singular.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. Na norma-padrão, a frase pode começar com me diga?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Não pode! Use: diga-me.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "port-05-crase": {
+  "materia": "Português",
+  "titulo": "A partir tem crase?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, a partir das oito horas tem crase no primeiro a?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Não tem! Partir é verbo, e antes de verbo não há crase."
+   },
+   {
+    "id": "a1",
+    "quem": "beto",
+    "texto": "Faça o teste do masculino. Fui à feira, fui ao mercado. Apareceu ao? Então tem crase."
+   },
+   {
+    "id": "a2",
+    "quem": "beto",
+    "texto": "Em hora certa, também tem: às oito horas. Antes de masculino, não: andar a pé.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "E com nome de lugar?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "Vou a Bahia. Nesse a, vai crase?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Vai! Quem volta, volta da Bahia.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. E em vou a Salvador?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Não vai! Quem volta, volta de Salvador.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "port-06-reescrita": {
+  "materia": "Português",
+  "titulo": "Mudou o sentido?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, a prova pede a reescrita sem mudar o sentido. Como eu confiro?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Olhe o conectivo! É nele que a banca mexe."
+   },
+   {
+    "id": "a1",
+    "quem": "davi",
+    "texto": "Mas, porém e contudo dão ideia de oposição. Trocar um pelo outro mantém o sentido."
+   },
+   {
+    "id": "a2",
+    "quem": "davi",
+    "texto": "Pois explica. Portanto conclui. Esses não se trocam.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "E a voz passiva?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "O auditor analisou o caso. A passiva é: o caso foi analisado, ou é analisado?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Foi analisado! O tempo do verbo não muda.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. Posso separar o sujeito do verbo com vírgula?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Nunca! O auditor analisou: sem vírgula no meio.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "rlm-01-condicional": {
+  "materia": "Raciocínio Lógico",
+  "titulo": "Ela mentiu?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, minha mãe disse: se arrumar o quarto, pode sair no sábado. Quando ela mente?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Só num caso! Você arrumou o quarto, e ela não deixou sair."
+   },
+   {
+    "id": "a1",
+    "quem": "beto",
+    "texto": "A frase tem duas partes. A primeira é a condição. A segunda é o resultado."
+   },
+   {
+    "id": "a2",
+    "quem": "beto",
+    "texto": "Condição verdadeira e resultado falso: a frase é falsa. Em todos os outros casos, ela é verdadeira.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "E se eu não arrumar o quarto?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "Você não arrumou, e ela deixou sair mesmo assim. Ela mentiu?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Não mentiu! Ela só prometeu para o caso de você arrumar.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. A negação de se chove, então molho, usa outro se?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Não usa! A negação é: chove, e não molho.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "rlm-02-conjuntos": {
+  "materia": "Raciocínio Lógico",
+  "titulo": "Somou e passou do total",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, são quarenta pessoas. Vinte e cinco sabem planilha e dezoito sabem banco de dados. Deu quarenta e três!"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Passou do total! É que sete sabem os dois, e você contou duas vezes."
+   },
+   {
+    "id": "a1",
+    "quem": "davi",
+    "texto": "Some os grupos: quarenta e três. Tire os sete repetidos: trinta e seis."
+   },
+   {
+    "id": "a2",
+    "quem": "davi",
+    "texto": "Quem não sabe nenhum é o total menos trinta e seis: quatro pessoas.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "E quem sabe só planilha?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "Vinte e cinco sabem planilha e sete sabem os dois. Quantos sabem só planilha?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Dezoito! Vinte e cinco menos sete.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. Na prova, a palavra ou pede a união ou a interseção?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "A união! A palavra e é que pede a interseção.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "rlm-03-numeros": {
+  "materia": "Raciocínio Lógico",
+  "titulo": "Subiu 20, caiu 20",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, o preço subiu vinte por cento e depois caiu vinte por cento. Voltou ao que era?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Não voltou! Ficou mais barato que no começo."
+   },
+   {
+    "id": "a1",
+    "quem": "beto",
+    "texto": "Pense em cem reais. Subiu vinte por cento: cento e vinte."
+   },
+   {
+    "id": "a2",
+    "quem": "beto",
+    "texto": "Agora caiu vinte por cento de cento e vinte, que são vinte e quatro reais. Sobram noventa e seis.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "Então a queda foi maior?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "O preço foi de cem para noventa e seis. Caiu quantos por cento?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Quatro por cento! São quatro reais em cem.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. Com aumento de vinte e cinco por cento, custa cento e cinquenta. Antes, custava quanto?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Cento e vinte! Divida por um vírgula vinte e cinco.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "rlm-04-proporcoes": {
+  "materia": "Raciocínio Lógico",
+  "titulo": "Mais fiscais, menos dias",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, seis fiscais analisam noventa processos em cinco dias. E dez fiscais, em três dias?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Descubra primeiro quanto um fiscal faz em um dia."
+   },
+   {
+    "id": "a1",
+    "quem": "davi",
+    "texto": "Seis fiscais vezes cinco dias são trinta dias de trabalho."
+   },
+   {
+    "id": "a2",
+    "quem": "davi",
+    "texto": "Noventa processos divididos por trinta: três processos por fiscal, por dia."
+   },
+   {
+    "id": "a3",
+    "quem": "davi",
+    "texto": "Agora, dez fiscais vezes três dias, vezes três processos: noventa!",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "Deu o mesmo número!"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "Oito máquinas terminam o serviço em quinze horas. Doze máquinas levam mais ou menos tempo?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Menos! Levam dez horas.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. Dobrou a velocidade, no mesmo caminho. O tempo dobra ou cai pela metade?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Cai pela metade! São grandezas inversas.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "rlm-05-deducoes": {
+  "materia": "Raciocínio Lógico",
+  "titulo": "Quem trabalha onde?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, Ana, Bruno e Carla trabalham em três setores. Como descubro o de cada um?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Faça uma tabela e vá eliminando!"
+   },
+   {
+    "id": "a1",
+    "quem": "beto",
+    "texto": "Ana não está na Informática nem na Fiscalização. Então, ela só pode estar na Arrecadação."
+   },
+   {
+    "id": "a2",
+    "quem": "beto",
+    "texto": "Bruno não está na Informática. A Arrecadação já é da Ana. Ele fica na Fiscalização.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "E a Carla?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "Qual setor sobrou para a Carla?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "A Informática! É o único que falta.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. A negação de todo auditor viaja é nenhum auditor viaja?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Não é! É: algum auditor não viaja. Basta um.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "rlm-06-sequencias": {
+  "materia": "Raciocínio Lógico",
+  "titulo": "Que dia será?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, hoje é terça. Que dia será daqui a cem dias?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "A semana se repete a cada sete dias. Só o resto importa!"
+   },
+   {
+    "id": "a1",
+    "quem": "davi",
+    "texto": "Divida cem por sete. Dá quatorze semanas inteiras, e sobram dois dias."
+   },
+   {
+    "id": "a2",
+    "quem": "davi",
+    "texto": "Terça mais dois dias: quinta-feira!",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "E em sequência de números?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "Três, sete, onze. Qual é o próximo número?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Quinze! A cada passo, somamos quatro.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. Dois, seis, dezoito. O próximo é trinta ou cinquenta e quatro?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Cinquenta e quatro! Aqui, multiplicamos por três.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "rlm-07-dados": {
+  "materia": "Raciocínio Lógico",
+  "titulo": "Caiu 60 ou 40 por cento?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, a arrecadação foi de cento e cinquenta mil para noventa mil. Caiu sessenta por cento?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Não! Caiu sessenta mil reais. A porcentagem é outra conta."
+   },
+   {
+    "id": "a1",
+    "quem": "beto",
+    "texto": "Divida a queda pelo valor inicial. Sessenta dividido por cento e cinquenta: quarenta por cento."
+   },
+   {
+    "id": "a2",
+    "quem": "beto",
+    "texto": "Reais são uma coisa. Porcentagem é outra.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "E o gráfico pode enganar?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "O eixo do gráfico não começa no zero. A diferença parece maior ou menor?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Maior! Leia sempre os números do eixo.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. A taxa foi de dez para quinze por cento. Subiu cinco por cento?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Não! Subiu cinco pontos percentuais. Em porcentagem, foram cinquenta.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "rlm-08-contagem": {
+  "materia": "Raciocínio Lógico",
+  "titulo": "A ordem importa?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, quantas senhas de três números diferentes eu posso criar?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Setecentas e vinte! Vamos contar por etapas."
+   },
+   {
+    "id": "a1",
+    "quem": "davi",
+    "texto": "No primeiro lugar, dez opções. No segundo, nove. No terceiro, oito. Multiplique tudo."
+   },
+   {
+    "id": "a2",
+    "quem": "davi",
+    "texto": "Agora, uma comissão de três pessoas entre seis. Aqui, a ordem não importa. São vinte.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "Como eu sei se a ordem importa?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "Troque dois números da senha. Vira outra senha?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "Vira! Então, na senha, a ordem importa.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. Ana e Bia, ou Bia e Ana. São duas comissões?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "É a mesma! Por isso dividimos as repetidas.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "rlm-09-geometria": {
+  "materia": "Raciocínio Lógico",
+  "titulo": "Cerca ou piso?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "lara",
+    "texto": "Professor, o terreno tem vinte por trinta e cinco metros. Quantos metros de cerca eu compro?"
+   },
+   {
+    "id": "nao",
+    "quem": "beto",
+    "texto": "Cento e dez metros! Cerca é o contorno, o perímetro."
+   },
+   {
+    "id": "a1",
+    "quem": "beto",
+    "texto": "Some os quatro lados: vinte, trinta e cinco, vinte e trinta e cinco. Cento e dez metros."
+   },
+   {
+    "id": "a2",
+    "quem": "beto",
+    "texto": "Para o piso, use a área. Vinte vezes trinta e cinco: setecentos metros quadrados.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "lara",
+    "texto": "E num triângulo com canto reto?"
+   },
+   {
+    "id": "q1",
+    "quem": "beto",
+    "texto": "Os lados do canto medem seis e oito metros. O lado maior mede dez ou quatorze?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "beto",
+    "texto": "Dez! Trinta e seis mais sessenta e quatro dá cem, e a raiz é dez.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "beto",
+    "texto": "Agora, a pegadinha. Dobrei os lados do quadrado. A área dobra?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "beto",
+    "texto": "Não! Ela fica quatro vezes maior.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "lara",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "beto",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
+ },
+ "rlm-10-estatistica": {
+  "materia": "Raciocínio Lógico",
+  "titulo": "Qual é o tempo típico?",
+  "falas": [
+   {
+    "id": "gancho",
+    "quem": "maya",
+    "texto": "Professor, cinco processos levaram dois, quatro, quatro, cinco e dez dias. Qual é o tempo típico?"
+   },
+   {
+    "id": "nao",
+    "quem": "davi",
+    "texto": "Depende da medida! São três: média, mediana e moda."
+   },
+   {
+    "id": "a1",
+    "quem": "davi",
+    "texto": "Média: some tudo e divida por cinco. Dá cinco dias."
+   },
+   {
+    "id": "a2",
+    "quem": "davi",
+    "texto": "Mediana é o valor do meio: quatro. Moda é o que mais se repete: também quatro.",
+    "depois": 0.5
+   },
+   {
+    "id": "ex",
+    "quem": "maya",
+    "texto": "Por que a média ficou maior?"
+   },
+   {
+    "id": "q1",
+    "quem": "davi",
+    "texto": "Qual número puxou a média para cima?",
+    "depois": 0.8
+   },
+   {
+    "id": "r1",
+    "quem": "davi",
+    "texto": "O dez! Um valor extremo mexe com a média.",
+    "depois": 0.5
+   },
+   {
+    "id": "q2",
+    "quem": "davi",
+    "texto": "Agora, a pegadinha. Somei dois dias a todos os processos. O desvio padrão muda?",
+    "depois": 0.8
+   },
+   {
+    "id": "r2",
+    "quem": "davi",
+    "texto": "Não muda! Todos andaram juntos. Só a média aumenta.",
+    "depois": 0.5
+   },
+   {
+    "id": "ufa",
+    "quem": "maya",
+    "texto": "Agora eu entendi!"
+   },
+   {
+    "id": "fim",
+    "quem": "davi",
+    "texto": "Então treine essa aula na Central de Estudos."
+   }
+  ]
  }
 }

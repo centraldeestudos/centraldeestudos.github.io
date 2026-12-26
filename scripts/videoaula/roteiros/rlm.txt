@@ -136,7 +136,7 @@ O “Ana e Bia” e “Bia e Ana”:<br>duas comissões?|São duas|*É a mesma|D
 Z Troque a ordem e veja|Mudou: a ordem importa|Não mudou: combinação
 
 # rlm-09-geometria|Cerca ou piso?|b
-g: Professor, o terreno tem vinte por trinta e cinco metros. Quanta cerca eu compro?
+g: Professor, o terreno tem vinte por trinta e cinco metros. Quantos metros de cerca eu compro?
 n: Cento e dez metros! Cerca é o contorno, o perímetro.
 1: Some os quatro lados: vinte, trinta e cinco, vinte e trinta e cinco. Cento e dez metros.
 2: Para o piso, use a área. Vinte vezes trinta e cinco: setecentos metros quadrados.
