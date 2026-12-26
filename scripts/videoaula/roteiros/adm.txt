@@ -1,0 +1,152 @@
+# adm-01-fundamentos|Nenhuma lei proíbe. Pode?|b
+g: Professor, nenhuma lei proíbe. Então o gestor pode criar uma taxa por portaria?
+n: Não pode! O gestor só faz o que a lei autoriza.
+1: Você, em casa, pode fazer tudo o que a lei não proíbe. Na Administração, é o contrário.
+2: São cinco princípios na Constituição: legalidade, impessoalidade, moralidade, publicidade e eficiência.
+x: E colocar o nome do prefeito na obra?
+q: A propaganda com o nome do prefeito fere a impessoalidade ou a eficiência?
+r: A impessoalidade! A obra é do povo, e não do gestor.
+q: Agora, a pegadinha. A razoabilidade está escrita no caput do artigo trinta e sete?
+r: Não está! Ela aparece na lei do processo administrativo.
+A Nenhuma lei proíbe.|O gestor pode?|Não pode!|cre
+S fo Você: a lei não proíbe, pode@1:proíbe; fc Gestor: só o que a lei autoriza@1:administração; ta L · I · M · P · E@2:legalidade; td CF, art. 37, caput@2:eficiência
+X O nome do prefeito|na obra?@obra
+O Nome do prefeito na placa<br>fere a…|*Impessoalidade|Eficiência|CF, art. 37, § 1º@povo
+O Razoabilidade está no caput<br>do art. 37?|Está|*Não está|Lei 9.784/1999, art. 2º@lei
+Z Gestor: só com lei|LIMPE: cinco princípios|Obra sem nome de político
+
+# adm-02-organizacao|Criou outra pessoa?|d
+g: Professor, o Estado criou, por lei, uma entidade só para fiscalizar o meio ambiente. Isso é desconcentração?
+n: É descentralização! Nasceu outra pessoa jurídica.
+1: Desconcentrar é dividir dentro da mesma pessoa. Nasce um órgão, como uma secretaria.
+2: Descentralizar é passar para outra pessoa. É o caso da autarquia, da fundação e da empresa estatal.
+x: E que entidade é essa?
+q: Criada por lei e de direito público. É autarquia ou empresa pública?
+r: Autarquia! Empresa pública é de direito privado.
+q: Agora, a pegadinha. O órgão tem personalidade jurídica própria?
+r: Não tem! Quem tem é a entidade.
+A Criou por lei|uma nova entidade|Descentralizou!|ok
+S fd Desconcentrar: mesma pessoa@1:desconcentrar; td Nasce um órgão@1:órgão; fo Descentralizar: outra pessoa@2:descentralizar; to Autarquia, fundação, estatal@2:autarquia
+X E que entidade|é essa?@entidade
+O Criada por lei,<br>de direito público:|*Autarquia|Empresa pública|Empresa pública:<br>direito privado@privado
+O O órgão tem<br>personalidade própria?|Tem|*Não tem|Quem tem é a entidade@entidade
+Z Órgão: mesma pessoa|Entidade: outra pessoa|Autarquia: direito público
+
+# adm-03-agentes|Ordem ilegal|b
+g: Professor, o chefe mandou o servidor destruir documentos do processo. Ele tem que obedecer?
+n: Não! Ordem claramente ilegal não se cumpre.
+1: O servidor cumpre as ordens do chefe, menos as manifestamente ilegais. Aí, o dever é denunciar.
+2: Cargo é do servidor estatutário. Emprego é do celetista, com carteira assinada. Função é o conjunto de tarefas.
+x: E a função de confiança?
+q: Quem ocupa função de confiança precisa ter cargo efetivo?
+r: Precisa! O cargo em comissão é que aceita gente de fora.
+q: Agora, a pegadinha. O jurado, que não recebe salário, é agente público?
+r: É! É um particular em colaboração com o Estado.
+A Destruir documentos:|ordem do chefe|Não se cumpre!|cre
+S fo Ordem legal: cumprir@1:cumpre; fc Ordem ilegal: denunciar@1:ilegais; fd Cargo: estatutário@2:cargo; fd Emprego: celetista@2:emprego; fa Função: as tarefas@2:função
+X E a função|de confiança?@confiança
+O Função de confiança<br>exige cargo efetivo?|*Exige|Não exige|CF, art. 37, V@precisa
+O O jurado<br>é agente público?|Não é|*É|Particular em colaboração@particular
+Z Ordem ilegal não se cumpre|Cargo: estatuto|Confiança: só efetivo
+
+# adm-04-regime|Quem se move?|d
+g: Professor, o servidor foi para outro órgão, e o cargo foi junto. Isso é remoção?
+n: Não! Quando o cargo vai junto, é relotação.
+1: Remoção: o servidor muda de lugar, e o cargo fica.
+2: Na Bahia, o estágio probatório dura três anos. A estabilidade também vem com três anos.
+x: E quem é demitido e ganha na Justiça?
+q: A demissão foi anulada, e ele voltou ao cargo. É reintegração ou reversão?
+r: Reintegração! Reversão é a volta do aposentado.
+q: Agora, a pegadinha. Exoneração é castigo?
+r: Não é! Castigo é a demissão.
+A O servidor foi,|o cargo foi junto|Relotação!|ok
+S fo Relotação: o cargo vai junto@1:remoção; fd Remoção: só o servidor vai@1:servidor; la Estágio probatório=3 anos@2:estágio; la Estabilidade=3 anos@2:estabilidade
+X Demitido, ganhou|na Justiça?@justiça
+O Demissão anulada:<br>ele volta por…|Reversão|*Reintegração|Reversão: aposentado@aposentado
+O Exoneração<br>é castigo?|*Não é|É|Castigo é a demissão@demissão
+Z Cargo junto: relotação|Demissão anulada: reintegração|Demissão é punição
+
+# adm-05-poderes|Fechou o restaurante|b
+g: Professor, a vigilância fechou um restaurante sujo. Que poder é esse?
+n: Poder de polícia! Ele limita o direito de um para proteger todos.
+1: Poder hierárquico é o do chefe sobre a equipe. O disciplinar pune o servidor e quem tem contrato.
+2: O regulamentar faz decretos para cumprir a lei.
+x: Precisa de ordem do juiz?
+q: O restaurante é um risco urgente. A vigilância precisa esperar o juiz para fechar?
+r: Não precisa! Isso é a autoexecutoriedade.
+q: Agora, a pegadinha. Multar por vingança é excesso ou desvio de poder?
+r: Desvio! A finalidade foi trocada.
+A Restaurante sujo|interditado|Poder de polícia!|ok
+S fo Polícia: limita o particular@1:poder; fd Hierárquico: chefe e equipe@1:hierárquico; fc Disciplinar: pune@1:disciplinar; fa Regulamentar: faz decretos@2:regulamentar
+X Precisa de ordem|do juiz?@juiz
+O Risco urgente: precisa<br>esperar o juiz?|Precisa|*Não precisa|Autoexecutoriedade@autoexecutoriedade
+O Multar por vingança é…|*Desvio de poder|Excesso de poder|Trocou a finalidade@finalidade
+Z Polícia: protege todos|Excesso: passou do limite|Desvio: outra finalidade
+
+# adm-06-ato|Seis anos depois|d
+g: Professor, uma licença ilegal foi dada há seis anos, e a pessoa estava de boa-fé. Dá para anular?
+n: Não dá mais! O prazo é de cinco anos.
+1: Anular é para ato ilegal. Volta até a origem.
+2: Revogar é para ato legal que deixou de ser conveniente. Vale dali para a frente.
+x: Quem pode revogar?
+q: O juiz pode revogar um ato de outro Poder por não ser conveniente?
+r: Não pode! O juiz anula o que é ilegal. Revogar é da própria Administração.
+q: Agora, a pegadinha. E se houve má-fé? O prazo de cinco anos protege?
+r: Não protege! A má-fé afasta esse prazo.
+A Licença ilegal,|há 6 anos, de boa-fé|Não anula mais!|cre
+S fc Anular: ato ilegal@1:anular; tc Volta até a origem@1:origem; fd Revogar: ato legal@2:revogar; td Vale dali para a frente@2:frente
+X Quem pode|revogar?@revogar
+O O juiz pode revogar<br>ato de outro Poder?|*Não pode|Pode|O juiz só anula@anula
+O Com má-fé, o prazo<br>de 5 anos protege?|Protege|*Não protege|Lei 9.784/1999, art. 54@máfé
+Z Ilegal: anula|Inconveniente: revoga|5 anos, salvo má-fé
+
+# adm-07-servicos|Cortaram a luz|b
+g: Professor, cortaram a luz por falta de pagamento. Isso pode?
+n: Pode, se avisaram antes! A lei não chama isso de descontinuidade.
+1: Também pode parar na emergência, ou por segurança, com aviso.
+2: Concessão é para empresa ou consórcio. Permissão aceita também pessoa física.
+x: E quem paga o prejuízo da empresa?
+q: Na concessão, a empresa trabalha por conta e risco dela ou do governo?
+r: Dela! O risco é da concessionária.
+q: Agora, a pegadinha. O governo retoma o serviço por interesse público. É encampação ou caducidade?
+r: Encampação! Caducidade é por falha da empresa.
+A Conta atrasada:|podem cortar a luz?|Com aviso, pode!|ok
+S fo Emergência: pode parar@1:emergência; fo Segurança: com aviso@1:segurança; fd Concessão: empresa ou consórcio@2:concessão; fa Permissão: também pessoa física@2:permissão
+X Quem paga|o prejuízo?@prejuízo
+O Na concessão,<br>o risco é…|*Da empresa|Do governo|Por conta e risco dela@risco
+O Retomar o serviço por<br>interesse público:|Caducidade|*Encampação|Caducidade: falha da empresa@caducidade
+Z Corte: só com aviso|Risco é da empresa|Encampação: interesse público
+
+# adm-08-controle|O ônibus atropelou|d
+g: Professor, o ônibus da concessionária atropelou um pedestre. Ele precisa provar a culpa do motorista?
+n: Não precisa! A responsabilidade é objetiva.
+1: Bastam três coisas: a conduta, o dano e a ligação entre os dois.
+2: Depois, a empresa cobra do motorista, mas só se ele teve dolo ou culpa. É o regresso.
+x: E se a culpa foi toda do pedestre?
+q: O pedestre se jogou na frente do ônibus. A empresa paga?
+r: Não paga! Culpa só da vítima quebra a ligação.
+q: Agora, a pegadinha. A vítima pode processar direto o servidor?
+r: Não pode! Para o Supremo, a ação é contra o Estado ou a empresa.
+A Ônibus atropelou.|Precisa provar culpa?|Não precisa!|ok
+S fd Conduta@1:conduta; fc Dano@1:dano; fa Ligação entre os dois@1:ligação; fo Regresso: dolo ou culpa@2:cobra
+X E se a culpa foi|do pedestre?@pedestre
+O Culpa só da vítima:<br>a empresa paga?|Paga|*Não paga|Quebra a ligação (o nexo)@quebra
+O Processar direto<br>o servidor?|*Não pode|Pode|STF, Tema 940@supremo
+Z Conduta, dano e ligação|Culpa só no regresso|Vítima culpada: não paga
+
+# adm-09-institutos|Esqueceu o prazo|b
+g: Professor, o servidor esqueceu o prazo, e o órgão pagou multa. Isso é improbidade?
+n: Não é! Improbidade exige dolo, a vontade de fazer o errado.
+1: Descuido pode dar outra punição, mas não improbidade.
+2: Bens públicos: praça é de uso comum. Repartição é de uso especial. Terreno sem uso é dominical.
+x: Dá para vender a praça?
+q: A praça continua sendo praça. O Município pode vender?
+r: Não pode! O dominical, sim, na forma da lei.
+q: Agora, a pegadinha. Morei vinte anos em terreno público. Viro dono por usucapião?
+r: Não vira! Bem público não tem usucapião.
+A Perdeu o prazo|por descuido|Não é improbidade|ok
+S fc Improbidade: só com dolo@1:improbidade; fd Praça: uso comum@2:praça; fd Repartição: uso especial@2:repartição; fo Terreno sem uso: dominical@2:terreno
+X Dá para vender|a praça?@praça
+O Vender a praça<br>que ainda é praça?|*Não pode|Pode|Só o dominical, com lei@dominical
+O 20 anos em terreno público:<br>usucapião?|Cabe|*Não cabe|CF, art. 183, § 3º@usucapião
+Z Improbidade exige dolo|Dominical pode ser vendido|Bem público: sem usucapião

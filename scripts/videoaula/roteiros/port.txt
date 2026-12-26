@@ -1,0 +1,101 @@
+# port-01-texto|A quem se refere?|b
+g: Professor, na prova perguntam: a quem se refere a palavra ela? Como eu acho?
+n: Volte no texto! Quase sempre, a resposta veio antes.
+1: Veja: A informação explodiu. Ela provoca ansiedade. Troque ela por informação. Deu sentido? É isso!
+2: Retomar o que já foi dito é anáfora. Anunciar o que ainda vem é catáfora.
+x: E o tipo do texto?
+q: Uma receita de bolo manda fazer. Ela é narrativa ou injuntiva?
+r: Injuntiva! Ela dá instruções.
+q: Agora, a pegadinha. Disse apenas isto: volto amanhã. A palavra isto retoma ou anuncia?
+r: Anuncia! O que ela indica vem depois.
+A “Ela pode provocar|ansiedade.” Ela quem?|Volte no texto!|ok
+S fa A informação explodiu.@1:informação; fd Ela provoca ansiedade.@1:ela; to Ela = a informação@1:sentido; fo Anáfora: já foi dito@2:anáfora; fc Catáfora: ainda vem@2:catáfora
+X E o tipo|do texto?@texto
+O Receita de bolo:<br>que tipo de texto é?|Narrativo|*Injuntivo|Dá instruções@instruções
+O “Disse apenas isto: volto.”<br>“Isto”…|*Anuncia|Retoma|O que indica vem depois@depois
+Z Troque e leia de novo|Anáfora: já foi dito|Catáfora: ainda vem
+
+# port-02-semantica|Revisa, revise ou revisasse?|d
+g: Professor, qual é a diferença entre ele revisa e talvez ele revise?
+n: A certeza! Revisa é fato. Revise é dúvida.
+1: Indicativo mostra certeza. Subjuntivo mostra dúvida ou desejo. Imperativo dá ordem ou conselho.
+2: Compare: ele revisa. Talvez ele revise. Revise agora!
+x: E palavras parecidas?
+q: Quero confirmar o acordo. Eu ratifico ou retifico?
+r: Ratifico! Retificar é corrigir.
+q: Agora, a pegadinha. Ele revisava o texto. A ação era habitual ou foi concluída?
+r: Habitual! Concluída seria: ele revisou.
+A “Ele revisa.”|“Talvez ele revise.”|Fato × dúvida|azul
+S fo Indicativo: ele revisa@1:indicativo; fd Subjuntivo: talvez revise@1:subjuntivo; fc Imperativo: revise!@1:imperativo; ta O modo muda o sentido@2:compare
+X E palavras|parecidas?@parecidas
+O Quero confirmar o acordo.<br>Eu…|*Ratifico|Retifico|Retificar é corrigir@retificar
+O “Ele revisava o texto.”<br>A ação…|Foi concluída|*Era habitual|Concluída: ele revisou@concluída
+Z Indicativo: certeza|Subjuntivo: dúvida|Ratificar: confirmar
+
+# port-03-morfologia|Jantar é verbo?|b
+g: Professor, a palavra jantar é verbo ou substantivo?
+n: Depende da frase! A classe muda com o uso.
+1: Em o jantar estava ótimo, o artigo mostra que é substantivo.
+2: Em vamos jantar cedo, é uma ação. É verbo.
+x: E como nascem palavras novas?
+q: Infeliz veio de feliz. Isso é derivação ou composição?
+r: Derivação! Entrou um prefixo. Guarda-chuva é que é composição.
+q: Agora, a pegadinha. De aluno para alunos, nasceu palavra nova?
+r: Não! É só o plural. Mudou a forma, e a palavra é a mesma.
+A Jantar:|verbo ou substantivo?|Depende!|azul
+S fd “O jantar estava ótimo”@1:jantar; to Substantivo@1:substantivo; fc “Vamos jantar cedo”@2:jantar; to Verbo@2:verbo
+X Como nascem|palavras novas?@novas
+O Feliz → infeliz<br>é…|Composição|*Derivação|Entrou um prefixo@prefixo
+O Aluno → alunos:<br>palavra nova?|*Não é|É|É só o plural (flexão)@plural
+Z A frase decide a classe|Prefixo: derivação|Plural é flexão
+
+# port-04-sintaxe|Havia ou haviam?|d
+g: Professor, haviam muitos processos. Está certo?
+n: Não! O certo é: havia muitos processos.
+1: Haver, com sentido de existir, não tem sujeito. Fica sempre no singular.
+2: Com existir é diferente: existiam muitos processos. Ele concorda.
+x: E fazer, quando é tempo?
+q: Como se escreve: faz dois anos ou fazem dois anos?
+r: Faz dois anos! Tempo também fica no singular.
+q: Agora, a pegadinha. Na norma-padrão, a frase pode começar com me diga?
+r: Não pode! Use: diga-me.
+A “Haviam muitos|processos.” Certo?|Havia!|ok
+S fo Havia muitos processos@1:haver; tc Sem sujeito: singular@1:singular; fd Existiam muitos processos@2:existiam; td Tem sujeito: concorda@2:concorda
+X E “fazer”,|quando é tempo?@tempo
+O Qual está certo?|Fazem 2 anos|*Faz 2 anos|Tempo: sempre no singular@tempo
+O Na norma-padrão,<br>começar com “Me diga”?|*Não pode|Pode|Use: “Diga-me”@digame
+Z Haver = existir: singular|Faz dois anos|Diga-me, não “me diga”
+
+# port-05-crase|A partir tem crase?|b
+g: Professor, a partir das oito horas tem crase no primeiro a?
+n: Não tem! Partir é verbo, e antes de verbo não há crase.
+1: Faça o teste do masculino. Fui à feira, fui ao mercado. Apareceu ao? Então tem crase.
+2: Em hora certa, também tem: às oito horas. Antes de masculino, não: andar a pé.
+x: E com nome de lugar?
+q: Vou a Bahia. Nesse a, vai crase?
+r: Vai! Quem volta, volta da Bahia.
+q: Agora, a pegadinha. E em vou a Salvador?
+r: Não vai! Quem volta, volta de Salvador.
+A “À partir das 8h”|Certo ou errado?|Errado!|cre
+S fd Fui ao mercado@1:mercado; fo Fui à feira@1:ao:2; fo Às oito horas@2:oito; fc A partir, a pé: sem crase@2:masculino
+X E com nome|de lugar?@lugar
+O “Vou a Bahia.”<br>Vai crase?|*Vai|Não vai|Volto da Bahia: à@volta
+O “Vou a Salvador.”<br>Vai crase?|Vai|*Não vai|Volto de Salvador: a@volta
+Z Deu “ao”? Tem crase|Antes de verbo: nunca|Volto da: crase há
+
+# port-06-reescrita|Mudou o sentido?|d
+g: Professor, a prova pede a reescrita sem mudar o sentido. Como eu confiro?
+n: Olhe o conectivo! É nele que a banca mexe.
+1: Mas, porém e contudo dão ideia de oposição. Trocar um pelo outro mantém o sentido.
+2: Pois explica. Portanto conclui. Esses não se trocam.
+x: E a voz passiva?
+q: O auditor analisou o caso. A passiva é: o caso foi analisado, ou é analisado?
+r: Foi analisado! O tempo do verbo não muda.
+q: Agora, a pegadinha. Posso separar o sujeito do verbo com vírgula?
+r: Nunca! O auditor analisou: sem vírgula no meio.
+A Reescrever|sem mudar o sentido|Olhe o conectivo!|ok
+S fo Mas = porém = contudo@1:mas; to Oposição@1:oposição; fd Pois: explica@2:pois; fc Portanto: conclui@2:portanto
+X E a voz|passiva?@passiva
+O “O auditor analisou o caso.”<br>O caso…|É analisado|*Foi analisado|O tempo não muda@tempo
+O Vírgula entre<br>sujeito e verbo?|*Nunca|Pode|O auditor analisou…@auditor
+Z Mesmo sentido, outra forma|Pois não é portanto|Sujeito e verbo: sem vírgula

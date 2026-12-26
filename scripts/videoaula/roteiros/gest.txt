@@ -1,0 +1,135 @@
+# gest-01-estrutura|Como dividir a equipe?|b
+g: Professor, a Secretaria quer dividir a fiscalização. Por imposto, por região ou por equipe temporária?
+n: Cada jeito tem um nome! Isso é departamentalização.
+1: Por imposto, é por produto ou serviço. Por região, é territorial.
+2: Equipe temporária, com pessoas de vários setores, é a matricial. Nela, há dois chefes.
+x: E a divisão por função?
+q: Vendas num setor, contabilidade em outro. Isso é por função ou por cliente?
+r: Por função! Junta quem faz trabalho parecido.
+q: Agora, a pegadinha. A estrutura matricial respeita um chefe só?
+r: Não! Ela tem chefia dupla.
+A Por imposto, região|ou equipe?|Cada um tem nome|azul
+S fd Por imposto: produto ou serviço@1:imposto; fo Por região: territorial@1:região; fa Vários setores: matricial@2:setores; tc Dois chefes@2:dois
+X E a divisão|por função?@função
+O Vendas aqui,<br>contabilidade ali: é por…|*Função|Cliente|Trabalho parecido junto@parecido
+O A matricial tem<br>um chefe só?|Tem|*Não tem|Chefia dupla@dupla
+Z Função: trabalho parecido|Região: territorial|Matricial: dois chefes
+
+# gest-02-comportamento|O salário subiu, e nada|d
+g: Professor, aumentaram o salário e reformaram o prédio. Por que ninguém ficou motivado?
+n: Porque isso só evita a insatisfação! É a teoria de Herzberg.
+1: Salário e ambiente são fatores higiênicos. Se faltam, incomodam. Se existem, não motivam.
+2: O que motiva é o reconhecimento, a responsabilidade e o próprio trabalho.
+x: E a pirâmide?
+q: Em Maslow, o que fica no topo: a segurança ou a autorrealização?
+r: A autorrealização! Na base, ficam as necessidades do corpo.
+q: Agora, a pegadinha. Todo chefe é líder?
+r: Nem sempre! O cargo dá autoridade. A liderança vem da influência.
+A Salário maior,|prédio novo|E a motivação?|cre
+S fc Higiênicos: salário, ambiente@1:higiênicos; tc Só evitam a insatisfação@1:incomodam; fo Motivam: reconhecimento@2:motiva; to Responsabilidade e o trabalho@2:responsabilidade
+X E a|pirâmide?@pirâmide
+O Maslow: no topo fica…|Segurança|*Autorrealização|Na base: o corpo@base
+O Todo chefe<br>é líder?|*Nem sempre|Sempre|Cargo não é influência@influência
+Z Higiênico: evita a queixa|Motivador: vem do trabalho|Topo: autorrealização
+
+# gest-03-equipes|Delegou tudo?|b
+g: Professor, a chefe delegou tudo e, depois, ninguém sabia quem decidia. O que deu errado?
+n: Faltou clareza! Delegar não é largar.
+1: Diga o que foi delegado, até onde a pessoa decide, e veja se ela é capaz.
+2: Quem delega continua respondendo pelo resultado.
+x: Delegar é igual a descentralizar?
+q: Um chefe passa parte do poder ao subordinado. É delegação ou descentralização?
+r: Delegação! Descentralizar é espalhar a decisão por toda a organização.
+q: Agora, a pegadinha. Todo grupo é uma equipe?
+r: Não é! Equipe tem meta comum e compromisso entre todos.
+A “Deleguei tudo!”|E ninguém decide|Faltou clareza|cre
+S fd O que foi delegado@1:delegado; fd Até onde decide@1:decide; fd A pessoa é capaz?@1:capaz; fc Quem delega ainda responde@2:respondendo
+X Delegar é igual a|descentralizar?@descentralizar
+O Do chefe para<br>o subordinado:|*Delegação|Descentralização|Um chefe, um ato@delegação
+O Todo grupo<br>é equipe?|É|*Não é|Equipe tem meta comum@meta
+Z Delegue com clareza|Você continua respondendo|Equipe: meta comum
+
+# gest-04-6es|Eficaz ou eficiente?|d
+g: Professor, atendemos cinquenta mil pessoas, e a meta era quarenta mil. Fomos eficientes?
+n: Foram eficazes! Eficácia é entregar o que foi prometido.
+1: Eficiência é gastar menos para entregar o mesmo.
+2: Efetividade é mudar a vida das pessoas. É o impacto.
+x: E se as reclamações não caíram?
+q: Bateu a meta, mas nada mudou para o cidadão. Faltou eficácia ou efetividade?
+r: Efetividade! O impacto não apareceu.
+q: Agora, a pegadinha. Gastou vinte por cento menos por atendimento. Isso é eficiência ou eficácia?
+r: Eficiência! É a relação entre custo e produto.
+A Meta: 40 mil.|Atendeu 50 mil|Eficaz!|ok
+S fo Eficácia: cumpriu a meta@1:eficiência; fd Eficiência: gastou menos@1:gastar; fa Efetividade: mudou a vida@2:efetividade; ta Impacto@2:impacto
+X E as|reclamações?@reclamações
+O Bateu a meta,<br>mas nada mudou. Faltou…|Eficácia|*Efetividade|O impacto não apareceu@impacto
+O 20% menos por<br>atendimento é…|*Eficiência|Eficácia|Custo ÷ produto@custo
+Z Eficácia: meta|Eficiência: custo|Efetividade: impacto
+
+# gest-05-qualidade|Que documento eu levo?|b
+g: Professor, o cidadão nunca sabe que documento levar. O que resolve isso?
+n: A Carta de Serviços! Ela é obrigatória por lei.
+1: A carta mostra o serviço, os documentos, as etapas e o prazo.
+2: O usuário também pode reclamar na ouvidoria e avaliar o atendimento.
+x: E o serviço adequado?
+q: O posto só abre quando quer. Falhou a cortesia ou a regularidade?
+r: A regularidade! O serviço precisa ter constância.
+q: Agora, a pegadinha. O órgão pode exigir um documento que a lei não prevê?
+r: Não pode! E deve partir da boa-fé do usuário.
+A Que documento|eu levo?|Carta de Serviços!|ok
+S fd O serviço@1:serviço; fd Os documentos@1:documentos; fd As etapas e o prazo@1:etapas; fo Ouvidoria: ouve o usuário@2:ouvidoria
+X E o serviço|adequado?@adequado
+O O posto só abre quando quer.<br>Falhou a…|Cortesia|*Regularidade|O serviço é constante@constância
+O Exigir documento<br>que a lei não prevê?|*Não pode|Pode|Lei 13.460/2017, art. 5º@boafé
+Z Carta: o que levar e o prazo|Ouvidoria: voz do usuário|Boa-fé vem primeiro
+
+# gest-06-licitacoes|Qual modalidade?|d
+g: Professor, comprar computador comum, vender carro velho e escolher um projeto. É tudo a mesma licitação?
+n: Não é! Cada caso tem a sua modalidade.
+1: Computador comum: pregão. Carro velho: leilão. Projeto com prêmio: concurso.
+2: Obra grande: concorrência. Solução que ninguém tem pronta: diálogo competitivo.
+x: E a ordem das fases?
+q: Na regra atual, o que vem primeiro: a habilitação ou o julgamento?
+r: O julgamento! Primeiro a proposta, depois os documentos do vencedor.
+q: Agora, a pegadinha. A tomada de preços ainda existe?
+r: Não existe! Ela e o convite acabaram com a lei antiga.
+A Comprar, vender|e premiar|Três modalidades!|azul
+S fd Bem comum: pregão@1:pregão; fc Vender: leilão@1:leilão; fa Prêmio: concurso@1:concurso; fo Obra: concorrência@2:concorrência; fd Inovação: diálogo competitivo@2:diálogo
+X E a ordem|das fases?@fases
+O O que vem primeiro?|Habilitação|*Julgamento|Lei 14.133/2021, art. 17@proposta
+O Tomada de preços<br>ainda existe?|*Não existe|Existe|Acabou com a lei antiga@acabaram
+Z Comum: pregão|Vender: leilão|Julga antes, habilita depois
+
+# gest-07-licitacoes-ba|A lei certa da Bahia|b
+g: Professor, estudei a lei baiana de licitações de dois mil e cinco. Ela ainda vale?
+n: Não vale mais! A lei de dois mil e vinte e três ocupou o lugar dela.
+1: Hoje, a Bahia segue a lei federal de licitações, e a lei estadual completa.
+2: Ela trata, por exemplo, dos agentes do Estado e dos limites de valor.
+x: Vale para todo mundo?
+q: A lei estadual alcança o Tribunal de Contas, quando ele faz compras?
+r: Alcança! Vale para os outros Poderes na função administrativa.
+q: Agora, a pegadinha. E a empresa pública regida pela lei das estatais?
+r: Fica de fora! As estatais têm lei própria.
+A Lei 9.433/2005|ainda vale?|Não vale mais!|cre
+S fc Lei 9.433/2005: revogada@1:hoje; fd Lei 14.133/2021: federal@1:federal; fo Lei 14.634/2023: Bahia@1:estadual; to Agentes e limites de valor@2:agentes
+X Vale para|todo mundo?@mundo
+O Alcança o Tribunal<br>de Contas?|*Alcança|Não alcança|Na função administrativa@administrativa
+O E a empresa pública<br>da lei das estatais?|Alcança|*Fica de fora|Lei 13.303/2016@estatais
+Z Atual: Lei 14.634/2023|Base: Lei 14.133/2021|Estatal: Lei 13.303/2016
+
+# gest-08-ti-bahia|Tudo num contrato só?|d
+g: Professor, a secretaria quer sistema, hospedagem e gestão num contrato só. Pode?
+n: Não pode! O decreto da Bahia proíbe duas coisas.
+1: Primeira: juntar mais de uma solução no mesmo contrato. Segunda: entregar a gestão da área a uma empresa.
+2: Suporte e consultoria podem, com supervisão de servidores.
+x: E mandar nos empregados da empresa?
+q: O órgão pode indicar um conhecido para a empresa contratar?
+r: Não pode! Também não pode dar ordens como se fosse o patrão.
+q: Agora, a pegadinha. Para serviço comum, usa pregão ou técnica e preço?
+r: Pregão! Técnica e preço é para casos mais complexos.
+A Tudo num|contrato só?|Não pode!|cre
+S fc Várias soluções juntas: não@1:juntar; fc Entregar a gestão: não@1:gestão; fo Suporte e consultoria: sim@2:suporte; to Com supervisão de servidores@2:supervisão
+X Mandar nos empregados|da empresa?@empresa
+O O órgão pode indicar<br>quem a empresa contrata?|Pode|*Não pode|Decreto 15.404/2014, art. 4º@ordens
+O Serviço comum usa…|*Pregão|Técnica e preço|Técnica e preço: complexos@complexos
+Z Uma solução por contrato|Gestão não se terceiriza|Comum: pregão

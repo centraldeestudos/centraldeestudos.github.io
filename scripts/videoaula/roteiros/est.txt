@@ -1,0 +1,152 @@
+# est-01-dados|Número ou nome?|b
+g: Professor, no cadastro tem cidade, porte e número de carros. Tudo isso é dado?
+n: É! Mas são tipos diferentes. Uns são nomes, outros são números.
+1: Qualitativa diz a qualidade. Cidade não tem ordem: é nominal. Porte tem ordem: é ordinal.
+2: Quantitativa é número. Se você conta, é discreta. Se você mede, é contínua.
+x: E o número de carros?
+q: Número de carros é variável discreta ou contínua?
+r: Discreta! Carro a gente conta.
+q: Agora, a pegadinha. O código postal é número. Ele é quantitativo?
+r: Não é! Não faz sentido somar códigos. Ele só identifica o lugar.
+A Cidade, porte,|número de carros|Tipos diferentes|azul
+S fd Nominal: cidade@1:cidade; fd Ordinal: porte@1:porte; fo Discreta: eu conto@2:conta; fo Contínua: eu meço@2:mede
+X E o número|de carros?@carros
+O Número de carros é…|*Discreta|Contínua|Carro a gente conta@conta
+O O código postal<br>é quantitativo?|É|*Não é|Só identifica o lugar@identifica
+Z Nome: qualitativa|Conto: discreta|Meço: contínua
+
+# est-02-frequencias|Oito em quarenta|d
+g: Professor, numa turma de quarenta alunos, oito tiraram entre cinco e sete. Quanto é isso em porcentagem?
+n: Vinte por cento! Divida a parte pelo total.
+1: Oito é a frequência absoluta. Oito dividido por quarenta é a relativa: vinte por cento.
+2: A acumulada vai somando as classes. Na última, chega a cem por cento.
+x: Para que serve a acumulada?
+q: Quero saber quantos tiraram menos de sete. Uso a relativa ou a acumulada?
+r: A acumulada! Ela junta todas as classes até ali.
+q: Agora, a pegadinha. A soma das frequências relativas pode dar noventa por cento?
+r: Não pode! Tem que dar cem por cento.
+A 8 alunos em 40|tiraram de 5 a 7|São 20%!|ok
+S ld Absoluta=8@1:absoluta; lo Relativa: 8 ÷ 40=20%@1:relativa; la Acumulada=vai somando@2:somando; la Última classe=100%@2:cem
+X Para que serve|a acumulada?@acumulada
+O Quantos tiraram<br>menos de 7?|Relativa|*Acumulada|Junta as classes até ali@junta
+O As relativas podem<br>somar 90%?|*Não podem|Podem|A soma é sempre 100%@cem
+Z Absoluta: a contagem|Relativa: parte ÷ total|Acumulada: vai somando
+
+# est-03-posicao|Onde fica o meio?|b
+g: Professor, tenho oito valores: dois, quatro, seis, até dezesseis. Qual é a mediana?
+n: Nove! Com quantidade par, faça a média dos dois do meio.
+1: Os do meio são oito e dez. A média deles é nove.
+2: Agora, os quartis. O primeiro é o meio da metade de baixo: cinco. O terceiro, da metade de cima: treze.
+x: Preciso colocar em ordem?
+q: Dá para achar a mediana com os dados fora de ordem?
+r: Não dá! Primeiro, coloque em ordem.
+q: Agora, a pegadinha. Troquei o dezesseis por cem. A mediana muda?
+r: Não muda! Quem muda é a média.
+A 2, 4, 6, 8,|10, 12, 14, 16|Mediana: 9|ok
+S fo Mediana: (8 + 10) ÷ 2 = 9@1:nove; fd 1º quartil: 5@2:cinco; fd 3º quartil: 13@2:treze; ta Por este método de cálculo@2:treze
+X Preciso colocar|em ordem?@ordem
+O Mediana com dados<br>fora de ordem?|*Não dá|Dá|Primeiro, a ordem@ordem
+O Troquei o 16 por 100.<br>A mediana muda?|Muda|*Não muda|Quem muda é a média@média
+Z Coloque em ordem|Par: média dos dois do meio|Extremo não mexe na mediana
+
+# est-04-dispersao|Quem varia mais?|d
+g: Professor, um setor tem desvio padrão cinco. O outro tem dez. O segundo varia mais?
+n: Nem sempre! Compare o desvio com a média.
+1: No setor A, a média é cinquenta. Cinco dividido por cinquenta: dez por cento.
+2: No setor B, a média é duzentos. Dez dividido por duzentos: cinco por cento. Ele varia menos!
+x: Essa conta tem nome?
+q: É a variância ou o coeficiente de variação?
+r: Coeficiente de variação! É o desvio dividido pela média.
+q: Agora, a pegadinha. Na variância da amostra, dividimos por n ou por n menos um?
+r: Por n menos um! Por n, só na população.
+A Desvio 5 ou 10:|quem varia mais?|Olhe a média!|azul
+S fd Setor A: média 50@1:média; td 5 ÷ 50 = 10%@1:dez; fo Setor B: média 200@2:média; to 10 ÷ 200 = 5%@2:cinco
+X Essa conta|tem nome?@nome
+O Desvio ÷ média é…|Variância|*Coeficiente de variação|Compara grupos diferentes@coeficiente
+O Variância da amostra:<br>divide por…|*n − 1|n|População: divide por n@população
+Z Desvio ÷ média|Menor: mais regular|Amostra: n − 1
+
+# est-05-exploracao|Trinta é normal?|b
+g: Professor, os quartis são cinco e treze, e apareceu um trinta. É normal?
+n: Pode ser um valor atípico! Tem uma regra para isso.
+1: Treze menos cinco são oito. Uma vez e meia de oito dá doze.
+2: Some doze ao terceiro quartil: vinte e cinco. Trinta passou do limite!
+x: Então eu apago o trinta?
+q: Achei um valor atípico. Eu apago ou investigo?
+r: Investigue! Pode ser erro, e pode ser verdade.
+q: Agora, a pegadinha. Correlação forte prova que um causa o outro?
+r: Não prova! Só mostra que andam juntos.
+A Quartis 5 e 13.|Apareceu um 30|Atípico?|cre
+S la Distância: 13 − 5=8@1:oito; la 1,5 × 8=12@1:doze; lo Limite: 13 + 12=25@2:vinte; lc 30 passou=atípico@2:passou
+X Então eu apago|o trinta?@trinta
+O Valor atípico:<br>o que fazer?|*Investigar|Apagar|Pode ser erro ou verdade@erro
+O Correlação forte<br>prova a causa?|Prova|*Não prova|Só mostra que andam juntos@andam
+Z Distância entre quartis|Limite: 1,5 vez a distância|Correlação não é causa
+
+# est-06-distribuicoes|Chutou tudo|d
+g: Professor, chutei vinte questões de certo ou errado. Quantas eu acerto?
+n: Em média, dez! Multiplique o número de questões pela chance.
+1: Vinte questões vezes metade: dez. Essa é a distribuição binomial. Só há acerto ou erro.
+2: Já a normal tem forma de sino. Perto da média, a um desvio, ficam sessenta e oito por cento.
+x: E a dois desvios?
+q: A dois desvios da média, ficam noventa e cinco ou noventa e nove por cento?
+r: Noventa e cinco! Noventa e nove vírgula sete é a três desvios.
+q: Agora, a pegadinha. Na normal, a média e a mediana são diferentes?
+r: São iguais! O sino é simétrico.
+A 20 questões|no chute|10, em média|ok
+S fd Binomial: acerto ou erro@1:binomial; to 20 × 0,5 = 10@1:dez; fa Normal: forma de sino@2:sino; ta 1 desvio: 68%@2:sessenta
+X E a dois|desvios?@desvios
+O A 2 desvios da média<br>ficam…|99,7%|*95%|99,7% é a 3 desvios@três
+O Na normal, média e mediana<br>são…|*Iguais|Diferentes|O sino é simétrico@simétrico
+Z Binomial: acerto ou erro|Normal: 68, 95 e 99,7|Média = mediana = moda
+
+# est-07-inferencia|Condenar o inocente|b
+g: Professor, eu confundo erro tipo um com erro tipo dois. Tem um jeito fácil?
+n: Pense num julgamento! A hipótese nula é: o réu é inocente.
+1: Condenar um inocente é o erro tipo um. Você rejeitou uma hipótese verdadeira.
+2: Soltar um culpado é o erro tipo dois. Você não rejeitou uma hipótese falsa.
+x: E a confiança?
+q: Quero mais confiança. O intervalo fica mais largo ou mais estreito?
+r: Mais largo! Para acertar mais, ele precisa abrir.
+q: Agora, a pegadinha. Aumentei a amostra. O erro padrão aumenta?
+r: Diminui! Mais dados, mais precisão.
+A Erro tipo 1|ou erro tipo 2?|Um julgamento!|azul
+S fa Hipótese nula: inocente@1:inocente; fc Tipo 1: condenar inocente@1:um:2; fd Tipo 2: soltar culpado@2:dois
+X E a|confiança?@confiança
+O Mais confiança:<br>o intervalo fica…|*Mais largo|Mais estreito|Para acertar mais, abre@abrir
+O Amostra maior:<br>o erro padrão…|Aumenta|*Diminui|Mais dados, mais precisão@dados
+Z Tipo 1: rejeitei a verdadeira|Tipo 2: não rejeitei a falsa|Mais dados, menos erro
+
+# est-08-regressao|A reta que prevê|d
+g: Professor, a reta diz: acertos são dois mais três vezes as horas. E com quatro horas?
+n: Quatorze acertos! Basta trocar as horas por quatro.
+1: Três vezes quatro são doze. Mais dois, quatorze.
+2: O três mostra quanto sobe a cada hora. O dois é onde a reta começa.
+x: E a escolha da amostra?
+q: Sorteei bairros e ouvi todos dentro deles. É por estratos ou por conglomerados?
+r: Conglomerados! Sorteamos o grupo inteiro.
+q: Agora, a pegadinha. A reta foi feita com até dez horas. Serve para cem horas?
+r: Não é seguro! Fora dos dados, a previsão pode falhar.
+A Acertos =|2 + 3 × horas|4 horas: 14|ok
+S ld 3 × 4 horas=12@1:doze; lo + 2=14@1:quatorze; fd 3: quanto sobe por hora@2:sobe; fa 2: onde começa@2:começa
+X E a escolha|da amostra?@amostra
+O Sorteei bairros inteiros.<br>É por…|Estratos|*Conglomerados|Sorteia o grupo inteiro@sorteamos
+O Dados até 10 horas.<br>Prever 100 horas?|*Não é seguro|É seguro|Fora dos dados, pode falhar@falhar
+Z Troque o x e calcule|Estrato: um pouco de cada|Conglomerado: grupo inteiro
+
+# est-09-series|A média que anda|b
+g: Professor, a arrecadação foi nove, oito, nove e doze. O que é média móvel?
+n: É uma média que anda! Entra o mês novo, sai o mais antigo.
+1: Primeiros três meses: nove, oito e nove. A média é oito vírgula sessenta e sete.
+2: No quarto mês, sai o nove e entra o doze. Oito, nove e doze: nove vírgula sessenta e sete.
+x: Por que usar três meses?
+q: Se eu usar doze meses, a linha fica mais suave ou mais agitada?
+r: Mais suave! Quanto mais meses, menos sobe e desce.
+q: Agora, a pegadinha. Venda alta todo dezembro é tendência?
+r: Não! É sazonalidade. Ela se repete na mesma época.
+A 9, 8, 9, 12:|média móvel?|Uma média que anda|ok
+S fd Meses 1 a 3: 9, 8, 9@1:nove; to 26 ÷ 3 = 8,67@1:sete; fd Meses 2 a 4: 8, 9, 12@2:doze; to 29 ÷ 3 = 9,67@2:sete
+X Por que usar|três meses?@três
+O Com 12 meses,<br>a linha fica…|*Mais suave|Mais agitada|Mais meses, menos oscila@meses
+O Venda alta todo dezembro<br>é tendência?|É|*Não é|É sazonalidade@sazonalidade
+Z Entra o novo, sai o antigo|Mais meses: mais suave|Todo ano igual: sazonalidade

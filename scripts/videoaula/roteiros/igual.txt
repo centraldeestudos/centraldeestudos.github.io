@@ -1,0 +1,169 @@
+# igual-01-cf|Fundamento ou objetivo?|b
+g: Professor, promover o bem de todos, sem preconceito, é fundamento ou objetivo?
+n: É objetivo! Está no artigo terceiro da Constituição.
+1: Objetivo começa com verbo: construir, garantir, erradicar, promover.
+2: Fundamento é a base: soberania, cidadania, dignidade, trabalho e livre iniciativa, pluralismo político.
+x: E o repúdio ao racismo?
+q: O repúdio ao racismo está nos fundamentos ou nas relações internacionais?
+r: Nas relações internacionais! É o artigo quarto.
+q: Agora, a pegadinha. O crime de racismo prescreve?
+r: Não prescreve! E também não aceita fiança.
+A “Promover o bem|de todos”|É objetivo!|ok
+S fo Objetivo: começa com verbo@1:verbo; to Construir, garantir, promover@1:construir; fd Fundamento: a base@2:fundamento; td Soberania, cidadania, dignidade@2:soberania
+X E o repúdio|ao racismo?@racismo
+O O repúdio ao racismo<br>está…|Nos fundamentos|*Nas relações internacionais|CF, art. 4º, VIII@quarto
+O O crime de racismo<br>prescreve?|*Não|Sim|CF, art. 5º, XLII@prescreve
+Z Verbo: objetivo|Base: fundamento|Racismo não prescreve
+
+# igual-02-ba|A regra da propaganda|d
+g: Professor, a propaganda do governo da Bahia mostra quatro pessoas. Existe alguma regra?
+n: Existe! Com mais de duas pessoas, uma delas deve ser negra.
+1: Está na Constituição da Bahia, no capítulo do negro.
+2: Ela também manda ensinar, na rede estadual, a participação do negro na nossa história.
+x: E com duas pessoas só?
+q: Se aparecem só duas pessoas, essa regra obriga?
+r: Não obriga! Só com mais de duas.
+q: Agora, a pegadinha. Um país com política oficial racista pode disputar licitação na Bahia?
+r: Não pode! Nem por meio de empresas de lá.
+A Propaganda com|4 pessoas|Há uma regra!|ok
+S fd Mais de 2 pessoas@1:constituição; fo Uma da raça negra@1:negro; ta Constituição da Bahia, art. 289@1:capítulo; fa Escola: a história do negro@2:ensinar
+X E com duas|pessoas só?@duas
+O Só duas pessoas:<br>a regra obriga?|*Não obriga|Obriga|Só com mais de duas@mais
+O País com racismo oficial<br>pode disputar licitação?|Pode|*Não pode|Const. da Bahia, art. 287@empresas
+Z Mais de duas: inclusão|Escola valoriza a história|Racismo oficial: sem licitação
+
+# igual-03-estatuto|Pardo conta?|b
+g: Professor, quem se declara pardo faz parte da população negra, no Estatuto?
+n: Faz! São as pessoas que se declaram pretas e pardas.
+1: Vale a autodeclaração, conforme a classificação do instituto de estatística.
+2: Ação afirmativa é um programa especial para corrigir desigualdades. É permitida e incentivada.
+x: E os Estados são obrigados a entrar no sistema nacional?
+q: No sistema de promoção da igualdade racial, o Estado entra por adesão ou por obrigação?
+r: Por adesão! Ele escolhe participar.
+q: Agora, a pegadinha. O Estatuto protege os cultos de matriz africana?
+r: Protege! O culto, a liturgia e os locais.
+A Pessoa parda é|população negra?|É!|ok
+S fd Pretas + pardas@1:autodeclaração; to = população negra@1:classificação; fa Ação afirmativa: corrige@2:ação; ta É permitida e incentivada@2:permitida
+X O Estado é|obrigado a entrar?@entrar
+O O Estado entra<br>no sistema por…|Obrigação|*Adesão|Lei 12.288/2010, art. 47@participar
+O Protege cultos de<br>matriz africana?|*Protege|Não protege|O culto e os locais@locais
+Z Negra: pretas e pardas|Sistema: por adesão|Fé também é protegida
+
+# igual-04-crimes|Injúria racial é racismo?|d
+g: Professor, um colega foi xingado por causa da cor. Isso é crime de racismo?
+n: É! Desde dois mil e vinte e três, a injúria racial está na lei do racismo.
+1: Injúria racial ofende uma pessoa certa. A pena é de dois a cinco anos, e multa.
+2: Já o artigo vinte pune quem discrimina ou incita contra um grupo.
+x: E na internet?
+q: Incitar o racismo em rede social aumenta a pena?
+r: Aumenta! Passa para dois a cinco anos.
+q: Agora, a pegadinha. A injúria racial ainda está no Código Penal?
+r: Não está! Lá ficou a ofensa por religião, idade ou deficiência.
+A Xingou pela|cor da pele|É racismo!|cre
+S fc Injúria: uma pessoa certa@1:injúria; tc Lei 7.716/1989, art. 2º-A@1:pena; fd Discriminar ou incitar@2:discrimina; td Um grupo: art. 20@2:grupo
+X E na|internet?@internet
+O Incitar racismo na internet:<br>a pena aumenta?|*Aumenta|Não muda|Art. 20, § 2º@cinco
+O Injúria racial ainda está<br>no Código Penal?|Está|*Não está|Lei 14.532/2023@ofensa
+Z Uma pessoa: injúria racial|Um grupo: artigo 20|Tudo na lei do racismo
+
+# igual-05-convencao-racial|Cidadão e estrangeiro|b
+g: Professor, a lei dá voto ao cidadão e não ao estrangeiro. Isso é discriminação racial?
+n: Pela Convenção, não! Ela não trata da diferença entre cidadão e não cidadão.
+1: Discriminação racial é distinguir por raça, cor, descendência ou origem nacional ou étnica.
+2: Conta a intenção, e conta também o resultado.
+x: Então a cota racial é discriminação?
+q: Pela Convenção, a medida especial para igualar é discriminação?
+r: Não é! Mas ela dura só até alcançar o objetivo.
+q: Agora, a pegadinha. A regra parece neutra, mas prejudica um grupo. Pode ser discriminação?
+r: Pode! O efeito também conta.
+A Voto só para|o cidadão|Não é racismo|ok
+S fd Raça e cor@1:raça; fd Descendência@1:descendência; fd Origem nacional ou étnica@1:origem; fo Vale a intenção@2:intenção; fo E vale o resultado@2:resultado
+X E a cota|racial?@cota
+O Medida especial para igualar<br>é discriminação?|É|*Não é|Dura até o objetivo@objetivo
+O Regra neutra que<br>prejudica um grupo?|*Pode ser|Nunca é|O efeito também conta@efeito
+Z Raça, cor, origem|Intenção ou efeito|Medida especial é temporária
+
+# igual-06-cedaw|Casada não sobe?|d
+g: Professor, a empresa não promove mulher casada. Isso é discriminação?
+n: É! A Convenção fala em exclusão baseada no sexo, com qualquer estado civil.
+1: Basta prejudicar o direito da mulher. Pode ser pelo objetivo ou pelo resultado.
+2: O Estado se compromete a mudar leis e também costumes, como a ideia de que a mulher é inferior.
+x: E a licença da gestante?
+q: Proteger a maternidade é discriminação contra o homem?
+r: Não é! A própria Convenção diz isso.
+q: Agora, a pegadinha. A medida para acelerar a igualdade pode durar para sempre?
+r: Não pode! Ela acaba quando a igualdade chega.
+A Mulher casada|sem promoção|É discriminação!|cre
+S fc Exclusão pelo sexo@1:basta; fd Pelo objetivo@1:objetivo; fd Ou pelo resultado@1:resultado; fo Mudar leis@2:leis; fo Mudar costumes@2:costumes
+X E a licença|da gestante?@gestante
+O Proteger a maternidade<br>é discriminação?|*Não é|É|Convenção, artigo 4@convenção
+O A medida especial<br>dura para sempre?|Dura|*Não dura|Acaba com a igualdade@acaba
+Z Qualquer estado civil|Objetivo ou resultado|Medida especial tem fim
+
+# igual-07-maria-da-penha|Nunca moraram juntos|b
+g: Professor, o ex-namorado ameaça a moça, mas eles nunca moraram juntos. A Lei Maria da Penha vale?
+n: Vale! Basta a relação íntima de afeto. Não precisa morar junto.
+1: Violência não é só bater. Pode ser física, psicológica, sexual, patrimonial ou moral.
+2: O juiz pode afastar o agressor, proibir o contato e suspender a arma dele.
+x: E vigiar o celular dela?
+q: Vigiar e controlar a mulher é violência psicológica ou moral?
+r: Psicológica! A moral é calúnia, difamação ou injúria.
+q: Agora, a pegadinha. O agressor pode ser punido só com cesta básica?
+r: Não pode! A lei proíbe.
+A Nunca moraram|juntos|A lei vale!|ok
+S fc Física e sexual@1:física; fc Psicológica@1:psicológica; fc Patrimonial e moral@1:patrimonial; fo Afastar e proibir contato@2:afastar; fo Suspender a arma@2:arma
+X E vigiar|o celular?@celular
+O Vigiar e controlar é<br>violência…|Moral|*Psicológica|Moral: calúnia, injúria@calúnia
+O Punir só com<br>cesta básica?|*Não pode|Pode|Lei 11.340/2006, art. 17@proíbe
+Z Não precisa morar junto|Violência não é só bater|Cesta básica, não
+
+# igual-08-penais|Agredido pela fé|d
+g: Professor, agentes fizeram uma pessoa sofrer por causa da religião dela. Que crime é?
+n: Tortura! A lei inclui a discriminação racial ou religiosa.
+1: Tortura: violência ou ameaça grave, com sofrimento físico ou mental. Pena de dois a oito anos.
+2: Genocídio: querer destruir um grupo, por exemplo, étnico ou religioso.
+x: E quem viu e não fez nada?
+q: O chefe devia impedir a tortura e se omitiu. Ele responde?
+r: Responde! A pena vai de um a quatro anos.
+q: Agora, a pegadinha. Matar uma só pessoa pode ser genocídio?
+r: Pode! O que importa é a intenção de destruir o grupo.
+A Sofrimento por causa|da religião|É tortura!|cre
+S fc Tortura: sofrimento@1:tortura; tc 2 a 8 anos@1:oito; fa Genocídio: destruir um grupo@2:genocídio; ta Étnico, religioso…@2:étnico
+X E quem viu|e não fez nada?@nada
+O Devia impedir e se omitiu.<br>Responde?|*Responde|Não responde|Lei 9.455/1997, art. 1º, § 2º@pena
+O Matar uma só pessoa<br>pode ser genocídio?|Não pode|*Pode|Importa a intenção@intenção
+Z Tortura: sofrimento|Omissão também é crime|Genocídio: destruir o grupo
+
+# igual-09-sepromi|Uma secretaria virou duas|b
+g: Professor, a Sepromi cuida das políticas para as mulheres?
+n: Já cuidou! Desde dois mil e onze, isso é de outra secretaria.
+1: Em dois mil e seis, nasceu a Secretaria de Promoção da Igualdade. Cuidava de raça e de gênero.
+2: Em dois mil e onze, nasceu a Secretaria de Políticas para as Mulheres. A Sepromi ficou com a igualdade racial.
+x: E mudou a sigla?
+q: O nome ganhou a palavra racial. A sigla Sepromi mudou?
+r: Não mudou! Só o nome mudou.
+q: Agora, a pegadinha. Quem criou a Sepromi foi a lei de dois mil e seis ou a de dois mil e onze?
+r: A de dois mil e seis! A outra reorganizou.
+A SEPROMI cuida|das mulheres?|Até 2011!|cre
+S fd 2006: nasce a SEPROMI@1:nasceu; td Raça e gênero@1:raça; fo 2011: nasce a SPM@2:nasceu; to Mulheres: SPM@2:mulheres; ta Igualdade racial: SEPROMI@2:racial
+X E mudou|a sigla?@sigla
+O O nome mudou.<br>E a sigla?|Mudou|*Não mudou|Continua SEPROMI@nome
+O Quem criou<br>a SEPROMI?|*Lei de 2006|Lei de 2011|Lei 10.549/2006@seis
+Z 2006: criação|2011: mulheres na SPM|A sigla ficou
+
+# igual-10-seppir|O caminho da Seppir|d
+g: Professor, eu me perco com a Seppir. Quando ela nasceu, e o que virou?
+n: Siga as datas! Nasceu em dois mil e três.
+1: Era uma secretaria especial, ligada diretamente à Presidência da República.
+2: Em dois mil e quinze, entrou num ministério, junto com mulheres e direitos humanos. Em dois mil e dezesseis, esse ministério foi extinto.
+x: E para onde foi a tarefa?
+q: Em dois mil e dezesseis, a tarefa foi para a Justiça ou para a Educação?
+r: Para a Justiça! O ministério passou a se chamar Justiça e Cidadania.
+q: Agora, a pegadinha. As políticas para a juventude também foram para a Justiça?
+r: Não foram! A lei deixou a juventude de fora.
+A SEPPIR:|quando nasceu?|2003!|ok
+S fd 2003: nasce a SEPPIR@1:secretaria; td Ligada à Presidência@1:presidência; fa 2015: vai para um ministério@2:quinze; fc 2016: ministério extinto@2:dezesseis
+X Para onde foi|a tarefa?@tarefa
+O Em 2016, a tarefa<br>foi para a…|*Justiça|Educação|Justiça e Cidadania@cidadania
+O A juventude também foi<br>para a Justiça?|Foi|*Não foi|Lei 13.341/2016@juventude
+Z 2003: nasce|2015: entra no ministério|2016: vai para a Justiça

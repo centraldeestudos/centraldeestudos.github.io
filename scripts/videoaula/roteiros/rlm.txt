@@ -1,0 +1,170 @@
+# rlm-01-condicional|Ela mentiu?|b
+g: Professor, minha mãe disse: se arrumar o quarto, pode sair no sábado. Quando ela mente?
+n: Só num caso! Você arrumou o quarto, e ela não deixou sair.
+1: A frase tem duas partes. A primeira é a condição. A segunda é o resultado.
+2: Condição verdadeira e resultado falso: a frase é falsa. Em todos os outros casos, ela é verdadeira.
+x: E se eu não arrumar o quarto?
+q: Você não arrumou, e ela deixou sair mesmo assim. Ela mentiu?
+r: Não mentiu! Ela só prometeu para o caso de você arrumar.
+q: Agora, a pegadinha. A negação de se chove, então molho, usa outro se?
+r: Não usa! A negação é: chove, e não molho.
+A Se arrumar o quarto,|pode sair|Só num caso!|cre
+S ta Se … então …@1; fd Condição: arrumou@1:condição; fo Resultado: saiu@1:resultado; fc Arrumou e não saiu: falsa@2:falso; fo Os outros casos: verdadeira@2:verdadeira:2
+X E se eu não|arrumar?@arrumar
+O Não arrumou, e saiu.<br>Ela mentiu?|Mentiu|*Não mentiu|Condição falsa:<br>a frase é verdadeira@só
+O Negar “se chove, molho”<br>usa outro “se”?|*Não usa|Usa|Chove e não molho@chove
+Z Só um caso é falso|Condição falsa: verdadeira|Negação: p e não q
+
+# rlm-02-conjuntos|Somou e passou do total|d
+g: Professor, são quarenta pessoas. Vinte e cinco sabem planilha e dezoito sabem banco de dados. Deu quarenta e três!
+n: Passou do total! É que sete sabem os dois, e você contou duas vezes.
+1: Some os grupos: quarenta e três. Tire os sete repetidos: trinta e seis.
+2: Quem não sabe nenhum é o total menos trinta e seis: quatro pessoas.
+x: E quem sabe só planilha?
+q: Vinte e cinco sabem planilha e sete sabem os dois. Quantos sabem só planilha?
+r: Dezoito! Vinte e cinco menos sete.
+q: Agora, a pegadinha. Na prova, a palavra ou pede a união ou a interseção?
+r: A união! A palavra e é que pede a interseção.
+A 25 + 18 = 43|mas são só 40!|Contou 2 vezes|cre
+S la Planilha + banco=43@1:quarenta; lc Sabem os dois=− 7@1:sete; lo Sabem algum=36@1:trinta; la Total=40@2:total; lo Não sabem nenhum=4@2:quatro
+X E quem sabe|só planilha?@só
+O 25 sabem planilha, 7 os dois.<br>Só planilha?|*18|25|25 − 7 = 18@vinte
+O “Ou” pede a união<br>ou a interseção?|Interseção|*União|“Ou”: união. “E”: interseção@palavra
+Z Some e tire os repetidos|Nenhum = total − união|“Ou” é união; “e”, interseção
+
+# rlm-03-numeros|Subiu 20, caiu 20|b
+g: Professor, o preço subiu vinte por cento e depois caiu vinte por cento. Voltou ao que era?
+n: Não voltou! Ficou mais barato que no começo.
+1: Pense em cem reais. Subiu vinte por cento: cento e vinte.
+2: Agora caiu vinte por cento de cento e vinte, que são vinte e quatro reais. Sobram noventa e seis.
+x: Então a queda foi maior?
+q: O preço foi de cem para noventa e seis. Caiu quantos por cento?
+r: Quatro por cento! São quatro reais em cem.
+q: Agora, a pegadinha. Com aumento de vinte e cinco por cento, custa cento e cinquenta. Antes, custava quanto?
+r: Cento e vinte! Divida por um vírgula vinte e cinco.
+A Subiu 20%|e caiu 20%|Não voltou!|cre
+S la Preço=R$ 100@1:cem; lo + 20%=R$ 120@1:cento:2; lc − 20% de 120=− R$ 24@2:vinte:3; la Final=R$ 96@2:noventa
+X Então a queda|foi maior?@maior
+O De R$ 100 para R$ 96:<br>caiu quanto?|20%|*4%|4 em cada 100@quatro:2
+O Subiu 25% e custa R$ 150.<br>Antes custava…|*R$ 120|R$ 112,50|150 ÷ 1,25 = 120@divida
+Z A queda é sobre o preço novo|1,20 × 0,80 = 0,96|Para voltar: divida
+
+# rlm-04-proporcoes|Mais fiscais, menos dias|d
+g: Professor, seis fiscais analisam noventa processos em cinco dias. E dez fiscais, em três dias?
+n: Descubra primeiro quanto um fiscal faz em um dia.
+1: Seis fiscais vezes cinco dias são trinta dias de trabalho.
+2: Noventa processos divididos por trinta: três processos por fiscal, por dia.
+3: Agora, dez fiscais vezes três dias, vezes três processos: noventa!
+x: Deu o mesmo número!
+q: Oito máquinas terminam o serviço em quinze horas. Doze máquinas levam mais ou menos tempo?
+r: Menos! Levam dez horas.
+q: Agora, a pegadinha. Dobrou a velocidade, no mesmo caminho. O tempo dobra ou cai pela metade?
+r: Cai pela metade! São grandezas inversas.
+A 6 fiscais, 5 dias:|90 processos|Quanto faz um?|azul
+S la 6 fiscais × 5 dias=30@1:trinta; lo 90 ÷ 30=3 por dia@2:três; ld 10 fiscais × 3 dias=30@3:dez; lo 30 × 3=90@3:noventa
+X Deu o mesmo|número!@número
+O 8 máquinas: 15 horas.<br>12 máquinas levam…|Mais tempo|*Menos tempo|8 × 15 = 120<br>120 ÷ 12 = 10 horas@dez
+O Dobrou a velocidade.<br>O tempo…|*Cai pela metade|Dobra|Uma sobe, a outra desce@grandezas
+Z Ache o valor de um|Mais máquinas, menos tempo|Inversa: produto constante
+
+# rlm-05-deducoes|Quem trabalha onde?|b
+g: Professor, Ana, Bruno e Carla trabalham em três setores. Como descubro o de cada um?
+n: Faça uma tabela e vá eliminando!
+1: Ana não está na Informática nem na Fiscalização. Então, ela só pode estar na Arrecadação.
+2: Bruno não está na Informática. A Arrecadação já é da Ana. Ele fica na Fiscalização.
+x: E a Carla?
+q: Qual setor sobrou para a Carla?
+r: A Informática! É o único que falta.
+q: Agora, a pegadinha. A negação de todo auditor viaja é nenhum auditor viaja?
+r: Não é! É: algum auditor não viaja. Basta um.
+A Ana, Bruno e Carla|em três setores|Vá eliminando!|ok
+S fc Ana: Informática? Não@1:informática; fc Ana: Fiscalização? Não@1:fiscalização; fo Ana: Arrecadação@1:arrecadação; fc Bruno: Informática? Não@2:informática; fo Bruno: Fiscalização@2:fiscalização
+X E a Carla?|Sobrou qual?@carla
+O Qual setor sobrou<br>para a Carla?|*Informática|Arrecadação|É o único que falta@único
+O Negar “todo auditor viaja”<br>é “nenhum viaja”?|É|*Não é|Algum auditor não viaja@algum
+Z Elimine e marque|Cada um num só lugar|Negar “todo”: algum não
+
+# rlm-06-sequencias|Que dia será?|d
+g: Professor, hoje é terça. Que dia será daqui a cem dias?
+n: A semana se repete a cada sete dias. Só o resto importa!
+1: Divida cem por sete. Dá quatorze semanas inteiras, e sobram dois dias.
+2: Terça mais dois dias: quinta-feira!
+x: E em sequência de números?
+q: Três, sete, onze. Qual é o próximo número?
+r: Quinze! A cada passo, somamos quatro.
+q: Agora, a pegadinha. Dois, seis, dezoito. O próximo é trinta ou cinquenta e quatro?
+r: Cinquenta e quatro! Aqui, multiplicamos por três.
+A Hoje é terça.|E em 100 dias?|Veja o resto!|ok
+S la 100 ÷ 7=14 semanas@1:quatorze; lc Resto=2 dias@1:dois; lo Terça + 2=Quinta@2:quintafeira
+X E em sequência|de números?@números
+O 3, 7, 11…<br>Qual é o próximo?|14|*15|Soma 4 a cada passo@somamos
+O 2, 6, 18…<br>Qual é o próximo?|*54|30|Multiplica por 3@multiplicamos
+Z Semana: resto por 7|Soma igual: aritmética|Multiplica igual: geométrica
+
+# rlm-07-dados|Caiu 60 ou 40 por cento?|b
+g: Professor, a arrecadação foi de cento e cinquenta mil para noventa mil. Caiu sessenta por cento?
+n: Não! Caiu sessenta mil reais. A porcentagem é outra conta.
+1: Divida a queda pelo valor inicial. Sessenta dividido por cento e cinquenta: quarenta por cento.
+2: Reais são uma coisa. Porcentagem é outra.
+x: E o gráfico pode enganar?
+q: O eixo do gráfico não começa no zero. A diferença parece maior ou menor?
+r: Maior! Leia sempre os números do eixo.
+q: Agora, a pegadinha. A taxa foi de dez para quinze por cento. Subiu cinco por cento?
+r: Não! Subiu cinco pontos percentuais. Em porcentagem, foram cinquenta.
+A De 150 mil|para 90 mil|Não é 60%|cre
+S la Queda=R$ 60 mil@1:queda; la Valor inicial=R$ 150 mil@1:inicial; lo 60 ÷ 150=40%@1:quarenta; tc Reais não são porcentagem@2:reais
+X E o gráfico|pode enganar?@enganar
+O O eixo não começa no zero.<br>A diferença parece…|*Maior|Menor|Leia os números do eixo@leia
+O De 10% para 15%:<br>subiu 5%?|Subiu|*Não|5 pontos percentuais,<br>ou 50% a mais@cinco
+Z Divida pelo valor inicial|Reais não são porcentagem|Olhe o começo do eixo
+
+# rlm-08-contagem|A ordem importa?|d
+g: Professor, quantas senhas de três números diferentes eu posso criar?
+n: Setecentas e vinte! Vamos contar por etapas.
+1: No primeiro lugar, dez opções. No segundo, nove. No terceiro, oito. Multiplique tudo.
+2: Agora, uma comissão de três pessoas entre seis. Aqui, a ordem não importa. São vinte.
+x: Como eu sei se a ordem importa?
+q: Troque dois números da senha. Vira outra senha?
+r: Vira! Então, na senha, a ordem importa.
+q: Agora, a pegadinha. Ana e Bia, ou Bia e Ana. São duas comissões?
+r: É a mesma! Por isso dividimos as repetidas.
+A Senha de 3 números|diferentes|São 720!|ok
+S fa Senha: 10 × 9 × 8@1:dez; to = 720@1:multiplique; fd Comissão: 3 entre 6@2:comissão; tc A ordem não importa@2:ordem; to = 20@2:vinte
+X Como eu sei se|a ordem importa?@ordem
+O Trocou dois números.<br>Vira outra senha?|*Vira|Não vira|Na senha, a ordem importa@senha
+O “Ana e Bia” e “Bia e Ana”:<br>duas comissões?|São duas|*É a mesma|Dividimos as repetidas@dividimos
+Z Troque a ordem e veja|Mudou: a ordem importa|Não mudou: combinação
+
+# rlm-09-geometria|Cerca ou piso?|b
+g: Professor, o terreno tem vinte por trinta e cinco metros. Quanta cerca eu compro?
+n: Cento e dez metros! Cerca é o contorno, o perímetro.
+1: Some os quatro lados: vinte, trinta e cinco, vinte e trinta e cinco. Cento e dez metros.
+2: Para o piso, use a área. Vinte vezes trinta e cinco: setecentos metros quadrados.
+x: E num triângulo com canto reto?
+q: Os lados do canto medem seis e oito metros. O lado maior mede dez ou quatorze?
+r: Dez! Trinta e seis mais sessenta e quatro dá cem, e a raiz é dez.
+q: Agora, a pegadinha. Dobrei os lados do quadrado. A área dobra?
+r: Não! Ela fica quatro vezes maior.
+A Terreno de|20 m × 35 m|110 m de cerca|ok
+S fd Cerca: o contorno@1:lados; to 20 + 35 + 20 + 35 = 110 m@1:cento; fa Piso: a área@2:área; to 20 × 35 = 700 m²@2:setecentos
+X E no triângulo|de canto reto?@canto
+O Lados 6 e 8.<br>O lado maior mede…|*10|14|36 + 64 = 100<br>raiz de 100 = 10@trinta
+O Dobrei os lados do quadrado.<br>A área dobra?|Dobra|*Não dobra|Fica 4 vezes maior@quatro
+Z Contorno: perímetro|Por dentro: área|Dobrou o lado: área × 4
+
+# rlm-10-estatistica|Qual é o tempo típico?|d
+g: Professor, cinco processos levaram dois, quatro, quatro, cinco e dez dias. Qual é o tempo típico?
+n: Depende da medida! São três: média, mediana e moda.
+1: Média: some tudo e divida por cinco. Dá cinco dias.
+2: Mediana é o valor do meio: quatro. Moda é o que mais se repete: também quatro.
+x: Por que a média ficou maior?
+q: Qual número puxou a média para cima?
+r: O dez! Um valor extremo mexe com a média.
+q: Agora, a pegadinha. Somei dois dias a todos os processos. O desvio padrão muda?
+r: Não muda! Todos andaram juntos. Só a média aumenta.
+A 2, 4, 4, 5, 10|Qual é o típico?|Depende!|azul
+S fd Média: 25 ÷ 5 = 5@1:média; fo Mediana: o do meio = 4@2:mediana; fa Moda: o que mais repete = 4@2:moda
+X Por que a média|ficou maior?@maior
+O 2, 4, 4, 5, 10<br>Quem puxou a média?|*O 10|O 2|Valor extremo mexe na média@extremo
+O Somei 2 a todos.<br>O desvio padrão muda?|Muda|*Não muda|Só a média aumenta@média
+Z Média: some e divida|Mediana: o do meio|Moda: o que mais repete

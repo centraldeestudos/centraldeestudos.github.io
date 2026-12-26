@@ -1,0 +1,101 @@
+# ltba-01-coteb|Quarenta dias de atraso|b
+g: Professor, a empresa declarou o imposto, mas pagou quarenta dias depois. Quanto a mais ela paga?
+n: Oito por cento! Porque ela declarou sozinha, sem fiscalização.
+1: A tabela sobe por faixa. Até quinze dias, dois por cento. Até trinta, quatro. Até sessenta, oito. Até noventa, doze.
+2: Depois de noventa dias, soma mais um por cento ao mês.
+x: E se o fiscal chegar antes?
+q: Veio o auto de infração. Vale essa tabela ou um por cento ao mês?
+r: Um por cento ao mês! Depois de trinta dias de atraso.
+q: Agora, a pegadinha. Oito por cento sobre mil reais dá oitenta ou cento e vinte reais?
+r: Oitenta! Cento e vinte seria a faixa de doze.
+A Declarou e atrasou|40 dias|8% a mais|cre
+S la Até 15 dias=2%@1:quinze; la 16 a 30 dias=4%@1:trinta; lc 31 a 60 dias=8%@1:sessenta; la 61 a 90 dias=12%@1:noventa; ld Depois de 90=+ 1% ao mês@2:um
+X E se o fiscal|chegar antes?@fiscal
+O Com auto de infração,<br>vale…|A tabela|*1% ao mês|Depois de 30 dias@trinta
+O 8% sobre R$ 1.000:|*R$ 80|R$ 120|40 dias: faixa de 8%@oitenta
+Z Declarou: tabela por faixa|40 dias: 8%|Auto: 1% ao mês
+
+# ltba-02-icms-incidencia|Do depósito para a loja|d
+g: Professor, a rede levou televisores do depósito para a loja dela. Paga ICMS?
+n: Não paga! A mercadoria continua com o mesmo dono.
+1: Desde dezembro de dois mil e vinte e quatro, a lei da Bahia só cita a saída. A transferência entre lojas do mesmo dono ficou fora.
+2: E o crédito das compras continua valendo.
+x: E se eu importar para uso próprio?
+q: Trouxe uma máquina de fora do país, para usar. Paga ICMS?
+r: Paga! Importação paga, até para uso próprio.
+q: Agora, a pegadinha. Vendi com prejuízo. Escapo do imposto?
+r: Não escapa! O lucro não importa.
+A Do depósito para|a minha loja|Não paga!|ok
+S fo Mesmo dono: não paga@1:transferência; to Lei 7.014/1996, art. 4º, § 9º@1:fora; fd O crédito continua@2:crédito
+X E importar|para uso próprio?@próprio
+O Importei para uso próprio.<br>Paga ICMS?|*Paga|Não paga|Importação paga@importação
+O Vendi com prejuízo.<br>Escapo do ICMS?|Escapo|*Não escapo|O lucro não importa@lucro
+Z Mesmo dono: não paga|Importou: paga|Prejuízo não livra
+
+# ltba-03-icms-sujeicao|A roupa veio de São Paulo|b
+g: Professor, a loja da Bahia comprou roupa em São Paulo para revender. Ela paga algo na entrada?
+n: Paga! É a antecipação parcial.
+1: Pegue a alíquota da Bahia, vinte vírgula cinco. Tire os doze que vieram na nota. Falta oito vírgula cinco por cento.
+2: Quando a loja vender, ela desconta o que já pagou.
+x: Então acabou o imposto?
+q: Depois da antecipação parcial, a loja ainda paga ICMS na venda?
+r: Paga! A parcial não encerra a cobrança.
+q: Agora, a pegadinha. E na substituição tributária?
+r: Aí encerra! O imposto da cadeia já foi pago lá atrás.
+A Comprou em SP|para revender|Paga na entrada!|cre
+S la Alíquota da Bahia=20,5%@1:vinte; lc Veio na nota=− 12%@1:doze; lo Falta pagar=8,5%@1:falta; td Vira crédito na venda@2:desconta
+X Então acabou|o imposto?@imposto
+O Depois da parcial,<br>paga na venda?|Não paga|*Paga|A parcial não encerra@encerra
+O Substituição tributária<br>encerra?|*Encerra|Não encerra|Já foi pago lá atrás@pago
+Z Parcial: paga a diferença|A parcial não encerra|Substituição encerra
+
+# ltba-04-icms-calculo|O imposto está dentro|d
+g: Professor, o produto custa mil reais, e o ICMS é de vinte vírgula cinco por cento. Quanto é o imposto?
+n: Duzentos e cinco reais! O imposto já está dentro do preço.
+1: Isso se chama cálculo por dentro. O ICMS faz parte da própria base.
+2: Se os mil reais fossem sem imposto, eu dividiria por zero vírgula setecentos e noventa e cinco. O preço seria mil duzentos e cinquenta e sete reais.
+x: E o imposto que já paguei na compra?
+q: Na compra, paguei cem. Na venda, devo duzentos e cinco. Pago quanto?
+r: Cento e cinco! É a não cumulatividade.
+q: Agora, a pegadinha. O arroz e o feijão pagam sete ou vinte vírgula cinco?
+r: Sete por cento! A comida básica paga menos.
+A Preço: R$ 1.000|ICMS: 20,5%|R$ 205|ok
+S la Preço com imposto=R$ 1.000@1:dentro; lo ICMS por dentro=R$ 205@1:base; ld Sem imposto=R$ 1.000@2:mil; lc ÷ 0,795=R$ 1.257,86@2:preço
+X E o imposto|da compra?@compra
+O Devo 205, já paguei 100.<br>Pago…|*R$ 105|R$ 205|Não cumulatividade@cumulatividade
+O Arroz e feijão pagam…|20,5%|*7%|Lei 7.014/1996, art. 16, I@básica
+Z ICMS: por dentro|Desconte o da compra|Arroz e feijão: 7%
+
+# ltba-05-itd-ipva|Herança de 250 mil|b
+g: Professor, recebi duzentos e cinquenta mil reais de herança. Pago ITD na Bahia?
+n: Paga! Nessa faixa, seis por cento: quinze mil reais.
+1: Herança até cem mil não paga. Até duzentos mil, quatro por cento. Até trezentos mil, seis. Acima disso, oito.
+2: Na doação, a tabela é outra: três, três e meio, e quatro por cento.
+x: E o meu carro?
+q: O carro comum, a gasolina, paga IPVA de um ou de dois e meio por cento?
+r: Dois e meio! Um por cento é da moto e do caminhão.
+q: Agora, a pegadinha. Herdei um apartamento em Pernambuco. O imposto é da Bahia?
+r: Não é! Imóvel paga onde ele fica.
+A Herança de|R$ 250 mil|6%: R$ 15 mil|cre
+S lo Até 100 mil=isento@1:cem; la Até 200 mil=4%@1:duzentos; la Até 300 mil=6%@1:trezentos; lc Acima de 300 mil=8%@1:oito; td Doação: 3%, 3,5% e 4%@2:doação
+X E o meu|carro?@carro
+O IPVA do carro<br>a gasolina:|1%|*2,5%|1%: moto e caminhão@moto
+O Apartamento em Pernambuco:<br>imposto da Bahia?|*Não|Sim|Imóvel paga onde fica@imóvel
+Z Herança: até 8%|Doação: até 4%|Imóvel: onde ele fica
+
+# ltba-06-rpaf|Chegou o auto!|d
+g: Professor, a empresa recebeu um auto de infração. Quanto tempo ela tem para se defender?
+n: Sessenta dias, contados da intimação!
+1: Na defesa, ela apresenta tudo de uma vez. Também pode contestar só uma parte.
+2: Se perder, cabe recurso voluntário, em vinte dias.
+x: E quanto tempo dura a fiscalização?
+q: A fiscalização tem prazo de noventa dias. Pode prorrogar?
+r: Pode! Mas precisa avisar por escrito.
+q: Agora, a pegadinha. Um simples erro de forma sempre anula o auto?
+r: Não anula, se der para saber a infração, o autuado e o valor.
+A Auto de infração:|quanto tempo?|60 dias|ok
+S fd Defesa: 60 dias@1:defesa; td Tudo de uma vez@1:vez; fa Pode ser parcial@1:parte; fc Recurso voluntário: 20 dias@2:recurso
+X E quanto dura|a fiscalização?@fiscalização
+O 90 dias de fiscalização:<br>pode prorrogar?|Não pode|*Pode|Com aviso por escrito@escrito
+O Erro de forma<br>sempre anula?|*Nem sempre|Sempre|RPAF, art. 18, § 1º@saber
+Z Defesa: 60 dias|Recurso: 20 dias|Fiscalização: 90 dias
