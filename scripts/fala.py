@@ -45,6 +45,8 @@ def fala(t):
     t = re.sub(r'(?<![\d/])(\d+)/(\d+)(?![\d/])', r'\1 sobre \2', t); t = re.sub(r'(?<=\w) / (?=\w)', ' sobre ', t)
     t = re.sub(r'[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁻⁺ᵗᵏ]+', lambda m: ' elevado a ' + m[0].translate(SOBE).replace('-', ' menos ').replace('+', ' mais '), t)
     t = re.sub(r'[₀₁₂₃₄₅₆₇₈₉ₙ₋₊ᵢₛ]+', lambda m: ' ' + m[0].translate(DESCE).replace('-', ' menos ').replace('+', ' mais '), t)
+    t = re.sub(r'\bdm ao cubo\b', 'decímetro cúbico', t)  # "dm" era lido errado
+    t = re.sub(r'\b1 ha\b', '1 hectare', t); t = re.sub(r'(?<=\d) ha\b', ' hectares', t)
     t = t.replace('^', ' elevado a ')
     for a, b in SIMBOLOS: t = t.replace(a, b)
     t = re.sub(r'\{\s*\}', 'chaves vazias', t); t = re.sub(r'[{\[]', '(', t); t = re.sub(r'[}\]]', ')', t)  # colchete seria lido como comando de emoção
