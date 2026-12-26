@@ -125,11 +125,11 @@ n: Não pode! O decreto da Bahia proíbe duas coisas.
 x: E mandar nos empregados da empresa?
 q: O órgão pode indicar um conhecido para a empresa contratar?
 r: Não pode! Também não pode dar ordens como se fosse o patrão.
-q: Agora, a pegadinha. Para serviço comum, usa pregão ou técnica e preço?
-r: Pregão! Técnica e preço é para casos mais complexos.
+q: Agora, a pegadinha. Para serviço comum, usa pregão ou concorrência?
+r: Pregão! A concorrência é para casos mais complexos.
 A Tudo num|contrato só?|Não pode!|cre
 S fc Várias soluções juntas: não@1:juntar; fc Entregar a gestão: não@1:gestão; fo Suporte e consultoria: sim@2:suporte; to Com supervisão de servidores@2:supervisão
 X Mandar nos empregados|da empresa?@empresa
-O O órgão pode indicar<br>quem a empresa contrata?|Pode|*Não pode|Decreto 15.404/2014, art. 4º@ordens
-O Serviço comum usa…|*Pregão|Técnica e preço|Técnica e preço: complexos@complexos
+O O órgão pode indicar<br>quem a empresa contrata?|Pode|*Não pode|Decreto 24.634/2026, art. 4º@ordens
+O Serviço comum usa…|*Pregão|Concorrência|Concorrência: complexos@complexos
 Z Uma solução por contrato|Gestão não se terceiriza|Comum: pregão

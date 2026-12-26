@@ -54,7 +54,7 @@ export const DISCIPLINAS = [
     ['GEST-05', 'Qualidade e ambiente', 'Gestão da qualidade; excelência na Administração Pública; ênfase no cliente; impacto do ambiente nas organizações.'],
     ['GEST-06', 'Licitações federais (referências históricas)', 'Lei nº 8.666/1993; Lei nº 10.520/2002 (pregão); Lei nº 14.133/2021, com as alterações pertinentes ao marco do edital.', 'atualizado'],
     ['GEST-07', 'Licitações estaduais (referências históricas)', 'Leis baianas nº 9.433/2005 e nº 12.949/2014, e respectivas alterações.', 'normativo'],
-    ['GEST-08', 'Gestão e contratação de TI na Bahia', 'Decreto estadual nº 15.404/2014; Resoluções CONQUALI nº 001/2018 e nº 002/2018.', 'normativo'],
+    ['GEST-08', 'Gestão e contratação de TI na Bahia', 'Decreto estadual nº 15.404/2014 (revogado; hoje, Decreto nº 24.634/2026); Resoluções CONQUALI nº 001/2018 e nº 002/2018.', 'normativo'],
   ], notas: [
     'O PDF escreve “Lei nº 14.133/20”; a identificação correta é Lei nº 14.133/2021 (texto oficial no Planalto). Divergência registrada.',
     'Lista descreve a cobrança histórica; não afirma vigência atual. Conferir revogações e transições antes de publicar aulas para o novo certame.',

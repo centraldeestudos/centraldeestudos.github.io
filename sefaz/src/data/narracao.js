@@ -646,18 +646,18 @@ export const NARRACAO = {
   "v": "brian"
  },
  "gest-08-ti-bahia-melhor": {
-  "h": "c68c9479",
-  "d": 127.5,
+  "h": "87b4615",
+  "d": 132.9,
   "v": "brian"
  },
  "gest-08-ti-bahia-prova": {
-  "h": "fb4083c1",
-  "d": 49.7,
+  "h": "ea51032d",
+  "d": 56.6,
   "v": "brian"
  },
  "gest-08-ti-bahia-zero": {
-  "h": "d917defb",
-  "d": 72.5,
+  "h": "d1599517",
+  "d": 74.0,
   "v": "brian"
  },
  "igual-01-cf-melhor": {
@@ -1656,8 +1656,8 @@ export const NARRACAO = {
   "v": "brian"
  },
  "v-GEST-08": {
-  "h": "17fcfede",
-  "d": 125.3,
+  "h": "5bee5157",
+  "d": 133.6,
   "v": "brian"
  },
  "v-IGUAL-01": {

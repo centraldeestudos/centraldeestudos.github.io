@@ -1,5 +1,5 @@
 // Banco de treino — Administração (gestão), parte 4 (22/12/2026): mais 60 questões autorais (240 → 300).
-// GEST-07 e GEST-08 usam só o que já foi conferido nas aulas (Lei BA 14.634/2023 e Decreto 15.404/2014) e a Lei 14.133/2021.
+// GEST-07 e GEST-08 usam só o que já foi conferido nas aulas (Lei BA 14.634/2023 e Decreto 24.634/2026) e a Lei 14.133/2021.
 import { criarTreino } from './base.js';
 
 const t = criarTreino('GEST');
@@ -181,25 +181,25 @@ export const TREINO_GEST_4 = [
     'o Judiciário no exercício de função administrativa. ~ O art. 1º inclui os outros Poderes nessa função.', 'somente os órgãos do Poder Executivo estadual. ~ A lei vai além do Executivo.', 'o Judiciário inclusive ao julgar processos. ~ Só alcança a função administrativa.', 'apenas compras feitas com recursos federais. ~ Não há essa condição.', 'apenas compras de tecnologia da informação. ~ Não há essa limitação.'),
 
   // ---------- GEST-08 · TIC na Bahia ----------
-  q('tr-gest08-31', 'GEST-08', 'Um órgão baiano quer contratar empresa para dar suporte aos usuários de computador. Pelo Decreto estadual nº 15.404/2014, essa contratação é',
+  q('tr-gest08-31', 'GEST-08', 'Um órgão baiano quer contratar empresa para dar suporte aos usuários de computador. Pelo Decreto estadual nº 24.634/2026, essa contratação é',
     'Suporte pode; entregar o comando da TI não pode.',
     'possível, com supervisão de servidores. ~ O que não pode ser contratado é a gestão da área de TIC.', 'proibida, como toda terceirização de TIC. ~ Suporte e consultoria podem ser contratados.', 'possível, sem nenhum acompanhamento. ~ A supervisão de servidores é exigida.', 'possível só com empresas estrangeiras. ~ Não há essa regra.', 'proibida, salvo em ano eleitoral. ~ Não há essa regra.'),
-  q('tr-gest08-32', 'GEST-08', 'O Plano de Aquisição de TIC aprovado previa R$ 1.000.000,00, e o valor passou a R$ 1.200.000,00. Segundo o Decreto estadual nº 15.404/2014, quanto a nova aprovação,',
+  q('tr-gest08-32', 'GEST-08', 'Um item do Plano de Aquisição de TIC aprovado previa R$ 1.000.000,00, e o valor passou a R$ 1.200.000,00. Segundo o Decreto estadual nº 24.634/2026, quanto a nova aprovação,',
     'O valor mudou 20%. Só passando de 25% é preciso aprovar de novo.',
     'não é exigida, pois a mudança foi de 20%. ~ Só mudança acima de 25% exige nova aprovação.', 'é exigida, pois toda mudança precisa dela. ~ Há a margem de 25%.', 'é exigida, pois a mudança passou de 10%. ~ O limite é de 25%.', 'não é exigida em nenhuma hipótese. ~ Acima de 25% ela é exigida.', 'é exigida, pois a mudança foi de 200%. ~ O aumento foi de 20%.'),
-  q('tr-gest08-33', 'GEST-08', 'Um chefe de setor pediu à empresa de TI contratada que admitisse seu sobrinho como técnico. À luz do art. 4º do Decreto estadual nº 15.404/2014, o pedido é',
+  q('tr-gest08-33', 'GEST-08', 'Um chefe de setor pediu à empresa de TI contratada que admitisse seu sobrinho como técnico. À luz do art. 4º do Decreto estadual nº 24.634/2026, o pedido é',
     'Quem contrata a empresa não escolhe os empregados dela.',
-    'vedado, por indicar pessoa para a contratada. ~ É uma das proibições à contratante.', 'permitido, se o sobrinho for qualificado. ~ A vedação não depende da qualificação.', 'permitido, se o salário for de mercado. ~ A vedação não depende do salário.', 'vedado só se houver parentesco. ~ Qualquer indicação é vedada.', 'permitido na fase de definição do objeto. ~ A fase não muda a regra.'),
-  q('tr-gest08-34', 'GEST-08', 'A Diretoria de Arrecadação precisa de um novo sistema e apresentou a demanda à área de TIC do órgão. No Decreto estadual nº 15.404/2014, a Diretoria ocupa o papel de',
+    'vedado, por indicar pessoa para a contratada. ~ É uma das proibições à contratante.', 'permitido, se o sobrinho for qualificado. ~ A vedação não depende da qualificação.', 'permitido, se o salário for de mercado. ~ A vedação não depende do salário.', 'vedado só se houver parentesco. ~ Qualquer indicação é vedada.', 'permitido durante a fase preparatória. ~ A fase não muda a regra.'),
+  q('tr-gest08-34', 'GEST-08', 'A Diretoria de Arrecadação precisa de um novo sistema e apresentou a demanda à área de TIC do órgão. No Decreto estadual nº 24.634/2026, a Diretoria ocupa o papel de',
     'Quem pede a compra porque precisa dela é o requisitante.',
     'requisitante. ~ É a unidade que demanda a solução.', 'preposto. ~ Ele representa a empresa contratada.', 'fiscal do contrato. ~ Ele acompanha o cumprimento do contrato.', 'contratada. ~ É a empresa que fornece a solução.', 'pregoeiro. ~ Ele conduz o pregão.'),
-  q('tr-gest08-35', 'GEST-08', 'Um órgão vai contratar um serviço comum de TIC, com padrões usuais no mercado, e quer julgar por técnica e preço. Pelo Decreto estadual nº 15.404/2014, a escolha é',
-    'Serviço comum: pregão com menor preço.',
-    'inadequada, pois cabe pregão com menor preço. ~ Técnica e preço fica para alta complexidade ou casos do Anexo II.', 'adequada, pois todo serviço de TIC exige técnica. ~ O decreto separa os casos.', 'adequada, se o contrato for de um ano. ~ O prazo não define o critério.', 'inadequada, pois técnica e preço foi abolida. ~ Ela existe para casos específicos.', 'adequada, se o fiscal concordar. ~ A opinião do fiscal não define o critério.'),
-  q('tr-gest08-36', 'GEST-08', 'Os Planos de Aquisição de TIC dos órgãos baianos são examinados por comissão do FORTIC antes da aprovação pela CTG. Segundo o Decreto estadual nº 15.404/2014, essa comissão tem, no mínimo,',
+  q('tr-gest08-35', 'GEST-08', 'Um órgão vai contratar um serviço comum de TIC, com padrões usuais no mercado, e quer julgar por técnica e preço. Pelo Decreto estadual nº 24.634/2026, a escolha é',
+    'Serviço comum se contrata por pregão, sem nota de técnica.',
+    'inadequada, pois cabe pregão, sem julgar a técnica. ~ O pregão usa menor preço ou maior desconto (Lei 14.133, art. 6º, XLI).', 'adequada, pois todo serviço de TIC exige técnica. ~ O decreto separa os casos.', 'adequada, se o contrato for de um ano. ~ O prazo não define o critério.', 'inadequada, pois técnica e preço foi abolida. ~ Ela existe para casos específicos.', 'adequada, se o fiscal concordar. ~ A opinião do fiscal não define o critério.'),
+  q('tr-gest08-36', 'GEST-08', 'Os Planos de Aquisição de TIC dos órgãos baianos são examinados por comissão do FORTIC antes da aprovação pela SGI, da SAEB. Segundo o Decreto estadual nº 24.634/2026, essa comissão tem, no mínimo,',
     'Comissão do FORTIC: pelo menos três.',
     'três membros. ~ É o número mínimo previsto no decreto.', 'dois membros. ~ O mínimo é de três.', 'cinco membros. ~ O mínimo é de três.', 'sete membros. ~ O mínimo é de três.', 'um membro. ~ O exame é feito por comissão.'),
-  q('tr-gest08-37', 'GEST-08', 'Na licitação de um sistema, o edital fixou o salário que a contratada deveria pagar a cada programador. Pelo art. 4º do Decreto estadual nº 15.404/2014, essa cláusula é',
-    'O governo não define o salário do empregado da empresa.',
-    'vedada, pois o edital não fixa essa remuneração. ~ É proibição expressa à contratante.', 'obrigatória, para proteger os trabalhadores. ~ O decreto a proíbe.', 'permitida, se houver acordo sindical. ~ A vedação não traz essa exceção.', 'permitida em contratos de até doze meses. ~ O prazo não importa.', 'vedada apenas em serviços de consultoria. ~ A vedação é geral.'),
+  q('tr-gest08-37', 'GEST-08', 'O gestor de um contrato de desenvolvimento de sistema pediu a um programador da contratada que organizasse o arquivo de papel do gabinete. Pelo art. 4º do Decreto estadual nº 24.634/2026, o pedido é',
+    'O programador só faz o que está no contrato.',
+    'vedado, pois a tarefa não faz parte do objeto. ~ É proibição expressa do art. 4º, III.', 'permitido, se couber na jornada do programador. ~ A sobra de tempo não muda o objeto do contrato.', 'permitido, se o preposto da empresa concordar. ~ A vedação não traz essa exceção.', 'permitido em contratos de até doze meses. ~ O prazo não importa.', 'vedado apenas em serviços de consultoria. ~ A vedação vale para todos.'),
 ];
