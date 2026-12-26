@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Central de Estudos</title>
-  <meta name="description" content="Central de Estudos: lições curtas, questões comentadas, revisão espaçada e simulados para concursos.">
+  <meta name="description" content="Central de Estudos: lições curtas, questões comentadas, revisão espaçada e simulados para SEFAZ-BA, INSS, PMBA (Soldado e CFO) e Receita Federal.">
   <meta name="theme-color" content="#084880">
   <link rel="icon" href="icones/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
@@ -25,7 +25,7 @@
     .topo { display: flex; align-items: center; gap: .8rem; margin-bottom: .3rem; } .topo img { width: 60px; height: 60px; border-radius: 22%; }
     .cartao b { display: block; font-size: 1.1rem; } .cartao span { color: var(--suave); font-size: .9rem; }
     .tag { display: inline-block; font-size: .75rem; font-weight: 600; padding: .1rem .5rem; border-radius: 99px; margin-top: .25rem; }
-    .ativo { background: #d9f2e3; color: #11643a; } .construcao { background: #fff1cc; color: #7a5300; }
+    .cartao .ativo { background: #d9f2e3; color: #11643a; } .cartao .construcao { background: #fff1cc; color: #7a5300; }
     .vaga { border-style: dashed; color: var(--suave); justify-content: center; min-height: 56px; font-size: .9rem; }
     footer { color: var(--suave); font-size: .85rem; margin-top: 2rem; }
   </style>
@@ -42,16 +42,17 @@
 </main>
 <script>
   // Lista das centrais. Para uma central nova: crie o repositório centraldeestudos/<id> (ver ENDERECOS.md na pasta
-  // CENTRAL DE ESTUDOS GERAL) e acrescente uma linha aqui. estado: 'ativo' | 'construcao'.
+  // CENTRAL DE ESTUDOS GERAL) e acrescente uma linha aqui. estado: 'ativo' | 'construcao' | 'breve' (aparece sem link).
   const CENTRAIS = [
     { id: 'sefaz', sigla: 'SEFAZ-BA', cargo: 'Agente de Tributos Estaduais (TI)', estado: 'ativo' },
     { id: 'inss', sigla: 'INSS', cargo: 'Técnico do Seguro Social', estado: 'construcao' },
-    { id: 'pmba', sigla: 'PMBA', cargo: 'Soldado', estado: 'ativo' },
+    { id: 'pmba', sigla: 'PMBA', cargo: 'Soldado, CFO-PM, CFO-BM, CFOA e CFO-Saúde', estado: 'ativo' },
+    { id: 'rfb', sigla: 'Receita Federal', cargo: 'Auditor-Fiscal e Analista-Tributário', estado: 'breve', icone: 'icones/curso-rfb.png' },
   ];
   const VAGAS = 1; // espaços "em breve" mostrados depois da lista
-  const ROTULO = { ativo: ['Disponível', 'ativo'], construcao: ['Em construção', 'construcao'] };
+  const ROTULO = { ativo: ['Disponível', 'ativo'], construcao: ['Em construção', 'construcao'], breve: ['Em breve', 'construcao'] };
   const el = document.getElementById('lista');
-  el.innerHTML = CENTRAIS.map((c) => `<a class="cartao" href="./${c.id}/"><img src="./${c.id}/icones/icone-192.png" alt=""><div><b>${c.sigla}</b><span>${c.cargo}</span><br><span class="tag ${ROTULO[c.estado][1]}">${ROTULO[c.estado][0]}</span></div></a>`).join('')
+  el.innerHTML = CENTRAIS.map((c) => `<${c.estado === 'breve' ? 'div class="cartao"' : `a class="cartao" href="./${c.id}/"`}><img src="./${c.icone || `${c.id}/icones/icone-192.png`}" alt=""><div><b>${c.sigla}</b><span>${c.cargo}</span><br><span class="tag ${ROTULO[c.estado][1]}">${ROTULO[c.estado][0]}</span></div></${c.estado === 'breve' ? 'div' : 'a'}>`).join('')
     + '<div class="cartao vaga">Próximo concurso: em breve</div>'.repeat(VAGAS);
 </script>
 <noscript><p><a href="./sefaz/">SEFAZ-BA</a> · <a href="./inss/">INSS</a> · <a href="./pmba/">PMBA</a></p></noscript>
