@@ -71,7 +71,7 @@ export const LOTE_RJ11_P2 = [
     'Em execução fiscal, segundo o CTN (com a redação da LC nº 118/2005), a prescrição da ação de cobrança do crédito tributário é interrompida',
     'A prescrição é um relógio que corre contra o Fisco. Quando o juiz manda citar o devedor na execução fiscal, o relógio volta para o zero.',
     [
-      ['pelo despacho do juiz que ordenar a citação.', 'Correta. É o art. 174, parágrafo único, I, do CTN.', true],
+      ['pelo despacho do juiz que ordenar a citação.', 'Correta. É o art. 174, § 1º, I, do CTN (numeração da LC 236/2026).', true],
       ['apenas pela citação pessoal do devedor.', 'Incorreta. Desde a LC 118/2005, basta o despacho que ordena a citação.'],
       ['pela simples inscrição em dívida ativa, sempre.', 'Incorreta. A inscrição não está entre as causas do art. 174.'],
       ['pelo envio de carta de cobrança amigável.', 'Incorreta. Não interrompe a prescrição.'],

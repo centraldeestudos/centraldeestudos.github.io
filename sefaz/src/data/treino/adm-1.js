@@ -400,7 +400,7 @@ export const TREINO_ADM_1 = [
     'Dica de prova: BA: 30 horas semanais.',
     [['30 horas semanais.', 'Correta. Ressalvadas as situações previstas em lei.'],
      ['40 horas semanais.', 'Incorreta. Esse é o padrão federal.'],
-     ['44 horas semanais.', 'Incorreta. Esse é o limite da CLT.'],
+     ['44 horas semanais.', 'Incorreta. Esse era o limite dos trabalhadores em geral antes da EC 141/2026.'],
      ['20 horas semanais.', 'Incorreta. A regra da lei baiana é de 30 horas.'],
      ['36 horas semanais.', 'Incorreta. A regra da lei baiana é de 30 horas.']]),
   t('tr-adm03-09', 'ADM-03', 'Pela Lei estadual nº 6.677/1994 (art. 27), NÃO é fator avaliado no estágio probatório',

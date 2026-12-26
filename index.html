@@ -47,7 +47,7 @@
     { id: 'sefaz', sigla: 'SEFAZ-BA', cargo: 'Agente de Tributos Estaduais (TI)', estado: 'ativo' },
     { id: 'inss', sigla: 'INSS', cargo: 'Técnico do Seguro Social', estado: 'ativo' },
     { id: 'pmba', sigla: 'PMBA', cargo: 'Soldado, CFO-PM, CFO-BM, CFOA e CFO-Saúde', estado: 'ativo' },
-    { id: 'rfb', sigla: 'Receita Federal', cargo: 'Auditor-Fiscal e Analista-Tributário', estado: 'breve', icone: 'icones/curso-rfb.png' },
+    { id: 'rfb', sigla: 'Receita Federal', cargo: 'Auditor-Fiscal e Analista-Tributário', estado: 'ativo' },
   ];
   const VAGAS = 1; // espaços "em breve" mostrados depois da lista
   const ROTULO = { ativo: ['Disponível', 'ativo'], construcao: ['Em construção', 'construcao'], breve: ['Em breve', 'construcao'] };
@@ -55,7 +55,7 @@
   el.innerHTML = CENTRAIS.map((c) => `<${c.estado === 'breve' ? 'div class="cartao"' : `a class="cartao" href="./${c.id}/"`}><img src="./${c.icone || `${c.id}/icones/icone-192.png`}" alt=""><div><b>${c.sigla}</b><span>${c.cargo}</span><br><span class="tag ${ROTULO[c.estado][1]}">${ROTULO[c.estado][0]}</span></div></${c.estado === 'breve' ? 'div' : 'a'}>`).join('')
     + '<div class="cartao vaga">Próximo concurso: em breve</div>'.repeat(VAGAS);
 </script>
-<noscript><p><a href="./sefaz/">SEFAZ-BA</a> · <a href="./inss/">INSS</a> · <a href="./pmba/">PMBA</a></p></noscript>
+<noscript><p><a href="./sefaz/">SEFAZ-BA</a> · <a href="./inss/">INSS</a> · <a href="./pmba/">PMBA</a> · <a href="./rfb/">Receita Federal</a></p></noscript>
 <!-- Contagem de visitas sem cookies (GoatCounter); painel privado do responsável. -->
 <script data-goatcounter="https://centraldeestudos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
